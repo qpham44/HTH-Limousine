@@ -35,6 +35,7 @@ export function Breadcrumbs({
 /* Page hero ---------------------------------------------------------------- */
 
 export function PageHero({
+  eyebrow,
   title,
   lead,
   image,
@@ -43,8 +44,7 @@ export function PageHero({
   actions = true,
   locale = 'vi',
 }: {
-  /** Kept for callers; section labels are no longer shown. */
-  eyebrow?: string;
+  eyebrow: string;
   title: string;
   lead: string;
   image: string;
@@ -57,6 +57,7 @@ export function PageHero({
   return (
     <div className={`wrap ${styles.hero}`}>
       <div className={styles.heroCopy}>
+        <div className="eyebrow">{eyebrow}</div>
         <h1>{title}</h1>
         <p className={styles.heroLead}>{lead}</p>
         {actions ? (

@@ -42,6 +42,7 @@ export default function JourneyMap({ locale = 'vi' }: { locale?: Locale }) {
       <div className="wrap">
         <div className={`head ${styles.head}`}>
           <div className="head-title">
+            <div className="eyebrow">{c.eyebrow}</div>
             <h2>{c.title}</h2>
           </div>
           <p className="u-lead">{c.lead}</p>

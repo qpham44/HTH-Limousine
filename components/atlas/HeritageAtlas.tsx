@@ -41,6 +41,7 @@ export default function HeritageAtlas({
     <div className={styles.atlas}>
       <div className={`head reveal ${styles.head}`}>
         <div className="head-title">
+          <div className="eyebrow">{c.eyebrow}</div>
           <Heading className={styles.title}>{c.title}</Heading>
         </div>
         <p className="u-lead">{c.lead}</p>
