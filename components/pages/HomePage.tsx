@@ -27,9 +27,9 @@ const C = {
     fleetH2b: 'Linh hoạt theo Số lượng Khách & Hành lý',
     fleetLead: 
       'Nếu phân vân giữa các lựa chọn, Quý khách vui lòng chọn “Nhờ HTH tư vấn” ngay trong biểu mẫu. Bộ phận điều phối của HTH sẽ dựa trên cung đường và lượng hành lý thực tế để đề xuất dòng xe phù hợp nhất.',
-    dcarH2: 'HTH — Hành trình 13 Năm Kiến tạo Chuẩn mực Di chuyển Thượng lưu tại Việt Nam',
+    dcarH2: 'HTH — Hành trình 15 Năm Kiến tạo Chuẩn mực Di chuyển Thượng lưu tại Việt Nam',
     dcarBody: [
-      'Từ năm 2013, HTH tự hào ghi dấu ấn là đơn vị tiên phong đưa dòng xe D’Car Limousine đầu tiên vào khai thác vận chuyển cao cấp tại Việt Nam. Trải qua hơn 13 năm vận hành bền bỉ với hơn 6.000 hành trình an toàn trên khắp mọi cung đường, HTH không chỉ cung cấp phương tiện di chuyển, mà còn kiến tạo một không gian nghỉ ngơi và làm việc chuẩn hạng thương gia cho từng vị khách.',
+      'Từ năm 2013, HTH tự hào ghi dấu ấn là đơn vị tiên phong đưa dòng xe D’Car Limousine đầu tiên vào khai thác vận chuyển cao cấp tại Việt Nam. Trải qua hơn 15 năm vận hành bền bỉ với hơn 6.000 hành trình an toàn trên khắp mọi cung đường, HTH không chỉ cung cấp phương tiện di chuyển, mà còn kiến tạo một không gian nghỉ ngơi và làm việc chuẩn hạng thương gia cho từng vị khách.',
       'Uy tín của HTH được bảo chứng qua sự tin tưởng của hàng loạt tập đoàn đa quốc gia, tổ chức quốc tế và nghệ sĩ hàng đầu thế giới như AmCham Vietnam, Unilever, Uber, Logitem, Asian Trails cùng những sự kiện tầm cỡ như đón tiếp DJ Hardwell tại Việt Nam. Với kỷ luật vận hành khắt khe, đội xe đời mới và đội ngũ tài xế chuyên nghiệp, HTH nhiều năm liền vinh dự nhận danh hiệu “Nhà cung cấp tiêu biểu của năm” (Supplier of the Year) do Asian Trails và các tập đoàn lữ hành danh tiếng bình chọn.',
     ],
     dcarClosing:
@@ -50,7 +50,7 @@ const C = {
     ratesNote:
       'Cột BMW 5 Series được tính theo mức 3.500.000₫ cho tám giờ, đã gồm tài xế. Với lịch trình từ hai ngày trở lên, sedan bốn chỗ không còn là lựa chọn phù hợp nên chúng tôi báo giá riêng.',
     ratesAll: 'Xem bảng giá đầy đủ →',
-    aboutH2: 'Mười ba năm bền bỉ phía sau mỗi chuyến đi',
+    aboutH2: 'Mười lăm năm bền bỉ phía sau mỗi chuyến đi',
     aboutLead: (year: number) =>
       `HTH khởi đầu tại Sài Gòn năm ${year} với vài chiếc xe và một số điện thoại. Đến nay, chúng tôi đã thực hiện hơn 4.000 chuyến xe, vận hành đội xe từ 4 đến 47 chỗ cùng bộ phận điều phối trực suốt ngày đêm.`,
     points: [
@@ -96,9 +96,9 @@ const C = {
     fleetH2b: 'chosen by passengers and luggage',
     fleetLead: 
       'If you are unsure, choose “Recommend one for me” in the form. Dispatch will suggest the right vehicle from your route and how much luggage is coming.',
-    dcarH2: 'HTH: thirteen years setting the standard for chauffeured travel in Vietnam',
+    dcarH2: 'HTH: fifteen years setting the standard for chauffeured travel in Vietnam',
     dcarBody: [
-      'In 2013 HTH became the first company to put the D’Car limousine into premium passenger service in Vietnam. Thirteen years and more than 6,000 safe trips later, HTH provides more than a vehicle: a quiet, business-class space to rest or work on the road.',
+      'In 2013 HTH became the first company to put the D’Car limousine into premium passenger service in Vietnam. Fifteen years on the road and more than 6,000 safe trips later, HTH provides more than a vehicle: a quiet, business-class space to rest or work on the road.',
       'That reputation rests on the trust of multinationals, international organisations and world-class artists, among them AmCham Vietnam, Unilever, Uber, Logitem and Asian Trails, and on events such as DJ Hardwell’s visit to Vietnam. Strict operating discipline, a young fleet and professional chauffeurs have earned HTH “Supplier of the Year” from Asian Trails and other leading tour operators, several years running.',
     ],
     dcarClosing:
@@ -119,7 +119,7 @@ const C = {
     ratesNote:
       'The BMW 5 Series column is built from HTH’s own figure of 3,500,000₫ for eight hours including the chauffeur. On trips of two days or more a four-seat sedan is the wrong car, so we quote those separately.',
     ratesAll: 'See the full rate table →',
-    aboutH2: 'Thirteen years, mostly work nobody sees',
+    aboutH2: 'Fifteen years, mostly work nobody sees',
     aboutLead: (year: number) =>
       `HTH started in ${year} in Saigon with a handful of cars and one phone number. Today that is more than 4,000 trips, a fleet from 4 to 47 seats, and a dispatch desk staffed through the night.`,
     points: [

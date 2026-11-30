@@ -125,7 +125,7 @@ const C = {
     aboutTitle: 'Về HTH Limousine',
     aboutDescription:
       'HTH hoạt động tại TP.HCM từ năm 2013 và là đơn vị đầu tiên đưa D’Car Limousine về Việt Nam. Hơn 4.000 chuyến xe, đội xe từ 4 đến 47 chỗ, điều phối trực 24/7.',
-    aboutH1: 'Mười ba năm bền bỉ phía sau mỗi chuyến đi',
+    aboutH1: 'Mười lăm năm bền bỉ phía sau mỗi chuyến đi',
     aboutLead: (year: number) =>
       `HTH khởi đầu tại Sài Gòn năm ${year} với vài chiếc xe và một số điện thoại. Đến nay, chúng tôi đã thực hiện hơn 4.000 chuyến xe, vận hành đội xe từ 4 đến 47 chỗ cùng bộ phận điều phối trực suốt ngày đêm.`,
     dcarH2: 'Chiếc D’Car đầu tiên ở Việt Nam là của HTH',
@@ -291,7 +291,7 @@ const C = {
     aboutTitle: 'About HTH Limousine',
     aboutDescription:
       'HTH has run in Ho Chi Minh City since 2013 and was first to bring the D’Car limousine to Vietnam. Over 4,000 trips, 4 to 47 seats, dispatch 24/7.',
-    aboutH1: 'Thirteen years, mostly work nobody sees',
+    aboutH1: 'Fifteen years, mostly work nobody sees',
     aboutLead: (year: number) =>
       `HTH started in ${year} in Saigon with a handful of cars and one phone number. Today that is over 4,000 trips, a fleet from 4 to 47 seats, and a dispatch desk staffed through the night.`,
     dcarH2: 'The first D’Car in Vietnam was ours',
