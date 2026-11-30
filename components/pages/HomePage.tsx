@@ -21,8 +21,7 @@ const C = {
       { value: 6000, suffix: '+', label: 'Số hành trình' },
       { value: 40, suffix: '+', label: 'Đội ngũ xe' },
     ],
-    fleetH2: 'Những dòng xe HTH chuyên cung cấp:',
-    fleetH2b: 'Linh hoạt theo Số lượng Khách & Hành lý',
+    fleetH2: 'Dòng xe',
     fleetLead: 
       'Nếu phân vân giữa các lựa chọn, Quý khách vui lòng chọn “Nhờ HTH tư vấn” ngay trong biểu mẫu. Bộ phận điều phối của HTH sẽ dựa trên cung đường và lượng hành lý thực tế để đề xuất dòng xe phù hợp nhất.',
     dcarH2: 'HTH — Hành trình 15 Năm Kiến tạo Chuẩn mực Di chuyển Thượng lưu tại Việt Nam',
@@ -86,8 +85,7 @@ const C = {
       { value: 6000, suffix: '+', label: 'Trips completed' },
       { value: 40, suffix: '+', label: 'Vehicles' },
     ],
-    fleetH2: 'The vehicles HTH runs:',
-    fleetH2b: 'chosen by passengers and luggage',
+    fleetH2: 'The fleet',
     fleetLead: 
       'If you are unsure, choose “Recommend one for me” in the form. Dispatch will suggest the right vehicle from your route and how much luggage is coming.',
     dcarH2: 'HTH: fifteen years setting the standard for chauffeured travel in Vietnam',
@@ -176,6 +174,7 @@ export default function HomePage({ locale = 'vi' }: { locale?: Locale }) {
         clockLabel={en ? 'Dispatch on duty 24/7' : 'Điều phối viên trực 24/7'}
         cueLabel={en ? 'Scroll to book' : 'Cuộn xuống để đặt xe'}
         cueHref="#dat-xe"
+        after={<BookingModule locale={locale} variant="overlay" />}
       >
         <div className={`wrap ${styles.heroCopy}`}>
           <div className={styles.heroText}>
@@ -197,24 +196,12 @@ export default function HomePage({ locale = 'vi' }: { locale?: Locale }) {
         </div>
       </NightDayHero>
 
-      {/* Booking: pulled up over the end of the hero, rises over the daylight.
-          No line reveal on its title: the panel itself makes the entrance. */}
-      <section className={styles.book} data-no-split>
-        <div className="wrap" data-hero-panel>
-          <BookingModule locale={locale} variant="overlay" />
-        </div>
-      </section>
-
-      {/* Fleet -------------------------------------------------------------- */}
-      <section className="section section--alt section--rule-top">
+      {/* Fleet: all six in one row on a desktop screen ------------------------ */}
+      <section className={`section section--alt section--rule-top ${styles.fleetSection}`}>
         <div className="wrap">
           <div className="head reveal">
             <div className="head-title">
-              <div className="eyebrow">{copy.eyebrow.fleet}</div>
-              <h2>
-                {c.fleetH2}{' '}
-                <span className={styles.h2Second}>{c.fleetH2b}</span>
-              </h2>
+              <h2>{c.fleetH2}</h2>
             </div>
             <p className="u-lead">{c.fleetLead}</p>
           </div>
@@ -232,7 +219,7 @@ export default function HomePage({ locale = 'vi' }: { locale?: Locale }) {
                     alt={vehicle.heroAlt}
                     width={1200}
                     height={900}
-                    sizes="(max-width: 620px) 100vw, (max-width: 1000px) 50vw, 33vw"
+                    sizes="(max-width: 620px) 100vw, (max-width: 1000px) 50vw, (max-width: 1179px) 33vw, 17vw"
                   />
                 </div>
                 <span className="label">{en ? vehicle.categoryEn : vehicle.category}</span>
@@ -241,7 +228,7 @@ export default function HomePage({ locale = 'vi' }: { locale?: Locale }) {
                 <div className={styles.cardFoot}>
                   <span className={styles.cardPrice}>
                     {formatVnd(vehicle.from.amount, locale)}₫{' '}
-                    <small>· {en ? vehicle.from.labelEn : vehicle.from.label}</small>
+                    <small>{en ? vehicle.from.labelEn : vehicle.from.label}</small>
                   </span>
                   <span className="u-quiet" style={{ fontSize: 13 }}>
                     {en ? vehicle.seatsEn : vehicle.seats}

@@ -11,11 +11,12 @@ gsap.registerPlugin(ScrollTrigger);
 /**
  * Homepage hero: the depot at dusk turns to daylight as the visitor scrolls.
  *
- * The section is 300svh tall with a sticky, full-viewport stage. Over the
- * first 200svh of scroll a small WebGL shader brings the day photograph in
- * from the sky down to the forecourt, the copy steps aside, and the booking
- * section (pulled up by 100svh in the page, marked [data-hero-panel]) rises
- * over the daylight scene. The day photo was warped onto the night frame
+ * One section holds a sticky, full-viewport stage, 100svh of run-up, and
+ * the booking panel (`after`). Over the first 200svh of scroll a small WebGL
+ * shader brings the day photograph in from the sky down to the forecourt,
+ * the copy steps aside, and the panel rises over the daylight scene. Because
+ * the panel lives inside the section, the stage stays behind it until the
+ * panel has scrolled past, and the next section never starts over the photo. The day photo was warped onto the night frame
  * (prototypes/hero-night-day/src/align.py) so the two never ghost.
  *
  * Raw WebGL rather than a 3D library: one quad and one shader do not justify
@@ -165,6 +166,7 @@ const clockText = (p: number) => {
 
 export default function NightDayHero({
   children,
+  after,
   nightAlt,
   clockLabel,
   cueLabel,
@@ -172,6 +174,8 @@ export default function NightDayHero({
   label,
 }: {
   children: ReactNode;
+  /** The booking panel, which rises over the daylight scene. */
+  after: ReactNode;
   nightAlt: string;
   clockLabel: string;
   cueLabel: string;
@@ -223,7 +227,13 @@ export default function NightDayHero({
     const ctx = gsap.context(() => {
       const tl = gsap.timeline({
         defaults: { ease: 'none' },
-        scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom bottom', scrub: reduced ? true : 0.6 },
+        scrollTrigger: {
+          trigger: hero,
+          start: 'top top',
+          end: () => `+=${window.innerHeight * 2}`,
+          invalidateOnRefresh: true,
+          scrub: reduced ? true : 0.6,
+        },
         onUpdate: () => {
           render();
           if (clockRef.current) clockRef.current.textContent = clockText(state.p);
@@ -296,6 +306,14 @@ export default function NightDayHero({
             </a>
           </div>
         </div>
+      </div>
+
+      {/* The scroll the scene turns over before the panel arrives. */}
+      <div className={styles.heroRun} aria-hidden="true" />
+
+      {/* No line reveal on the panel's title: the panel itself makes the entrance. */}
+      <div className={styles.book} data-no-split>
+        <div className="wrap" data-hero-panel>{after}</div>
       </div>
     </section>
   );

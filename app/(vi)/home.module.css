@@ -3,10 +3,11 @@
    ========================================================================== */
 
 /* Hero: dusk to daylight -----------------------------------------------------
-   A 300svh section holding a sticky, full-viewport stage (NightDayHero.tsx).
-   It is pulled up under the fixed header so the photograph starts at the top
-   of the window. The booking section after it is pulled up by 100svh, so it
-   rises over the stage once the scene has turned to day.
+   One section (NightDayHero.tsx): a sticky, full-viewport stage, 100svh of
+   run-up, then the booking panel. It is pulled up under the fixed header so
+   the photograph starts at the top of the window. The stage stays pinned
+   until the panel has scrolled past, and the section's foot fades into the
+   next band, so the photograph never shows behind the following section.
    -------------------------------------------------------------------------- */
 
 .hero {
@@ -17,9 +18,19 @@
   /* Wider than the text sections below, like the booking band. */
   --maxw: 1560px;
   position: relative;
-  height: 300svh;
+  isolation: isolate;
   margin-top: calc(-1 * var(--hdr));
 }
+.hero::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0 0;
+  z-index: 1;
+  height: clamp(120px, 14vw, 200px);
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(20, 16, 14, 0) 0%, var(--ground-alt) 100%);
+}
+.heroRun { height: 100svh; }
 .stage {
   position: sticky;
   top: 0;
@@ -133,12 +144,11 @@
   70%, 100% { transform: translateY(250%); }
 }
 
-/* Booking: rises over the last of the hero and rests below the compact header. */
+/* Booking: rises over the daylight scene and rests below the compact header. */
 .book {
   --maxw: 1560px;
   position: relative;
   z-index: 2;
-  margin-top: -100svh;
   padding-top: calc(var(--hdr-compact, 78px) + 8svh);
   padding-bottom: clamp(56px, 8vw, 120px);
 }
@@ -159,10 +169,24 @@
 
 /* Fleet --------------------------------------------------------------------- */
 
+/* Six vehicles, one row on a desktop screen: the section takes the wide
+   page width, and each card tightens its type to fit a sixth of it. */
+.fleetSection { --maxw: 1560px; }
 .fleet {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(28px, 3.4vw, 44px) clamp(22px, 2.6vw, 34px);
+}
+@media (min-width: 1180px) {
+  .fleet { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 20px; }
+  .fleet .cardMedia { aspect-ratio: 1 / 1; }
+  .fleet .card { gap: 12px; }
+  .fleet .cardName { font-size: 1.05rem; line-height: 1.35; }
+  .fleet .cardBlurb { font-size: 13.5px; line-height: 1.6; }
+  .fleet .cardFoot { flex-direction: column; align-items: flex-start; gap: 4px; padding-top: 12px; }
+  .fleet .cardPrice { font-size: 15px; }
+  .fleet .cardPrice small { display: block; margin-top: 2px; }
+  .fleet .cardPrice small::before { content: none; }
 }
 @media (max-width: 1000px) { .fleet { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 620px)  { .fleet { grid-template-columns: 1fr; } }
@@ -194,6 +218,7 @@
 }
 .cardPrice { font-size: 15.5px; font-variant-numeric: tabular-nums; }
 .cardPrice small { font-size: 12.5px; color: var(--ink-3); }
+.cardPrice small::before { content: '· '; }
 
 /* D'Car — the one deliberate dark passage ------------------------------------ */
 
@@ -399,8 +424,6 @@
   .heroStat dt { font-size: 9.5px; letter-spacing: 0.1em; min-height: 3.1em; white-space: normal; }
 }
 
-/* Fleet heading: second clause lighter */
-.h2Second { display: block; font-weight: 400; color: var(--ink-2); }
 
 /* About HTH -------------------------------------------------------------------- */
 
