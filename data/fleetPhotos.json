@@ -66,18 +66,18 @@
  ],
  "ford-transit-dcar-limousine": [
   {
-   "src": "/img/fleet/transit-dcar-street.webp",
-   "alt": "Ford Transit D’Car màu đen của HTH đỗ bên đường",
-   "altEn": "HTH’s black Ford Transit D’Car parked on the street",
-   "width": 1448,
-   "height": 1086
-  },
-  {
    "src": "/img/fleet/transit-dcar-door.webp",
    "alt": "Ford Transit D’Car mở cửa trượt, nhìn vào khoang ghế",
    "altEn": "The Ford Transit D’Car with its sliding door open",
    "width": 1536,
    "height": 1024
+  },
+  {
+   "src": "/img/fleet/transit-dcar-street.webp",
+   "alt": "Ford Transit D’Car màu đen của HTH đỗ bên đường",
+   "altEn": "HTH’s black Ford Transit D’Car parked on the street",
+   "width": 1448,
+   "height": 1086
   },
   {
    "src": "/img/fleet/transit-dcar-cabin-door.webp",

@@ -34,8 +34,8 @@ PHOTOS = {
         ('big trunk.png', 'solati-luggage-hold', 'Khoang hành lý Solati D’Car xếp vali nhôm và túi xách', 'The Solati D’Car luggage hold with aluminium cases and bags'),
     ]),
     'ford-transit-dcar-limousine': ('Ford Limousine DCAR', [
-        ('ford12.png', 'transit-dcar-street', 'Ford Transit D’Car màu đen của HTH đỗ bên đường', 'HTH’s black Ford Transit D’Car parked on the street'),
         ('ford4.png', 'transit-dcar-door', 'Ford Transit D’Car mở cửa trượt, nhìn vào khoang ghế', 'The Ford Transit D’Car with its sliding door open'),
+        ('ford12.png', 'transit-dcar-street', 'Ford Transit D’Car màu đen của HTH đỗ bên đường', 'HTH’s black Ford Transit D’Car parked on the street'),
         ('ford.png', 'transit-dcar-cabin-door', 'Khoang khách Ford Transit D’Car nhìn từ cửa trượt', 'The Ford Transit D’Car cabin from the sliding door'),
         ('ford1.png', 'transit-dcar-aisle', 'Lối đi sàn gỗ giữa hai hàng ghế Ford Transit D’Car', 'The wood-floored aisle of the Ford Transit D’Car'),
         ('trunk.png', 'transit-dcar-golf-bags', 'Bốn bộ gậy golf trong cốp sau Ford Transit D’Car', 'Four golf bags in the Ford Transit D’Car rear hold'),

@@ -172,7 +172,8 @@
 /* Six vehicles, one row on a desktop screen. The row spans the window and
    is inset (--fleet-l / --fleet-r, set by NightDayHero) so each card sits
    under its vehicle in the hero photograph: BMW, Carnival, the two Transits
-   either side of the Ford, Solati, coach. */
+   either side of the Ford, Solati, coach. Type stays at the site's sizes;
+   only the price row stacks to fit the narrower card. */
 .fleetSection { --maxw: 1560px; }
 .fleet {
   display: grid;
@@ -186,11 +187,7 @@
   }
   .fleet { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px; }
   .fleet .cardMedia { aspect-ratio: 1 / 1; }
-  .fleet .card { gap: 12px; }
-  .fleet .cardName { font-size: 1.05rem; line-height: 1.35; }
-  .fleet .cardBlurb { font-size: 13.5px; line-height: 1.6; }
   .fleet .cardFoot { flex-direction: column; align-items: flex-start; gap: 4px; padding-top: 12px; }
-  .fleet .cardPrice { font-size: 15px; }
   .fleet .cardPrice small { display: block; margin-top: 2px; }
   .fleet .cardPrice small::before { content: none; }
 }
