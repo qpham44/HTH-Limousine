@@ -49,7 +49,7 @@ export function localBusinessLd(locale: Locale) {
     url: locale === 'en' ? `${site.url}/en` : site.url,
     telephone: site.phone.tel,
     email: site.email,
-    image: `${site.url}/img/hero-fleet-day.webp`,
+    image: `${site.url}/img/hero-fleet-depot.webp`,
     logo: `${site.url}/img/logo.png`,
     foundingDate: String(site.foundedYear),
     priceRange: '₫₫₫',

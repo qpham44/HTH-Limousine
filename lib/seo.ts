@@ -33,9 +33,9 @@ export function pageOpenGraph(opts: {
       ? [{ url: image.url, alt: image.alt }]
       : [
           {
-            url: '/img/hero-fleet-day.webp',
-            width: 1672,
-            height: 941,
+            url: '/img/hero-fleet-depot.webp',
+            width: 1376,
+            height: 662,
             alt: locale === 'en' ? 'The HTH Limousine fleet' : 'Đội xe HTH Limousine',
           },
         ],

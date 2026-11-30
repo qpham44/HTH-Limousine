@@ -216,11 +216,11 @@ export default function HomePage({ locale = 'vi' }: { locale?: Locale }) {
       <section className={styles.hero}>
         <div className={styles.heroBg}>
           <Image
-            src="/img/hero-fleet-day.webp"
+            src="/img/hero-fleet-depot.webp"
             alt={
               en
-                ? 'The HTH Limousine fleet outside the depot: Kia Carnival, BMW 5 Series, Ford Transit D’Car, Hyundai Solati D’Car and a 45-seat Universe coach'
-                : 'Đội xe HTH Limousine xếp hàng trước xưởng: Kia Carnival, BMW 5 Series, Ford Transit D’Car, Hyundai Solati D’Car và xe khách Universe 45 chỗ'
+                ? 'The HTH Limousine fleet outside the depot: BMW 5 Series, Kia Carnival, Ford Transit, Hyundai Solati D’Car and a 45-seat Hyundai Universe coach'
+                : 'Đội xe HTH Limousine xếp hàng trước xưởng: BMW 5 Series, Kia Carnival, Ford Transit, Hyundai Solati D’Car và xe khách Hyundai Universe 45 chỗ'
             }
             fill
             priority

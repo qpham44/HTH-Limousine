@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     title: 'HTH Limousine · Thuê xe limousine có tài xế tại TP.HCM',
     description:
       'Đơn vị đầu tiên đưa D’Car Limousine về Việt Nam. Đưa đón sân bay, thuê theo giờ và theo ngày, hợp đồng doanh nghiệp, tour đi tỉnh.',
-    images: [{ url: '/img/hero-fleet-day.webp', width: 1672, height: 941, alt: 'Đội xe HTH Limousine' }],
+    images: [{ url: '/img/hero-fleet-depot.webp', width: 1376, height: 662, alt: 'Đội xe HTH Limousine' }],
   },
   twitter: { card: 'summary_large_image' },
   robots: { index: indexable, follow: indexable },

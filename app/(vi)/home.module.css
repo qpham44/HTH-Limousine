@@ -19,8 +19,22 @@
   overflow: hidden;
 }
 
-.heroBg { position: absolute; inset: 0; z-index: 0; }
-.heroBg img { object-fit: cover; object-position: 50% 42%; }
+/* The fleet photo is a wide line-up: show it close to its own proportions
+   in a band above the booking panel, instead of stretching it behind the
+   whole hero (which zoomed into one or two vehicles). The band fades into
+   the page colour at its foot. */
+.heroBg {
+  position: absolute;
+  inset: 0 0 auto 0;
+  /* The photo's own ratio (1376 × 662), so all five vehicles stay in frame on
+     desktop; capped so the wheels stay above the booking panel on wide screens
+     (there the crop takes sky, not vehicles). */
+  height: clamp(560px, 48.1vw, 800px);
+  z-index: 0;
+  -webkit-mask-image: linear-gradient(180deg, #000 78%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 78%, transparent 100%);
+}
+.heroBg img { object-fit: cover; object-position: 50% 100%; }
 
 /* The two dc.html scrims: a vertical fade so the header and the booking panel
    both land on dark, plus a radial pool bottom-left so light copy never sits
