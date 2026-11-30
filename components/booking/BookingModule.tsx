@@ -1,6 +1,8 @@
 'use client';
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import DatePicker, { formatDmy } from './DatePicker';
+import TimePicker from './TimePicker';
 import dynamic from 'next/dynamic';
 import {
   fare,
@@ -112,7 +114,11 @@ export default function BookingModule({
   const [pickup, setPickup] = useState('');
   const [dropoff, setDropoff] = useState('');
   const [vehicle, setVehicle] = useState<VehicleKey>('auto');
-  const [roundTrip, setRoundTrip] = useState(false);
+  // Most requests are there-and-back, so the form starts on a round trip.
+  const [roundTrip, setRoundTrip] = useState(true);
+  const [date, setDate] = useState('');
+  const [time, setTime] = useState('');
+  const [returnDate, setReturnDate] = useState('');
   const [error, setError] = useState('');
   const [sending, setSending] = useState(false);
   const [sent, setSent] = useState<Sent | null>(null);
@@ -160,6 +166,20 @@ export default function BookingModule({
     window.addEventListener('hth:prefill', onPrefill);
     return () => window.removeEventListener('hth:prefill', onPrefill);
   }, []);
+
+  // A return can't be before the pickup: clear it if the pickup moves past it.
+  useEffect(() => {
+    if (returnDate && date && returnDate < date) setReturnDate('');
+  }, [date, returnDate]);
+
+  // On today's date, only half hours still ahead can be picked.
+  const minTime = useMemo(() => {
+    if (!date || date !== minDate) return undefined;
+    const now = new Date();
+    const next = Math.ceil((now.getHours() * 60 + now.getMinutes() + 1) / 30) * 30;
+    if (next >= 24 * 60) return '24:00';
+    return `${String(Math.floor(next / 60)).padStart(2, '0')}:${String(next % 60).padStart(2, '0')}`;
+  }, [date, minDate]);
 
   const origin = useResolvedPlace(pickup);
   const destination = useResolvedPlace(dropoff);
@@ -257,10 +277,16 @@ export default function BookingModule({
       const data = new FormData(event.currentTarget);
       const get = (name: string) => String(data.get(name) ?? '').trim();
 
-      const date = get('date');
-      const time = get('time');
       if (!date || !time) {
         setError(copy.missingDateTime);
+        return;
+      }
+      if (roundTrip && !returnDate) {
+        setError(copy.missingReturn);
+        return;
+      }
+      if (roundTrip && returnDate < date) {
+        setError(copy.returnBeforePickup);
         return;
       }
       const [y, m, d] = date.split('-').map(Number);
@@ -282,12 +308,13 @@ export default function BookingModule({
       const leg = `${get('pickup')}${get('dropoff') ? ` → ${get('dropoff')}` : ''}`;
       const when = `${String(d).padStart(2, '0')}/${String(m).padStart(2, '0')}/${y} ${time}`;
       const trip = roundTrip ? L.roundTrip : L.oneWay;
+      const back = roundTrip && returnDate ? formatDmy(returnDate) : '';
       const pax = get('pax');
       const estimateText = estimate
         ? `${estimate.km !== null ? `${estimate.km} km · ` : ''}${formatVnd(estimate.band.low, locale)} – ${formatVnd(estimate.band.high, locale)}₫`
         : '';
 
-      const summary = `${serviceLabel} · ${leg} · ${when} · ${pax} ${en ? 'pax' : 'khách'} · ${trip.toLowerCase()}`;
+      const summary = `${serviceLabel} · ${leg} · ${when} · ${pax} ${en ? 'pax' : 'khách'} · ${trip.toLowerCase()}${back ? ` (${en ? 'back' : 'về'} ${back})` : ''}`;
 
       const lines = [
         copy.messageHeading,
@@ -295,6 +322,7 @@ export default function BookingModule({
         `${L.pickup}: ${located(get('pickup'), from)}`,
         get('dropoff') ? `${L.dropoff}: ${located(get('dropoff'), to)}` : '',
         `${L.when}: ${when}`,
+        back ? `${L.returnDate}: ${back}` : '',
         `${L.passengers}: ${pax} · ${trip}`,
         `${L.vehicle}: ${vehicleName(vehicle)}`,
         estimateText ? `${L.estimate}: ${estimateText}` : '',
@@ -323,6 +351,7 @@ export default function BookingModule({
               dropoff: get('dropoff'),
               date,
               time,
+              returnDate: roundTrip ? returnDate : '',
               passengers: pax,
               trip,
               vehicle: vehicleName(vehicle),
@@ -344,7 +373,7 @@ export default function BookingModule({
       setSending(false);
       setSent({ summary, message, delivered });
     },
-    [sending, service, roundTrip, vehicle, estimate, vehicleName, copy, en, locale, from, to],
+    [sending, service, roundTrip, date, time, returnDate, vehicle, estimate, vehicleName, copy, en, locale, from, to],
   );
 
   const waHref = sent ? `${site.phone.whatsapp}?text=${encodeURIComponent(sent.message)}` : site.phone.whatsapp;
@@ -395,7 +424,14 @@ export default function BookingModule({
               <button
                 type="button"
                 className="tlink"
-                onClick={() => { setSent(null); formRef.current?.reset(); }}
+                onClick={() => {
+                  setSent(null);
+                  formRef.current?.reset();
+                  setDate('');
+                  setTime('');
+                  setReturnDate('');
+                  setRoundTrip(true);
+                }}
               >
                 {copy.newRequest}
               </button>
@@ -431,8 +467,10 @@ export default function BookingModule({
                   </label>
                 </div>
 
+                {/* Narrow screens: two fields a row. Wide form: the rows dissolve
+                    into one six-column grid (see .c1 / .c2 / .c3 / .c4). */}
                 <div className={styles.row}>
-                  <label className={`${styles.field} ${styles.c2}`}>
+                  <label className={`${styles.field} ${styles.c3}`}>
                     <span className="label">{copy.pickup}</span>
                     <input
                       name="pickup"
@@ -445,7 +483,7 @@ export default function BookingModule({
                       onChange={(e) => setPickup(e.target.value)}
                     />
                   </label>
-                  <label className={`${styles.field} ${styles.c2}`}>
+                  <label className={`${styles.field} ${styles.c3}`}>
                     <span className="label">{copy.dropoff}</span>
                     <input
                       name="dropoff"
@@ -460,21 +498,62 @@ export default function BookingModule({
                 </div>
 
                 <div className={styles.row}>
-                  <label className={`${styles.field} ${styles.c1}`}>
-                    <span className="label">{copy.date}</span>
-                    <input name="date" type="date" required min={minDate} />
-                  </label>
-                  <label className={`${styles.field} ${styles.c1}`}>
-                    <span className="label">{copy.time}</span>
-                    <input name="time" type="time" required step={300} />
-                  </label>
+                  <div className={`${styles.field} ${styles.c1}`}>
+                    <span className="label" id={`${listId}-date`}>{copy.date}</span>
+                    <DatePicker
+                      name="date"
+                      value={date}
+                      onChange={setDate}
+                      min={minDate}
+                      placeholder={copy.datePlaceholder}
+                      labelId={`${listId}-date`}
+                      locale={en ? 'en' : 'vi'}
+                      labels={{ prevMonth: copy.prevMonth, nextMonth: copy.nextMonth, choose: copy.chooseDate }}
+                    />
+                  </div>
+                  <div className={`${styles.field} ${styles.c1}`}>
+                    <span className="label" id={`${listId}-time`}>{copy.time}</span>
+                    <TimePicker
+                      name="time"
+                      value={time}
+                      onChange={setTime}
+                      min={minTime}
+                      placeholder={copy.timePlaceholder}
+                      labelId={`${listId}-time`}
+                      label={copy.chooseTime}
+                    />
+                  </div>
                 </div>
 
                 <div className={styles.row}>
                   <label className={`${styles.field} ${styles.c1}`}>
-                    <span className="label">{copy.passengers}</span>
-                    <input name="pax" type="number" inputMode="numeric" min={1} max={47} defaultValue={2} required />
+                    <span className="label">{copy.trip}</span>
+                    <select
+                      name="trip"
+                      value={roundTrip ? 'round' : 'one'}
+                      onChange={(e) => setRoundTrip(e.target.value === 'round')}
+                    >
+                      <option value="round">{copy.roundTrip}</option>
+                      <option value="one">{copy.oneWay}</option>
+                    </select>
                   </label>
+                  <div className={`${styles.field} ${styles.c1}`}>
+                    <span className="label" id={`${listId}-return`}>{copy.returnDate}</span>
+                    <DatePicker
+                      name="returnDate"
+                      value={roundTrip ? returnDate : ''}
+                      onChange={setReturnDate}
+                      min={date || minDate}
+                      disabled={!roundTrip}
+                      placeholder={roundTrip ? copy.datePlaceholder : copy.returnNotNeeded}
+                      labelId={`${listId}-return`}
+                      locale={en ? 'en' : 'vi'}
+                      labels={{ prevMonth: copy.prevMonth, nextMonth: copy.nextMonth, choose: copy.chooseDate }}
+                    />
+                  </div>
+                </div>
+
+                <div className={styles.row}>
                   <label className={`${styles.field} ${styles.c2}`}>
                     <span className="label">{copy.vehicle}</span>
                     <select
@@ -490,20 +569,13 @@ export default function BookingModule({
                       ))}
                     </select>
                   </label>
+                  <label className={`${styles.field} ${styles.c1}`}>
+                    <span className="label">{copy.passengers}</span>
+                    <input name="pax" type="number" inputMode="numeric" min={1} max={47} defaultValue={2} required />
+                  </label>
                 </div>
 
                 <div className={styles.row}>
-                  <label className={`${styles.field} ${styles.c1}`}>
-                    <span className="label">{copy.trip}</span>
-                    <select
-                      name="trip"
-                      value={roundTrip ? 'round' : 'one'}
-                      onChange={(e) => setRoundTrip(e.target.value === 'round')}
-                    >
-                      <option value="one">{copy.oneWay}</option>
-                      <option value="round">{copy.roundTrip}</option>
-                    </select>
-                  </label>
                   <label className={`${styles.field} ${styles.c2}`}>
                     <span className="label">{copy.phone}</span>
                     <input
@@ -516,14 +588,14 @@ export default function BookingModule({
                       placeholder={copy.phonePlaceholder}
                     />
                   </label>
-                </div>
-
-                <div className={`${styles.row} ${styles.row3}`}>
-                  <label className={`${styles.field} ${styles.c2}`}>
+                  <label className={`${styles.field} ${styles.c3}`}>
                     <span className="label">{copy.name}</span>
                     <input name="name" required maxLength={80} autoComplete="name" placeholder={copy.namePlaceholder} />
                   </label>
-                  <label className={`${styles.field} ${styles.c2}`}>
+                </div>
+
+                <div className={`${styles.row} ${styles.rowLast}`}>
+                  <label className={`${styles.field} ${styles.c4}`}>
                     <span className="label">{copy.note2}</span>
                     <input name="note" maxLength={300} placeholder={copy.notePlaceholder} />
                   </label>

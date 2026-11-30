@@ -191,6 +191,36 @@
   .fleet .cardPrice small { display: block; margin-top: 2px; }
   .fleet .cardPrice small::before { content: none; }
 }
+/* Desktop with a mouse: the card under the pointer (or keyboard focus) lifts
+   and grows a little while the other five dim, so one vehicle reads at a
+   time. Uses the individual scale / translate properties, which add to the
+   transform GSAP leaves on each card after its entrance. */
+@media (min-width: 1180px) and (hover: hover) and (pointer: fine) {
+  .fleet .card {
+    position: relative;
+    transform-origin: 50% 35%;
+    transition:
+      scale 0.5s cubic-bezier(0.2, 0.7, 0.2, 1),
+      translate 0.5s cubic-bezier(0.2, 0.7, 0.2, 1),
+      filter 0.4s ease;
+  }
+  .fleet .cardMedia { transition: box-shadow 0.5s cubic-bezier(0.2, 0.7, 0.2, 1); }
+  .fleet:has(.card:hover, .card:focus-visible) .card:not(:hover, :focus-visible) {
+    filter: brightness(0.5) saturate(0.7);
+  }
+  .fleet .card:hover,
+  .fleet .card:focus-visible {
+    z-index: 2;
+    scale: 1.07;
+    translate: 0 -12px;
+  }
+  .fleet .card:hover .cardMedia,
+  .fleet .card:focus-visible .cardMedia { box-shadow: 0 32px 60px -26px rgba(0, 0, 0, 0.9); }
+}
+@media (min-width: 1180px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: reduce) {
+  .fleet .card:hover,
+  .fleet .card:focus-visible { scale: none; translate: none; }
+}
 @media (max-width: 1000px) { .fleet { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 620px)  { .fleet { grid-template-columns: 1fr; } }
 

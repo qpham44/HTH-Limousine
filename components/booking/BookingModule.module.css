@@ -21,9 +21,9 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) 420px;
 }
-.overlay .grid { grid-template-columns: minmax(0, 1fr) 460px; }
+.overlay .grid { grid-template-columns: minmax(0, 1fr) 420px; }
 
-.form { padding: clamp(24px, 3vw, 40px); min-width: 0; container-type: inline-size; }
+.form { padding: clamp(24px, 3.2vw, 48px); min-width: 0; container-type: inline-size; }
 
 .aside {
   border-left: 1px solid var(--rule-2);
@@ -49,8 +49,8 @@
   flex-wrap: wrap;
   margin-bottom: 20px;
 }
-.title { font-size: clamp(1.2rem, 2vw, 1.4rem); line-height: 1.4; }
-.headNote { font-size: 12.5px; line-height: 1.6; color: var(--ink-3); }
+.title { font-size: clamp(1.3rem, 2.1vw, 1.65rem); line-height: 1.35; }
+.headNote { font-size: 13px; line-height: 1.6; color: var(--ink-3); }
 
 /* Service tabs ------------------------------------------------------------- */
 
@@ -58,15 +58,15 @@
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin-bottom: 24px;
+  margin-bottom: 28px;
 }
 .tab {
-  min-height: 40px;
-  padding: 9px 16px;
+  min-height: 44px;
+  padding: 10px 18px;
   background: transparent;
   border: 1px solid var(--rule-2);
   border-radius: 2px;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 500;
   letter-spacing: 0.01em;
   color: var(--ink-2);
@@ -88,30 +88,33 @@
   gap: 18px 24px;
   margin-bottom: 18px;
 }
-.row3 { grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr) auto; align-items: end; }
+.rowLast { grid-template-columns: minmax(0, 1fr) auto; align-items: end; }
 @media (max-width: 720px) {
-  .row, .row3 { grid-template-columns: 1fr; }
+  .row, .rowLast { grid-template-columns: 1fr; }
 }
 
 .field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
 
 .field input,
-.field select {
+.field select,
+.pickerBtn {
   width: 100%;
-  min-height: 44px;
-  padding: 9px 2px;
+  min-height: 50px;
+  padding: 10px 2px;
   background: transparent;
   border: none;
   border-bottom: 1px solid var(--rule-2);
   border-radius: 0;
-  font-size: 15.5px;
+  font-size: 16px;
   color: var(--ink);
   transition: border-color 0.18s ease;
 }
 .field select { cursor: pointer; }
-.field input:hover, .field select:hover { border-bottom-color: var(--ink-3); }
+.field input:hover, .field select:hover, .pickerBtn:hover:not(:disabled) { border-bottom-color: var(--ink-3); }
 .field input:focus-visible,
-.field select:focus-visible {
+.field select:focus-visible,
+.pickerBtn:focus-visible,
+.pickerBtn[aria-expanded='true'] {
   outline: none;
   border-bottom-color: var(--gold-ink);
   box-shadow: 0 1px 0 0 var(--gold-ink);
@@ -119,17 +122,19 @@
 .field input::placeholder { color: var(--ink-3); }
 
 /* Wide form: when the column has room, every field flows into one six-column
-   grid, so the whole request fits in three rows instead of five. */
-@container (min-width: 820px) {
+   grid, so the whole request fits in four rows instead of six. */
+@container (min-width: 760px) {
   .form form {
     display: grid;
     grid-template-columns: repeat(6, minmax(0, 1fr));
-    gap: 22px 26px;
+    gap: 26px 24px;
     align-items: end;
   }
   .form .row { display: contents; }
   .c1 { grid-column: span 1; }
   .c2 { grid-column: span 2; }
+  .c3 { grid-column: span 3; }
+  .c4 { grid-column: span 4; }
   .form .error,
   .form .consent { grid-column: 1 / -1; margin-top: 0; }
 }
@@ -243,3 +248,117 @@
   border-radius: 2px;
 }
 .sentActions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+/* Date and time pickers ------------------------------------------------------
+   The whole field opens the popover. Same underline as the other fields. */
+
+.picker { position: relative; }
+.pickerBtn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  text-align: left;
+  cursor: pointer;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.pickerBtn:disabled { cursor: default; opacity: 0.5; }
+.pickerEmpty { color: var(--ink-3); overflow: hidden; text-overflow: ellipsis; }
+.pickerIcon { flex: none; color: var(--ink-3); transition: color 0.18s ease; }
+.pickerBtn:hover:not(:disabled) .pickerIcon,
+.pickerBtn[aria-expanded='true'] .pickerIcon { color: var(--gold-ink); }
+
+.pop {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  z-index: 40;
+  background: #17130f;
+  border: 1px solid rgba(214, 158, 74, 0.26);
+  border-radius: 4px;
+  box-shadow: 0 24px 60px -18px rgba(0, 0, 0, 0.75);
+  animation: popIn 0.16s cubic-bezier(0.2, 0.6, 0.2, 1);
+}
+.popEnd { left: auto; right: 0; }
+@keyframes popIn {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) { .pop { animation: none; } }
+
+/* Calendar */
+.calendar { width: 312px; padding: 16px; }
+.calHead { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+.calTitle { font-size: 15px; font-weight: 500; color: var(--ink); }
+.calNav {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--rule-2);
+  border-radius: 3px;
+  background: transparent;
+  color: var(--ink-2);
+  cursor: pointer;
+  transition: border-color 0.18s ease, color 0.18s ease;
+}
+.calNav:hover:not(:disabled) { border-color: var(--gold-ink); color: var(--ink); }
+.calNav:disabled { opacity: 0.35; cursor: default; }
+.calWeek, .calRow { display: grid; grid-template-columns: repeat(7, 1fr); }
+.calWeek { margin-bottom: 4px; }
+.calWeek span {
+  text-align: center;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: var(--ink-3);
+  padding-block: 6px;
+}
+.calDay {
+  width: 100%;
+  aspect-ratio: 1;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  background: transparent;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+.calDay:hover:not(:disabled) { border-color: rgba(214, 158, 74, 0.45); }
+.calDay:focus-visible { outline: 2px solid var(--gold-ink); outline-offset: -2px; }
+.calDay[data-outside] { color: var(--ink-3); }
+.calDay[data-today] { border-color: var(--rule-2); }
+.calDay[data-selected] { background: var(--gold); border-color: var(--gold); color: var(--ground); font-weight: 600; }
+.calDay:disabled { color: var(--ink-3); opacity: 0.35; cursor: default; }
+
+/* Time list */
+.timeList {
+  width: 160px;
+  max-height: 288px;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.timeList:focus { outline: none; }
+.timeOption {
+  padding: 9px 12px;
+  border-radius: 3px;
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  cursor: pointer;
+}
+.timeOption[data-active] { background: rgba(214, 158, 74, 0.14); }
+.timeOption[aria-selected='true'] { color: var(--gold-ink); font-weight: 600; }
+.timeOption[aria-disabled] { color: var(--ink-3); opacity: 0.4; cursor: default; background: none; }
+
+/* Phones: the calendar takes the field's full width. */
+@media (max-width: 720px) {
+  .calendar { width: min(312px, calc(100vw - 48px)); }
+}

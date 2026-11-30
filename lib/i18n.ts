@@ -92,6 +92,16 @@ interface Dictionary {
     sending: string;
     consent: string;
     missingDateTime: string;
+    returnDate: string;
+    returnNotNeeded: string;
+    datePlaceholder: string;
+    timePlaceholder: string;
+    missingReturn: string;
+    returnBeforePickup: string;
+    prevMonth: string;
+    nextMonth: string;
+    chooseDate: string;
+    chooseTime: string;
     pastTime: string;
     invalidPhone: string;
     routeAndQuote: string;
@@ -126,7 +136,7 @@ interface Dictionary {
     messageLabels: {
       service: string; pickup: string; dropoff: string; when: string; passengers: string;
       vehicle: string; estimate: string; customer: string; note: string; oneWay: string; roundTrip: string;
-      located: string;
+      located: string; returnDate: string;
     };
   };
 
@@ -218,6 +228,16 @@ const vi: Dictionary = {
     sending: 'Đang gửi…',
     consent: 'Khi gửi yêu cầu, Quý khách đồng ý để HTH Limousine sử dụng họ tên và số điện thoại nhằm liên hệ báo giá và xác nhận chuyến đi.',
     missingDateTime: 'Quý khách vui lòng chọn ngày và giờ đón.',
+    returnDate: 'Ngày về',
+    returnNotNeeded: 'Không cần',
+    datePlaceholder: 'Chọn ngày',
+    timePlaceholder: 'Chọn giờ',
+    missingReturn: 'Quý khách vui lòng chọn ngày về cho chuyến khứ hồi.',
+    returnBeforePickup: 'Ngày về cần trùng hoặc sau ngày đón.',
+    prevMonth: 'Tháng trước',
+    nextMonth: 'Tháng sau',
+    chooseDate: 'Chọn ngày trên lịch',
+    chooseTime: 'Chọn giờ đón',
     pastTime: 'Thời điểm đón đã qua. Quý khách vui lòng chọn lại ngày giờ.',
     invalidPhone: 'Số điện thoại chưa hợp lệ. Quý khách vui lòng kiểm tra lại.',
     routeAndQuote: 'Lộ trình và giá tạm tính',
@@ -261,7 +281,7 @@ const vi: Dictionary = {
       service: 'Dịch vụ', pickup: 'Điểm đón', dropoff: 'Điểm đến', when: 'Thời gian',
       passengers: 'Số khách', vehicle: 'Dòng xe', estimate: 'Giá tạm tính',
       customer: 'Khách hàng', note: 'Ghi chú', oneWay: 'Một chiều', roundTrip: 'Khứ hồi',
-      located: 'định vị',
+      located: 'định vị', returnDate: 'Ngày về',
     },
   },
 
@@ -364,6 +384,16 @@ const en: Dictionary = {
     sending: 'Sending…',
     consent: 'By sending this request you agree that HTH Limousine may use your name and phone number to quote and confirm the trip.',
     missingDateTime: 'Please choose a pickup date and time.',
+    returnDate: 'Return date',
+    returnNotNeeded: 'Not needed',
+    datePlaceholder: 'Select date',
+    timePlaceholder: 'Select time',
+    missingReturn: 'Please choose a return date for the round trip.',
+    returnBeforePickup: 'The return date must be on or after the pickup date.',
+    prevMonth: 'Previous month',
+    nextMonth: 'Next month',
+    chooseDate: 'Choose a date on the calendar',
+    chooseTime: 'Choose a pickup time',
     pastTime: 'That pickup time has already passed. Please choose another.',
     invalidPhone: 'That phone number does not look right. Please check it.',
     routeAndQuote: 'Route and indicative price',
@@ -407,7 +437,7 @@ const en: Dictionary = {
       service: 'Service', pickup: 'Pickup', dropoff: 'Drop-off', when: 'When',
       passengers: 'Passengers', vehicle: 'Vehicle', estimate: 'Estimate',
       customer: 'Customer', note: 'Notes', oneWay: 'One way', roundTrip: 'Return',
-      located: 'located as',
+      located: 'located as', returnDate: 'Return date',
     },
   },
 
