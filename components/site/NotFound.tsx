@@ -25,7 +25,6 @@ export default function NotFound({ locale = 'vi' }: { locale?: Locale }) {
   return (
     <section className="section">
       <div className="wrap stack stack-20" style={{ maxWidth: 760, marginInline: 'auto' }}>
-        <div className="eyebrow">{c.eyebrow}</div>
         <h1>{c.title}</h1>
         <p className="u-lead">{c.body}</p>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, marginTop: 8 }}>

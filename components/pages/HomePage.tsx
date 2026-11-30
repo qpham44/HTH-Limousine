@@ -15,7 +15,7 @@ import styles from '@/app/(vi)/home.module.css';
 const C = {
   vi: {
     eyebrow: (year: number) => `TP. Hồ Chí Minh · Từ ${year}`,
-    h1: 'Dịch vụ Thuê xe Limousine & Xe Du lịch từ 4–45 chỗ tại TP. Hồ Chí Minh',
+    h1: 'Dịch vụ Thuê xe Limousine & Xe Du lịch từ 4–45 chỗ',
     meta: [
       { value: 15, suffix: '+', label: 'Năm kinh nghiệm' },
       { value: 6000, suffix: '+', label: 'Số hành trình' },
@@ -84,7 +84,7 @@ const C = {
   },
   en: {
     eyebrow: (year: number) => `Ho Chi Minh City · Since ${year}`,
-    h1: 'Limousine and coach hire, 4 to 45 seats, in Ho Chi Minh City',
+    h1: 'Limousine and coach hire, 4 to 45 seats',
     meta: [
       { value: 15, suffix: '+', label: 'Years on the road' },
       { value: 6000, suffix: '+', label: 'Trips completed' },
@@ -197,7 +197,6 @@ export default function HomePage({ locale = 'vi' }: { locale?: Locale }) {
 
         <div className={`wrap ${styles.heroCopy}`}>
           <div className={styles.heroText}>
-            <div className="eyebrow">{c.eyebrow(site.foundedYear)}</div>
             <h1 className={styles.heroTitle}>{c.h1}</h1>
           </div>
           <div className={styles.heroFacts}>
@@ -233,7 +232,6 @@ export default function HomePage({ locale = 'vi' }: { locale?: Locale }) {
         <div className="wrap">
           <div className="head reveal">
             <div className="head-title">
-              <div className="eyebrow">{copy.eyebrow.fleet}</div>
               <h2>
                 {c.fleetH2}{' '}
                 <span className={styles.h2Second}>{c.fleetH2b}</span>
@@ -281,7 +279,6 @@ export default function HomePage({ locale = 'vi' }: { locale?: Locale }) {
         <div className="wrap">
           <div className={styles.storyGrid}>
             <div className={`${styles.storyText} reveal`}>
-              <div className="eyebrow eyebrow--dark">{c.dcarEyebrow}</div>
               <h2>{c.dcarH2}</h2>
               {c.dcarBody.map((para) => (
                 <p key={para.slice(0, 24)}>{para}</p>
@@ -347,7 +344,6 @@ export default function HomePage({ locale = 'vi' }: { locale?: Locale }) {
         <div className="wrap">
           <div className="head reveal">
             <div className="head-title">
-              <div className="eyebrow">{copy.eyebrow.rates}</div>
               <h2>{c.ratesH2}</h2>
             </div>
             <p className="u-lead">{c.ratesLead}</p>
@@ -403,7 +399,6 @@ export default function HomePage({ locale = 'vi' }: { locale?: Locale }) {
         <div className="wrap">
           <div className={styles.about}>
             <div className="stack stack-20 reveal">
-              <div className="eyebrow">{copy.eyebrow.about}</div>
               <h2>{c.aboutH2}</h2>
               <p className="u-lead">{c.aboutLead(site.foundedYear)}</p>
 
@@ -456,7 +451,6 @@ export default function HomePage({ locale = 'vi' }: { locale?: Locale }) {
         <div className="wrap">
           <div className="head reveal">
             <div className="head-title">
-              <div className="eyebrow">{copy.eyebrow.clients}</div>
               <h2>{c.clientsH2}</h2>
             </div>
             <p className="u-lead">{c.clientsLead}</p>
@@ -482,7 +476,6 @@ export default function HomePage({ locale = 'vi' }: { locale?: Locale }) {
           <div className={styles.contact}>
             <div className="stack stack-28 reveal">
               <div className="stack stack-20">
-                <div className="eyebrow">{copy.eyebrow.contact}</div>
                 <h2>{c.contactH2}</h2>
               </div>
 

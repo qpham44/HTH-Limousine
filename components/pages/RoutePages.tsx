@@ -236,7 +236,6 @@ export function RouteDetailPage({ slug, locale = 'vi' }: { slug: string; locale?
         <div className="wrap">
           <div className={pageStyles.split}>
             <div className="stack stack-20">
-              <div className="eyebrow">{copy.eyebrow.theDrive}</div>
               <h2>{c.theDrive}</h2>
             </div>
             <div className={styles.body}>
@@ -252,7 +251,6 @@ export function RouteDetailPage({ slug, locale = 'vi' }: { slug: string; locale?
         <div className="wrap">
           <div className="head">
             <div className="head-title">
-              <div className="eyebrow">{copy.eyebrow.beforeYouBook}</div>
               <h2>{c.notes}</h2>
             </div>
           </div>
@@ -271,7 +269,6 @@ export function RouteDetailPage({ slug, locale = 'vi' }: { slug: string; locale?
         <div className="wrap">
           <div className="head">
             <div className="head-title">
-              <div className="eyebrow">{copy.eyebrow.rates}</div>
               <h2>{c.ratesFor(route.nav)}</h2>
             </div>
             <p className="u-lead">{c.ratesLead}</p>
@@ -284,7 +281,6 @@ export function RouteDetailPage({ slug, locale = 'vi' }: { slug: string; locale?
         <div className="wrap">
           <div className="head">
             <div className="head-title">
-              <div className="eyebrow">{copy.eyebrow.fleet}</div>
               <h2>{c.vehicles}</h2>
             </div>
             <p className="u-lead">
@@ -310,7 +306,6 @@ export function RouteDetailPage({ slug, locale = 'vi' }: { slug: string; locale?
         <div className="wrap">
           <div className={pageStyles.split}>
             <div className="stack stack-20">
-              <div className="eyebrow">{copy.eyebrow.faq}</div>
               <h2>{c.faq(route.nav)}</h2>
               <p className="u-lead">{c.faqLead(site.phone.display)}</p>
             </div>
@@ -330,7 +325,6 @@ export function RouteDetailPage({ slug, locale = 'vi' }: { slug: string; locale?
           <div className="wrap">
             <div className="head">
               <div className="head-title">
-                <div className="eyebrow">{copy.eyebrow.otherRoutes}</div>
                 <h2>{c.related}</h2>
               </div>
             </div>

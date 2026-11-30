@@ -120,7 +120,6 @@ export default function ServicePage({ slug, locale = 'vi' }: { slug: string; loc
         <div className="wrap">
           <div className="head">
             <div className="head-title">
-              <div className="eyebrow">{copy.eyebrow.howToBook}</div>
               <h2>{h.steps}</h2>
             </div>
           </div>
@@ -132,7 +131,6 @@ export default function ServicePage({ slug, locale = 'vi' }: { slug: string; loc
         <div className="wrap">
           <div className={pageStyles.split}>
             <div className="stack stack-20">
-              <div className="eyebrow">{copy.eyebrow.included}</div>
               <h2>{h.included}</h2>
               <p className="u-lead">{h.includedLead}</p>
             </div>
@@ -146,7 +144,6 @@ export default function ServicePage({ slug, locale = 'vi' }: { slug: string; loc
           <div className="wrap">
             <div className="head">
               <div className="head-title">
-                <div className="eyebrow">{copy.eyebrow.fleet}</div>
                 <h2>{h.vehicles}</h2>
               </div>
               <p className="u-lead">
@@ -173,7 +170,6 @@ export default function ServicePage({ slug, locale = 'vi' }: { slug: string; loc
         <div className="wrap">
           <div className="head">
             <div className="head-title">
-              <div className="eyebrow">{copy.eyebrow.rates}</div>
               <h2>{rows.length > 0 ? h.rates : h.ratesNone}</h2>
             </div>
             {rows.length > 0 ? <p className="u-lead">{h.ratesLead}</p> : null}
@@ -190,7 +186,6 @@ export default function ServicePage({ slug, locale = 'vi' }: { slug: string; loc
         <div className="wrap">
           <div className={pageStyles.split}>
             <div className="stack stack-20">
-              <div className="eyebrow">{copy.eyebrow.faq}</div>
               <h2>{h.faq}</h2>
               <p className="u-lead">{h.faqLead(site.phone.display)}</p>
             </div>
@@ -209,7 +204,6 @@ export default function ServicePage({ slug, locale = 'vi' }: { slug: string; loc
         <div className="wrap">
           <div className="head">
             <div className="head-title">
-              <div className="eyebrow">{copy.eyebrow.otherServices}</div>
               <h2>{h.others}</h2>
             </div>
           </div>

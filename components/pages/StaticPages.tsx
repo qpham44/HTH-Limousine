@@ -485,7 +485,6 @@ export function RatesPage({ locale = 'vi' }: { locale?: Locale }) {
         <div className="wrap">
           <div className={pageStyles.split}>
             <div className="stack stack-20">
-              <div className="eyebrow">{copy.eyebrow.included}</div>
               <h2>{c.includedH2}</h2>
               <p className="u-lead">{c.includedLead}</p>
             </div>
@@ -498,7 +497,6 @@ export function RatesPage({ locale = 'vi' }: { locale?: Locale }) {
         <div className="wrap">
           <div className="head">
             <div className="head-title">
-              <div className="eyebrow">{copy.eyebrow.routes}</div>
               <h2>{c.byRoute}</h2>
             </div>
             <p className="u-lead">{c.byRouteLead}</p>
@@ -516,7 +514,6 @@ export function RatesPage({ locale = 'vi' }: { locale?: Locale }) {
         <div className="wrap">
           <div className={pageStyles.split}>
             <div className="stack stack-20">
-              <div className="eyebrow">{copy.eyebrow.faq}</div>
               <h2>{c.ratesFaqH2}</h2>
               <p className="u-lead">{c.ratesFaqLead(site.phone.display)}</p>
             </div>
@@ -590,7 +587,6 @@ export function ClientsPage({ locale = 'vi' }: { locale?: Locale }) {
         <div className="wrap">
           <div className="head">
             <div className="head-title">
-              <div className="eyebrow">{copy.nav.services}</div>
               <h2>{c.corporateH2}</h2>
             </div>
             <p className="u-lead">{c.corporateLead}</p>
@@ -611,7 +607,6 @@ export function ClientsPage({ locale = 'vi' }: { locale?: Locale }) {
         <div className="wrap">
           <div className={pageStyles.split}>
             <div className="stack stack-20">
-              <div className="eyebrow">{c.whyEyebrow}</div>
               <h2>{c.whyH2}</h2>
             </div>
             <div className="stack stack-20">
@@ -671,7 +666,6 @@ export function AboutPage({ locale = 'vi' }: { locale?: Locale }) {
         <div className="wrap">
           <div className={pageStyles.split}>
             <div className="stack stack-20">
-              <div className="eyebrow">D’Car Limousine</div>
               <h2>{c.dcarH2}</h2>
             </div>
             <div className="stack stack-20">
@@ -690,7 +684,6 @@ export function AboutPage({ locale = 'vi' }: { locale?: Locale }) {
         <div className="wrap">
           <div className="head">
             <div className="head-title">
-              <div className="eyebrow">{c.principlesEyebrow}</div>
               <h2>{c.principlesH2}</h2>
             </div>
           </div>
@@ -734,7 +727,6 @@ export function AboutPage({ locale = 'vi' }: { locale?: Locale }) {
         <div className="wrap">
           <div className="head">
             <div className="head-title">
-              <div className="eyebrow">{c.processEyebrow}</div>
               <h2>{c.processH2}</h2>
             </div>
           </div>
@@ -781,7 +773,6 @@ export function ContactPage({ locale = 'vi' }: { locale?: Locale }) {
         <div className="wrap">
           <div className={contactStyles.top}>
             <div className="stack stack-20">
-              <div className="eyebrow">{copy.eyebrow.contact}</div>
               <h1>{c.contactH1}</h1>
               <p className="u-lead" style={{ maxWidth: '34rem' }}>{c.contactLead}</p>
             </div>
@@ -862,7 +853,6 @@ export function ContactPage({ locale = 'vi' }: { locale?: Locale }) {
         <div className="wrap">
           <div className={pageStyles.split}>
             <div className="stack stack-20">
-              <div className="eyebrow">{c.contactWhichEyebrow}</div>
               <h2>{c.contactWhichH2}</h2>
             </div>
             <div className="stack stack-20">
@@ -907,7 +897,6 @@ export function BookingPage({ locale = 'vi' }: { locale?: Locale }) {
         <div className="wrap">
           <div className={bookingStyles.intro}>
             <div className="stack stack-20">
-              <div className="eyebrow">{copy.eyebrow.booking}</div>
               <h1>{c.bookingH1}</h1>
               <p className="u-lead" style={{ maxWidth: '36rem' }}>{c.bookingLead}</p>
             </div>
@@ -935,7 +924,6 @@ export function BookingPage({ locale = 'vi' }: { locale?: Locale }) {
         <div className="wrap">
           <div className={pageStyles.split}>
             <div className="stack stack-20">
-              <div className="eyebrow">{c.afterEyebrow}</div>
               <h2>{c.afterH2}</h2>
               <p className="u-lead">{c.afterLead}</p>
             </div>
@@ -948,7 +936,6 @@ export function BookingPage({ locale = 'vi' }: { locale?: Locale }) {
         <div className="wrap">
           <div className="head">
             <div className="head-title">
-              <div className="eyebrow">{copy.nav.services}</div>
               <h2>{c.whichServiceH2}</h2>
             </div>
             <p className="u-lead">{c.whichServiceLead}</p>
