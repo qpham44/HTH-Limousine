@@ -205,11 +205,6 @@ export default function HomePage({ locale = 'vi' }: { locale?: Locale }) {
         </div>
       </section>
 
-      {/* Destinations: where HTH goes from Saigon ------------------------- */}
-      <section className="section section--alt section--rule-top" id="diem-den">
-        <JourneyMap locale={locale} />
-      </section>
-
       {/* Fleet -------------------------------------------------------------- */}
       <section className="section section--alt section--rule-top">
         <div className="wrap">
@@ -256,6 +251,11 @@ export default function HomePage({ locale = 'vi' }: { locale?: Locale }) {
             ))}
           </div>
         </div>
+      </section>
+
+      {/* Destinations: where HTH goes from Saigon ------------------------- */}
+      <section className="section section--alt section--rule-top" id="diem-den">
+        <JourneyMap locale={locale} />
       </section>
 
       {/* About HTH: the one deliberate dark passage ----------------------------- */}
