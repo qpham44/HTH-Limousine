@@ -22,8 +22,6 @@ const C = {
       { value: 40, suffix: '+', label: 'Đội ngũ xe' },
     ],
     fleetH2: 'Dòng xe',
-    fleetLead: 
-      'Nếu phân vân giữa các lựa chọn, Quý khách vui lòng chọn “Nhờ HTH tư vấn” ngay trong biểu mẫu. Bộ phận điều phối của HTH sẽ dựa trên cung đường và lượng hành lý thực tế để đề xuất dòng xe phù hợp nhất.',
     dcarH2: 'HTH — Hành trình 15 Năm Kiến tạo Chuẩn mực Di chuyển Thượng lưu tại Việt Nam',
     dcarBody: [
       'Từ năm 2013, HTH tự hào ghi dấu ấn là đơn vị tiên phong đưa dòng xe D’Car Limousine đầu tiên vào khai thác vận chuyển cao cấp tại Việt Nam. Trải qua hơn 15 năm vận hành bền bỉ với hơn 6.000 hành trình an toàn trên khắp mọi cung đường, HTH không chỉ cung cấp phương tiện di chuyển, mà còn kiến tạo một không gian nghỉ ngơi và làm việc chuẩn hạng thương gia cho từng vị khách.',
@@ -86,8 +84,6 @@ const C = {
       { value: 40, suffix: '+', label: 'Vehicles' },
     ],
     fleetH2: 'The fleet',
-    fleetLead: 
-      'If you are unsure, choose “Recommend one for me” in the form. Dispatch will suggest the right vehicle from your route and how much luggage is coming.',
     dcarH2: 'HTH: fifteen years setting the standard for chauffeured travel in Vietnam',
     dcarBody: [
       'In 2013 HTH became the first company to put the D’Car limousine into premium passenger service in Vietnam. Fifteen years on the road and more than 6,000 safe trips later, HTH provides more than a vehicle: a quiet, business-class space to rest or work on the road.',
@@ -203,9 +199,12 @@ export default function HomePage({ locale = 'vi' }: { locale?: Locale }) {
             <div className="head-title">
               <h2>{c.fleetH2}</h2>
             </div>
-            <p className="u-lead">{c.fleetLead}</p>
           </div>
+        </div>
 
+        {/* Full width on a desktop screen, so each card sits under its vehicle
+            in the hero photograph above (left to right, the same line-up). */}
+        <div className={`wrap ${styles.fleetRow}`}>
           <div className={styles.fleet} data-stagger>
             {fleet.map((vehicle) => (
               <Link

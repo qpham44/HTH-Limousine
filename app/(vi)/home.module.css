@@ -169,8 +169,10 @@
 
 /* Fleet --------------------------------------------------------------------- */
 
-/* Six vehicles, one row on a desktop screen: the section takes the wide
-   page width, and each card tightens its type to fit a sixth of it. */
+/* Six vehicles, one row on a desktop screen. The row spans the window and
+   is inset (--fleet-l / --fleet-r, set by NightDayHero) so each card sits
+   under its vehicle in the hero photograph: BMW, Carnival, the two Transits
+   either side of the Ford, Solati, coach. */
 .fleetSection { --maxw: 1560px; }
 .fleet {
   display: grid;
@@ -178,7 +180,11 @@
   gap: clamp(28px, 3.4vw, 44px) clamp(22px, 2.6vw, 34px);
 }
 @media (min-width: 1180px) {
-  .fleet { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 20px; }
+  .fleetRow {
+    max-width: none;
+    padding-inline: var(--fleet-l, var(--gutter)) var(--fleet-r, var(--gutter));
+  }
+  .fleet { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px; }
   .fleet .cardMedia { aspect-ratio: 1 / 1; }
   .fleet .card { gap: 12px; }
   .fleet .cardName { font-size: 1.05rem; line-height: 1.35; }

@@ -144,7 +144,7 @@ function createScene(canvas: HTMLCanvasElement, night: HTMLImageElement, day: HT
     gl.viewport(0, 0, canvas.width, canvas.height);
     gl.uniform2f(uRes, w, h);
     // A phone frame is a narrow slice: keep the vans and the coach in it.
-    gl.uniform2f(uFocus, w / h < 0.9 ? 0.62 : 0.55, 0.38);
+    gl.uniform2f(uFocus, focusX(w, h), 0.38);
     draw(last.p, last.zoom);
   };
   const dispose = () => {
@@ -154,6 +154,42 @@ function createScene(canvas: HTMLCanvasElement, night: HTMLImageElement, day: HT
     gl.deleteProgram(prog);
   };
   return { draw, resize, dispose };
+}
+
+/** Horizontal focus of the cover crop. A phone frame is a narrow slice, so it keeps the vans and the coach. */
+const focusX = (w: number, h: number) => (w / h < 0.9 ? 0.62 : 0.55);
+
+/** The photographs' size (the day photo is warped onto the night frame). */
+const IMG_W = 1376;
+const IMG_H = 768;
+
+/**
+ * Where each vehicle's body is centred in the photograph, as a fraction of
+ * its width, left to right: BMW 5 Series, Kia Carnival, Ford Transit,
+ * Solati D'Car, Universe coach. Measured on hero-night.webp.
+ */
+const VEHICLE_U = [0.161, 0.334, 0.51, 0.683, 0.839];
+
+/** Gap between the fleet cards in the homepage row; matches .fleet in home.module.css. */
+const FLEET_GAP = 16;
+
+/**
+ * Inset the homepage fleet row so its first card sits under the BMW and its
+ * last under the coach in the photograph above, at any window size. The
+ * cover crop is the same one the shader and the fallback <img> use. Written
+ * as --fleet-l / --fleet-r on <html>; the CSS only reads them on a wide screen.
+ */
+function alignFleetRow(w: number, h: number) {
+  const rs = w / h, ri = IMG_W / IMG_H;
+  const s = rs < ri ? rs / ri : 1; // visible share of the photo's width
+  const off = (1 - s) * focusX(w, h);
+  const x = (u: number) => ((u - off) / s) * w;
+  const first = x(VEHICLE_U[0]);
+  const last = x(VEHICLE_U[VEHICLE_U.length - 1]);
+  const card = (last - first) / 5 - FLEET_GAP; // six cards, centres a fifth apart
+  const root = document.documentElement.style;
+  root.setProperty('--fleet-l', `${Math.max(0, first - card / 2).toFixed(1)}px`);
+  root.setProperty('--fleet-r', `${Math.max(0, w - last - card / 2).toFixed(1)}px`);
 }
 
 /** The dispatch clock runs from 19:40 to 06:30 the next morning. */
@@ -203,6 +239,12 @@ export default function NightDayHero({
     let disposed = false;
     // Until (or unless) the shader is ready, the day photo crossfades on its own.
     let render = () => { day.style.opacity = String(state.p); };
+
+    // The fleet row further down lines up with the vehicles in this photograph.
+    const align = () => alignFleetRow(stage.clientWidth, stage.clientHeight);
+    align();
+    const alignRo = new ResizeObserver(align);
+    alignRo.observe(stage);
 
     const ready = (img: HTMLImageElement) =>
       img.complete && img.naturalWidth ? Promise.resolve() : img.decode().catch(() => undefined);
@@ -259,6 +301,7 @@ export default function NightDayHero({
     return () => {
       disposed = true;
       ro?.disconnect();
+      alignRo.disconnect();
       ctx.revert();
       scene?.dispose();
     };
