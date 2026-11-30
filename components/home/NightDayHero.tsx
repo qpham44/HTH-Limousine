@@ -324,10 +324,13 @@ export default function NightDayHero({
           if (clockRef.current) clockRef.current.textContent = clockText(state.p);
         },
       });
-      tl.to(state, { p: 1, duration: 0.72, ease: 'power1.inOut' }, 0)
+      // Full daylight about one screen down, before the stage scrolls away.
+      tl.to(state, { p: 1, duration: 0.55, ease: 'power1.inOut' }, 0)
         .to(state, { zoom: 1, duration: 1 }, 0)
-        .to(copyRef.current, { autoAlpha: 0, y: reduced ? 0 : -48, duration: 0.22, ease: 'power1.in' }, 0.2)
-        .to(footRef.current, { autoAlpha: 0, duration: 0.12 }, 0.46)
+        // The headline is gone before the rising booking panel reaches it.
+        .to(copyRef.current, { autoAlpha: 0, y: reduced ? 0 : -48, duration: 0.18, ease: 'power1.in' }, 0.06)
+        // The clock and cue leave as the booking panel starts to rise under them.
+        .to(footRef.current, { autoAlpha: 0, duration: 0.1 }, 0.04)
         .to(dimRef.current, { opacity: 0.35, duration: 0.5 }, 0.5);
 
       const panel = document.querySelector<HTMLElement>('[data-hero-panel]');
@@ -336,7 +339,8 @@ export default function NightDayHero({
           y: reduced ? 0 : 120,
           autoAlpha: 0,
           ease: 'power2.out',
-          scrollTrigger: { trigger: panel, start: 'top bottom', end: 'top 40%', scrub: reduced ? true : 0.6 },
+          // Settled by the time the scene is halfway from night to day.
+          scrollTrigger: { trigger: panel, start: 'top bottom', end: 'top 60%', scrub: reduced ? true : 0.6 },
         });
       }
     }, hero);
@@ -395,7 +399,6 @@ export default function NightDayHero({
       </div>
 
       {/* The scroll the scene turns over before the panel arrives. */}
-      <div className={styles.heroRun} aria-hidden="true" />
 
       {/* No line reveal on the panel's title: the panel itself makes the entrance. */}
       <div className={styles.book} data-no-split>
