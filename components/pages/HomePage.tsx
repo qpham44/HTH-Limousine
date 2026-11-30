@@ -16,33 +16,13 @@ const C = {
   vi: {
     eyebrow: (year: number) => `TP. Hồ Chí Minh · Từ ${year}`,
     h1: 'Dịch vụ Thuê xe Limousine & Xe Du lịch từ 4–45 chỗ tại TP. Hồ Chí Minh',
-    lead: 
-      'Tiên phong đưa dòng xe D’Car Limousine về Việt Nam. Suốt 13 năm với hơn 6.000 hành trình, giá trị cốt lõi của HTH chưa từng thay đổi: không gian xe tinh tươm chuẩn hạng thương gia, tài xế chuyên nghiệp thông thạo mọi tuyến đường, cùng đội ngũ điều phối viên đồng hành 24/7 cho mọi phát sinh lịch trình.',
     meta: [
-      { value: 13, suffix: '+', label: 'Năm kinh nghiệm' },
+      { value: 15, suffix: '+', label: 'Năm kinh nghiệm' },
       { value: 6000, suffix: '+', label: 'Số hành trình' },
-      { value: 40, suffix: '+*', label: 'Đội ngũ xe' },
+      { value: 40, suffix: '+', mark: '*', label: 'Đội ngũ xe' },
     ],
     statsNote:
       '* Đội ngũ xe bao gồm hệ thống cộng tác viên và đối tác của HTH với quy chuẩn đào tạo chuyên nghiệp, sẵn sàng phục vụ Quý khách.',
-    assurances: [
-      {
-        title: 'Báo giá Trọn gói & Minh bạch',
-        body: 'Chi phí được thống nhất rõ ràng trước giờ khởi hành, đã bao gồm xe, tài xế, nhiên liệu và phí cầu đường — cam kết không phát sinh phụ phí ngoài thỏa thuận.',
-      },
-      {
-        title: 'Điều phối Túc trực 24/7',
-        body: 'Dù chuyến bay đổi giờ hạ cánh, phát sinh thêm điểm đón hay yêu cầu lúc nửa đêm, đội ngũ điều phối của HTH luôn sẵn sàng tiếp nhận và xử lý tức thì.',
-      },
-      {
-        title: 'Một Đầu mối Chuyên trách Xuyên suốt',
-        body: 'Từ lúc tư vấn báo giá đến khi kết thúc hành trình, Quý khách chỉ làm việc với một chuyên viên phụ trách duy nhất để mọi yêu cầu được nắm bắt trọn vẹn và liền mạch.',
-      },
-      {
-        title: 'Đội xe Đa dạng từ 4 đến 47 Chỗ',
-        body: 'Đáp ứng mọi quy mô di chuyển với đầy đủ phân khúc: Sedan, MPV, hai dòng D’Car Limousine hạng thương gia, xe 16 chỗ và xe du lịch cỡ lớn 29, 45 chỗ.',
-      },
-    ],
     fleetH2: 'Những dòng xe HTH chuyên cung cấp:',
     fleetH2b: 'Linh hoạt theo Số lượng Khách & Hành lý',
     fleetLead: 
@@ -105,33 +85,13 @@ const C = {
   en: {
     eyebrow: (year: number) => `Ho Chi Minh City · Since ${year}`,
     h1: 'Limousine and coach hire, 4 to 45 seats, in Ho Chi Minh City',
-    lead: 
-      'The first to bring the D’Car limousine to Vietnam. Thirteen years and more than 6,000 trips later, what matters to HTH has not changed: a cabin kept to business-class standard, chauffeurs who know every road, and a coordinator on call 24/7 whenever the plan changes.',
     meta: [
-      { value: 13, suffix: '+', label: 'Years on the road' },
+      { value: 15, suffix: '+', label: 'Years on the road' },
       { value: 6000, suffix: '+', label: 'Trips completed' },
-      { value: 40, suffix: '+*', label: 'Vehicles' },
+      { value: 40, suffix: '+', mark: '*', label: 'Vehicles' },
     ],
     statsNote:
       '* Includes vehicles from HTH’s partners and affiliates, held to the same training standard.',
-    assurances: [
-      {
-        title: 'One all-in price, agreed upfront',
-        body: 'Agreed before departure and covering the car, chauffeur, fuel and tolls. Nothing is added beyond what we agreed.',
-      },
-      {
-        title: 'Dispatch on duty 24/7',
-        body: 'A flight lands at a different time, an extra pickup, a request at midnight: HTH’s dispatch desk takes it and sorts it straight away.',
-      },
-      {
-        title: 'One coordinator, start to finish',
-        body: 'From the first quote to the final drop-off you deal with one person, so nothing gets lost between handovers.',
-      },
-      {
-        title: 'Vehicles from 4 to 47 seats',
-        body: 'Sedans, MPVs, two business-class D’Car limousines, a 16-seater and 29- and 45-seat coaches.',
-      },
-    ],
     fleetH2: 'The vehicles HTH runs:',
     fleetH2b: 'chosen by passengers and luggage',
     fleetLead: 
@@ -215,26 +175,32 @@ export default function HomePage({ locale = 'vi' }: { locale?: Locale }) {
       {/* Hero ------------------------------------------------------------- */}
       <section className={styles.hero}>
         <div className={styles.heroBg}>
-          <Image
-            src="/img/hero-fleet-depot.webp"
-            alt={
-              en
-                ? 'The HTH Limousine fleet outside the depot: BMW 5 Series, Kia Carnival, Ford Transit, Hyundai Solati D’Car and a 45-seat Hyundai Universe coach'
-                : 'Đội xe HTH Limousine xếp hàng trước xưởng: BMW 5 Series, Kia Carnival, Ford Transit, Hyundai Solati D’Car và xe khách Hyundai Universe 45 chỗ'
-            }
-            fill
-            priority
-            sizes="100vw"
-          />
+          <div className={styles.heroPin}>
+            {/* The same photograph, blurred, filling whatever the sharp frame leaves. */}
+            <Image src="/img/hero-fleet-depot.webp" alt="" aria-hidden="true" fill sizes="100vw" className={styles.heroFill} />
+            <div className={styles.heroSharp}>
+              <Image
+                src="/img/hero-fleet-depot.webp"
+                alt={
+                  en
+                    ? 'The HTH Limousine fleet outside the depot: BMW 5 Series, Kia Carnival, Ford Transit, Hyundai Solati D’Car and a 45-seat Hyundai Universe coach'
+                    : 'Đội xe HTH Limousine xếp hàng trước xưởng: BMW 5 Series, Kia Carnival, Ford Transit, Hyundai Solati D’Car và xe khách Hyundai Universe 45 chỗ'
+                }
+                fill
+                priority
+                sizes="100vw"
+              />
+            </div>
+            <div className={styles.heroScrim} />
+          </div>
         </div>
-        <div className={styles.heroScrim} />
-        <div className={styles.heroScrimCorner} />
 
         <div className={`wrap ${styles.heroCopy}`}>
           <div className={styles.heroText}>
             <div className="eyebrow">{c.eyebrow(site.foundedYear)}</div>
             <h1 className={styles.heroTitle}>{c.h1}</h1>
-            <p className={styles.heroLead}>{c.lead}</p>
+          </div>
+          <div className={styles.heroFacts}>
             <dl className={styles.heroStats}>
               {c.meta.map((item, i) => (
                 <div key={item.label} className={styles.heroStat}>
@@ -242,6 +208,7 @@ export default function HomePage({ locale = 'vi' }: { locale?: Locale }) {
                   <dd>
                     <CountUp value={item.value} locale={locale} delay={250 + i * 180} />
                     <span className={styles.heroStatSuffix}>{item.suffix}</span>
+                    {'mark' in item ? <span className={styles.heroStatMark}>{item.mark}</span> : null}
                   </dd>
                 </div>
               ))}
@@ -250,22 +217,9 @@ export default function HomePage({ locale = 'vi' }: { locale?: Locale }) {
           </div>
         </div>
 
-        <div className={`wrap ${styles.heroBooking}`}>
+        {/* No line reveal here: the panel's title sits at the fold and must read on arrival. */}
+        <div className={`wrap ${styles.heroBooking}`} data-no-split>
           <BookingModule locale={locale} variant="overlay" />
-        </div>
-      </section>
-
-      {/* Assurances -------------------------------------------------------- */}
-      <section className="section--tight">
-        <div className="wrap">
-          <div className={styles.assure} data-stagger>
-            {c.assurances.map((item) => (
-              <div key={item.title} className={styles.assureItem}>
-                <h3>{item.title}</h3>
-                <p>{item.body}</p>
-              </div>
-            ))}
-          </div>
         </div>
       </section>
 
