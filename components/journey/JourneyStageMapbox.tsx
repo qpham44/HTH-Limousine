@@ -43,7 +43,7 @@ import {
 import { DETAIL_ZOOM, buildStyle, type BaseMode, type SatelliteConfig } from './map3d/style';
 import {
   ACTIVE_ROUTE_PAINT, DEST_VIEW, INITIAL_VIEW, LIGHT_PRESETS, MAPBOX_STYLE, MAPBOX_TOKEN, MB_BEFORE,
-  applyStandardTheme, setLightPreset, type LightPreset,
+  applyStandardTheme, setLightPreset, setBasemapRoads, BASEMAP_ROADS_FROM_ZOOM, type LightPreset,
 } from './map3d/mapboxTheme';
 import { glyphDisc, limoMark, loadImage, originPin, peakMark, photoBubble, type Drawn } from './map3d/images';
 import { along, bearing as bearingOf, bounds, easeInOutCubic, headingAt, measure, slice, turn, type LngLat, type Measured } from './map3d/geo';
@@ -1202,6 +1202,16 @@ export default function JourneyStageMapbox({ locale = 'vi' }: { locale?: Locale 
           if (cancelled) return;
           performance.mark('jm:style');
           applyStandardTheme(mbMap, lightRef.current);
+          // Basemap roads only near a destination; the regional view shows the 25 routes alone.
+          let roadsShown: boolean | null = null;
+          const syncRoads = () => {
+            const show = mbMap.getZoom() >= BASEMAP_ROADS_FROM_ZOOM;
+            if (show === roadsShown) return;
+            roadsShown = show;
+            setBasemapRoads(mbMap, show);
+          };
+          syncRoads();
+          mbMap.on('zoomend', syncRoads);
           addOverlays(map);
           void addImages(map);
           // Start with the attribution folded into its (i) button.

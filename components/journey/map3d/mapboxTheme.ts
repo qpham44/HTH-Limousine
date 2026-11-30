@@ -67,8 +67,34 @@ export function applyStandardTheme(map: MBMap, light: LightPreset = 'day') {
   set('lightPreset', light);
   set('showPointOfInterestLabels', false);
   set('showTransitLabels', false);
+  // No highway shields or road names (QL50, CT.01 …): the 25 HTH routes
+  // drawn on top are the only roads the map is about.
+  set('showRoadLabels', false);
+  set('showPedestrianRoads', false);
   set('show3dObjects', true);
   if (!map.getSource('mapbox-dem')) {
     map.addSource('mapbox-dem', { type: 'raster-dem', url: 'mapbox://mapbox.mapbox-terrain-dem-v1', tileSize: 512, maxzoom: 14 });
+  }
+}
+
+/* The basemap's own road network, hidden on the regional view so only the 25
+   HTH routes show, and back (at its normal colours) once the camera is close
+   enough to a destination for streets to help. Standard has no switch for
+   roads, so their colours go transparent instead. */
+export const BASEMAP_ROADS_FROM_ZOOM = 11;
+const ROAD_COLOURS = {
+  colorMotorways: 'hsl(214, 23%, 70%)',
+  colorTrunks: 'hsl(235, 20%, 70%)',
+  colorRoads: 'hsl(224, 25%, 80%)',
+};
+const CLEAR = 'hsla(0, 0%, 0%, 0)';
+
+export function setBasemapRoads(map: MBMap, visible: boolean) {
+  for (const [key, colour] of Object.entries(ROAD_COLOURS)) {
+    try {
+      map.setConfigProperty('basemap', key, (visible ? colour : CLEAR) as never);
+    } catch {
+      /* an option this style version does not have */
+    }
   }
 }
