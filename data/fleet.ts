@@ -206,12 +206,28 @@ const baseFleet: Vehicle[] = [
 type Photo = { src: string; alt: string; altEn: string };
 const photos = fleetPhotos as Record<string, Photo[]>;
 
-export const fleet: Vehicle[] = baseFleet.map((v) => {
-  const set = photos[v.slug];
-  if (!set?.length) return v;
-  const [hero, ...rest] = set;
-  return { ...v, hero: hero.src, heroAlt: hero.alt, gallery: rest };
-});
+/** The order the fleet is shown in everywhere (set by the owner, 30 Nov 2026). */
+const ORDER = [
+  'bmw-520i',
+  'kia-carnival',
+  'ford-transit-dcar-limousine',
+  'ford-transit-16-cho',
+  'hyundai-solati-dcar-limousine',
+  'hyundai-universe-45-cho',
+];
+const rank = (slug: string) => {
+  const i = ORDER.indexOf(slug);
+  return i === -1 ? ORDER.length : i;
+};
+
+export const fleet: Vehicle[] = baseFleet
+  .map((v) => {
+    const set = photos[v.slug];
+    if (!set?.length) return v;
+    const [hero, ...rest] = set;
+    return { ...v, hero: hero.src, heroAlt: hero.alt, gallery: rest };
+  })
+  .sort((a, b) => rank(a.slug) - rank(b.slug));
 
 export const fleetBySlug = Object.fromEntries(fleet.map((v) => [v.slug, v]));
 export const fleetByKey = Object.fromEntries(fleet.map((v) => [v.key, v]));
