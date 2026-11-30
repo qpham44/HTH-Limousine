@@ -15,15 +15,12 @@ import styles from '@/app/(vi)/home.module.css';
 
 const C = {
   vi: {
-    eyebrow: (year: number) => `TP. Hồ Chí Minh · Từ ${year}`,
     h1: 'Dịch vụ Thuê xe Limousine & Xe Du lịch từ 4–45 chỗ tại TP. Hồ Chí Minh',
     meta: [
       { value: 15, suffix: '+', label: 'Năm kinh nghiệm' },
       { value: 6000, suffix: '+', label: 'Số hành trình' },
-      { value: 40, suffix: '+', mark: '*', label: 'Đội ngũ xe' },
+      { value: 40, suffix: '+', label: 'Đội ngũ xe' },
     ],
-    statsNote:
-      '* Đội ngũ xe bao gồm hệ thống cộng tác viên và đối tác của HTH với quy chuẩn đào tạo chuyên nghiệp, sẵn sàng phục vụ Quý khách.',
     fleetH2: 'Những dòng xe HTH chuyên cung cấp:',
     fleetH2b: 'Linh hoạt theo Số lượng Khách & Hành lý',
     fleetLead: 
@@ -35,7 +32,6 @@ const C = {
     ],
     dcarClosing:
       'Bước sang thập kỷ thứ hai, HTH vẫn giữ trọn cam kết từ những ngày đầu tiên: sự chỉn chu trong từng chi tiết nhỏ, sự đúng giờ tuyệt đối và đồng hành tận tâm trên mọi lộ trình của Quý khách.',
-    dcarEyebrow: 'Giới thiệu về HTH',
     partnersLabel: 'Đối tác và khách hàng đã đồng hành cùng HTH',
     photoAlt: 'Đội ngũ HTH nhận bàn giao xe D’Car Limousine tại showroom D’Car',
     photoCaption: 'HTH nhận bàn giao xe D’Car Limousine.',
@@ -84,15 +80,12 @@ const C = {
     officeName: 'Millennium, Bến Vân Đồn',
   },
   en: {
-    eyebrow: (year: number) => `Ho Chi Minh City · Since ${year}`,
     h1: 'Limousine and coach hire, 4 to 45 seats, in Ho Chi Minh City',
     meta: [
       { value: 15, suffix: '+', label: 'Years on the road' },
       { value: 6000, suffix: '+', label: 'Trips completed' },
-      { value: 40, suffix: '+', mark: '*', label: 'Vehicles' },
+      { value: 40, suffix: '+', label: 'Vehicles' },
     ],
-    statsNote:
-      '* Includes vehicles from HTH’s partners and affiliates, held to the same training standard.',
     fleetH2: 'The vehicles HTH runs:',
     fleetH2b: 'chosen by passengers and luggage',
     fleetLead: 
@@ -104,7 +97,6 @@ const C = {
     ],
     dcarClosing:
       'In our second decade the promise is the one we started with: care over the small details, absolute punctuality, and attentive service on every route you take.',
-    dcarEyebrow: 'About HTH',
     partnersLabel: 'Partners and clients who have travelled with HTH',
     photoAlt: 'The HTH team taking delivery of D’Car limousines at the D’Car showroom',
     photoCaption: 'HTH taking delivery of D’Car limousines.',
@@ -187,7 +179,6 @@ export default function HomePage({ locale = 'vi' }: { locale?: Locale }) {
       >
         <div className={`wrap ${styles.heroCopy}`}>
           <div className={styles.heroText}>
-            <div className="eyebrow">{c.eyebrow(site.foundedYear)}</div>
             <h1 className={styles.heroTitle}>{c.h1}</h1>
           </div>
           <div className={styles.heroFacts}>
@@ -198,12 +189,10 @@ export default function HomePage({ locale = 'vi' }: { locale?: Locale }) {
                   <dd>
                     <CountUp value={item.value} locale={locale} delay={250 + i * 180} />
                     <span className={styles.heroStatSuffix}>{item.suffix}</span>
-                    {'mark' in item ? <span className={styles.heroStatMark}>{item.mark}</span> : null}
                   </dd>
                 </div>
               ))}
             </dl>
-            <p className={styles.heroStatsNote}>{c.statsNote}</p>
           </div>
         </div>
       </NightDayHero>
@@ -274,7 +263,6 @@ export default function HomePage({ locale = 'vi' }: { locale?: Locale }) {
         <div className="wrap">
           <div className={styles.storyGrid}>
             <div className={`${styles.storyText} reveal`}>
-              <div className="eyebrow eyebrow--dark">{c.dcarEyebrow}</div>
               <h2>{c.dcarH2}</h2>
               {c.dcarBody.map((para) => (
                 <p key={para.slice(0, 24)}>{para}</p>

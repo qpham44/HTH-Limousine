@@ -382,15 +382,6 @@
   white-space: nowrap;
 }
 .heroStatSuffix { color: var(--gold-deep); margin-left: 2px; }
-/* The footnote mark: 40% of the figure, hung at its cap height. */
-.heroStatMark {
-  display: inline-block;
-  margin-left: 2px;
-  font-size: 0.4em;
-  line-height: 1;
-  vertical-align: top;
-  color: var(--gold-deep);
-}
 .heroStat dt {
   font-size: 11px;
   font-weight: 500;
@@ -399,13 +390,6 @@
   color: rgba(255, 255, 255, 0.8);
   white-space: nowrap;
   text-shadow: 0 1px 3px rgba(0, 0, 0, 0.7);
-}
-.heroStatsNote {
-  max-width: 44ch;
-  font-size: 12px;
-  line-height: 1.6;
-  color: rgba(255, 255, 255, 0.68);
-  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.75);
 }
 
 @media (max-width: 520px) {

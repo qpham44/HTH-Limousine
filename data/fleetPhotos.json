@@ -4,7 +4,7 @@
    "src": "/img/fleet/solati-pair-hotel.webp",
    "alt": "Hai xe Solati D’Car của HTH trước sảnh khách sạn",
    "altEn": "Two HTH Solati D’Car vans at a hotel entrance",
-   "width": 1672,
+   "width": 850,
    "height": 941
   },
   {
@@ -103,25 +103,32 @@
  ],
  "bmw-520i": [
   {
-   "src": "/img/fleet/bmw-hotel-front.webp",
-   "alt": "BMW 5 Series màu xanh đậm của HTH trước sảnh khách sạn",
-   "altEn": "HTH’s dark blue BMW 5 Series at a hotel entrance",
-   "width": 1448,
-   "height": 1086
+   "src": "/img/fleet/bmw-front.webp",
+   "alt": "BMW 5 Series màu xanh đậm nhìn chéo từ phía trước",
+   "altEn": "The dark blue BMW 5 Series from the front three-quarter",
+   "width": 1173,
+   "height": 896
   },
   {
-   "src": "/img/fleet/bmw-hotel-rear.webp",
-   "alt": "BMW 5 Series nhìn từ phía sau trước khách sạn",
-   "altEn": "The BMW 5 Series from the rear at a hotel",
-   "width": 1446,
-   "height": 1087
+   "src": "/img/fleet/bmw-side.webp",
+   "alt": "BMW 5 Series nhìn ngang trước một biệt thự",
+   "altEn": "The BMW 5 Series in profile outside a villa",
+   "width": 1264,
+   "height": 843
   },
   {
-   "src": "/img/fleet/bmw-cockpit-hth.webp",
-   "alt": "Bảng điều khiển BMW 5 Series với logo HTH trên màn hình",
-   "altEn": "BMW 5 Series dashboard with the HTH logo on screen",
-   "width": 1448,
-   "height": 1086
+   "src": "/img/fleet/bmw-front-street.webp",
+   "alt": "BMW 5 Series nhìn thẳng từ phía trước trên đường",
+   "altEn": "The BMW 5 Series head-on in the street",
+   "width": 1264,
+   "height": 842
+  },
+  {
+   "src": "/img/fleet/bmw-rear.webp",
+   "alt": "BMW 5 Series nhìn từ phía sau",
+   "altEn": "The BMW 5 Series from behind",
+   "width": 896,
+   "height": 1195
   },
   {
    "src": "/img/fleet/bmw-rear-seats.webp",
@@ -129,15 +136,22 @@
    "altEn": "The black leather rear seats of the BMW 5 Series",
    "width": 1535,
    "height": 1024
+  },
+  {
+   "src": "/img/fleet/bmw-cockpit-hth.webp",
+   "alt": "Bảng điều khiển BMW 5 Series với logo HTH trên màn hình",
+   "altEn": "BMW 5 Series dashboard with the HTH logo on screen",
+   "width": 1448,
+   "height": 1086
   }
  ],
  "kia-carnival": [
   {
    "src": "/img/fleet/carnival-front.webp",
-   "alt": "Kia Carnival màu đen của HTH",
-   "altEn": "HTH’s black Kia Carnival",
-   "width": 1447,
-   "height": 1087
+   "alt": "Kia Carnival màu đen đỗ dưới hàng cọ",
+   "altEn": "The black Kia Carnival parked under palm trees",
+   "width": 1207,
+   "height": 880
   },
   {
    "src": "/img/fleet/carnival-lobby.webp",
@@ -150,8 +164,8 @@
    "src": "/img/fleet/carnival-recline.webp",
    "alt": "Hành khách ngả ghế thương gia hàng hai Kia Carnival",
    "altEn": "A passenger reclined in the Kia Carnival’s second-row captain seat",
-   "width": 1498,
-   "height": 1050
+   "width": 712,
+   "height": 400
   },
   {
    "src": "/img/fleet/carnival-dash.webp",
@@ -161,11 +175,11 @@
    "height": 941
   },
   {
-   "src": "/img/fleet/carnival-boot.webp",
-   "alt": "Hàng ghế sau gập phẳng, chất vali trong Kia Carnival",
-   "altEn": "Rear seats folded flat with cases loaded in the Kia Carnival",
-   "width": 1920,
-   "height": 1385
+   "src": "/img/fleet/carnival-airbags.webp",
+   "alt": "Túi khí bao quanh ba hàng ghế Kia Carnival",
+   "altEn": "Airbags around all three rows of the Kia Carnival",
+   "width": 800,
+   "height": 600
   }
  ],
  "hyundai-universe-45-cho": [
