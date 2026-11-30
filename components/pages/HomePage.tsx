@@ -5,6 +5,7 @@ import GoogleMapEmbed from '@/components/site/GoogleMapEmbed';
 import CountUp from '@/components/site/CountUp';
 import InView from '@/components/site/InView';
 import JourneyMap from '@/components/journey/JourneyMap';
+import NightDayHero from '@/components/home/NightDayHero';
 import { fleet } from '@/data/fleet';
 import { featuredRates, rateColumns } from '@/data/rates';
 import { formatVnd } from '@/lib/quote';
@@ -172,29 +173,18 @@ export default function HomePage({ locale = 'vi' }: { locale?: Locale }) {
 
   return (
     <>
-      {/* Hero ------------------------------------------------------------- */}
-      <section className={styles.hero}>
-        <div className={styles.heroBg}>
-          <div className={styles.heroPin}>
-            {/* The same photograph, blurred, filling whatever the sharp frame leaves. */}
-            <Image src="/img/hero-fleet-depot.webp" alt="" aria-hidden="true" fill sizes="100vw" className={styles.heroFill} />
-            <div className={styles.heroSharp}>
-              <Image
-                src="/img/hero-fleet-depot.webp"
-                alt={
-                  en
-                    ? 'The HTH Limousine fleet outside the depot: BMW 5 Series, Kia Carnival, Ford Transit, Hyundai Solati D’Car and a 45-seat Hyundai Universe coach'
-                    : 'Đội xe HTH Limousine xếp hàng trước xưởng: BMW 5 Series, Kia Carnival, Ford Transit, Hyundai Solati D’Car và xe khách Hyundai Universe 45 chỗ'
-                }
-                fill
-                priority
-                sizes="100vw"
-              />
-            </div>
-            <div className={styles.heroScrim} />
-          </div>
-        </div>
-
+      {/* Hero: the depot from dusk to daylight as the page scrolls ---------- */}
+      <NightDayHero
+        label={en ? 'HTH Limousine' : 'Giới thiệu HTH Limousine'}
+        nightAlt={
+          en
+            ? 'The HTH Limousine fleet outside the depot at dusk: BMW 5 Series, Kia Carnival, Ford Transit, Hyundai Solati D’Car and a 45-seat Hyundai Universe coach'
+            : 'Đội xe HTH Limousine xếp hàng trước xưởng lúc chạng vạng: BMW 5 Series, Kia Carnival, Ford Transit, Hyundai Solati D’Car và xe khách Hyundai Universe 45 chỗ'
+        }
+        clockLabel={en ? 'Dispatch on duty 24/7' : 'Điều phối viên trực 24/7'}
+        cueLabel={en ? 'Scroll to book' : 'Cuộn xuống để đặt xe'}
+        cueHref="#dat-xe"
+      >
         <div className={`wrap ${styles.heroCopy}`}>
           <div className={styles.heroText}>
             <div className="eyebrow">{c.eyebrow(site.foundedYear)}</div>
@@ -216,9 +206,12 @@ export default function HomePage({ locale = 'vi' }: { locale?: Locale }) {
             <p className={styles.heroStatsNote}>{c.statsNote}</p>
           </div>
         </div>
+      </NightDayHero>
 
-        {/* No line reveal here: the panel's title sits at the fold and must read on arrival. */}
-        <div className={`wrap ${styles.heroBooking}`} data-no-split>
+      {/* Booking: pulled up over the end of the hero, rises over the daylight.
+          No line reveal on its title: the panel itself makes the entrance. */}
+      <section className={styles.book} data-no-split>
+        <div className="wrap" data-hero-panel>
           <BookingModule locale={locale} variant="overlay" />
         </div>
       </section>
