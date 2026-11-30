@@ -15,7 +15,7 @@ import styles from '@/app/(vi)/home.module.css';
 
 const C = {
   vi: {
-    h1: 'Dịch vụ Thuê xe Limousine & Xe Du lịch từ 4–45 chỗ tại TP. Hồ Chí Minh',
+    h1: 'Dịch vụ Thuê xe Limousine & Xe Du lịch từ 4–45 chỗ',
     meta: [
       { value: 15, suffix: '+', label: 'Năm kinh nghiệm' },
       { value: 6000, suffix: '+', label: 'Số hành trình' },
@@ -24,7 +24,7 @@ const C = {
     fleetH2: 'Dòng xe',
     dcarH2: 'HTH — Hành trình 15 Năm Kiến tạo Chuẩn mực Di chuyển Thượng lưu tại Việt Nam',
     dcarBody: [
-      'Từ năm 2013, HTH tự hào ghi dấu ấn là đơn vị tiên phong đưa dòng xe D’Car Limousine đầu tiên vào khai thác vận chuyển cao cấp tại Việt Nam. Trải qua hơn 15 năm vận hành bền bỉ với hơn 6.000 hành trình an toàn trên khắp mọi cung đường, HTH không chỉ cung cấp phương tiện di chuyển, mà còn kiến tạo một không gian nghỉ ngơi và làm việc chuẩn hạng thương gia cho từng vị khách.',
+      'Từ năm 2011, HTH tự hào ghi dấu ấn là đơn vị tiên phong đưa dòng xe D’Car Limousine đầu tiên vào khai thác vận chuyển cao cấp tại Việt Nam. Trải qua hơn 15 năm vận hành bền bỉ với hơn 6.000 hành trình an toàn trên khắp mọi cung đường, HTH không chỉ cung cấp phương tiện di chuyển, mà còn kiến tạo một không gian nghỉ ngơi và làm việc chuẩn hạng thương gia cho từng vị khách.',
       'Uy tín của HTH được bảo chứng qua sự tin tưởng của hàng loạt tập đoàn đa quốc gia, tổ chức quốc tế và nghệ sĩ hàng đầu thế giới như AmCham Vietnam, Unilever, Uber, Logitem, Asian Trails cùng những sự kiện tầm cỡ như đón tiếp DJ Hardwell tại Việt Nam. Với kỷ luật vận hành khắt khe, đội xe đời mới và đội ngũ tài xế chuyên nghiệp, HTH nhiều năm liền vinh dự nhận danh hiệu “Nhà cung cấp tiêu biểu của năm” (Supplier of the Year) do Asian Trails và các tập đoàn lữ hành danh tiếng bình chọn.',
     ],
     dcarClosing:
@@ -33,7 +33,7 @@ const C = {
     photoAlt: 'Đội ngũ HTH nhận bàn giao xe D’Car Limousine tại showroom D’Car',
     photoCaption: 'HTH nhận bàn giao xe D’Car Limousine.',
     quote:
-      'Công ty Cổ phần Đầu tư Phát triển HTH — Đối tác chiến lược đầu tiên đưa dòng xe DCar Limousine vào khai thác vận chuyển cao cấp tại Việt Nam từ năm 2013.',
+      'Công ty Cổ phần Đầu tư Phát triển HTH — Đối tác chiến lược đầu tiên đưa dòng xe DCar Limousine vào khai thác vận chuyển cao cấp tại Việt Nam từ năm 2011.',
     quoteSource: 'Theo ghi nhận từ VnExpress & Báo Thanh Niên',
     pressLink: 'Xe Đời Sống: DCar bàn giao lô Transit DCar cho HTH →',
     dcarLink: 'Xem hai dòng D’Car →',
@@ -77,7 +77,7 @@ const C = {
     officeName: 'Millennium, Bến Vân Đồn',
   },
   en: {
-    h1: 'Limousine and coach hire, 4 to 45 seats, in Ho Chi Minh City',
+    h1: 'Limousine and coach hire, 4 to 45 seats',
     meta: [
       { value: 15, suffix: '+', label: 'Years on the road' },
       { value: 6000, suffix: '+', label: 'Trips completed' },
@@ -86,7 +86,7 @@ const C = {
     fleetH2: 'The fleet',
     dcarH2: 'HTH: fifteen years setting the standard for chauffeured travel in Vietnam',
     dcarBody: [
-      'In 2013 HTH became the first company to put the D’Car limousine into premium passenger service in Vietnam. Fifteen years on the road and more than 6,000 safe trips later, HTH provides more than a vehicle: a quiet, business-class space to rest or work on the road.',
+      'In 2011 HTH became the first company to put the D’Car limousine into premium passenger service in Vietnam. Fifteen years on the road and more than 6,000 safe trips later, HTH provides more than a vehicle: a quiet, business-class space to rest or work on the road.',
       'That reputation rests on the trust of multinationals, international organisations and world-class artists, among them AmCham Vietnam, Unilever, Uber, Logitem and Asian Trails, and on events such as DJ Hardwell’s visit to Vietnam. Strict operating discipline, a young fleet and professional chauffeurs have earned HTH “Supplier of the Year” from Asian Trails and other leading tour operators, several years running.',
     ],
     dcarClosing:
@@ -95,7 +95,7 @@ const C = {
     photoAlt: 'The HTH team taking delivery of D’Car limousines at the D’Car showroom',
     photoCaption: 'HTH taking delivery of D’Car limousines.',
     quote:
-      'HTH Development Investment JSC: the first strategic partner to put the DCar Limousine into premium passenger service in Vietnam, from 2013.',
+      'HTH Development Investment JSC: the first strategic partner to put the DCar Limousine into premium passenger service in Vietnam, from 2011.',
     quoteSource: 'As reported by VnExpress and Thanh Niên',
     pressLink: 'Xe Đời Sống: DCar delivers a Transit DCar batch to HTH →',
     dcarLink: 'See both D’Car classes →',
@@ -172,7 +172,7 @@ export default function HomePage({ locale = 'vi' }: { locale?: Locale }) {
         cueHref="#dat-xe"
         after={<BookingModule locale={locale} variant="overlay" />}
       >
-        <div className={`wrap ${styles.heroCopy}`}>
+        <div className={`wrap ${styles.heroCopy}`} data-clear-logo>
           <div className={styles.heroText}>
             <h1 className={styles.heroTitle}>{c.h1}</h1>
           </div>
@@ -314,7 +314,6 @@ export default function HomePage({ locale = 'vi' }: { locale?: Locale }) {
         <div className="wrap">
           <div className="head reveal">
             <div className="head-title">
-              <div className="eyebrow">{copy.eyebrow.rates}</div>
               <h2>{c.ratesH2}</h2>
             </div>
             <p className="u-lead">{c.ratesLead}</p>
@@ -370,7 +369,6 @@ export default function HomePage({ locale = 'vi' }: { locale?: Locale }) {
         <div className="wrap">
           <div className={styles.about}>
             <div className="stack stack-20 reveal">
-              <div className="eyebrow">{copy.eyebrow.about}</div>
               <h2>{c.aboutH2}</h2>
               <p className="u-lead">{c.aboutLead(site.foundedYear)}</p>
 
@@ -423,7 +421,6 @@ export default function HomePage({ locale = 'vi' }: { locale?: Locale }) {
         <div className="wrap">
           <div className="head reveal">
             <div className="head-title">
-              <div className="eyebrow">{copy.eyebrow.clients}</div>
               <h2>{c.clientsH2}</h2>
             </div>
             <p className="u-lead">{c.clientsLead}</p>
@@ -449,7 +446,6 @@ export default function HomePage({ locale = 'vi' }: { locale?: Locale }) {
           <div className={styles.contact}>
             <div className="stack stack-28 reveal">
               <div className="stack stack-20">
-                <div className="eyebrow">{copy.eyebrow.contact}</div>
                 <h2>{c.contactH2}</h2>
               </div>
 

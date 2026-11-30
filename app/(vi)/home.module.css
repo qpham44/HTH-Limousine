@@ -84,6 +84,11 @@
   text-wrap: balance;
 }
 .heroFacts { display: flex; flex-direction: column; gap: 16px; padding-bottom: 6px; }
+/* Set by NightDayHero: the copy starts past the HTH sign on the depot wall,
+   and the figures drop under the headline when the two no longer fit side by side. */
+.heroText { margin-left: var(--logo-clear, 0px); }
+.heroCopy[data-stacked] { grid-template-columns: minmax(0, 1fr); }
+.heroCopy[data-stacked] .heroFacts { margin-left: var(--logo-clear, 0px); }
 
 /* The foot of the first screen: the dispatch clock, which runs from evening
    to morning with the scroll, and the cue down to the booking panel. */

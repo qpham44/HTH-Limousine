@@ -192,6 +192,44 @@ function alignFleetRow(w: number, h: number) {
   root.setProperty('--fleet-r', `${Math.max(0, w - last - card / 2).toFixed(1)}px`);
 }
 
+/** The HTH Limousine sign on the depot wall in the photograph: left, top, right, bottom as fractions of the image. */
+const LOGO = [0.294, 0.249, 0.365, 0.339];
+/** Space kept between the sign and the headline. */
+const LOGO_GAP = 40;
+
+/**
+ * Keep the headline off the depot sign. On a wide screen, when the sign
+ * falls behind the headline, the copy column moves right until it starts
+ * past the sign (--logo-clear on the [data-clear-logo] element). If the
+ * headline then needs more lines, the figures move under it (data-stacked).
+ * Measured at the opening push-in zoom, when the headline is on screen.
+ */
+function clearLogo(stage: HTMLElement, box: HTMLElement | null, zoom: number) {
+  const copy = box?.querySelector<HTMLElement>('[data-clear-logo]');
+  const title = copy?.querySelector<HTMLElement>('h1');
+  if (!copy || !title) return;
+  copy.style.setProperty('--logo-clear', '0px');
+  delete copy.dataset.stacked;
+  if (window.innerWidth < 1000) return;
+
+  const w = stage.clientWidth, h = stage.clientHeight;
+  const rs = w / h, ri = IMG_W / IMG_H;
+  const sx = (rs < ri ? rs / ri : 1) / zoom;
+  const sy = (rs < ri ? 1 : ri / rs) / zoom;
+  const offX = (1 - sx) * focusX(w, h);
+  const offY = (1 - sy) * 0.62; // the shader's focus, 0.38 up from the bottom
+  const [l, t, r, b] = [((LOGO[0] - offX) / sx) * w, ((LOGO[1] - offY) / sy) * h, ((LOGO[2] - offX) / sx) * w, ((LOGO[3] - offY) / sy) * h];
+
+  const s = stage.getBoundingClientRect();
+  const tr = title.getBoundingClientRect();
+  const left = tr.left - s.left;
+  if (b < tr.top - s.top || t > tr.bottom - s.top || r < left || l > tr.right - s.left) return;
+
+  const lines = tr.height;
+  copy.style.setProperty('--logo-clear', `${Math.round(r + LOGO_GAP - left)}px`);
+  if (title.getBoundingClientRect().height > lines + 4) copy.dataset.stacked = '';
+}
+
 /** The dispatch clock runs from 19:40 to 06:30 the next morning. */
 const CLOCK_FROM = 19 * 60 + 40;
 const CLOCK_SPAN = 24 * 60 + 6 * 60 + 30 - CLOCK_FROM;
@@ -241,8 +279,13 @@ export default function NightDayHero({
     let render = () => { day.style.opacity = String(state.p); };
 
     // The fleet row further down lines up with the vehicles in this photograph.
-    const align = () => alignFleetRow(stage.clientWidth, stage.clientHeight);
+    // So does the headline, which steps aside for the sign on the depot wall.
+    const align = () => {
+      alignFleetRow(stage.clientWidth, stage.clientHeight);
+      clearLogo(stage, copyRef.current, state.zoom > 1 ? 1.07 : 1);
+    };
     align();
+    void document.fonts?.ready.then(() => { if (!disposed) align(); });
     const alignRo = new ResizeObserver(align);
     alignRo.observe(stage);
 

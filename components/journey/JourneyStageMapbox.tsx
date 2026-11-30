@@ -134,6 +134,26 @@ const TILE_HOSTS = [
 ];
 const PANEL_W = 440;
 
+/**
+ * The opening view: Saigon, the Mekong delta and the coast to Phan Thiết,
+ * close enough to read the routes without zooming. It shows about the same
+ * stretch of country (3.3 degrees east to west, 2.2 on a phone) whatever the
+ * screen size, centred on the part of the map the side panel leaves free.
+ */
+const HOME_CENTER: LngLat = [106.45, 10.62];
+function homeCamera(w: number) {
+  const narrow = w < 700;
+  const panel = w >= 1000 ? PANEL_W : 0;
+  const free = w - panel;
+  const pxPerDeg = free / (narrow ? 2.2 : 3.3);
+  const zoom = Math.log2((pxPerDeg * 360) / 512);
+  // Slide the centre so HOME_CENTER sits mid-way across the free part of the map.
+  const shift = panel / 2 / pxPerDeg;
+  const b = (INITIAL_VIEW.bearing * Math.PI) / 180;
+  const center: LngLat = [HOME_CENTER[0] + shift * Math.cos(b), HOME_CENTER[1] - shift * Math.sin(b) * Math.cos((HOME_CENTER[1] * Math.PI) / 180)];
+  return { center, zoom, pitch: INITIAL_VIEW.pitch, bearing: INITIAL_VIEW.bearing };
+}
+
 const C = {
   vi: {
     mapLabel: 'Bản đồ 3D các điểm đến của HTH ở miền Nam, tâm là TP. Hồ Chí Minh',
@@ -164,7 +184,7 @@ const C = {
     legendRoute: 'Cung đường thực tế',
     legendPeak: 'Đỉnh núi',
     legendSight: 'Điểm tham quan, sân bay',
-    hint: 'Chạm vào một điểm trên bản đồ. Kéo để di chuyển, giữ Ctrl và cuộn để phóng to, kéo chuột phải để xoay và nghiêng.',
+    hint: 'Chạm vào một điểm trên bản đồ. Kéo để di chuyển, nhấp đúp hoặc dùng nút + để phóng to, kéo chuột phải để xoay và nghiêng.',
     distance: 'Quãng đường',
     time: 'Thời gian',
     days: 'Nên đi',
@@ -245,7 +265,7 @@ const C = {
     legendRoute: 'The actual road',
     legendPeak: 'Summit',
     legendSight: 'Sights and airports',
-    hint: 'Tap a place on the map. Drag to move, hold Ctrl and scroll to zoom, right-drag to rotate and tilt.',
+    hint: 'Tap a place on the map. Drag to move, double-click or use + to zoom, right-drag to rotate and tilt.',
     distance: 'Distance',
     time: 'Drive time',
     days: 'Stay',
@@ -696,7 +716,7 @@ export default function JourneyStageMapbox({ locale = 'vi' }: { locale?: Locale 
     const b = bounds([...list, ORIGIN]);
     const narrow = (frameRef.current?.clientWidth ?? 1200) < 700;
     if (r === 'all') {
-      return { center: INITIAL_VIEW.center, zoom: INITIAL_VIEW.zoom - (narrow ? 0.7 : 0), pitch: INITIAL_VIEW.pitch, bearing: INITIAL_VIEW.bearing };
+      return homeCamera(frameRef.current?.clientWidth ?? 1200);
     }
     const fit = map.cameraForBounds(b, { padding: padding(), pitch: 0, bearing: INITIAL_VIEW.bearing, maxZoom: 10.5 });
     return { center: fit?.center ?? ORIGIN, zoom: (fit?.zoom ?? 7) - (narrow ? 0.5 : 0.2), pitch: 52, bearing: INITIAL_VIEW.bearing };
@@ -1150,16 +1170,16 @@ export default function JourneyStageMapbox({ locale = 'vi' }: { locale?: Locale 
         const mbMap = new mb.Map({
           container: mapNode.current,
           style: MAPBOX_STYLE,
-          center: INITIAL_VIEW.center,
-          zoom: INITIAL_VIEW.zoom - ((frameRef.current?.clientWidth ?? 1200) < 700 ? 0.7 : 0),
-          pitch: INITIAL_VIEW.pitch,
-          bearing: INITIAL_VIEW.bearing,
+          ...homeCamera(frameRef.current?.clientWidth ?? 1200),
           projection: 'mercator',
           maxPitch: 78,
           minZoom: 2,
           maxZoom: 18,
           keyboard: false,
-          cooperativeGestures: true,
+          // The wheel scrolls the page, never the map (zoom with the buttons or a
+          // double-click), so no "hold Ctrl" notice. Phones still pan with two fingers.
+          cooperativeGestures: window.matchMedia('(pointer: coarse)').matches,
+          scrollZoom: false,
           attributionControl: false,
           antialias: true,
           fadeDuration: 220,
