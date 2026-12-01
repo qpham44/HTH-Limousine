@@ -38,12 +38,12 @@
 
 /* The model van rides the spine side-on; GSAP moves the wrapper down. */
 .vanTrack { position: absolute; top: 40px; bottom: 40px; left: 50%; width: 0; z-index: 3; pointer-events: none; }
-.van { position: absolute; top: 0; left: -56px; width: 112px; height: 57px; will-change: transform; }
+.van { position: absolute; top: 0; left: -39px; width: 78px; height: 54px; will-change: transform; }
 .vanImg {
   position: absolute;
   top: 50%;
   left: 50%;
-  width: 112px;
+  width: 78px;
   height: auto;
   transform: translate(-50%, -50%);
   /* A dark van on a dark page: lift it with a soft ivory glow. */
@@ -144,8 +144,8 @@
   .flag { left: 0; align-items: flex-start; transform: none; }
   .checks { width: 64px; height: 14px; background-size: 7px 7px; }
   .vanTrack { left: 6px; top: 34px; bottom: 34px; }
-  .van { left: -6px; width: 76px; height: 39px; }
-  .vanImg { width: 76px; }
+  .van { left: -6px; width: 53px; height: 37px; }
+  .vanImg { width: 53px; }
   .spine { left: 6px; }
   .dot { left: 6px; top: 10px; transform: translate(-50%, 0); }
   .stop,

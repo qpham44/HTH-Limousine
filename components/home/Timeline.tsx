@@ -185,7 +185,7 @@ export default function Timeline({ locale = 'vi' }: { locale?: Locale }) {
       <div className={styles.vanTrack} aria-hidden="true">
         <div className={styles.van}>
           {/* eslint-disable-next-line @next/next/no-img-element -- a small decorative cut-out, rotated by CSS */}
-          <img className={styles.vanImg} src="/img/timeline/model-van.webp" alt="" width={480} height={243} loading="lazy" decoding="async" />
+          <img className={styles.vanImg} src="/img/timeline/model-van-2.webp" alt="" width={480} height={331} loading="lazy" decoding="async" />
         </div>
       </div>
       <ol className={styles.list}>
