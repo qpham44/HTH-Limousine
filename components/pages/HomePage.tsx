@@ -26,7 +26,7 @@ const C = {
     fleetH2: 'Dòng xe',
     dcarH2: 'Đơn vị đầu tiên đưa D’Car Limousine vào khai thác tại Việt Nam',
     dcarBody: [
-      'Năm 2011, HTH đưa những chiếc D’Car Limousine đầu tiên vào chở khách tại Việt Nam. Sau hơn 15 năm và hơn 6.000 chuyến xe an toàn trên khắp các cung đường, mỗi chiếc xe của HTH vẫn được bố trí như một khoang hạng thương gia: đủ yên tĩnh để nghỉ, đủ rộng để làm việc.',
+      'Tháng 3/2013, HTH hợp tác với hãng D’Car để lần đầu đưa dòng D’Car Limousine 10 chỗ vào chở khách tại Việt Nam: xe nâng cấp từ Ford Transit và Mercedes Sprinter 16 chỗ, giá thuê vừa túi tiền người Việt. Sau hơn 15 năm hoạt động và hơn 6.000 chuyến xe an toàn, mỗi chiếc xe của HTH vẫn được bố trí như một khoang hạng thương gia: đủ yên tĩnh để nghỉ, đủ rộng để làm việc.',
       'Khách của HTH có tập đoàn đa quốc gia, tổ chức quốc tế và nghệ sĩ nước ngoài: AmCham Vietnam, Unilever, Uber, Logitem, Asian Trails, và đoàn của DJ Hardwell khi biểu diễn tại Việt Nam. Nhờ xe đời mới, tài xế gắn bó lâu năm và lịch chạy đúng hẹn, HTH nhiều năm được Asian Trails cùng một số hãng lữ hành bình chọn là “Nhà cung cấp tiêu biểu của năm” (Supplier of the Year).',
     ],
     dcarClosing:
@@ -34,9 +34,14 @@ const C = {
     partnersLabel: 'Đối tác và khách hàng của HTH',
     photoAlt: 'Đội ngũ HTH nhận bàn giao xe D’Car Limousine tại showroom D’Car',
     photoCaption: 'HTH nhận bàn giao xe D’Car Limousine.',
+    milestoneAlt: 'Lễ bàn giao xe D’Car cho HTH trước nhà máy D’Car: hai Ford Transit D’Car và một Mercedes Sprinter D’Car',
+    milestoneCaption: 'Lễ bàn giao lô xe D’Car đầu tiên cho HTH tại nhà máy D’Car ở Dĩ An, Bình Dương, tháng 3/2013.',
+    cabinAlt: 'Khoang khách D’Car Limousine với ghế thương gia bọc da kem, màn hình và trần đèn',
+    cabinCaption: 'Khoang khách D’Car Limousine: ghế thương gia, màn hình, trần đèn.',
     quote:
-      'Công ty Cổ phần Đầu tư Phát triển HTH, đối tác chiến lược đầu tiên đưa dòng xe DCar Limousine vào khai thác vận chuyển cao cấp tại Việt Nam từ năm 2011.',
-    quoteSource: 'Theo VnExpress và Báo Thanh Niên',
+      'Hãng nâng cấp ôtô DCar bàn giao Mercedes Sprinter DCar Limited và hai chiếc Ford Transit DCar với nội thất như hạng thương gia cho công ty cổ phần Đầu tư Phát triển HTH.',
+    quoteSource: 'VnExpress, 8/3/2013',
+    quoteLink: 'Đọc bài “Nội thất ôtô đẳng cấp tại Việt Nam” →',
     pressLink: 'Xe Đời Sống: DCar bàn giao lô Transit DCar cho HTH →',
     dcarLink: 'Xem hai dòng D’Car →',
     ratesH2: 'Tuyến phổ biến, giá trọn gói',
@@ -88,7 +93,7 @@ const C = {
     fleetH2: 'The fleet',
     dcarH2: 'HTH: fifteen years setting the standard for chauffeured travel in Vietnam',
     dcarBody: [
-      'In 2011 HTH became the first company to put the D’Car limousine into premium passenger service in Vietnam. Fifteen years on the road and more than 6,000 safe trips later, HTH provides more than a vehicle: a quiet, business-class space to rest or work on the road.',
+      'In March 2013 HTH worked with D’Car to bring the 10-seat D’Car limousine into passenger service in Vietnam for the first time: Ford Transit and Mercedes Sprinter vans converted from sixteen seats, at a price Vietnamese travellers could afford. Fifteen years and more than 6,000 safe trips later, HTH provides more than a vehicle: a quiet, business-class space to rest or work on the road.',
       'That reputation rests on the trust of multinationals, international organisations and visiting artists, among them AmCham Vietnam, Unilever, Uber, Logitem and Asian Trails, and on events such as DJ Hardwell’s visit to Vietnam. Strict operating discipline, a young fleet and professional chauffeurs have earned HTH “Supplier of the Year” from Asian Trails and other leading tour operators, several years running.',
     ],
     dcarClosing:
@@ -96,9 +101,14 @@ const C = {
     partnersLabel: 'Partners and clients who have travelled with HTH',
     photoAlt: 'The HTH team taking delivery of D’Car limousines at the D’Car showroom',
     photoCaption: 'HTH taking delivery of D’Car limousines.',
+    milestoneAlt: 'D’Car handing vehicles over to HTH outside the D’Car factory: two Ford Transit D’Car vans and a Mercedes Sprinter D’Car',
+    milestoneCaption: 'D’Car hands its first batch to HTH at the D’Car factory in Di An, Binh Duong, March 2013.',
+    cabinAlt: 'A D’Car limousine cabin with cream leather business-class seats, a screen and a lit ceiling',
+    cabinCaption: 'Inside a D’Car limousine: business-class seats, a screen, a lit ceiling.',
     quote:
-      'HTH Development Investment JSC: the first strategic partner to put the DCar Limousine into premium passenger service in Vietnam, from 2011.',
-    quoteSource: 'As reported by VnExpress and Thanh Niên',
+      'Car converter DCar handed over a Mercedes Sprinter DCar Limited and two Ford Transit DCar vans with business-class interiors to HTH Development Investment JSC.',
+    quoteSource: 'VnExpress, 8 March 2013 (translated)',
+    quoteLink: 'Read “Nội thất ôtô đẳng cấp tại Việt Nam” →',
     pressLink: 'Xe Đời Sống: DCar delivers a Transit DCar batch to HTH →',
     dcarLink: 'See both D’Car classes →',
     ratesH2: 'Popular routes, one all-in price',
@@ -265,10 +275,43 @@ export default function HomePage({ locale = 'vi' }: { locale?: Locale }) {
                 />
               </div>
               <figcaption className={styles.storyCaption}>{c.photoCaption}</figcaption>
-              <blockquote className={styles.storyQuote}>
+            </figure>
+          </div>
+
+          {/* March 2013: the first D'Car batch, as VnExpress reported it. */}
+          <div className={styles.milestone}>
+            <figure className={`${styles.storyFigure} reveal`}>
+              <div className={styles.milestonePhoto}>
+                <Image
+                  src="/img/dcar-handover-2013.webp"
+                  alt={c.milestoneAlt}
+                  width={1376}
+                  height={768}
+                  sizes="(max-width: 900px) 100vw, 58vw"
+                />
+              </div>
+              <figcaption className={styles.storyCaption}>{c.milestoneCaption}</figcaption>
+            </figure>
+
+            <div className={`${styles.milestoneSide} reveal`}>
+              <figure className={styles.storyFigure}>
+                <div className={styles.cabinPhoto}>
+                  <Image src="/img/dcar-cabin-interior.webp" alt={c.cabinAlt} width={489} height={274} sizes="(max-width: 900px) 100vw, 489px" />
+                </div>
+                <figcaption className={styles.storyCaption}>{c.cabinCaption}</figcaption>
+              </figure>
+              <blockquote className={styles.storyQuote} cite="https://vnexpress.net/noi-that-oto-dang-cap-tai-viet-nam-2432281.html">
                 <p>“{c.quote}”</p>
                 <footer>
                   {c.quoteSource}
+                  <a
+                    href="https://vnexpress.net/noi-that-oto-dang-cap-tai-viet-nam-2432281.html"
+                    target="_blank"
+                    rel="noopener"
+                    className="tlink tlink--onDark"
+                  >
+                    {c.quoteLink}
+                  </a>
                   <a
                     href="https://xedoisong.vn/xuat-xuong-lo-xe-ford-transit-dcar-nang-cap-xa-hoa-mung-xuan-giap-ngo"
                     target="_blank"
@@ -279,7 +322,7 @@ export default function HomePage({ locale = 'vi' }: { locale?: Locale }) {
                   </a>
                 </footer>
               </blockquote>
-            </figure>
+            </div>
           </div>
         </div>
 

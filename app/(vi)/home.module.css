@@ -497,6 +497,22 @@
   color: var(--ink-3);
 }
 
+/* March 2013 milestone: the handover photo wide, the cabin and the press quote beside it. */
+.milestone {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  gap: clamp(28px, 4vw, 64px);
+  align-items: start;
+  margin-top: clamp(56px, 7vw, 104px);
+}
+.milestonePhoto { position: relative; overflow: hidden; aspect-ratio: 1376 / 768; background: var(--dark-alt); }
+.milestonePhoto img, .cabinPhoto img { width: 100%; height: 100%; object-fit: cover; }
+.milestoneSide { display: flex; flex-direction: column; gap: 28px; }
+.cabinPhoto { position: relative; overflow: hidden; aspect-ratio: 489 / 274; max-width: 489px; background: var(--dark-alt); }
+@media (max-width: 900px) {
+  .milestone { grid-template-columns: 1fr; }
+}
+
 .partners {
   margin-top: clamp(48px, 7vw, 84px);
   padding-block: 26px 30px;
