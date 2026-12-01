@@ -5,6 +5,7 @@ import GoogleMapEmbed from '@/components/site/GoogleMapEmbed';
 import CountUp from '@/components/site/CountUp';
 import InView from '@/components/site/InView';
 import JourneyMap from '@/components/journey/JourneyMap';
+import ClientShowcase from '@/components/home/ClientShowcase';
 import NightDayHero from '@/components/home/NightDayHero';
 import { fleet } from '@/data/fleet';
 import { featuredRates, rateColumns } from '@/data/rates';
@@ -48,23 +49,12 @@ const C = {
     ratesNote:
       'Cột BMW 5 Series tính theo mức 3.500.000₫ cho tám giờ, đã gồm tài xế. Lịch trình từ hai ngày trở lên không hợp với sedan bốn chỗ, nên chúng tôi báo giá riêng.',
     ratesAll: 'Xem bảng giá đầy đủ →',
-    clientsH2: 'Khách hàng tiêu biểu của HTH',
-    clientsLead:
-      'Đoàn nghệ sĩ, phòng thương mại, doanh nghiệp sản xuất và hãng lữ hành quốc tế. Phần lớn quay lại vì cùng một lý do: xe chạy đúng lịch đã hẹn.',
-    clients: [
-      { name: 'DJ Hardwell', what: 'Đưa đón nghệ sĩ trong đêm diễn tại TP.HCM' },
-      { name: 'Hà Anh Vũ', what: 'Xe riêng phục vụ siêu mẫu' },
-      { name: 'AmCham', what: 'Đưa đón đoàn và sự kiện' },
-      { name: 'Uber', what: 'Hợp đồng đưa đón doanh nghiệp' },
-      { name: 'Unilever · Logitem', what: 'Tuyến đưa đón nhân viên và nhà máy' },
-      { name: 'Asian Trails', what: 'Đoàn khách du lịch quốc tế' },
-    ],
     clientsAll: 'Xem trang khách hàng →',
     contactH2: 'Liên hệ',
     officeName: 'Millennium, Bến Vân Đồn',
   },
   en: {
-    h1: ['Limousine and coach hire,', '4 to 45 seats'],
+    h1: ['Limousine, 4-45 seaters', 'rental services'],
     meta: [
       { value: 15, suffix: '+', label: 'Years on the road' },
       { value: 6000, suffix: '+', label: 'Trips completed' },
@@ -95,17 +85,6 @@ const C = {
     ratesNote:
       'The BMW 5 Series column is built from HTH’s own figure of 3,500,000₫ for eight hours including the chauffeur. On trips of two days or more a four-seat sedan is the wrong car, so we quote those separately.',
     ratesAll: 'See the full rate table →',
-    clientsH2: 'A few of the names that have travelled with us',
-    clientsLead:
-      'Artist parties, chambers of commerce, manufacturers and international tour operators. Most come back for the same reason: the schedule runs as agreed.',
-    clients: [
-      { name: 'DJ Hardwell', what: 'Artist transport, show in Ho Chi Minh City' },
-      { name: 'Ha Anh Vu', what: 'Private car for the supermodel' },
-      { name: 'AmCham', what: 'Delegation transfers and events' },
-      { name: 'Uber', what: 'Corporate transport contract' },
-      { name: 'Unilever · Logitem', what: 'Staff and factory routes' },
-      { name: 'Asian Trails', what: 'Inbound tour groups' },
-    ],
     clientsAll: 'See the clients page →',
     contactH2: 'Contact',
     officeName: 'Millennium, Ben Van Don',
@@ -360,29 +339,11 @@ export default function HomePage({ locale = 'vi' }: { locale?: Locale }) {
         </div>
       </section>
 
-      {/* Clients ---------------------------------------------------------------- */}
-      <section className="section">
-        <div className="wrap">
-          <div className="head reveal">
-            <div className="head-title">
-              <h2>{c.clientsH2}</h2>
-            </div>
-            <p className="u-lead">{c.clientsLead}</p>
-          </div>
-
-          <div className={`${styles.clients} reveal`}>
-            {c.clients.map((client) => (
-              <div key={client.name} className={styles.client}>
-                <span className={styles.clientName}>{client.name}</span>
-                <span className={styles.clientWhat}>{client.what}</span>
-              </div>
-            ))}
-          </div>
-          <p style={{ marginTop: 22 }}>
-            <Link href={paths.clients(locale)} className="tlink">{c.clientsAll}</Link>
-          </p>
-        </div>
-      </section>
+      {/* Clients: VIP cards and business logos ---------------------------------- */}
+      <ClientShowcase
+        locale={locale}
+        more={<Link href={paths.clients(locale)} className="tlink">{c.clientsAll}</Link>}
+      />
 
       {/* Destinations: where HTH goes from Saigon ------------------------- */}
       <section className="section section--alt section--rule-top" id="diem-den">
