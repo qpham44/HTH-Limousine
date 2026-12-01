@@ -29,8 +29,6 @@ const C = {
       'Tháng 3/2013, HTH hợp tác với hãng D’Car để lần đầu đưa dòng D’Car Limousine 10 chỗ vào chở khách tại Việt Nam: xe nâng cấp từ Ford Transit và Mercedes Sprinter 16 chỗ, giá thuê vừa túi tiền người Việt. Sau hơn 15 năm hoạt động và hơn 6.000 chuyến xe an toàn, mỗi chiếc xe của HTH vẫn được bố trí như một khoang hạng thương gia: đủ yên tĩnh để nghỉ, đủ rộng để làm việc.',
       'Khách của HTH có tập đoàn đa quốc gia, tổ chức quốc tế và nghệ sĩ nước ngoài: AmCham Vietnam, Unilever, Uber, Logitem, Asian Trails, và đoàn của DJ Hardwell khi biểu diễn tại Việt Nam. Nhờ xe đời mới, tài xế gắn bó lâu năm và lịch chạy đúng hẹn, HTH nhiều năm được Asian Trails cùng một số hãng lữ hành bình chọn là “Nhà cung cấp tiêu biểu của năm” (Supplier of the Year).',
     ],
-    dcarClosing:
-      'Sang thập kỷ thứ hai, HTH vẫn giữ cách làm từ ngày đầu: chăm chút từng chi tiết nhỏ, đón đúng giờ và theo sát lịch trình của Quý khách trên mọi cung đường.',
     partnersLabel: 'Đối tác và khách hàng của HTH',
     photoAlt: 'Đội ngũ HTH nhận bàn giao xe D’Car Limousine tại showroom D’Car',
     photoCaption: 'HTH nhận bàn giao xe D’Car Limousine.',
@@ -43,7 +41,6 @@ const C = {
     quoteSource: 'VnExpress, 8/3/2013',
     quoteLink: 'Đọc bài “Nội thất ôtô đẳng cấp tại Việt Nam” →',
     pressLink: 'Xe Đời Sống: DCar bàn giao lô Transit DCar cho HTH →',
-    dcarLink: 'Xem hai dòng D’Car →',
     ratesH2: 'Tuyến phổ biến, giá trọn gói',
     ratesLead:
       'Giá đã gồm xe, tài xế, nhiên liệu, phí cầu đường và bảo hiểm hành khách. Với tuyến ngoài bảng hoặc lịch trình nhiều ngày, Quý khách vui lòng liên hệ để nhận báo giá riêng.',
@@ -51,23 +48,6 @@ const C = {
     ratesNote:
       'Cột BMW 5 Series tính theo mức 3.500.000₫ cho tám giờ, đã gồm tài xế. Lịch trình từ hai ngày trở lên không hợp với sedan bốn chỗ, nên chúng tôi báo giá riêng.',
     ratesAll: 'Xem bảng giá đầy đủ →',
-    aboutH2: 'Mười lăm năm bền bỉ phía sau mỗi chuyến đi',
-    aboutLead: (year: number) =>
-      `HTH bắt đầu ở Sài Gòn năm ${year} với vài chiếc xe và một số điện thoại. Đến nay, chúng tôi đã chạy hơn 6.000 chuyến, có đội xe từ 4 đến 47 chỗ và điều phối viên trực suốt ngày đêm.`,
-    points: [
-      {
-        title: 'Tài xế gắn bó lâu năm',
-        body: 'Mặc đồng phục, quen quy trình đón khách quốc tế và nói được tiếng Anh khi cần.',
-      },
-      {
-        title: 'Xe được kiểm tra trước mỗi chuyến',
-        body: 'Bảo dưỡng theo lịch cố định, vệ sinh trước giờ đón. Nếu có sự cố dọc đường, điều phối viên cho xe khác tới ngay.',
-      },
-      {
-        title: 'Linh hoạt khi lịch trình thay đổi',
-        body: 'Chuyến bay trễ, thêm điểm dừng hay đổi lộ trình giữa chừng, điều phối viên đã nắm sẵn thông tin nên Quý khách không phải trình bày lại từ đầu.',
-      },
-    ],
     clientsH2: 'Khách hàng tiêu biểu của HTH',
     clientsLead:
       'Đoàn nghệ sĩ, phòng thương mại, doanh nghiệp sản xuất và hãng lữ hành quốc tế. Phần lớn quay lại vì cùng một lý do: xe chạy đúng lịch đã hẹn.',
@@ -96,8 +76,6 @@ const C = {
       'In March 2013 HTH worked with D’Car to bring the 10-seat D’Car limousine into passenger service in Vietnam for the first time: Ford Transit and Mercedes Sprinter vans converted from sixteen seats, at a price Vietnamese travellers could afford. Fifteen years and more than 6,000 safe trips later, HTH provides more than a vehicle: a quiet, business-class space to rest or work on the road.',
       'That reputation rests on the trust of multinationals, international organisations and visiting artists, among them AmCham Vietnam, Unilever, Uber, Logitem and Asian Trails, and on events such as DJ Hardwell’s visit to Vietnam. Strict operating discipline, a young fleet and professional chauffeurs have earned HTH “Supplier of the Year” from Asian Trails and other leading tour operators, several years running.',
     ],
-    dcarClosing:
-      'In our second decade we still work the way we started: care over the small details, on time at every pickup, and close attention to your plans on every route.',
     partnersLabel: 'Partners and clients who have travelled with HTH',
     photoAlt: 'The HTH team taking delivery of D’Car limousines at the D’Car showroom',
     photoCaption: 'HTH taking delivery of D’Car limousines.',
@@ -110,7 +88,6 @@ const C = {
     quoteSource: 'VnExpress, 8 March 2013 (translated)',
     quoteLink: 'Read “Nội thất ôtô đẳng cấp tại Việt Nam” →',
     pressLink: 'Xe Đời Sống: DCar delivers a Transit DCar batch to HTH →',
-    dcarLink: 'See both D’Car classes →',
     ratesH2: 'Popular routes, one all-in price',
     ratesLead:
       'Covering the car, chauffeur, fuel, tolls and passenger insurance. For a route outside the table or a longer itinerary, call for a separate quote.',
@@ -118,23 +95,6 @@ const C = {
     ratesNote:
       'The BMW 5 Series column is built from HTH’s own figure of 3,500,000₫ for eight hours including the chauffeur. On trips of two days or more a four-seat sedan is the wrong car, so we quote those separately.',
     ratesAll: 'See the full rate table →',
-    aboutH2: 'Fifteen years, mostly work nobody sees',
-    aboutLead: (year: number) =>
-      `HTH started in ${year} in Saigon with a handful of cars and one phone number. Today that is more than 6,000 trips, a fleet from 4 to 47 seats, and a dispatch desk staffed through the night.`,
-    points: [
-      {
-        title: 'Chauffeurs who stay',
-        body: 'Uniformed, used to receiving international guests, and English-speaking when a guest needs it.',
-      },
-      {
-        title: 'Every car checked before it goes out',
-        body: 'A fixed service schedule and a clean before each pickup. If something fails on the road, a replacement leaves immediately.',
-      },
-      {
-        title: 'Plans change, and that is normal',
-        body: 'A delayed flight, an added stop, a different road halfway. The coordinator absorbs it, and you never explain it twice.',
-      },
-    ],
     clientsH2: 'A few of the names that have travelled with us',
     clientsLead:
       'Artist parties, chambers of commerce, manufacturers and international tour operators. Most come back for the same reason: the schedule runs as agreed.',
@@ -343,12 +303,6 @@ export default function HomePage({ locale = 'vi' }: { locale?: Locale }) {
           </div>
         </div>
 
-        <div className="wrap">
-          <div className={`${styles.storyClosing} reveal`}>
-            <p>{c.dcarClosing}</p>
-            <Link href={paths.fleet(locale)} className="tlink tlink--onDark">{c.dcarLink}</Link>
-          </div>
-        </div>
       </section>
 
       {/* Rates --------------------------------------------------------------- */}
@@ -403,58 +357,6 @@ export default function HomePage({ locale = 'vi' }: { locale?: Locale }) {
           <p style={{ marginTop: 18 }}>
             <Link href={paths.rates(locale)} className="tlink">{c.ratesAll}</Link>
           </p>
-        </div>
-      </section>
-
-      {/* About ---------------------------------------------------------------- */}
-      <section className="section section--alt section--rule-top">
-        <div className="wrap">
-          <div className={styles.about}>
-            <div className="stack stack-20 reveal">
-              <h2>{c.aboutH2}</h2>
-              <p className="u-lead">{c.aboutLead(site.foundedYear)}</p>
-
-              <div className={styles.aboutPoints}>
-                {c.points.map((point) => (
-                  <div key={point.title} className={styles.point}>
-                    <span className={styles.pointRule} aria-hidden="true" />
-                    <h3 className={styles.pointTitle}>{point.title}</h3>
-                    <p>{point.body}</p>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <div className={`${styles.aboutMedia} reveal`}>
-              <figure className={styles.aboutWide}>
-                <Image
-                  src="/img/universe-fleet.webp"
-                  alt="Đội xe khách Hyundai Universe của HTH xếp hàng chờ đón đoàn trước nhà ga"
-                  width={1672}
-                  height={941}
-                  sizes="(max-width: 900px) 100vw, 44vw"
-                />
-              </figure>
-              <figure className={styles.aboutSquare}>
-                <Image
-                  src="/img/solati-luggage.webp"
-                  alt="Khoang hành lý phía sau xe Solati D’Car xếp năm vali nhôm và hai túi xách"
-                  width={1760}
-                  height={894}
-                  sizes="(max-width: 900px) 50vw, 22vw"
-                />
-              </figure>
-              <figure className={styles.aboutSquare}>
-                <Image
-                  src="/img/carnival-hotel.webp"
-                  alt="Kia Carnival của HTH chờ khách trước lối vào khách sạn"
-                  width={1448}
-                  height={1086}
-                  sizes="(max-width: 900px) 50vw, 22vw"
-                />
-              </figure>
-            </div>
-          </div>
         </div>
       </section>
 
