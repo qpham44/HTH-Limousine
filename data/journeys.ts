@@ -143,7 +143,7 @@ export const journeys: Journey[] = [
     tier: 3,
     anchor: 'ne',
     tagline: {
-      vi: 'Khu công nghiệp lớn nhất phía đông, và văn miếu đầu tiên của đất phương Nam.',
+      vi: 'Những khu công nghiệp lớn phía đông, và văn miếu đầu tiên của đất phương Nam.',
       en: 'The big industrial belt east of Saigon, and the south’s first temple of literature.',
     },
     highlights: [
@@ -473,7 +473,7 @@ export const journeys: Journey[] = [
     tier: 1,
     anchor: 'e',
     tagline: {
-      vi: 'Nắng, gió, nho, và những ngọn tháp Chăm còn nguyên vẹn nhất.',
+      vi: 'Nắng, gió, nho, và những ngọn tháp Chăm còn gần như nguyên vẹn.',
       en: 'Sun, wind, grapes and the best-preserved Cham towers.',
     },
     highlights: [
@@ -527,7 +527,7 @@ export const journeys: Journey[] = [
     tier: 1,
     anchor: 'w',
     tagline: {
-      vi: 'Xứ trà, và điểm dừng đáng giá nhất trên đường lên Đà Lạt.',
+      vi: 'Xứ trà, và điểm dừng đáng ghé trên đường lên Đà Lạt.',
       en: 'Tea country, and the best stop on the road to Da Lat.',
     },
     highlights: [

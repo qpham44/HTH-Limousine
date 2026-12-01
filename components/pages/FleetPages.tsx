@@ -25,15 +25,15 @@ import styles from '@/app/(vi)/doi-xe/fleet.module.css';
 
 const copyFor = {
   vi: {
-    indexTitle: 'Đội xe: limousine D’Car, MPV và xe 45 chỗ',
+    indexTitle: 'Dòng xe: limousine D’Car, MPV và xe 45 chỗ',
     indexDescription:
-      'Đội xe HTH Limousine: BMW 5 Series, Kia Carnival, limousine D’Car trên nền Ford Transit và Hyundai Solati, Ford Transit 16 chỗ và xe khách Universe 45 chỗ.',
+      'Các dòng xe của HTH Limousine: BMW 5 Series, Kia Carnival, limousine D’Car trên nền Ford Transit và Hyundai Solati, Ford Transit 16 chỗ và xe khách Universe 45 chỗ.',
     indexH1: 'Sáu dòng xe, chọn theo số khách và hành lý',
     indexLead:
       'Số ghế hiếm khi là yếu tố quyết định. Hành lý mới là điều dễ khiến một chuyến đón sân bay gặp trục trặc, vì vậy mỗi dòng xe dưới đây đều ghi rõ sức chứa hành lý.',
     ctaTitle: 'Chưa chắc nên chọn xe nào?',
     ctaBody:
-      'Quý khách cho biết số khách, số vali và lịch trình. Điều phối viên sẽ đề xuất dòng xe phù hợp và báo giá trọn gói, kể cả khi phương án tối ưu là một chiếc xe rẻ hơn.',
+      'Quý khách cho biết số khách, số vali và lịch trình. Điều phối viên sẽ đề xuất dòng xe phù hợp và báo giá trọn gói, kể cả khi xe hợp nhất lại là chiếc rẻ hơn.',
     seats: 'Số chỗ',
     luggage: 'Hành lý',
     ratesFor: (name: string) => `Giá trọn gói cho ${name}`,

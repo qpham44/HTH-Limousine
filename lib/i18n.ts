@@ -198,7 +198,7 @@ const vi: Dictionary = {
     body: 'Chỉ cần gửi điểm đón, điểm đến và giờ khởi hành. Điều phối viên sẽ gọi lại để xác nhận xe và chốt giá trước chuyến đi.',
     quote: 'Nhận báo giá',
     details: 'Chi tiết →',
-    seeAllFleet: 'Xem toàn bộ đội xe →',
+    seeAllFleet: 'Xem tất cả dòng xe →',
     seeAll: 'Xem tất cả →',
     readMore: 'Xem chi tiết →',
   },
@@ -252,17 +252,17 @@ const vi: Dictionary = {
     statusEstimate: 'Cự ly ước tính',
     statusSameArea: 'Trong cùng khu vực',
     statusUnknownPlace: 'Chưa xác định được địa điểm',
-    statusRegion: 'TP.HCM và các tỉnh phía Nam',
+    statusRegion: 'Từ TP.HCM đi khắp các tỉnh',
     sameAreaShort: 'Nội khu',
     sameAreaNote: 'Chuyến ngắn trong cùng khu vực áp dụng mức giá tối thiểu.',
-    approxNote: 'Vị trí được định vị tự động từ bản đồ; điều phối viên sẽ kiểm tra lại địa chỉ.',
+    approxNote: 'Vị trí lấy tự động từ bản đồ; điều phối viên sẽ kiểm tra lại địa chỉ.',
     quoteNoteSuffix: (vehicle, roundTrip, days) =>
       `${vehicle}, ${roundTrip ? 'khứ hồi' : 'một chiều'}${days > 1 ? `, ${days} ngày` : ''}. Đã gồm xe, tài xế, nhiên liệu và phí cầu đường; giá chính thức do điều phối viên xác nhận trước giờ khởi hành.`,
     quoteNoteEmpty:
       'Nếu bản đồ chưa nhận ra địa điểm, Quý khách vẫn có thể gửi yêu cầu. Chúng tôi sẽ báo giá qua điện thoại hoặc Zalo.',
     sentTitle: 'HTH đã nhận yêu cầu',
     sentTitleFallback: 'Còn một bước nữa',
-    sentDelivered: 'Yêu cầu đã được chuyển tới bộ phận điều phối. Chúng tôi sẽ gọi lại sớm nhất để xác nhận xe và giá.',
+    sentDelivered: 'Yêu cầu đã tới bộ phận điều phối. Điều phối viên sẽ sớm gọi lại để xác nhận xe và giá.',
     sentFallback: 'Nội dung yêu cầu đã được soạn sẵn. Quý khách vui lòng gửi qua WhatsApp hoặc email, nhắn Zalo, hoặc gọi thẳng hotline.',
     sendZalo: 'Nhắn Zalo',
     email: 'Email',
@@ -292,7 +292,7 @@ const vi: Dictionary = {
   },
   footer: {
     blurb: (year) => `Dịch vụ xe limousine và xe du lịch có tài xế tại TP. Hồ Chí Minh từ năm ${year}.`,
-    servicesHead: 'Dịch vụ', fleetHead: 'Đội xe', routesHead: 'Tuyến đường',
+    servicesHead: 'Dịch vụ', fleetHead: 'Dòng xe', routesHead: 'Tuyến đường',
     contactHead: 'Liên hệ', operating: 'TP. Hồ Chí Minh · Điều phối trực 24/7',
   },
   contactLabels: {

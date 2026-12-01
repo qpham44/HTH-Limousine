@@ -11,7 +11,7 @@ const C = {
   vi: {
     title: 'Những chuyến đi khám phá Việt Nam rạng ngời',
     lead:
-      'Khám phá lộ trình thực tế, thời gian di chuyển chuẩn xác và bảng giá thuê xe trọn gói tương ứng với quy mô đoàn của bạn. Hãy chọn một điểm đến bên dưới để xem gợi ý trải nghiệm, thời lượng lý tưởng và lịch trình tham khảo được HTH thiết kế riêng cho từng hành trình.',
+      'Mỗi điểm đến có lộ trình đường bộ thật, thời gian di chuyển và giá thuê xe trọn gói theo số khách trong đoàn. Quý khách chọn một điểm bên dưới để xem nơi nên ghé, nên đi mấy ngày và lịch trình HTH gợi ý.',
     credit:
       'Đường đi lấy từ OpenStreetMap qua OSRM; quãng đường tính từ Quận 1. Thời gian là của HTH với những tuyến đã chạy thực tế, các tuyến còn lại ước tính theo tốc độ xe thường gặp. Giá là ước tính, điều phối viên xác nhận khi đặt xe. Bản đồ: ' + (withMapbox ? '© Mapbox © OpenStreetMap contributors; địa hình 3D Mapbox Terrain.' : '© OpenStreetMap contributors qua OpenFreeMap/OpenMapTiles; ảnh vệ tinh toàn cảnh NASA Blue Marble; địa hình 3D Mapzen/AWS Terrain Tiles.'),
     photos: 'Nguồn ảnh (Wikimedia Commons, giấy phép mở)',

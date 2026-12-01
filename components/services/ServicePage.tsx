@@ -25,8 +25,8 @@ import RateTable from '@/components/rates/RateTable';
 
 const headings = {
   vi: {
-    steps: 'Quy trình bốn bước rõ ràng',
-    included: 'Giá báo đã bao gồm những gì',
+    steps: 'Bốn bước đặt xe',
+    included: 'Giá đã bao gồm những gì',
     includedLead: 'Một mức giá cho cả chuyến đi. Nếu có khoản nào nằm ngoài, điều phối viên sẽ thông báo trước khi Quý khách xác nhận, không để phát sinh lúc thanh toán.',
     vehicles: 'Dòng xe thường được chọn cho dịch vụ này',
     rates: 'Giá trọn gói',

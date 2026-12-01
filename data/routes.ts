@@ -67,7 +67,7 @@ export const routes: Route[] = [
     body: [
       'Lộ trình gần như cố định: cao tốc TP.HCM – Long Thành – Dầu Giây, rẽ vào quốc lộ 51, qua Bà Rịa rồi xuống Vũng Tàu. Vì hầu như không có lựa chọn đường khác, thời gian di chuyển phụ thuộc chủ yếu vào giờ Quý khách rời thành phố.',
       'Khung giờ cần lưu ý là chiều thứ Sáu và sáng thứ Bảy, khi quốc lộ 51 đoạn qua Bà Rịa thường ùn tắc. Khách đi nghỉ cuối tuần thường chọn khởi hành trước 6 giờ sáng hoặc sau 20 giờ để tránh đoạn này.',
-      'Chặng đường đủ ngắn để đi về trong ngày nhưng cũng đủ dài để chất lượng ghế ngồi tạo nên khác biệt. Đoàn từ sáu khách trở lên phần lớn chọn D’Car; nhóm nhỏ hơn thường đi Carnival cho gọn nhẹ.',
+      'Chặng đường đủ ngắn để đi về trong ngày nhưng cũng đủ dài để chiếc ghế ngồi trở nên quan trọng. Đoàn từ sáu khách trở lên phần lớn chọn D’Car; nhóm nhỏ hơn thường đi Carnival cho gọn nhẹ.',
     ],
     notes: [
       {
@@ -235,7 +235,7 @@ export const routes: Route[] = [
     body: [
       'Lộ trình đi qua Dầu Giây, Bảo Lộc rồi lên đèo. Đèo Bảo Lộc là đoạn chậm nhất và cũng dễ khiến khách say xe nếu ngồi ghế cứng hoặc hàng ghế cuối.',
       'Bảy tiếng là thời gian thực tế, đã tính hai lần dừng nghỉ. Đi liền một mạch sẽ nhanh hơn, nhưng chưa có khách nào chọn cách đó đến lần thứ hai.',
-      'Vì chặng đường dài, phần lớn khách chọn D’Car: ghế ngả sâu và trần cao tạo khác biệt rõ rệt từ tiếng thứ tư trở đi. Sedan bốn chỗ vẫn đi được, nhưng ít khách chọn cho lịch trình đi về trong hai ngày.',
+      'Vì chặng đường dài, phần lớn khách chọn D’Car: ghế ngả sâu và trần cao thấy rõ khác biệt từ tiếng thứ tư trở đi. Sedan bốn chỗ vẫn đi được, nhưng ít khách chọn cho lịch trình đi về trong hai ngày.',
     ],
     notes: [
       {
@@ -260,7 +260,7 @@ export const routes: Route[] = [
       },
       {
         q: 'Chặng này nên chọn xe nào?',
-        a: 'D’Car Solati hoặc Transit là lựa chọn quen thuộc của khách đi Đà Lạt: ghế ngả sâu, trần cao, có thể đứng thẳng trong khoang. Từ tiếng thứ tư trở đi, sự khác biệt rất rõ rệt.',
+        a: 'D’Car Solati hoặc Transit là lựa chọn quen thuộc của khách đi Đà Lạt: ghế ngả sâu, trần cao, có thể đứng thẳng trong khoang. Từ tiếng thứ tư trở đi, khác biệt thấy rất rõ.',
       },
       {
         q: 'Có thể đi đêm không?',

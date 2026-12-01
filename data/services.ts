@@ -214,7 +214,7 @@ export const services: Service[] = [
     faq: [
       {
         q: 'Gói thuê ngắn nhất là bao lâu?',
-        a: 'Bốn giờ. Với nhu cầu dưới bốn giờ, đặt theo tuyến một chiều thường hợp lý hơn, và điều phối viên sẽ tư vấn phương án tiết kiệm nhất.',
+        a: 'Bốn giờ. Với nhu cầu dưới bốn giờ, đặt theo tuyến một chiều thường hợp lý hơn, và điều phối viên sẽ tư vấn phương án tiết kiệm hơn.',
       },
       {
         q: 'Xe chờ ở đâu giữa các điểm?',
@@ -222,7 +222,7 @@ export const services: Service[] = [
       },
       {
         q: 'Gói theo giờ có đi ra ngoại thành được không?',
-        a: 'Được, nhưng khi đó tính theo tuyến hoặc theo ngày thường hợp lý hơn. Quý khách cho biết lịch trình cụ thể, chúng tôi sẽ báo phương án có lợi nhất.',
+        a: 'Được, nhưng khi đó tính theo tuyến hoặc theo ngày thường hợp lý hơn. Quý khách cho biết lịch trình cụ thể, chúng tôi sẽ báo phương án có lợi hơn cho Quý khách.',
       },
     ],
     en: {
@@ -284,10 +284,10 @@ export const services: Service[] = [
     h1: 'Thuê xe theo ngày có tài xế',
     title: 'Thuê xe theo ngày có tài xế tại TP.HCM',
     description:
-      'Thuê xe có tài xế trọn ngày tại TP.HCM hoặc đi các tỉnh miền Nam. Một tài xế đồng hành suốt hành trình, giá trọn gói chốt trước khi khởi hành.',
+      'Thuê xe có tài xế trọn ngày tại TP.HCM hoặc đi các tỉnh miền Nam. Một tài xế đi cùng suốt chuyến, giá trọn gói chốt trước khi khởi hành.',
     eyebrow: 'Dịch vụ',
     lead:
-      'Trọn ngày trong thành phố hoặc một chặng đi tỉnh. Một tài xế đồng hành suốt hành trình, không đổi người giữa chừng.',
+      'Trọn ngày trong thành phố hoặc một chặng đi tỉnh. Một tài xế đi cùng suốt chuyến, không đổi người giữa chừng.',
     image: '/img/solati-cabin.webp',
     imageAlt: 'Khoang khách Hyundai Solati D’Car với ghế da ngả sâu',
     steps: [
@@ -324,7 +324,7 @@ export const services: Service[] = [
       },
       {
         q: 'Có đổi tài xế giữa hành trình không?',
-        a: 'Không. Một tài xế đồng hành suốt chuyến. Với lịch trình nhiều ngày liên tục, nếu quy định về thời gian lái xe buộc phải bố trí khác, chúng tôi sẽ báo trước.',
+        a: 'Không. Một tài xế đi cùng suốt chuyến. Với lịch trình nhiều ngày liên tục, nếu quy định về thời gian lái xe buộc phải bố trí khác, chúng tôi sẽ báo trước.',
       },
       {
         q: 'Có thể ghé thêm điểm giữa đường không?',
@@ -418,7 +418,7 @@ export const services: Service[] = [
       },
       {
         q: 'Nếu xe hỏng giữa tuyến thì sao?',
-        a: 'Điều phối viên điều xe thay thế và báo ngay cho người phụ trách phía doanh nghiệp. Đó là lý do chúng tôi luôn giữ xe dự phòng thay vì khai thác hết công suất.',
+        a: 'Điều phối viên cho xe khác tới thay và báo ngay cho người phụ trách phía doanh nghiệp. Vì vậy HTH luôn giữ sẵn xe dự phòng.',
       },
       {
         q: 'HTH có phục vụ tuyến nhà máy ngoài TP.HCM không?',
@@ -478,12 +478,12 @@ export const services: Service[] = [
     slug: 'tour-du-lich',
     nav: 'Tour và đi tỉnh',
     h1: 'Thuê xe đi tỉnh và tour du lịch',
-    title: 'Thuê xe đi tỉnh và tour miền Nam',
+    title: 'Thuê xe đi tỉnh và tour du lịch có tài xế',
     description:
-      'Thuê xe có tài xế đi Vũng Tàu, Hồ Tràm, Phan Thiết, Đà Lạt, Nha Trang và miền Tây. Lộ trình sắp xếp theo giờ nhận phòng, giá trọn gói theo tuyến.',
+      'Thuê xe có tài xế đi Vũng Tàu, Hồ Tràm, Phan Thiết, Đà Lạt, Nha Trang, miền Tây, và xa hơn tới Đà Nẵng, Huế, Hà Nội. Lộ trình sắp xếp theo giờ nhận phòng, giá trọn gói theo tuyến.',
     eyebrow: 'Dịch vụ',
     lead:
-      'Vũng Tàu, Hồ Tràm, Phan Thiết, Đà Lạt, Nha Trang và miền Tây. Lộ trình được sắp xếp theo giờ nhận phòng và nhịp nghỉ ngơi thực tế của đoàn.',
+      'Vũng Tàu, Hồ Tràm, Phan Thiết, Đà Lạt, Nha Trang, miền Tây, và những chuyến dài ra Đà Nẵng, Huế, Hà Nội. Lộ trình xếp theo giờ nhận phòng và sức của đoàn trên từng chặng.',
     image: '/img/solati-cabin-sunset.webp',
     imageAlt: 'Khoang khách D’Car nhìn ra hoàng hôn trên đường đi tỉnh',
     steps: [
@@ -501,7 +501,7 @@ export const services: Service[] = [
       },
       {
         title: 'Một tài xế suốt chuyến',
-        body: 'Tài xế thông thạo đường, biết chỗ đỗ xe ở các điểm tham quan và những khung giờ nên tránh cửa ngõ thành phố.',
+        body: 'Tài xế quen đường, biết chỗ đỗ xe ở các điểm tham quan và những giờ nên tránh cửa ngõ thành phố.',
       },
     ],
     included: [
@@ -525,7 +525,7 @@ export const services: Service[] = [
       },
       {
         q: 'Đi Đà Lạt hoặc Nha Trang nên chọn xe nào?',
-        a: 'Với chặng dài, khoang xe cao và ghế ngả sâu tạo khác biệt rõ rệt. D’Car Solati hoặc Transit là lựa chọn quen thuộc của khách trên những tuyến này.',
+        a: 'Trên chặng dài, khoang xe cao và ghế ngả sâu khác hẳn một chiếc xe thường. D’Car Solati hoặc Transit là xe khách hay chọn cho những tuyến này.',
       },
     ],
     en: {

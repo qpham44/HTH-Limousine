@@ -34,11 +34,11 @@ const C = {
     servicesTitle: 'Dịch vụ thuê xe có tài xế tại TP.HCM',
     servicesDescription:
       'Năm nhóm dịch vụ của HTH Limousine tại TP.HCM: đưa đón sân bay Tân Sơn Nhất, thuê xe theo giờ, theo ngày, hợp đồng đưa đón doanh nghiệp và tour đi tỉnh.',
-    servicesH1: 'Năm nhóm dịch vụ, một chuẩn mực phục vụ',
+    servicesH1: 'Từ một chuyến ra sân bay đến tuyến đưa đón cả công ty',
     servicesLead:
-      'Dù là đón một vị khách tại sân bay hay vận hành tuyến đưa đón cho cả doanh nghiệp, quy trình của HTH vẫn nhất quán: thống nhất lịch trình, chọn xe phù hợp và chốt giá trước khi khởi hành.',
+      'Chuyến nào cũng theo một quy trình: thống nhất lịch trình, chọn xe hợp với số khách và hành lý, chốt giá trước khi khởi hành.',
     servicesCtaTitle: 'Nhu cầu nằm ngoài năm nhóm trên?',
-    servicesCtaBody: 'Xe cưới, đoàn phim, lịch lưu diễn hay đón đoàn ngoại giao. Quý khách chỉ cần mô tả nhu cầu, chúng tôi sẽ sắp xếp phù hợp.',
+    servicesCtaBody: 'Xe cưới, đoàn phim, lịch lưu diễn hay đón đoàn ngoại giao. Quý khách mô tả nhu cầu, chúng tôi sắp xếp xe và tài xế.',
     servicesMore: 'Xem chi tiết →',
 
     ratesTitle: 'Bảng giá thuê xe có tài xế tại TP.HCM',
@@ -46,13 +46,13 @@ const C = {
       'Bảng giá trọn gói thuê xe có tài xế của HTH Limousine: đưa đón sân bay, nội thành nửa ngày và trọn ngày, các tuyến đi tỉnh. Xe 4 đến 45 chỗ.',
     ratesH1: 'Giá trọn gói, chốt trước khi khởi hành',
     ratesLead:
-      'Một mức giá cho cả chuyến đi, đã gồm xe, tài xế, nhiên liệu và phí cầu đường. Không có khoản phí bất ngờ nào phát sinh khi kết thúc hành trình.',
+      'Một mức giá cho cả chuyến, đã gồm xe, tài xế, nhiên liệu và phí cầu đường. Khi kết thúc chuyến đi, không có khoản nào ngoài giá đã chốt.',
     ratesCaption: 'Đơn vị: đồng. Giá một chiều hoặc trọn gói theo thời lượng ghi ở mỗi dòng.',
     ratesNote:
       'Với tuyến hoặc lịch trình không có trong bảng, Quý khách có thể dùng công cụ tính giá ở trang chủ để xem mức tạm tính, hoặc gọi hotline để nhận báo giá chính xác.',
     includedH2: 'Giá đã bao gồm những gì',
     includedLead:
-      'Nếu có khoản nào nằm ngoài danh sách này, điều phối viên sẽ thông báo trước khi Quý khách xác nhận. Đó là toàn bộ chính sách giá của chúng tôi.',
+      'Khoản nào nằm ngoài danh sách này, điều phối viên báo trước để Quý khách cân nhắc rồi mới xác nhận.',
     included: [
       'Xe đúng dòng đã xác nhận',
       'Tài xế riêng',
@@ -72,11 +72,11 @@ const C = {
       },
       {
         q: 'Tại sao BMW 5 Series không có giá cho lịch nhiều ngày?',
-        a: 'Với hành trình từ hai ngày trở lên, sedan bốn chỗ hiếm khi là lựa chọn phù hợp vì hạn chế cả về không gian lẫn chỗ để hành lý. Chúng tôi báo giá riêng thay vì đưa ra một con số dễ gây hiểu nhầm.',
+        a: 'Với hành trình từ hai ngày trở lên, sedan bốn chỗ ít khi phù hợp: ngồi lâu thì chật, cốp không đủ chỗ cho hành lý nhiều ngày. Chúng tôi báo giá riêng thay vì đưa ra một con số dễ gây hiểu nhầm.',
       },
       {
         q: 'Giá có thay đổi theo mùa không?',
-        a: 'Cuối tuần cao điểm và dịp lễ có mặt bằng giá khác. Khi báo giá, điều phối viên sẽ nêu rõ mức giá cho đúng ngày Quý khách đi, không để phát sinh lúc thanh toán.',
+        a: 'Cuối tuần cao điểm và dịp lễ có mức giá khác. Khi báo giá, điều phối viên nêu rõ giá cho đúng ngày Quý khách đi, nên không có khoản phát sinh lúc thanh toán.',
       },
       {
         q: 'Hợp đồng xe theo tháng cho doanh nghiệp được tính thế nào?',
@@ -89,7 +89,7 @@ const C = {
       'Đoàn nghệ sĩ quốc tế, phòng thương mại, doanh nghiệp sản xuất và hãng lữ hành đã tin chọn HTH: DJ Hardwell, Hà Anh Vũ, AmCham, Uber, Unilever, Logitem, Asian Trails.',
     clientsH1: 'Khách hàng tiêu biểu của HTH',
     clientsLead:
-      'Đoàn nghệ sĩ, phòng thương mại, doanh nghiệp sản xuất và các hãng lữ hành quốc tế. Phần lớn quay lại vì một lý do chung: lịch trình luôn được thực hiện đúng như đã hẹn.',
+      'Đoàn nghệ sĩ, phòng thương mại, doanh nghiệp sản xuất và hãng lữ hành quốc tế. Phần lớn quay lại vì cùng một lý do: xe chạy đúng lịch đã hẹn.',
     notable: [
       {
         name: 'DJ Hardwell',
@@ -100,7 +100,7 @@ const C = {
       {
         name: 'Hà Anh Vũ',
         what: 'Xe riêng phục vụ siêu mẫu',
-        detail: 'Xe riêng phục vụ dài ngày, một tài xế cố định và sự kín đáo tuyệt đối. Ba yếu tố này quan trọng ngang nhau.',
+        detail: 'Xe riêng nhiều ngày liền, một tài xế cố định, và lịch trình được giữ kín. Ba điều này quan trọng ngang nhau.',
       },
     ],
     corporateH2: 'Hợp đồng và tuyến cố định',
@@ -114,23 +114,23 @@ const C = {
       { name: 'Asian Trails', what: 'Đoàn khách du lịch quốc tế' },
     ],
     whyEyebrow: 'Vì sao khách hàng quay lại',
-    whyH2: 'Điều tạo nên khác biệt không nằm ở chiếc xe',
+    whyH2: 'Khác biệt nằm ở lúc kế hoạch thay đổi',
     why: [
-      'Xe của các đơn vị trong ngành phần lớn tương đồng. Điều khác biệt nằm ở cách xử lý khi lịch trình không diễn ra như kế hoạch: chuyến bay trễ bốn tiếng, đoàn cần thêm một xe lúc chín giờ tối, hay tài xế phải chờ thêm hai tiếng ở nơi không có chỗ đỗ.',
-      'HTH là đơn vị đầu tiên đưa D’Car Limousine về Việt Nam, và đó là lý do nhiều khách hàng tìm đến lần đầu. Còn lý do họ quay lại thì giản dị hơn: luôn có người nghe máy, và xe luôn có mặt đúng hẹn.',
+      'Xe của các đơn vị trong ngành phần lớn giống nhau. Chỗ khác nhau là cách xử lý khi lịch trình không như dự tính: chuyến bay trễ bốn tiếng, đoàn cần thêm một xe lúc chín giờ tối, hay tài xế phải chờ thêm hai tiếng ở nơi không có chỗ đỗ.',
+      'HTH là đơn vị đầu tiên đưa D’Car Limousine về Việt Nam, và đó là lý do nhiều khách hàng tìm đến lần đầu. Còn lý do họ quay lại thì đơn giản hơn: gọi là có người nghe máy, và xe đến đúng hẹn.',
     ],
     clientsCtaTitle: 'Đoàn của Quý khách cần bao nhiêu xe?',
     clientsCtaBody: 'Sự kiện, hội nghị, lịch lưu diễn hay đón đoàn nhiều ngày. Quý khách gửi lịch trình, phần điều phối đã có chúng tôi lo.',
 
     aboutTitle: 'Về HTH Limousine',
     aboutDescription:
-      'HTH hoạt động tại TP.HCM từ năm 2011 và là đơn vị đầu tiên đưa D’Car Limousine về Việt Nam. Hơn 4.000 chuyến xe, đội xe từ 4 đến 47 chỗ, điều phối trực 24/7.',
+      'HTH hoạt động tại TP.HCM từ năm 2011 và là đơn vị đầu tiên đưa D’Car Limousine về Việt Nam. Hơn 6.000 chuyến xe, đội xe từ 4 đến 47 chỗ, điều phối trực 24/7.',
     aboutH1: 'Mười lăm năm bền bỉ phía sau mỗi chuyến đi',
     aboutLead: (year: number) =>
-      `HTH khởi đầu tại Sài Gòn năm ${year} với vài chiếc xe và một số điện thoại. Đến nay, chúng tôi đã thực hiện hơn 4.000 chuyến xe, vận hành đội xe từ 4 đến 47 chỗ cùng bộ phận điều phối trực suốt ngày đêm.`,
+      `HTH bắt đầu ở Sài Gòn năm ${year} với vài chiếc xe và một số điện thoại. Đến nay, chúng tôi đã chạy hơn 6.000 chuyến, có đội xe từ 4 đến 47 chỗ và điều phối viên trực suốt ngày đêm.`,
     dcarH2: 'Chiếc D’Car đầu tiên ở Việt Nam là của HTH',
     dcar: [
-      'Khi chưa có đơn vị nào tại Việt Nam khai thác dòng D’Car, HTH là đơn vị đầu tiên đưa dòng xe này về. Quyết định đó đã định hình con đường phát triển của công ty: khoang khách rộng, ghế ngả sâu, khoang hành lý riêng và một tiêu chuẩn phục vụ xứng tầm với chiếc xe.',
+      'Khi chưa có đơn vị nào tại Việt Nam khai thác dòng D’Car, HTH là đơn vị đầu tiên đưa dòng xe này về. Quyết định đó đã định hình con đường phát triển của công ty: khoang khách rộng, ghế ngả sâu, khoang hành lý riêng, và cách phục vụ phải tương xứng với chiếc xe.',
       'Hiện nay HTH khai thác D’Car trên hai nền xe Hyundai Solati và Ford Transit, bên cạnh sedan, MPV, xe 16 chỗ và xe khách 45 chỗ. Dù vậy, D’Car vẫn là dòng xe được khách hàng quan tâm nhiều nhất.',
     ],
     principlesEyebrow: 'Cách chúng tôi làm việc',
@@ -138,15 +138,15 @@ const C = {
     principles: [
       {
         title: 'Tài xế gắn bó lâu năm',
-        body: 'Phần lớn tài xế đã gắn bó với HTH nhiều năm. Họ mặc đồng phục, thành thạo quy trình đón khách quốc tế và có thể giao tiếp tiếng Anh khi cần. Khách hàng thường xuyên hay yêu cầu đích danh tài xế quen, và chúng tôi đáp ứng được vì đội ngũ ít biến động.',
+        body: 'Phần lớn tài xế đã gắn bó với HTH nhiều năm. Họ mặc đồng phục, quen quy trình đón khách quốc tế và nói được tiếng Anh khi cần. Khách quen hay yêu cầu đích danh tài xế, và chúng tôi đáp ứng được vì đội ngũ ít thay đổi.',
       },
       {
         title: 'Xe được kiểm tra trước mỗi chuyến',
-        body: 'Bảo dưỡng theo lịch cố định, vệ sinh xe trước giờ đón. Nếu phát sinh sự cố dọc đường, điều phối viên điều xe thay thế ngay. Đó là lý do chúng tôi luôn giữ xe dự phòng thay vì khai thác hết công suất mỗi ngày.',
+        body: 'Bảo dưỡng theo lịch cố định, vệ sinh trước giờ đón. Nếu có sự cố dọc đường, điều phối viên cho xe khác tới ngay. Vì vậy HTH luôn giữ xe dự phòng, không cho chạy hết số xe mỗi ngày.',
       },
       {
         title: 'Linh hoạt khi lịch trình thay đổi',
-        body: 'Chuyến bay trễ giờ, thêm điểm dừng hay đổi lộ trình giữa chừng. Một người phụ trách theo sát hành trình từ lúc báo giá đến khi trả khách, nên Quý khách không phải trình bày lại với người thứ hai.',
+        body: 'Chuyến bay trễ giờ, thêm điểm dừng hay đổi lộ trình giữa chừng. Một người phụ trách theo chuyến từ lúc báo giá đến khi trả khách, nên Quý khách không phải kể lại với người thứ hai.',
       },
     ],
     processEyebrow: 'Quy trình',
@@ -164,13 +164,13 @@ const C = {
       'Hotline 0903 760 187 trực 24/7, Zalo, WhatsApp và email sales4@hth.com.vn. Văn phòng tại tòa nhà Millennium, 132 Bến Vân Đồn, TP. Hồ Chí Minh.',
     contactH1: 'Gọi bất kể giờ nào cũng có người nghe máy',
     contactLead:
-      'Điều phối viên trực suốt ngày đêm. Gọi điện là cách nhanh nhất, vì người nghe máy có thể trả lời ngay về xe, giá và lịch còn trống.',
+      'Điều phối viên trực suốt ngày đêm. Gọi điện là được trả lời ngay: người nghe máy báo luôn xe nào còn trống, giá bao nhiêu.',
     urgent: 'Hotline · 24/7',
     contactWhichEyebrow: 'Gọi điện hay nhắn tin',
     contactWhichH2: 'Nên chọn cách nào',
     contactWhich: [
       'Nếu cần xe trong hôm nay hoặc ngày mai, Quý khách nên gọi điện. Điều phối viên nắm ngay xe nào còn trống và báo giá ngay trong cuộc gọi.',
-      'Với lịch trình dài, nhiều điểm dừng hoặc hợp đồng doanh nghiệp, Quý khách nên nhắn Zalo hoặc gửi email. Có văn bản để đối chiếu sẽ thuận tiện hơn cho cả hai bên.',
+      'Với lịch trình dài, nhiều điểm dừng hoặc hợp đồng doanh nghiệp, Quý khách nên nhắn Zalo hoặc gửi email. Có tin nhắn để đối chiếu thì cả hai bên đều tiện.',
     ],
     sendRequest: 'Gửi yêu cầu và nhận báo giá →',
     officeName: 'Millennium, Bến Vân Đồn',
@@ -290,10 +290,10 @@ const C = {
 
     aboutTitle: 'About HTH Limousine',
     aboutDescription:
-      'HTH has run in Ho Chi Minh City since 2011 and was first to bring the D’Car limousine to Vietnam. Over 4,000 trips, 4 to 47 seats, dispatch 24/7.',
+      'HTH has run in Ho Chi Minh City since 2011 and was first to bring the D’Car limousine to Vietnam. Over 6,000 trips, 4 to 47 seats, dispatch 24/7.',
     aboutH1: 'Fifteen years, mostly work nobody sees',
     aboutLead: (year: number) =>
-      `HTH started in ${year} in Saigon with a handful of cars and one phone number. Today that is over 4,000 trips, a fleet from 4 to 47 seats, and a dispatch desk staffed through the night.`,
+      `HTH started in ${year} in Saigon with a handful of cars and one phone number. Today that is over 6,000 trips, a fleet from 4 to 47 seats, and a dispatch desk staffed through the night.`,
     dcarH2: 'The first D’Car in Vietnam was ours',
     dcar: [
       'When nobody in Vietnam was running the D’Car, HTH brought the first one in. That decision shaped everything after it: a wide cabin, deep-reclining seats, a separate luggage hold, and a standard of service that had to keep up with the car.',

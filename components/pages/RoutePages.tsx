@@ -34,7 +34,7 @@ const copyFor = {
       'Quãng đường và thời gian dưới đây do chính HTH đo đạc từ các chuyến xe thực tế, không phải ước tính từ bản đồ. Với tuyến ngoài danh sách, chúng tôi vẫn phục vụ và báo giá qua điện thoại.',
     indexCtaTitle: 'Không tìm thấy tuyến Quý khách cần?',
     indexCtaBody:
-      'HTH phục vụ khắp miền Nam và các tỉnh xa hơn khi khách hàng có nhu cầu. Quý khách gửi điểm đi, điểm đến và ngày khởi hành, chúng tôi sẽ báo giá trọn gói.',
+      'HTH chạy khắp miền Nam, và ra tận miền Trung, miền Bắc khi Quý khách cần. Quý khách gửi điểm đi, điểm đến và ngày khởi hành, chúng tôi sẽ báo giá trọn gói.',
     oneWay: (km: number) => `${km} km một chiều`,
     vehicleCount: (n: number) => `${n} dòng xe`,
     theDrive: 'Thực tế cung đường',

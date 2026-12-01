@@ -78,7 +78,7 @@ const baseFleet: Vehicle[] = [
     blurb: 'Ghế da ngả, bàn gấp và rèm che riêng cho từng khoang.',
     blurbEn: 'Reclining leather, folding tables, a curtain for each bay.',
     intro:
-      'Phiên bản D’Car trên nền Ford Transit với khoang khách rộng rãi; vừa mở cửa trượt đã thấy hàng ghế thương gia. Đây là lựa chọn quen thuộc của các đoàn khách nước ngoài và những chuyến ra sân golf từ sáng sớm.',
+      'Phiên bản D’Car trên nền Ford Transit với khoang khách rộng rãi; vừa mở cửa trượt đã thấy hàng ghế thương gia. Đây là xe quen của các đoàn khách nước ngoài và những chuyến ra sân golf từ sáng sớm.',
     introEn:
       'The D’Car conversion on a Ford Transit: a wide cabin, and business-class seats the moment the sliding door opens. A familiar choice for foreign delegations and early tee times.',
     hero: '/img/transit-dcar.webp',
@@ -103,7 +103,7 @@ const baseFleet: Vehicle[] = [
     seatsEn: '3 passengers',
     luggage: '2 vali lớn',
     luggageEn: 'Two large cases',
-    blurb: 'Khoang xe yên tĩnh, phù hợp những dịp cần sự chỉn chu và kín đáo.',
+    blurb: 'Khoang xe yên tĩnh, hợp với những buổi cần chỉn chu và kín đáo.',
     blurbEn: 'A quiet cabin, for arrivals that call for composure.',
     intro:
       'Đón đối tác tại sảnh khách sạn, đưa ban giám đốc đi họp hay tháp tùng đoàn ngoại giao. Tài xế hiểu khi nào nên trò chuyện và khi nào cần giữ yên lặng.',

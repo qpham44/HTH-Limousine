@@ -60,7 +60,7 @@ export const articles: Article[] = [
       {
         heading: 'Một xe 16 chỗ',
         paragraphs: [
-          'Ford Transit 16 chỗ đủ ghế cho 16 người, khoang sau chứa khoảng mười vali cỡ vừa. Nếu đoàn đi trong ngày, hành lý gọn nhẹ và chặng đường dưới hai tiếng, đây là phương án hợp lý nhất: một xe, một tài xế, một điểm hẹn.',
+          'Ford Transit 16 chỗ đủ ghế cho 16 người, khoang sau chứa khoảng mười vali cỡ vừa. Nếu đoàn đi trong ngày, hành lý gọn nhẹ và chặng đường dưới hai tiếng, đây là phương án hợp lý: một xe, một tài xế, một điểm hẹn.',
           'Vấn đề phát sinh khi mỗi người mang một vali lớn. Mười sáu vali lớn không thể xếp vừa khoang sau, và chất vali lên hàng ghế trống sẽ nhanh chóng biến một chuyến đi thoải mái thành ba tiếng ngồi chật chội.',
         ],
       },
@@ -68,7 +68,7 @@ export const articles: Article[] = [
         heading: 'Hai xe D’Car',
         paragraphs: [
           'Hai chiếc D’Car, dù là Solati hay Transit, cho tổng cộng 18 đến 24 chỗ, nghĩa là đoàn 16 người ngồi rộng rãi mà vẫn còn ghế trống. Mỗi xe có khoang hành lý riêng, cộng lại dư sức chứa 16 vali lớn.',
-          'Đổi lại là hai tài xế, hai xe và chi phí cao hơn. Với chặng ngắn, khoản chênh lệch này khó xứng đáng. Nhưng với chặng Đà Lạt bảy tiếng hay Phan Thiết bốn tiếng, ghế ngả sâu và trần cao là điều khách nhớ nhất khi xuống xe.',
+          'Đổi lại là hai tài xế, hai xe và chi phí cao hơn. Với chặng ngắn, khoản chênh lệch này khó xứng đáng. Nhưng với chặng Đà Lạt bảy tiếng hay Phan Thiết bốn tiếng, ghế ngả sâu và trần cao là điều khách còn nhớ khi xuống xe.',
         ],
       },
       {
@@ -82,7 +82,7 @@ export const articles: Article[] = [
       },
       {
         paragraphs: [
-          'Khi liên hệ đặt xe, Quý khách vui lòng cho biết cùng lúc số khách và số vali. Số vali mới là yếu tố quyết định, và cũng là con số khách hàng hay quên nhất.',
+          'Khi liên hệ đặt xe, Quý khách vui lòng cho biết cùng lúc số khách và số vali. Số vali mới là yếu tố quyết định, và cũng là con số khách hay quên báo.',
         ],
       },
     ],
@@ -258,7 +258,7 @@ export const articles: Article[] = [
       },
       {
         paragraphs: [
-          'Cách nhanh nhất để chọn đúng xe là cho biết cùng lúc số khách và số vali. Nếu các con số không phù hợp với dòng xe Quý khách định đặt, điều phối viên sẽ báo ngay, kể cả khi phương án phù hợp hơn là một chiếc xe rẻ hơn.',
+          'Muốn chọn đúng xe, Quý khách cho biết cùng lúc số khách và số vali. Nếu các con số không phù hợp với dòng xe Quý khách định đặt, điều phối viên sẽ báo ngay, kể cả khi phương án phù hợp hơn là một chiếc xe rẻ hơn.',
         ],
       },
     ],

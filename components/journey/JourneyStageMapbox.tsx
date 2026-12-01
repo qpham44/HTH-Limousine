@@ -157,7 +157,7 @@ function homeCamera(w: number) {
 
 const C = {
   vi: {
-    mapLabel: 'Bản đồ 3D các điểm đến của HTH ở miền Nam, tâm là TP. Hồ Chí Minh',
+    mapLabel: 'Bản đồ 3D các điểm đến của HTH trên khắp Việt Nam, xuất phát từ TP. Hồ Chí Minh',
     filter: 'Lọc theo vùng',
     index: 'Danh sách điểm đến',
     layers: 'Lớp bản đồ',
@@ -172,13 +172,13 @@ const C = {
     lightDay: 'Ban ngày',
     lightDusk: 'Hoàng hôn',
     lightNight: 'Buổi tối',
-    idealStyle: 'Kiểu chuyến lý tưởng',
+    idealStyle: 'Nên đi theo kiểu',
     tourStop: 'Dừng',
     surprise: 'Gợi ý ngẫu nhiên',
     start: 'Điểm xuất phát',
-    originTitle: 'Khởi hành từ Sài Gòn — Hành trình trọn vẹn theo nhịp riêng của bạn',
+    originTitle: 'Khởi hành từ Sài Gòn, đi theo lịch của Quý khách',
     originBody:
-      'Xe đón tận nơi tại tư gia, khách sạn hoặc sân bay Tân Sơn Nhất. Mọi cung đường và điểm dừng chân đều được linh hoạt điều chỉnh theo nhu cầu thực tế của Quý khách suốt chuyến đi.',
+      'Xe đón tận nhà, khách sạn hoặc sân bay Tân Sơn Nhất. Cung đường và điểm dừng đổi được giữa chuyến, chỉ cần báo tài xế.',
     legend: 'Chú giải bản đồ',
     legendRegions: 'Màu theo vùng (chạm để lọc)',
     legendOrigin: 'Điểm xuất phát',

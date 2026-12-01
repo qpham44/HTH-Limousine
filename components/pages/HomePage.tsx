@@ -24,19 +24,19 @@ const C = {
       { value: 40, suffix: '+', label: 'Đội ngũ xe' },
     ],
     fleetH2: 'Dòng xe',
-    dcarH2: 'HTH — Hành trình 15 Năm Kiến tạo Chuẩn mực Di chuyển Thượng lưu tại Việt Nam',
+    dcarH2: 'Đơn vị đầu tiên đưa D’Car Limousine vào khai thác tại Việt Nam',
     dcarBody: [
-      'Từ năm 2011, HTH tự hào ghi dấu ấn là đơn vị tiên phong đưa dòng xe D’Car Limousine đầu tiên vào khai thác vận chuyển cao cấp tại Việt Nam. Trải qua hơn 15 năm vận hành bền bỉ với hơn 6.000 hành trình an toàn trên khắp mọi cung đường, HTH không chỉ cung cấp phương tiện di chuyển, mà còn kiến tạo một không gian nghỉ ngơi và làm việc chuẩn hạng thương gia cho từng vị khách.',
-      'Uy tín của HTH được bảo chứng qua sự tin tưởng của hàng loạt tập đoàn đa quốc gia, tổ chức quốc tế và nghệ sĩ hàng đầu thế giới như AmCham Vietnam, Unilever, Uber, Logitem, Asian Trails cùng những sự kiện tầm cỡ như đón tiếp DJ Hardwell tại Việt Nam. Với kỷ luật vận hành khắt khe, đội xe đời mới và đội ngũ tài xế chuyên nghiệp, HTH nhiều năm liền vinh dự nhận danh hiệu “Nhà cung cấp tiêu biểu của năm” (Supplier of the Year) do Asian Trails và các tập đoàn lữ hành danh tiếng bình chọn.',
+      'Năm 2011, HTH đưa những chiếc D’Car Limousine đầu tiên vào chở khách tại Việt Nam. Sau hơn 15 năm và hơn 6.000 chuyến xe an toàn trên khắp các cung đường, mỗi chiếc xe của HTH vẫn được bố trí như một khoang hạng thương gia: đủ yên tĩnh để nghỉ, đủ rộng để làm việc.',
+      'Khách của HTH có tập đoàn đa quốc gia, tổ chức quốc tế và nghệ sĩ nước ngoài: AmCham Vietnam, Unilever, Uber, Logitem, Asian Trails, và đoàn của DJ Hardwell khi biểu diễn tại Việt Nam. Nhờ xe đời mới, tài xế gắn bó lâu năm và lịch chạy đúng hẹn, HTH nhiều năm được Asian Trails cùng một số hãng lữ hành bình chọn là “Nhà cung cấp tiêu biểu của năm” (Supplier of the Year).',
     ],
     dcarClosing:
-      'Bước sang thập kỷ thứ hai, HTH vẫn giữ trọn cam kết từ những ngày đầu tiên: sự chỉn chu trong từng chi tiết nhỏ, sự đúng giờ tuyệt đối và đồng hành tận tâm trên mọi lộ trình của Quý khách.',
-    partnersLabel: 'Đối tác và khách hàng đã đồng hành cùng HTH',
+      'Sang thập kỷ thứ hai, HTH vẫn giữ cách làm từ ngày đầu: chăm chút từng chi tiết nhỏ, đón đúng giờ và theo sát lịch trình của Quý khách trên mọi cung đường.',
+    partnersLabel: 'Đối tác và khách hàng của HTH',
     photoAlt: 'Đội ngũ HTH nhận bàn giao xe D’Car Limousine tại showroom D’Car',
     photoCaption: 'HTH nhận bàn giao xe D’Car Limousine.',
     quote:
-      'Công ty Cổ phần Đầu tư Phát triển HTH — Đối tác chiến lược đầu tiên đưa dòng xe DCar Limousine vào khai thác vận chuyển cao cấp tại Việt Nam từ năm 2011.',
-    quoteSource: 'Theo ghi nhận từ VnExpress & Báo Thanh Niên',
+      'Công ty Cổ phần Đầu tư Phát triển HTH, đối tác chiến lược đầu tiên đưa dòng xe DCar Limousine vào khai thác vận chuyển cao cấp tại Việt Nam từ năm 2011.',
+    quoteSource: 'Theo VnExpress và Báo Thanh Niên',
     pressLink: 'Xe Đời Sống: DCar bàn giao lô Transit DCar cho HTH →',
     dcarLink: 'Xem hai dòng D’Car →',
     ratesH2: 'Tuyến phổ biến, giá trọn gói',
@@ -44,19 +44,19 @@ const C = {
       'Giá đã gồm xe, tài xế, nhiên liệu, phí cầu đường và bảo hiểm hành khách. Với tuyến ngoài bảng hoặc lịch trình nhiều ngày, Quý khách vui lòng liên hệ để nhận báo giá riêng.',
     ratesCaption: 'Đơn vị: đồng. Sáu tuyến được hỏi nhiều nhất.',
     ratesNote:
-      'Cột BMW 5 Series được tính theo mức 3.500.000₫ cho tám giờ, đã gồm tài xế. Với lịch trình từ hai ngày trở lên, sedan bốn chỗ không còn là lựa chọn phù hợp nên chúng tôi báo giá riêng.',
+      'Cột BMW 5 Series tính theo mức 3.500.000₫ cho tám giờ, đã gồm tài xế. Lịch trình từ hai ngày trở lên không hợp với sedan bốn chỗ, nên chúng tôi báo giá riêng.',
     ratesAll: 'Xem bảng giá đầy đủ →',
     aboutH2: 'Mười lăm năm bền bỉ phía sau mỗi chuyến đi',
     aboutLead: (year: number) =>
-      `HTH khởi đầu tại Sài Gòn năm ${year} với vài chiếc xe và một số điện thoại. Đến nay, chúng tôi đã thực hiện hơn 4.000 chuyến xe, vận hành đội xe từ 4 đến 47 chỗ cùng bộ phận điều phối trực suốt ngày đêm.`,
+      `HTH bắt đầu ở Sài Gòn năm ${year} với vài chiếc xe và một số điện thoại. Đến nay, chúng tôi đã chạy hơn 6.000 chuyến, có đội xe từ 4 đến 47 chỗ và điều phối viên trực suốt ngày đêm.`,
     points: [
       {
         title: 'Tài xế gắn bó lâu năm',
-        body: 'Mặc đồng phục, thành thạo quy trình đón khách quốc tế và có thể giao tiếp tiếng Anh khi cần.',
+        body: 'Mặc đồng phục, quen quy trình đón khách quốc tế và nói được tiếng Anh khi cần.',
       },
       {
         title: 'Xe được kiểm tra trước mỗi chuyến',
-        body: 'Bảo dưỡng theo lịch cố định, vệ sinh xe trước giờ đón. Nếu phát sinh sự cố dọc đường, xe thay thế được điều đi ngay.',
+        body: 'Bảo dưỡng theo lịch cố định, vệ sinh trước giờ đón. Nếu có sự cố dọc đường, điều phối viên cho xe khác tới ngay.',
       },
       {
         title: 'Linh hoạt khi lịch trình thay đổi',
@@ -65,7 +65,7 @@ const C = {
     ],
     clientsH2: 'Khách hàng tiêu biểu của HTH',
     clientsLead:
-      'Đoàn nghệ sĩ, phòng thương mại, doanh nghiệp sản xuất và các hãng lữ hành quốc tế. Phần lớn quay lại vì một lý do chung: lịch trình luôn được thực hiện đúng như đã hẹn.',
+      'Đoàn nghệ sĩ, phòng thương mại, doanh nghiệp sản xuất và hãng lữ hành quốc tế. Phần lớn quay lại vì cùng một lý do: xe chạy đúng lịch đã hẹn.',
     clients: [
       { name: 'DJ Hardwell', what: 'Đưa đón nghệ sĩ trong đêm diễn tại TP.HCM' },
       { name: 'Hà Anh Vũ', what: 'Xe riêng phục vụ siêu mẫu' },
@@ -75,7 +75,7 @@ const C = {
       { name: 'Asian Trails', what: 'Đoàn khách du lịch quốc tế' },
     ],
     clientsAll: 'Xem trang khách hàng →',
-    contactH2: 'Liên Hệ',
+    contactH2: 'Liên hệ',
     officeName: 'Millennium, Bến Vân Đồn',
   },
   en: {
@@ -89,10 +89,10 @@ const C = {
     dcarH2: 'HTH: fifteen years setting the standard for chauffeured travel in Vietnam',
     dcarBody: [
       'In 2011 HTH became the first company to put the D’Car limousine into premium passenger service in Vietnam. Fifteen years on the road and more than 6,000 safe trips later, HTH provides more than a vehicle: a quiet, business-class space to rest or work on the road.',
-      'That reputation rests on the trust of multinationals, international organisations and world-class artists, among them AmCham Vietnam, Unilever, Uber, Logitem and Asian Trails, and on events such as DJ Hardwell’s visit to Vietnam. Strict operating discipline, a young fleet and professional chauffeurs have earned HTH “Supplier of the Year” from Asian Trails and other leading tour operators, several years running.',
+      'That reputation rests on the trust of multinationals, international organisations and visiting artists, among them AmCham Vietnam, Unilever, Uber, Logitem and Asian Trails, and on events such as DJ Hardwell’s visit to Vietnam. Strict operating discipline, a young fleet and professional chauffeurs have earned HTH “Supplier of the Year” from Asian Trails and other leading tour operators, several years running.',
     ],
     dcarClosing:
-      'In our second decade the promise is the one we started with: care over the small details, absolute punctuality, and attentive service on every route you take.',
+      'In our second decade we still work the way we started: care over the small details, on time at every pickup, and close attention to your plans on every route.',
     partnersLabel: 'Partners and clients who have travelled with HTH',
     photoAlt: 'The HTH team taking delivery of D’Car limousines at the D’Car showroom',
     photoCaption: 'HTH taking delivery of D’Car limousines.',
@@ -110,7 +110,7 @@ const C = {
     ratesAll: 'See the full rate table →',
     aboutH2: 'Fifteen years, mostly work nobody sees',
     aboutLead: (year: number) =>
-      `HTH started in ${year} in Saigon with a handful of cars and one phone number. Today that is more than 4,000 trips, a fleet from 4 to 47 seats, and a dispatch desk staffed through the night.`,
+      `HTH started in ${year} in Saigon with a handful of cars and one phone number. Today that is more than 6,000 trips, a fleet from 4 to 47 seats, and a dispatch desk staffed through the night.`,
     points: [
       {
         title: 'Chauffeurs who stay',
