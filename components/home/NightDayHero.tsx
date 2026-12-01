@@ -160,15 +160,15 @@ function createScene(canvas: HTMLCanvasElement, night: HTMLImageElement, day: HT
 const focusX = (w: number, h: number) => (w / h < 0.9 ? 0.62 : 0.55);
 
 /** The photographs' size (the day photo is warped onto the night frame). */
-const IMG_W = 1376;
-const IMG_H = 768;
+const IMG_W = 1678;
+const IMG_H = 937;
 
 /**
  * Where each vehicle's body is centred in the photograph, as a fraction of
  * its width, left to right: BMW 5 Series, Kia Carnival, Ford Transit,
  * Solati D'Car, Universe coach. Measured on hero-night.webp.
  */
-const VEHICLE_U = [0.161, 0.334, 0.51, 0.683, 0.839];
+const VEHICLE_U = [0.144, 0.326, 0.506, 0.682, 0.841];
 
 /** Gap between the fleet cards in the homepage row; matches .fleet in home.module.css. */
 const FLEET_GAP = 16;
@@ -193,7 +193,7 @@ function alignFleetRow(w: number, h: number) {
 }
 
 /** The HTH Limousine sign on the depot wall in the photograph: left, top, right, bottom as fractions of the image. */
-const LOGO = [0.294, 0.249, 0.365, 0.339];
+const LOGO = [0.304, 0.275, 0.365, 0.368];
 /** Space kept between the sign and the headline. */
 const LOGO_GAP = 40;
 
