@@ -15,8 +15,9 @@ import styles from '@/app/(vi)/home.module.css';
 
 const C = {
   vi: {
-    // Non-breaking spaces keep "Thuê xe", "Xe Du lịch" and "4–45 chỗ" on one line.
-    h1: 'Dịch vụ Thuê xe Limousine & Xe Du lịch từ 4–45 chỗ',
+    // Two lines on a wide screen; non-breaking spaces keep "Thuê xe",
+    // "Xe Du lịch" and "4–45 chỗ" together when a phone wraps them.
+    h1: ['Dịch vụ Thuê xe Limousine', '& Xe Du lịch từ 4–45 chỗ'],
     meta: [
       { value: 15, suffix: '+', label: 'Năm kinh nghiệm' },
       { value: 6000, suffix: '+', label: 'Số hành trình' },
@@ -78,7 +79,7 @@ const C = {
     officeName: 'Millennium, Bến Vân Đồn',
   },
   en: {
-    h1: 'Limousine and coach hire, 4 to 45 seats',
+    h1: ['Limousine and coach hire,', '4 to 45 seats'],
     meta: [
       { value: 15, suffix: '+', label: 'Years on the road' },
       { value: 6000, suffix: '+', label: 'Trips completed' },
@@ -173,9 +174,11 @@ export default function HomePage({ locale = 'vi' }: { locale?: Locale }) {
         cueHref="#dat-xe"
         after={<BookingModule locale={locale} variant="overlay" />}
       >
-        <div className={`wrap ${styles.heroCopy}`} data-clear-logo>
+        <div className={`wrap ${styles.heroCopy}`}>
           <div className={styles.heroText}>
-            <h1 className={styles.heroTitle}>{c.h1}</h1>
+            <h1 className={styles.heroTitle}>
+              <span className={styles.heroLine}>{c.h1[0]}</span> <span className={styles.heroLine}>{c.h1[1]}</span>
+            </h1>
           </div>
           <div className={styles.heroFacts}>
             <dl className={styles.heroStats}>

@@ -10,7 +10,24 @@
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--rule);
+  transition: background-color 0.35s ease, border-color 0.35s ease, backdrop-filter 0.35s ease;
 }
+
+/* Homepage, before scrolling: the bar sits in the photograph, with only a
+   soft shade behind it so the links stay legible against the sky. */
+.overHero {
+  background: linear-gradient(180deg, rgba(10, 7, 8, 0.55) 0%, rgba(10, 7, 8, 0) 100%);
+  /* Painted under the transparent bottom border too, or the gradient repeats there as a dark hairline. */
+  background-origin: border-box;
+  background-repeat: no-repeat;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-bottom-color: transparent;
+}
+.overHero .navLink,
+.overHero .lang,
+.overHero .menuBtn { color: #fff; text-shadow: 0 1px 8px rgba(0, 0, 0, 0.45); }
+.overHero .lang { border-bottom-color: rgba(255, 255, 255, 0.4); }
 
 /* Row 1 ------------------------------------------------------------------- */
 
@@ -21,17 +38,21 @@
   align-items: center;
   gap: 16px;
   max-width: 1760px;
-  height: 104px;
+  height: 120px;
   margin-inline: auto;
   padding-inline: var(--gutter);
   transition: height 0.3s ease;
 }
 
 .left { justify-self: start; display: flex; align-items: center; }
-.right { justify-self: end; display: flex; align-items: center; gap: clamp(16px, 2vw, 28px); }
+.right { justify-self: end; display: flex; align-items: center; gap: clamp(18px, 2.2vw, 36px); }
 
 .brand { display: flex; align-items: center; }
-.brand img { height: 80px; width: auto; transition: height 0.3s ease; }
+.brand img { height: 96px; width: auto; transition: height 0.3s ease; }
+
+/* Section links on the bar, either side of the mark. */
+.bar { display: flex; align-items: center; gap: clamp(20px, 2.6vw, 44px); }
+.left .menuBtn { display: none; }
 
 .menuBtn {
   display: inline-flex;
@@ -101,23 +122,10 @@
 .call:hover { background: var(--gold-warm); color: var(--ground); }
 .call svg { flex: none; }
 
-/* Row 2 ------------------------------------------------------------------- */
-
-.nav {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: clamp(22px, 3.2vw, 48px);
-  height: 54px;
-  border-top: 1px solid var(--rule);
-  overflow: hidden;
-  transition: height 0.3s ease, opacity 0.2s ease, border-color 0.3s ease, visibility 0s linear 0s;
-}
-
 .navLink {
   display: inline-flex;
   align-items: center;
-  min-height: 36px;
+  min-height: 40px;
   padding-block: 4px;
   font-size: 14.5px;
   letter-spacing: 0.02em;
@@ -128,17 +136,11 @@
 }
 .navLink:hover { color: var(--ink); border-bottom-color: var(--gold); }
 .navLink[aria-current='page'] { color: var(--ink); border-bottom-color: var(--gold); }
+.overHero .navLink:hover { color: #fff; border-bottom-color: var(--gold); }
 
-/* Scrolled: one slim row. */
+/* Scrolled: a slim solid bar, links still in reach. */
 .compact .top { height: 76px; }
 .compact .brand img { height: 52px; }
-.compact .nav {
-  height: 0;
-  opacity: 0;
-  visibility: hidden;
-  border-top-color: transparent;
-  transition: height 0.3s ease, opacity 0.2s ease, border-color 0.3s ease, visibility 0s linear 0.3s;
-}
 
 /* Menu panel -------------------------------------------------------------- */
 
@@ -147,7 +149,7 @@
   left: 0;
   right: 0;
   top: 100%;
-  max-height: calc(100dvh - 104px);
+  max-height: calc(100dvh - 120px);
   overflow-y: auto;
   background: var(--ground-alt);
   border-top: 1px solid var(--rule);
@@ -185,8 +187,16 @@
   border-top: 1px solid var(--rule);
 }
 
-/* Full height of both rows plus the bottom rule. */
-.spacer { height: 159px; }
+/* Full height of the bar plus the bottom rule. */
+.spacer { height: 121px; }
+
+/* A narrower desktop: the hotline keeps only its icon. */
+@media (max-width: 1279px) {
+  .bar { gap: 20px; }
+  .navLink { font-size: 14px; }
+  .right .call span { display: none; }
+  .right .call { padding: 12px 14px; }
+}
 
 /* Smaller screens --------------------------------------------------------- */
 
@@ -196,7 +206,8 @@
   .brand img { height: 58px; }
   .compact .top { height: 68px; }
   .compact .brand img { height: 46px; }
-  .nav { display: none; }
+  .bar { display: none; }
+  .left .menuBtn { display: inline-flex; }
   .panel { max-height: calc(100dvh - 80px); }
   .panelInner { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .call span { display: none; }

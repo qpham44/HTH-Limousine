@@ -29,9 +29,10 @@ function PhoneIcon() {
 }
 
 /**
- * Two rows, after Amanoi: Menu on the left, the mark centred, language and
- * the hotline on the right, and the section links on a hairline row beneath.
- * The link row folds away once the page scrolls, leaving a slim bar.
+ * One row on a wide screen: the section links either side of a large centred
+ * mark, with language and the hotline at the right end. On the homepage the
+ * bar is clear over the hero photograph until the page scrolls, then it turns
+ * into a slim solid bar. Below 1000px: Menu, mark, language and hotline.
  */
 export default function Header({ locale = 'vi', groups = [] }: { locale?: Locale; groups?: MenuGroup[] }) {
   const [open, setOpen] = useState(false);
@@ -47,6 +48,11 @@ export default function Header({ locale = 'vi', groups = [] }: { locale?: Locale
     { href: paths.journal(locale), label: copy.nav.journal },
     { href: paths.contact(locale), label: copy.nav.contact },
   ];
+  // On the bar itself: three links left of the mark, two right of it. The
+  // guides stay in the menu panel and the footer.
+  const barLeft = nav.slice(0, 3);
+  const barRight = [nav[3], nav[5]];
+  const overHero = pathname === paths.home(locale) && !compact && !open;
 
   useEffect(() => {
     const onScroll = () => setCompact(window.scrollY > 64);
@@ -71,9 +77,16 @@ export default function Header({ locale = 'vi', groups = [] }: { locale?: Locale
 
   return (
     <>
-    <header className={`${styles.header} ${compact && !open ? styles.compact : ''}`}>
+    <header className={`${styles.header} ${compact && !open ? styles.compact : ''} ${overHero ? styles.overHero : ''}`}>
       <div className={styles.top}>
         <div className={styles.left}>
+          <nav className={styles.bar} aria-label={copy.mainNavLabel}>
+            {barLeft.map((item) => (
+              <Link key={item.href} href={item.href} className={styles.navLink} aria-current={isCurrent(item.href) ? 'page' : undefined}>
+                {item.label}
+              </Link>
+            ))}
+          </nav>
           <button
             type="button"
             className={styles.menuBtn}
@@ -94,6 +107,13 @@ export default function Header({ locale = 'vi', groups = [] }: { locale?: Locale
         </Link>
 
         <div className={styles.right}>
+          <nav className={styles.bar} aria-label={copy.mainNavLabel}>
+            {barRight.map((item) => (
+              <Link key={item.href} href={item.href} className={styles.navLink} aria-current={isCurrent(item.href) ? 'page' : undefined}>
+                {item.label}
+              </Link>
+            ))}
+          </nav>
           <Link
             href={counterpart(pathname, locale)}
             className={styles.lang}
@@ -114,19 +134,6 @@ export default function Header({ locale = 'vi', groups = [] }: { locale?: Locale
           </a>
         </div>
       </div>
-
-      <nav className={styles.nav} aria-label={copy.mainNavLabel}>
-        {nav.map((item) => (
-          <Link
-            key={item.href}
-            href={item.href}
-            className={styles.navLink}
-            aria-current={isCurrent(item.href) ? 'page' : undefined}
-          >
-            {item.label}
-          </Link>
-        ))}
-      </nav>
 
       <div className={styles.panel} id="menu-panel" hidden={!open}>
         <div className={styles.panelInner}>

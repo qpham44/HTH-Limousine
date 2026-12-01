@@ -166,7 +166,7 @@ const vi: Dictionary = {
 
   nav: {
     services: 'Dịch vụ',
-    fleet: 'Đội xe',
+    fleet: 'Dòng xe',
     rates: 'Bảng giá',
     about: 'Về chúng tôi',
     journal: 'Cẩm nang',
@@ -175,7 +175,7 @@ const vi: Dictionary = {
 
   eyebrow: {
     services: 'Dịch vụ',
-    fleet: 'Đội xe',
+    fleet: 'Dòng xe',
     rates: 'Bảng giá',
     routes: 'Tuyến đường',
     contact: 'Liên hệ',

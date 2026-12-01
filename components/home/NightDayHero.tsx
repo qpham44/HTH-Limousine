@@ -192,44 +192,6 @@ function alignFleetRow(w: number, h: number) {
   root.setProperty('--fleet-r', `${Math.max(0, w - last - card / 2).toFixed(1)}px`);
 }
 
-/** The HTH Limousine sign on the depot wall in the photograph: left, top, right, bottom as fractions of the image. */
-const LOGO = [0.304, 0.275, 0.365, 0.368];
-/** Space kept between the sign and the headline. */
-const LOGO_GAP = 40;
-
-/**
- * Keep the headline off the depot sign. On a wide screen, when the sign
- * falls behind the headline, the copy column moves right until it starts
- * past the sign (--logo-clear on the [data-clear-logo] element). If the
- * headline then needs more lines, the figures move under it (data-stacked).
- * Measured at the opening push-in zoom, when the headline is on screen.
- */
-function clearLogo(stage: HTMLElement, box: HTMLElement | null, zoom: number) {
-  const copy = box?.querySelector<HTMLElement>('[data-clear-logo]');
-  const title = copy?.querySelector<HTMLElement>('h1');
-  if (!copy || !title) return;
-  copy.style.setProperty('--logo-clear', '0px');
-  delete copy.dataset.stacked;
-  if (window.innerWidth < 1000) return;
-
-  const w = stage.clientWidth, h = stage.clientHeight;
-  const rs = w / h, ri = IMG_W / IMG_H;
-  const sx = (rs < ri ? rs / ri : 1) / zoom;
-  const sy = (rs < ri ? 1 : ri / rs) / zoom;
-  const offX = (1 - sx) * focusX(w, h);
-  const offY = (1 - sy) * 0.62; // the shader's focus, 0.38 up from the bottom
-  const [l, t, r, b] = [((LOGO[0] - offX) / sx) * w, ((LOGO[1] - offY) / sy) * h, ((LOGO[2] - offX) / sx) * w, ((LOGO[3] - offY) / sy) * h];
-
-  const s = stage.getBoundingClientRect();
-  const tr = title.getBoundingClientRect();
-  const left = tr.left - s.left;
-  if (b < tr.top - s.top || t > tr.bottom - s.top || r < left || l > tr.right - s.left) return;
-
-  const lines = tr.height;
-  copy.style.setProperty('--logo-clear', `${Math.round(r + LOGO_GAP - left)}px`);
-  if (title.getBoundingClientRect().height > lines + 4) copy.dataset.stacked = '';
-}
-
 /** The dispatch clock runs from 19:40 to 06:30 the next morning. */
 const CLOCK_FROM = 19 * 60 + 40;
 const CLOCK_SPAN = 24 * 60 + 6 * 60 + 30 - CLOCK_FROM;
@@ -279,13 +241,8 @@ export default function NightDayHero({
     let render = () => { day.style.opacity = String(state.p); };
 
     // The fleet row further down lines up with the vehicles in this photograph.
-    // So does the headline, which steps aside for the sign on the depot wall.
-    const align = () => {
-      alignFleetRow(stage.clientWidth, stage.clientHeight);
-      clearLogo(stage, copyRef.current, state.zoom > 1 ? 1.07 : 1);
-    };
+    const align = () => alignFleetRow(stage.clientWidth, stage.clientHeight);
     align();
-    void document.fonts?.ready.then(() => { if (!disposed) align(); });
     const alignRo = new ResizeObserver(align);
     alignRo.observe(stage);
 
@@ -327,8 +284,9 @@ export default function NightDayHero({
       // Full daylight about one screen down, before the stage scrolls away.
       tl.to(state, { p: 1, duration: 0.55, ease: 'power1.inOut' }, 0)
         .to(state, { zoom: 1, duration: 1 }, 0)
-        // The headline is gone before the rising booking panel reaches it.
-        .to(copyRef.current, { autoAlpha: 0, y: reduced ? 0 : -48, duration: 0.18, ease: 'power1.in' }, 0.06)
+        // The headline sits low over the forecourt, so it is gone before the
+        // rising booking panel reaches it.
+        .to(copyRef.current, { autoAlpha: 0, y: reduced ? 0 : -48, duration: 0.1, ease: 'power1.in' }, 0.02)
         // The clock and cue leave as the booking panel starts to rise under them.
         .to(footRef.current, { autoAlpha: 0, duration: 0.1 }, 0.04)
         .to(dimRef.current, { opacity: 0.35, duration: 0.5 }, 0.5);
@@ -340,7 +298,7 @@ export default function NightDayHero({
           autoAlpha: 0,
           ease: 'power2.out',
           // Settled by the time the scene is halfway from night to day.
-          scrollTrigger: { trigger: panel, start: 'top bottom', end: 'top 60%', scrub: reduced ? true : 0.6 },
+          scrollTrigger: { trigger: panel, start: 'top 92%', end: 'top 60%', scrub: reduced ? true : 0.6 },
         });
       }
     }, hero);
