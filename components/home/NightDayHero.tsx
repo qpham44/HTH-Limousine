@@ -192,14 +192,6 @@ function alignFleetRow(w: number, h: number) {
   root.setProperty('--fleet-r', `${Math.max(0, w - last - card / 2).toFixed(1)}px`);
 }
 
-/** The dispatch clock runs from 19:40 to 06:30 the next morning. */
-const CLOCK_FROM = 19 * 60 + 40;
-const CLOCK_SPAN = 24 * 60 + 6 * 60 + 30 - CLOCK_FROM;
-const clockText = (p: number) => {
-  const m = Math.round(CLOCK_FROM + Math.min(Math.max(p, 0), 1) * CLOCK_SPAN) % 1440;
-  return `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
-};
-
 export default function NightDayHero({
   children,
   after,
@@ -226,7 +218,6 @@ export default function NightDayHero({
   const copyRef = useRef<HTMLDivElement>(null);
   const footRef = useRef<HTMLDivElement>(null);
   const dimRef = useRef<HTMLDivElement>(null);
-  const clockRef = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
     const hero = heroRef.current, stage = stageRef.current, canvas = canvasRef.current;
@@ -276,10 +267,7 @@ export default function NightDayHero({
           invalidateOnRefresh: true,
           scrub: reduced ? true : 0.6,
         },
-        onUpdate: () => {
-          render();
-          if (clockRef.current) clockRef.current.textContent = clockText(state.p);
-        },
+        onUpdate: () => render(),
       });
       // Full daylight about one screen down, before the stage scrolls away.
       tl.to(state, { p: 1, duration: 0.55, ease: 'power1.inOut' }, 0)
@@ -344,8 +332,7 @@ export default function NightDayHero({
 
         <div ref={footRef} className={styles.stageFoot}>
           <div className={`wrap ${styles.stageFootRow}`}>
-            <div className={styles.clock} aria-hidden="true">
-              <span ref={clockRef} className={styles.clockTime}>19:40</span>
+            <div className={styles.clock}>
               <span className={styles.clockLabel}>{clockLabel}</span>
             </div>
             <a className={styles.cue} href={cueHref}>

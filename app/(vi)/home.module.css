@@ -103,8 +103,8 @@
   .stageCopy { padding-bottom: clamp(24px, 4svh, 40px); }
 }
 
-/* The foot of the first screen: the dispatch clock, which runs from evening
-   to morning with the scroll, and the cue down to the booking panel. */
+/* The foot of the first screen: the 24/7 dispatch note (wide screens) and
+   the cue down to the booking panel. */
 .stageFoot {
   position: absolute;
   inset: auto 0 0 0;
@@ -113,24 +113,6 @@
 }
 .stageFootRow { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; }
 .clock { display: flex; align-items: baseline; gap: 14px; }
-.clockTime {
-  font-size: 15px;
-  font-weight: 500;
-  font-variant-numeric: tabular-nums;
-  letter-spacing: 0.04em;
-  color: #fff;
-  min-width: 5ch;
-}
-.clockTime::before {
-  content: '';
-  display: inline-block;
-  width: 6px;
-  height: 6px;
-  margin-right: 10px;
-  border-radius: 50%;
-  background: var(--gold-deep);
-  vertical-align: 2px;
-}
 .clockLabel { font-size: 13px; color: var(--ink-2); }
 .cue {
   display: inline-flex;
