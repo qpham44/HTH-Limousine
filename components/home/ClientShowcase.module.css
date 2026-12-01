@@ -1,14 +1,16 @@
-/* An ivory passage in the dark page, after Vacheron Constantin's collection
-   row: cream cards divided by hairlines, the photograph first, the name beneath. */
+/* Notable clients, after Vacheron Constantin's collection row: cards divided
+   by hairlines, the photograph first, the name beneath. */
 /* Wider than the text sections, like the fleet row, so the photographs read. */
 .section {
   --maxw: 1560px;
-  --iv-bg: #f3eee5;
-  --iv-card: #faf7f1;
-  --iv-ink: #2a2522;
-  --iv-ink-2: #5e554e;
-  --iv-ink-3: #8a7f75;
-  --iv-rule: rgba(42, 37, 34, 0.12);
+  /* Black passage (owner's choice); the logo tiles stay ivory so the
+     white-backed logo files read cleanly. */
+  --iv-bg: #050404;
+  --iv-card: #141110;
+  --iv-ink: var(--ivory);
+  --iv-ink-2: var(--ivory-2);
+  --iv-ink-3: var(--ink-3);
+  --iv-rule: rgba(238, 234, 213, 0.12);
   background: var(--iv-bg);
   color: var(--iv-ink);
   padding-block: clamp(72px, 9vw, 132px);
@@ -104,6 +106,7 @@
   border-left: 1px solid var(--iv-rule);
 }
 .logo {
+  background: #f3eee5;
   display: grid;
   place-items: center;
   height: clamp(96px, 9vw, 128px);

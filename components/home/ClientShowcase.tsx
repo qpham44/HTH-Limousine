@@ -121,7 +121,7 @@ const C = {
 export default function ClientShowcase({ locale = 'vi', more }: { locale?: Locale; more?: React.ReactNode }) {
   const c = C[locale];
   return (
-    <section className={styles.section} aria-labelledby="clients-title">
+    <section className={styles.section} id="khach-hang" aria-labelledby="clients-title">
       <div className="wrap">
         <header className={`${styles.head} reveal`}>
           <h2 id="clients-title">{c.h2}</h2>

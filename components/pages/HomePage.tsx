@@ -41,7 +41,6 @@ const C = {
     ratesNote:
       'Cột BMW 5 Series tính theo mức 3.500.000₫ cho tám giờ, đã gồm tài xế. Lịch trình từ hai ngày trở lên không hợp với sedan bốn chỗ, nên chúng tôi báo giá riêng.',
     ratesAll: 'Xem bảng giá đầy đủ →',
-    clientsAll: 'Xem trang khách hàng →',
     contactH2: 'Liên hệ',
     officeName: 'Millennium, Bến Vân Đồn',
   },
@@ -68,7 +67,6 @@ const C = {
     ratesNote:
       'The BMW 5 Series column is built from HTH’s own figure of 3,500,000₫ for eight hours including the chauffeur. On trips of two days or more a four-seat sedan is the wrong car, so we quote those separately.',
     ratesAll: 'See the full rate table →',
-    clientsAll: 'See the clients page →',
     contactH2: 'Contact',
     officeName: 'Millennium, Ben Van Don',
   },
@@ -279,10 +277,7 @@ export default function HomePage({ locale = 'vi' }: { locale?: Locale }) {
       </section>
 
       {/* Clients: VIP cards and business logos ---------------------------------- */}
-      <ClientShowcase
-        locale={locale}
-        more={<Link href={paths.clients(locale)} className="tlink">{c.clientsAll}</Link>}
-      />
+      <ClientShowcase locale={locale} />
 
       {/* Destinations: where HTH goes from Saigon ------------------------- */}
       <section className="section section--alt section--rule-top" id="diem-den">

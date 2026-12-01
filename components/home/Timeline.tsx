@@ -40,12 +40,12 @@ const STOPS: Stop[] = [
   },
   {
     year: '2012',
-    title: { vi: 'Đoàn khách doanh nghiệp', en: 'Corporate groups' },
+    title: { vi: 'Đoàn ngoại giao Vương quốc Anh', en: 'A UK Government delegation' },
     body: {
-      vi: 'Xe khách HTH đón các đoàn công tác tại khách sạn, theo lịch làm việc của họ.',
-      en: 'HTH coaches collect business delegations from their hotels, on their schedule.',
+      vi: 'HTH đưa đón đoàn khách ngoại giao của Chính phủ Vương quốc Anh.',
+      en: 'HTH carries a diplomatic delegation from the Government of the United Kingdom.',
     },
-    img: { src: '/img/timeline/2012.webp', w: 650, h: 488, alt: { vi: 'Đoàn khách doanh nghiệp lên xe khách HTH trước khách sạn', en: 'A business delegation boarding an HTH coach at a hotel' } },
+    img: { src: '/img/timeline/2012.webp', w: 650, h: 488, alt: { vi: 'Đoàn khách ngoại giao Chính phủ Vương quốc Anh lên xe khách HTH', en: 'A UK Government delegation boarding an HTH coach' } },
   },
   {
     year: '2013',
@@ -123,13 +123,30 @@ export default function Timeline({ locale = 'vi' }: { locale?: Locale }) {
         },
       );
 
+      // The van drives down the spine with the scroll, on the same scrub as the fill.
+      const track = el.querySelector<HTMLElement>(`.${styles.vanTrack}`);
+      const van = el.querySelector<HTMLElement>(`.${styles.van}`);
+      if (track && van) {
+        gsap.fromTo(
+          van,
+          { y: 0 },
+          {
+            y: () => track.clientHeight - van.offsetHeight,
+            ease: 'none',
+            scrollTrigger: { trigger: el, start: 'top 65%', end: 'bottom 65%', scrub: reduced ? true : 0.4, invalidateOnRefresh: true },
+          },
+        );
+      }
+
       el.querySelectorAll<HTMLElement>(`.${styles.stop}`).forEach((stop) => {
         const photo = stop.querySelector<HTMLElement>(`.${styles.photo}`);
         const tl = gsap.timeline({
           scrollTrigger: {
             trigger: stop,
-            start: 'top 82%',
-            once: true,
+            start: 'top 62%',
+            // Play once and stay; not once: true, which kills the trigger mid-refresh
+            // when the page opens already scrolled past it.
+            toggleActions: 'play none none none',
             onEnter: () => stop.setAttribute('data-on', ''),
           },
         });
@@ -159,6 +176,21 @@ export default function Timeline({ locale = 'vi' }: { locale?: Locale }) {
     <div ref={root} className={styles.timeline} data-no-split>
       <div className={styles.spine} aria-hidden="true">
         <span className={styles.fill} />
+      </div>
+      {/* Start line, the van that drives down the spine, and the finish. */}
+      <div className={`${styles.flag} ${styles.start}`} aria-hidden="true">
+        <span className={styles.checks} />
+        <span className={styles.flagLabel}>{locale === 'en' ? 'Start · 2011' : 'Xuất phát · 2011'}</span>
+      </div>
+      <div className={styles.vanTrack} aria-hidden="true">
+        <div className={styles.van}>
+          {/* eslint-disable-next-line @next/next/no-img-element -- a small decorative cut-out, rotated by CSS */}
+          <img className={styles.vanImg} src="/img/timeline/model-van.webp" alt="" width={480} height={243} loading="lazy" decoding="async" />
+        </div>
+      </div>
+      <div className={`${styles.flag} ${styles.finish}`} aria-hidden="true">
+        <span className={styles.checks} />
+        <span className={styles.flagLabel}>{locale === 'en' ? 'Today · 2026' : 'Hôm nay · 2026'}</span>
       </div>
       <ol className={styles.list}>
         {STOPS.map((s, i) => (

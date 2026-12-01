@@ -59,7 +59,12 @@ const nextConfig: NextConfig = {
     if (problems.length > 0) {
       throw new Error('Redirect map is not safe to deploy: ' + problems.join('; '));
     }
-    return legacyRedirects;
+    return [
+      ...legacyRedirects,
+      // The clients page was folded into the homepage section (owner's call).
+      { source: '/khach-hang', destination: '/#khach-hang', permanent: true },
+      { source: '/en/clients', destination: '/en#khach-hang', permanent: true },
+    ];
   },
 };
 

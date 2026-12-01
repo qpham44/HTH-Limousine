@@ -22,7 +22,6 @@ export const pagePairs: PagePair[] = [
   { vi: '/doi-xe', en: '/en/fleet' },
   { vi: '/tuyen-duong', en: '/en/routes' },
   { vi: '/bang-gia', en: '/en/rates' },
-  { vi: '/khach-hang', en: '/en/clients' },
   { vi: '/ve-chung-toi', en: '/en/about' },
   { vi: '/lien-he', en: '/en/contact' },
   { vi: '/dat-xe', en: '/en/book' },

@@ -3,8 +3,51 @@
    side on a wide screen, all on the left on a phone. */
 .timeline {
   position: relative;
-  margin-top: clamp(64px, 8vw, 120px);
-  padding-block: 8px;
+  margin-top: clamp(96px, 10vw, 150px);
+  padding-block: 72px 88px;
+}
+
+/* Start and finish: a chequered band across the spine, labelled. */
+.flag {
+  position: absolute;
+  left: 50%;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  transform: translateX(-50%);
+}
+.start { top: 0; }
+.finish { bottom: 0; flex-direction: column-reverse; }
+.checks {
+  display: block;
+  width: 132px;
+  height: 18px;
+  background: repeating-conic-gradient(var(--ivory) 0 25%, var(--ground) 0 50%) 0 0 / 9px 9px;
+  border: 1px solid rgba(238, 234, 213, 0.55);
+}
+.flagLabel {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold);
+  white-space: nowrap;
+}
+
+/* The model van rides the spine; GSAP moves the wrapper, CSS turns the car nose-down. */
+.vanTrack { position: absolute; top: 40px; bottom: 40px; left: 50%; width: 0; z-index: 3; pointer-events: none; }
+.van { position: absolute; top: 0; left: -42px; width: 84px; height: 160px; will-change: transform; }
+.vanImg {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 160px;
+  height: auto;
+  transform: translate(-50%, -50%) rotate(90deg);
+  /* A dark van on a dark page: lift it with a soft ivory glow. */
+  filter: brightness(1.35) drop-shadow(0 0 14px rgba(238, 234, 213, 0.22));
 }
 
 .spine {
@@ -46,19 +89,32 @@
 .stop.right .text { grid-column: 2; text-align: left; justify-items: start; }
 .stop.right .photo { grid-column: 1; }
 
+/* Each year is a station, drawn like a stop on a transit map: a ring on the
+   line with a short platform bar, lit gold once the van has reached it. */
 .dot {
   position: absolute;
   left: 50%;
   top: 50%;
-  width: 11px;
-  height: 11px;
+  width: 18px;
+  height: 18px;
   border-radius: 50%;
-  border: 1px solid var(--gold);
+  border: 2px solid var(--gold);
   background: var(--ground);
   transform: translate(-50%, -50%);
-  transition: background-color 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+  transition: background-color 0.4s cubic-bezier(0.23, 1, 0.32, 1), box-shadow 0.4s cubic-bezier(0.23, 1, 0.32, 1);
 }
-.stop[data-on] .dot { background: var(--gold); }
+.dot::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 44px;
+  height: 2px;
+  background: rgba(214, 158, 74, 0.45);
+  transform: translate(-50%, -50%);
+  z-index: -1;
+}
+.stop[data-on] .dot { background: var(--gold); box-shadow: 0 0 0 6px rgba(214, 158, 74, 0.16); }
 
 .text { display: grid; gap: 12px; max-width: 30rem; }
 .stop:not(.right) .text { margin-left: auto; }
@@ -84,6 +140,12 @@
 
 /* Phones and narrow tablets: spine on the left, everything to its right. */
 @media (max-width: 900px) {
+  .timeline { padding-block: 64px 80px; }
+  .flag { left: 0; align-items: flex-start; transform: none; }
+  .checks { width: 64px; height: 14px; background-size: 7px 7px; }
+  .vanTrack { left: 6px; top: 34px; bottom: 34px; }
+  .van { left: -28px; width: 56px; height: 108px; }
+  .vanImg { width: 108px; }
   .spine { left: 6px; }
   .dot { left: 6px; top: 10px; transform: translate(-50%, 0); }
   .stop,
@@ -100,4 +162,5 @@
 
 @media (prefers-reduced-motion: reduce) {
   .dot { transition: none; }
+  .van { will-change: auto; }
 }
