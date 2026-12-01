@@ -102,8 +102,10 @@
   margin: 0;
   padding: 0;
   list-style: none;
-  border-top: 1px solid var(--iv-rule);
-  border-left: 1px solid var(--iv-rule);
+  /* Hairline cells: a 1px gap over a darker ground reads as thin dividers. */
+  gap: 1px;
+  background: rgba(42, 37, 34, 0.16);
+  border: 1px solid rgba(42, 37, 34, 0.16);
 }
 .logo {
   background: #f3eee5;
@@ -111,8 +113,6 @@
   place-items: center;
   height: clamp(96px, 9vw, 128px);
   padding: 18px 22px;
-  border-right: 1px solid var(--iv-rule);
-  border-bottom: 1px solid var(--iv-rule);
 }
 .logo img {
   width: auto;

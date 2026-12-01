@@ -36,16 +36,16 @@
   white-space: nowrap;
 }
 
-/* The model van rides the spine; GSAP moves the wrapper, CSS turns the car nose-down. */
+/* The model van rides the spine side-on; GSAP moves the wrapper down. */
 .vanTrack { position: absolute; top: 40px; bottom: 40px; left: 50%; width: 0; z-index: 3; pointer-events: none; }
-.van { position: absolute; top: 0; left: -42px; width: 84px; height: 160px; will-change: transform; }
+.van { position: absolute; top: 0; left: -56px; width: 112px; height: 57px; will-change: transform; }
 .vanImg {
   position: absolute;
   top: 50%;
   left: 50%;
-  width: 160px;
+  width: 112px;
   height: auto;
-  transform: translate(-50%, -50%) rotate(90deg);
+  transform: translate(-50%, -50%);
   /* A dark van on a dark page: lift it with a soft ivory glow. */
   filter: brightness(1.35) drop-shadow(0 0 14px rgba(238, 234, 213, 0.22));
 }
@@ -144,8 +144,8 @@
   .flag { left: 0; align-items: flex-start; transform: none; }
   .checks { width: 64px; height: 14px; background-size: 7px 7px; }
   .vanTrack { left: 6px; top: 34px; bottom: 34px; }
-  .van { left: -28px; width: 56px; height: 108px; }
-  .vanImg { width: 108px; }
+  .van { left: -6px; width: 76px; height: 39px; }
+  .vanImg { width: 76px; }
   .spine { left: 6px; }
   .dot { left: 6px; top: 10px; transform: translate(-50%, 0); }
   .stop,

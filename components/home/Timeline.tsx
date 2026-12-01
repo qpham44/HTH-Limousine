@@ -177,7 +177,7 @@ export default function Timeline({ locale = 'vi' }: { locale?: Locale }) {
       <div className={styles.spine} aria-hidden="true">
         <span className={styles.fill} />
       </div>
-      {/* Start line, the van that drives down the spine, and the finish. */}
+      {/* Start line, and the van that drives down the spine. */}
       <div className={`${styles.flag} ${styles.start}`} aria-hidden="true">
         <span className={styles.checks} />
         <span className={styles.flagLabel}>{locale === 'en' ? 'Start · 2011' : 'Xuất phát · 2011'}</span>
@@ -187,10 +187,6 @@ export default function Timeline({ locale = 'vi' }: { locale?: Locale }) {
           {/* eslint-disable-next-line @next/next/no-img-element -- a small decorative cut-out, rotated by CSS */}
           <img className={styles.vanImg} src="/img/timeline/model-van.webp" alt="" width={480} height={243} loading="lazy" decoding="async" />
         </div>
-      </div>
-      <div className={`${styles.flag} ${styles.finish}`} aria-hidden="true">
-        <span className={styles.checks} />
-        <span className={styles.flagLabel}>{locale === 'en' ? 'Today · 2026' : 'Hôm nay · 2026'}</span>
       </div>
       <ol className={styles.list}>
         {STOPS.map((s, i) => (
