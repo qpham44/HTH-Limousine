@@ -17,7 +17,8 @@ import {
 } from '@/lib/quote';
 import { fleet } from '@/data/fleet';
 import { site } from '@/lib/site';
-import { t, type Locale } from '@/lib/i18n';
+import Link from 'next/link';
+import { paths, t, type Locale } from '@/lib/i18n';
 import { track } from '@/lib/analytics';
 import InView from '@/components/site/InView';
 import styles from './BookingModule.module.css';
@@ -309,6 +310,12 @@ export default function BookingModule({
         setError(copy.invalidPhone);
         return;
       }
+      // Nghị định 13/2023: an explicit, unticked-by-default consent, recorded with its time.
+      if (data.get('consent') !== 'yes') {
+        setError(copy.missingConsent);
+        return;
+      }
+      const consentAt = new Date().toISOString();
 
       const L = copy.messageLabels;
       const serviceLabel = copy.services.find((s) => s.id === service)?.label ?? '';
@@ -337,6 +344,7 @@ export default function BookingModule({
         estimateText ? `${L.estimate}: ${estimateText}` : '',
         `${L.customer}: ${get('name')} · ${get('phone')}`,
         get('note') ? `${L.note}: ${get('note')}` : '',
+        `${en ? 'Consent to data processing' : 'Đồng ý xử lý dữ liệu'}: ${consentAt}`,
       ].filter(Boolean);
 
       const message = lines.join('\n');
@@ -369,6 +377,7 @@ export default function BookingModule({
               phone: get('phone'),
               note: get('note'),
               page: window.location.pathname,
+              consentAt,
             },
           }),
         });
@@ -603,6 +612,14 @@ export default function BookingModule({
                   </label>
                 </div>
 
+                <label className={styles.consent}>
+                  <input type="checkbox" name="consent" value="yes" required />
+                  <span>
+                    {copy.consent.before}
+                    <Link href={paths.privacy(locale)} target="_blank">{copy.consent.link}</Link>
+                    {copy.consent.after}
+                  </span>
+                </label>
                 <div className={`${styles.row} ${styles.rowLast}`}>
                   <label className={`${styles.field} ${styles.c4}`}>
                     <span className="label">{copy.note2}</span>
@@ -616,7 +633,6 @@ export default function BookingModule({
                 </div>
 
                 {error ? <p className={styles.error} role="alert">{error}</p> : null}
-                <p className={styles.consent}>{copy.consent}</p>
               </form>
             </>
           )}

@@ -90,7 +90,9 @@ interface Dictionary {
     notePlaceholder: string;
     submit: string;
     sending: string;
-    consent: string;
+    /** Consent line split around the privacy-policy link (Nghị định 13/2023). */
+    consent: { before: string; link: string; after: string };
+    missingConsent: string;
     missingDateTime: string;
     returnDate: string;
     returnNotNeeded: string;
@@ -226,7 +228,12 @@ const vi: Dictionary = {
     notePlaceholder: 'Số hiệu chuyến bay, ghế trẻ em, bảng đón tên…',
     submit: 'Gửi yêu cầu',
     sending: 'Đang gửi…',
-    consent: 'Khi gửi yêu cầu, Quý khách đồng ý để HTH Limousine sử dụng họ tên và số điện thoại nhằm liên hệ báo giá và xác nhận chuyến đi.',
+    consent: {
+      before: 'Tôi đồng ý để HTH Limousine dùng họ tên và số điện thoại của tôi để báo giá, xác nhận và liên hệ về chuyến đi này, theo ',
+      link: 'Chính sách bảo mật',
+      after: '. Tôi có thể rút lại sự đồng ý bất cứ lúc nào.',
+    },
+    missingConsent: 'Quý khách vui lòng đánh dấu ô đồng ý để HTH có thể liên hệ báo giá.',
     missingDateTime: 'Quý khách vui lòng chọn ngày và giờ đón.',
     returnDate: 'Ngày về',
     returnNotNeeded: 'Không cần',
@@ -382,7 +389,12 @@ const en: Dictionary = {
     notePlaceholder: 'Flight number, child seat, name board…',
     submit: 'Send request',
     sending: 'Sending…',
-    consent: 'By sending this request you agree that HTH Limousine may use your name and phone number to quote and confirm the trip.',
+    consent: {
+      before: 'I agree that HTH Limousine may use my name and phone number to quote, confirm and contact me about this trip, as set out in the ',
+      link: 'privacy policy',
+      after: '. I can withdraw this consent at any time.',
+    },
+    missingConsent: 'Please tick the consent box so we can contact you with a quote.',
     missingDateTime: 'Please choose a pickup date and time.',
     returnDate: 'Return date',
     returnNotNeeded: 'Not needed',
@@ -491,6 +503,7 @@ export const paths = {
   contact: (l: Locale) => localeHref(l, l === 'en' ? '/contact' : '/lien-he'),
   booking: (l: Locale) => localeHref(l, l === 'en' ? '/book' : '/dat-xe'),
   journal: (l: Locale) => localeHref(l, l === 'en' ? '/guides' : '/cam-nang'),
+  privacy: (l: Locale) => localeHref(l, l === 'en' ? '/privacy' : '/chinh-sach-bao-mat'),
   article: (l: Locale, slug: string) => localeHref(l, `${l === 'en' ? '/guides' : '/cam-nang'}/${slug}`),
 };
 

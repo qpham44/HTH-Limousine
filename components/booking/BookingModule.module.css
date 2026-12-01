@@ -137,13 +137,28 @@
   .c4 { grid-column: span 4; }
   .form .error,
   .form .consent { grid-column: 1 / -1; margin-top: 0; }
+  .form .consent { margin-bottom: 6px; }
 }
 
 .submitCell { display: flex; align-items: flex-end; }
 .submitCell .btn { width: 100%; }
 .submitCell .btn[disabled] { opacity: 0.65; cursor: progress; }
 
-.consent { margin-top: 14px; font-size: 11.5px; line-height: 1.65; color: var(--ink-3); max-width: 62ch; }
+/* Consent (Nghị định 13/2023): its own unticked box, separate from the submit button. */
+.consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 14px 0 10px;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--ink-2);
+  max-width: 72ch;
+  cursor: pointer;
+}
+.consent input { flex: none; width: 18px; height: 18px; margin: 1px 0 0; accent-color: var(--gold); cursor: pointer; }
+.consent a { color: var(--ink); text-decoration: underline; text-underline-offset: 2px; }
+.consent a:hover { color: var(--gold); }
 
 /* Spam trap: off-screen for people, still in the form for bots. */
 .trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }

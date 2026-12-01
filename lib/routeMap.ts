@@ -27,6 +27,7 @@ export const pagePairs: PagePair[] = [
   { vi: '/lien-he', en: '/en/contact' },
   { vi: '/dat-xe', en: '/en/book' },
   { vi: '/cam-nang', en: '/en/guides' },
+  { vi: '/chinh-sach-bao-mat', en: '/en/privacy' },
   ...services.map((s) => ({ vi: `/${s.slug}`, en: `/en/${s.en.slug}` })),
   ...fleet.map((v) => ({ vi: `/doi-xe/${v.slug}`, en: `/en/fleet/${v.slug}` })),
   ...routes.map((r) => ({ vi: `/tuyen-duong/${r.slug}`, en: `/en/routes/${r.en.slug}` })),

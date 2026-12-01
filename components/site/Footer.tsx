@@ -65,6 +65,7 @@ export default function Footer({ locale = 'vi' }: { locale?: Locale }) {
       <div className={`wrap ${styles.legal}`}>
         <span>© {new Date().getFullYear()} {site.legalName}</span>
         <span>{copy.footer.operating}</span>
+        <Link href={paths.privacy(locale)}>{locale === 'en' ? 'Privacy policy' : 'Chính sách bảo mật'}</Link>
       </div>
     </footer>
   );
