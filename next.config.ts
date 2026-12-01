@@ -35,6 +35,8 @@ const nextConfig: NextConfig = {
         ],
       },
       {
+        // Browsers keep these for a year without asking again, so a replaced
+        // image must get a new file name (hero-night-2.webp, not hero-night.webp).
         source: '/img/:path*',
         headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }],
       },
