@@ -1,10 +1,16 @@
 import { NextResponse } from 'next/server';
+import gazetteer from '@/data/vnGazetteer.json';
+import { normalise } from '@/lib/quote';
 
 export const runtime = 'nodejs';
 
 /**
  * Free-text address lookup for the quote widget, used only when a typed place
  * is not in HTH's own list (lib/quote.ts).
+ *
+ * A province, city or town name is answered from data/vnGazetteer.json first
+ * (scripts/vn-gazetteer.py), so "Quảng Bình" is Đồng Hới and "Đà Nẵng" is the
+ * city, never a pagoda or a street that happens to carry the name.
  *
  * Defaults to the public Photon instance (OpenStreetMap data, keyless, built
  * for search-as-you-type). It asks for fair use, so the client debounces,
@@ -14,13 +20,39 @@ export const runtime = 'nodejs';
 
 const ENDPOINT = process.env.GEOCODER_URL || 'https://photon.komoot.io/api/';
 
-// Southern Vietnam, biased towards central Ho Chi Minh City.
-const BBOX = '104.4,8.4,109.5,12.9';
+// All of Vietnam, biased towards central Ho Chi Minh City.
+const BBOX = '102.1,8.2,109.6,23.4';
 const BIAS = { lat: 10.78, lon: 106.7 };
+
+/* Gazetteer rows: [vi, en, lat, lng, rank, ...normalised keys]. */
+type Row = [string, string, number, number, number, ...string[]];
+const byKey = new Map<string, Row>();
+for (const row of gazetteer as unknown as Row[]) {
+  for (const key of row.slice(5) as string[]) {
+    const held = byKey.get(key);
+    if (!held || row[4] < held[4]) byKey.set(key, row);
+  }
+}
+
+/** What people put in front of a place name; dropped before the lookup. */
+const PREFIX = /^(tinh|thanh pho|tp|thi xa|tx|thi tran|tt|huyen|quan|city of|province)\s+/;
+
+function fromGazetteer(q: string): Result | null {
+  const key = normalise(q).replace(PREFIX, '').replace(/\s+(viet nam|vietnam|vn)$/, '');
+  const row = byKey.get(key);
+  if (!row) return null;
+  const [vi, , lat, lng] = row;
+  return { label: vi, full: `${vi}, Việt Nam`, lat, lng };
+}
+
+/** Photon's OSM types that are a place rather than a building or a street. */
+const PLACE_TYPES = new Set(['city', 'town', 'village', 'district', 'county', 'state', 'locality', 'suburb', 'hamlet']);
 
 interface PhotonFeature {
   geometry?: { coordinates?: [number, number] };
   properties?: {
+    osm_key?: string;
+    type?: string;
     name?: string;
     housenumber?: string;
     street?: string;
@@ -74,6 +106,14 @@ export async function GET(request: Request) {
   const q = (new URL(request.url).searchParams.get('q') ?? '').trim().slice(0, 120);
   if (q.length < 3) return NextResponse.json({ place: null }, { status: 400 });
 
+  const known = fromGazetteer(q);
+  if (known) {
+    return NextResponse.json(
+      { place: known },
+      { headers: { 'Cache-Control': 'public, s-maxage=86400, stale-while-revalidate=604800' } },
+    );
+  }
+
   const key = q.toLowerCase();
   if (cache.has(key)) {
     return NextResponse.json(
@@ -87,7 +127,7 @@ export async function GET(request: Request) {
 
   const url = new URL(ENDPOINT);
   url.searchParams.set('q', q);
-  url.searchParams.set('limit', '3');
+  url.searchParams.set('limit', '8');
   url.searchParams.set('bbox', BBOX);
   url.searchParams.set('lat', String(BIAS.lat));
   url.searchParams.set('lon', String(BIAS.lon));
@@ -99,7 +139,19 @@ export async function GET(request: Request) {
     });
     if (!response.ok) throw new Error(`geocoder ${response.status}`);
     const json = (await response.json()) as { features?: PhotonFeature[] };
-    const place = (json.features ?? []).map(toResult).find(Boolean) ?? null;
+    // A place whose name is what was typed beats a shop or temple named after it.
+    const features = json.features ?? [];
+    const typed = normalise(q);
+    const score = (f: PhotonFeature) => {
+      const p = f.properties ?? {};
+      const isPlace = p.osm_key === 'place' || PLACE_TYPES.has(p.type ?? '');
+      return (isPlace ? 2 : 0) + (normalise(p.name ?? '') === typed ? 1 : 0);
+    };
+    const ranked = features
+      .map((f, i) => ({ f, i, s: score(f) }))
+      .sort((a, b) => b.s - a.s || a.i - b.i)
+      .map(({ f }) => f);
+    const place = ranked.map(toResult).find(Boolean) ?? null;
 
     if (cache.size >= CACHE_MAX) cache.delete(cache.keys().next().value as string);
     cache.set(key, place);

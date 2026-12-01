@@ -120,7 +120,7 @@ interface Dictionary {
     sameAreaShort: string;
     sameAreaNote: string;
     approxNote: string;
-    quoteNoteSuffix: (vehicle: string, roundTrip: boolean) => string;
+    quoteNoteSuffix: (vehicle: string, roundTrip: boolean, days: number) => string;
     quoteNoteEmpty: string;
     sentTitle: string;
     sentTitleFallback: string;
@@ -256,8 +256,8 @@ const vi: Dictionary = {
     sameAreaShort: 'Nội khu',
     sameAreaNote: 'Chuyến ngắn trong cùng khu vực áp dụng mức giá tối thiểu.',
     approxNote: 'Vị trí được định vị tự động từ bản đồ; điều phối viên sẽ kiểm tra lại địa chỉ.',
-    quoteNoteSuffix: (vehicle, roundTrip) =>
-      `${vehicle}, ${roundTrip ? 'khứ hồi' : 'một chiều'}. Đã gồm xe, tài xế, nhiên liệu và phí cầu đường; giá chính thức do điều phối viên xác nhận trước giờ khởi hành.`,
+    quoteNoteSuffix: (vehicle, roundTrip, days) =>
+      `${vehicle}, ${roundTrip ? 'khứ hồi' : 'một chiều'}${days > 1 ? `, ${days} ngày` : ''}. Đã gồm xe, tài xế, nhiên liệu và phí cầu đường; giá chính thức do điều phối viên xác nhận trước giờ khởi hành.`,
     quoteNoteEmpty:
       'Nếu bản đồ chưa nhận ra địa điểm, Quý khách vẫn có thể gửi yêu cầu. Chúng tôi sẽ báo giá qua điện thoại hoặc Zalo.',
     sentTitle: 'HTH đã nhận yêu cầu',
@@ -412,8 +412,8 @@ const en: Dictionary = {
     sameAreaShort: 'Local',
     sameAreaNote: 'Short trips within one area are charged at the minimum fare.',
     approxNote: 'The address was located automatically; a coordinator will check it.',
-    quoteNoteSuffix: (vehicle, roundTrip) =>
-      `${vehicle}, ${roundTrip ? 'return' : 'one way'}. Covers the car, the chauffeur, fuel and tolls. A coordinator confirms the final price before the car sets off.`,
+    quoteNoteSuffix: (vehicle, roundTrip, days) =>
+      `${vehicle}, ${roundTrip ? 'return' : 'one way'}${days > 1 ? `, ${days} days` : ''}. Covers the car, the chauffeur, fuel and tolls. A coordinator confirms the final price before the car sets off.`,
     quoteNoteEmpty:
       'If the map cannot find a place, send the request anyway and we will quote by phone or Zalo.',
     sentTitle: 'Request received',

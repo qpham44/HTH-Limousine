@@ -1,5 +1,4 @@
 import photosData from '@/data/journey/photos.json';
-import { journeys } from '@/data/journeys';
 import type { Locale } from '@/lib/i18n';
 import JourneyStage3D from './JourneyStage3D';
 import JourneyStageMapbox from './JourneyStageMapbox';
@@ -10,8 +9,7 @@ import styles from './JourneyMap.module.css';
 
 const C = {
   vi: {
-    eyebrow: 'Điểm đến',
-    title: `${journeys.length} Hành trình Đáng trải nghiệm từ Sài Gòn`,
+    title: 'Những chuyến đi khám phá Việt Nam rạng ngời',
     lead:
       'Khám phá lộ trình thực tế, thời gian di chuyển chuẩn xác và bảng giá thuê xe trọn gói tương ứng với quy mô đoàn của bạn. Hãy chọn một điểm đến bên dưới để xem gợi ý trải nghiệm, thời lượng lý tưởng và lịch trình tham khảo được HTH thiết kế riêng cho từng hành trình.',
     credit:
@@ -19,8 +17,7 @@ const C = {
     photos: 'Nguồn ảnh (Wikimedia Commons, giấy phép mở)',
   },
   en: {
-    eyebrow: 'Destinations',
-    title: `${journeys.length} journeys worth taking from Saigon`,
+    title: 'Journeys to discover a radiant Vietnam',
     lead:
       'See the real route, the drive time and an all-in price for the size of your group. Pick a destination below for what to see, how long to stay and a suggested plan HTH has put together for each trip.',
     credit:
@@ -42,7 +39,6 @@ export default function JourneyMap({ locale = 'vi' }: { locale?: Locale }) {
       <div className="wrap">
         <div className={`head ${styles.head}`}>
           <div className="head-title">
-            <div className="eyebrow">{c.eyebrow}</div>
             <h2>{c.title}</h2>
           </div>
           <p className="u-lead">{c.lead}</p>

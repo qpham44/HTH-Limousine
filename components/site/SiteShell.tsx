@@ -5,6 +5,7 @@ import { services } from '@/data/services';
 import { fleet } from '@/data/fleet';
 import { routes } from '@/data/routes';
 import Header from '@/components/site/Header';
+import Splash from '@/components/site/Splash';
 import Footer from '@/components/site/Footer';
 import MobileBar from '@/components/site/MobileBar';
 import Dock from '@/components/site/Dock';
@@ -107,6 +108,7 @@ export default function SiteShell({
   return (
     <>
       <a className="skip" href="#main">{copy.skipToContent}</a>
+      <Splash />
       <Header locale={locale} groups={groups} />
       <main id="main">{children}</main>
       <Footer locale={locale} />

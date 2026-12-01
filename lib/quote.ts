@@ -230,12 +230,14 @@ export function typicalMinutes(km: number): number {
   return Math.round(km < 30 ? (km / 22) * 60 + 6 : (km / 52) * 60 + 12);
 }
 
-export function fare(km: number, vehicle: VehicleKey, roundTrip: boolean) {
+/** `days` counts the pickup and return days both: a 2–4 December trip is 3. */
+export function fare(km: number, vehicle: VehicleKey, roundTrip: boolean, days = 1) {
   const rate = rates[vehicle] ?? rates.auto;
 
   let total = DISPATCH_BASE + chargeableKm(km) * rate.km;
   total = Math.max(total, rate.min);
   if (roundTrip) total *= ROUND_TRIP;
+  total *= Math.max(1, Math.round(days));
 
   const to50k = (n: number) => Math.round(n / 50_000) * 50_000;
   return { low: to50k(total * (1 - BAND)), high: to50k(total * (1 + BAND)) };

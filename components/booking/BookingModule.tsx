@@ -59,7 +59,7 @@ function useResolvedPlace(text: string) {
   const known = q in found;
 
   useEffect(() => {
-    if (local || q.length < 4 || known) return;
+    if (local || q.length < 3 || known) return;
     let cancelled = false;
     const controller = new AbortController();
 
@@ -96,7 +96,7 @@ function useResolvedPlace(text: string) {
   }, [q, local, known]);
 
   const place: (Place & { full?: string }) | null = local ?? found[q] ?? null;
-  return { place, searching: !local && !known && q.length >= 4 };
+  return { place, searching: !local && !known && q.length >= 3 };
 }
 
 export default function BookingModule({
@@ -218,12 +218,21 @@ export default function BookingModule({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [from, to, sameArea]);
 
+  /* A round trip over several days is priced per day: 2 to 4 December is 3. */
+  const days = useMemo(() => {
+    if (!roundTrip || !date || !returnDate) return 1;
+    const [y1, m1, d1] = date.split('-').map(Number);
+    const [y2, m2, d2] = returnDate.split('-').map(Number);
+    const span = Math.round((Date.UTC(y2, m2 - 1, d2) - Date.UTC(y1, m1 - 1, d1)) / 86_400_000);
+    return Math.max(1, span + 1);
+  }, [roundTrip, date, returnDate]);
+
   /* Distance, drive time and the indicative band. */
   const estimate = useMemo(() => {
     if (!from || !to) return null;
     const approx = Boolean(from.approx || to.approx);
     if (sameArea) {
-      return { km: null, minutes: null, band: fare(0, vehicle, roundTrip), measured: false, live: false, approx, sameArea: true };
+      return { km: null, minutes: null, band: fare(0, vehicle, roundTrip, days), measured: false, live: false, approx, sameArea: true };
     }
     const live = route?.key === `${from.id}|${to.id}` ? route : null;
     const table = legFor(from, to);
@@ -231,9 +240,9 @@ export default function BookingModule({
     const useLive = live !== null && !table.measured;
     const km = useLive ? live!.km : table.km;
     const minutes = useLive ? live!.minutes : table.minutes;
-    const band = fare(km, vehicle, roundTrip);
+    const band = fare(km, vehicle, roundTrip, days);
     return { km, minutes, band, measured: table.measured, live: useLive, approx, sameArea: false };
-  }, [from, to, sameArea, route, vehicle, roundTrip]);
+  }, [from, to, sameArea, route, vehicle, roundTrip, days]);
 
   useEffect(() => {
     if (!estimate || !from || !to) return;
@@ -659,7 +668,7 @@ export default function BookingModule({
             </div>
             <p className={styles.quoteNote}>
               {estimate
-                ? `${copy.quoteNoteSuffix(vehicleName(vehicle), roundTrip)}${
+                ? `${copy.quoteNoteSuffix(vehicleName(vehicle), roundTrip, days)}${
                     estimate.sameArea ? ` ${copy.sameAreaNote}` : estimate.approx ? ` ${copy.approxNote}` : ''
                   }`
                 : copy.quoteNoteEmpty}

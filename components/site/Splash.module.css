@@ -1,0 +1,32 @@
+/* The mark alone on black, like a car maker's opening screen. */
+.splash {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  background: #050404;
+  transition: opacity 0.7s ease, visibility 0s linear 0.7s;
+  /* Safety net when scripts do not run: gone after five seconds anyway. */
+  animation: splashOut 0.7s ease 5s forwards;
+}
+.splash[data-leaving] { opacity: 0; visibility: hidden; }
+
+.mark {
+  width: clamp(150px, 15vw, 230px);
+  height: auto;
+  opacity: 0;
+  animation: markIn 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.1s forwards;
+}
+
+@keyframes markIn {
+  from { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes splashOut {
+  to { opacity: 0; visibility: hidden; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mark { animation-duration: 0.3s; }
+}

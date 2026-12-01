@@ -103,7 +103,7 @@ export default function Header({ locale = 'vi', groups = [] }: { locale?: Locale
         </div>
 
         <Link href={paths.home(locale)} className={styles.brand} aria-label={copy.homeLabel}>
-          <Image src="/img/logo-mark.png" alt="HTH Limousine" width={547} height={360} priority />
+          <Image src="/img/logo-mark-2.png" alt="HTH Limousine" width={547} height={360} priority />
         </Link>
 
         <div className={styles.right}>
