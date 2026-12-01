@@ -3,7 +3,8 @@ Geographic data for the 3D journey map (MapLibre), in WGS84 longitude/latitude.
 
   drives  the OSRM road line from District 1 to each destination, at full
           resolution from the cache written by drives.py, simplified to a
-          tolerance of about 8 m so it follows every bend of the real road.
+          tolerance of about 8 m so it follows every bend of the real road
+          (120 m for routes over 400 km, which are seen from much further out).
   peaks   the summits from peaks.json, converted back from plate units.
 
 Writes public/data/journey/geo.json (loaded by the map at run time, so none of
@@ -76,7 +77,10 @@ def main():
     for did, res in osrm.items():
         route = res['routes'][0]
         coords = route['geometry']['coordinates']
-        simple = simplify(coords, 8)
+        # 8 m keeps every bend of the southern routes. The long runs north are
+        # seen mostly from far out, so 120 m keeps the file small for phones.
+        km = route['distance'] / 1000
+        simple = simplify(coords, 8 if km < 400 else 120)
         features.append({
             'type': 'Feature',
             'properties': {'id': did, 'km': round(route['distance'] / 1000)},

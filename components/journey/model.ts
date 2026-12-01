@@ -27,6 +27,8 @@ export const REGION_COLOR: Record<JourneyRegion, string> = {
   mekong: '#6f8a2c',
   nearby: '#b07d2a',
   business: '#4a5a6e',
+  central: '#a3613b',
+  north: '#3f6a72',
 }
 
 const r1 = (n: number) => Math.round(n * 10) / 10;
@@ -56,9 +58,38 @@ export interface MapPoint {
   extra: JourneyExtra;
 }
 
+/** A long road trip is driven in stages of at most about eleven hours. */
+const DAY_DRIVE_MIN = 660;
+export function driveDays(minutes: number): number {
+  return Math.max(1, Math.ceil(minutes / DAY_DRIVE_MIN));
+}
+
+/**
+ * Overnight towns for a long road trip: for each night, the destination on
+ * the coast road (beaches, the centre, the north) whose distance from Saigon
+ * is nearest that night's share of the whole drive, so the stages come out
+ * about even.
+ */
+function longTripExtra(j: Journey, extra: JourneyExtra, km: number): JourneyExtra {
+  const days = driveDays(typicalMinutes(km));
+  const pool = journeys.filter(
+    (o) => o.id !== j.id && (o.region === 'coast' || o.region === 'central' || o.region === 'north') && (drives[o.id]?.km ?? Infinity) < km - 80,
+  );
+  const stops: string[] = [];
+  for (let night = 1; night < days; night++) {
+    const target = (km * night) / days;
+    const best = pool
+      .filter((o) => !stops.includes(o.id))
+      .reduce<Journey | null>((a, o) => (!a || Math.abs(drives[o.id].km - target) < Math.abs(drives[a.id].km - target) ? o : a), null);
+    if (best) stops.push(best.id);
+  }
+  return { ...extra, nights: days, stops };
+}
+
 const unranked: MapPoint[] = journeys.map((j, i) => {
   const [x, y] = project(mainPlate, j.coordinates);
   const drive = drives[j.id];
+  const extra = extras[j.id];
   return {
     j,
     index: i + 1,
@@ -67,7 +98,9 @@ const unranked: MapPoint[] = journeys.map((j, i) => {
     path: drive?.d ?? `M${origin.x} ${origin.y}L${r1(x)} ${r1(y)}`,
     length: drive?.len ?? Math.hypot(x - origin.x, y - origin.y),
     rank: 0,
-    extra: extras[j.id],
+    // One night per day's drive on the way out, set from the road distance,
+    // with the overnight towns picked along the way.
+    extra: j.trip === 'long' && drive ? longTripExtra(j, extra, drive.km) : extra,
   };
 });
 [...unranked].sort((a, b) => a.length - b.length).forEach((p, i) => { p.rank = i; });
@@ -270,6 +303,59 @@ export function itinerary(p: MapPoint): Day[] {
   const pause: Text = stopName
     ? { vi: `Dừng nghỉ ở ${stopName.vi}`, en: `Break at ${stopName.en}` }
     : { vi: 'Dừng nghỉ, cà phê', en: 'Coffee stop' };
+
+  if (j.trip === 'long') {
+    // Out in daily stages, a night in a town on the way, one full day there,
+    // then back the same way or to the airport.
+    const days = driveDays(f.minutes);
+    const leg = f.minutes / days;
+    const out: Day[] = [];
+    for (let d = 1; d <= days; d++) {
+      const s = 6 * 60 + 30;
+      const stop = x.stops?.[d - 1] ? pointById[x.stops[d - 1]]?.j.name : undefined;
+      const last = d === days;
+      const steps: Step[] = [
+        d === 1
+          ? { at: s, kind: 'pickup', text: { vi: 'Xe đón tại khách sạn hoặc nhà riêng', en: 'Pickup at your hotel or home' } }
+          : { at: s, kind: 'depart', text: { vi: 'Lên đường chặng tiếp', en: 'On to the next stage' } },
+        { at: round5(s + leg / 2), kind: 'eat', text: { vi: 'Dừng ăn trưa, nghỉ chân', en: 'Lunch and a break' } },
+      ];
+      if (last) {
+        steps.push({ at: round5(s + leg + 60), kind: 'arrive', text: { vi: `Đến ${name.vi}`, en: `Arrive in ${name.en}` } });
+      } else {
+        steps.push({
+          at: round5(s + leg + 60),
+          kind: 'rest',
+          text: stop
+            ? { vi: `Nghỉ đêm ở ${stop.vi}`, en: `Overnight in ${stop.en}` }
+            : { vi: 'Nghỉ đêm dọc đường', en: 'Overnight on the way' },
+        });
+      }
+      out.push({ day: d, steps });
+    }
+    out.push({
+      day: days + 1,
+      steps: [
+        see(0, 8 * 60),
+        see(1, 10 * 60 + 30),
+        { at: 12 * 60 + 15, kind: 'eat', text: lunch },
+        see(2, 14 * 60 + 30),
+        { at: 18 * 60 + 30, kind: 'rest', text: dinner },
+      ],
+    });
+    out.push({
+      day: days + 2,
+      steps: [{
+        at: 8 * 60,
+        kind: 'depart',
+        text: {
+          vi: `Về theo chặng như chiều đi (${days} ngày), hoặc xe đưa ra sân bay`,
+          en: `Back by the same stages (${days} days), or to the airport`,
+        },
+      }],
+    });
+    return out;
+  }
 
   if (j.trip === 'transfer') {
     const s = 8 * 60;

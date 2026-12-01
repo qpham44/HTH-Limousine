@@ -226,6 +226,190 @@
    "article": "https://vi.wikipedia.org/wiki/M%C5%A9i_C%C3%A0_Mau",
    "wide": "/img/journey/photos/ca-mau-wide.webp"
   },
+  "dong-xoai": {
+   "src": "/img/journey/photos/dong-xoai.webp",
+   "file": "Hồ_suối_Cam_Đồng_Xoài_-_panoramio.jpg",
+   "author": "Lam Tr Th",
+   "license": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:H%E1%BB%93_su%E1%BB%91i_Cam_%C4%90%E1%BB%93ng_Xo%C3%A0i_-_panoramio.jpg",
+   "article": "https://en.wikipedia.org/wiki/%C4%90%E1%BB%93ng_Xo%C3%A0i"
+  },
+  "duyen-hai": {
+   "src": "/img/journey/photos/duyen-hai.webp",
+   "file": "Thị_xã_Duyên_Hải.jpg",
+   "author": "Dangkhoadora",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Th%E1%BB%8B_x%C3%A3_Duy%C3%AAn_H%E1%BA%A3i.jpg",
+   "article": "https://vi.wikipedia.org/wiki/Bi%E1%BB%83n_Ba_%C4%90%E1%BB%99ng"
+  },
+  "bac-lieu": {
+   "src": "/img/journey/photos/bac-lieu.webp",
+   "file": "Biểu_tượng_cây_đờn_kìm_4_Bạc_Liêu.jpg",
+   "author": "Huỳnh Hoàng Nhật Duy",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Bi%E1%BB%83u_t%C6%B0%E1%BB%A3ng_c%C3%A2y_%C4%91%E1%BB%9Dn_k%C3%ACm_4_B%E1%BA%A1c_Li%C3%AAu.jpg",
+   "article": "https://en.wikipedia.org/wiki/B%E1%BA%A1c_Li%C3%AAu"
+  },
+  "buon-ma-thuot": {
+   "src": "/img/journey/photos/buon-ma-thuot.webp",
+   "file": "Bmtcitycenter.png",
+   "author": "Kiyoshi Satou",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Bmtcitycenter.png",
+   "article": "https://en.wikipedia.org/wiki/Bu%C3%B4n_Ma_Thu%E1%BB%99t"
+  },
+  "tuy-hoa": {
+   "src": "/img/journey/photos/tuy-hoa.webp",
+   "file": "Gành_Đá_Đĩa.jpg",
+   "author": "Đông Hồ",
+   "license": "CC BY-SA 2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:G%C3%A0nh_%C4%90%C3%A1_%C4%90%C4%A9a.jpg",
+   "article": "https://vi.wikipedia.org/wiki/G%C3%A0nh_%C4%90%C3%A1_%C4%90%C4%A9a"
+  },
+  "quy-nhon": {
+   "src": "/img/journey/photos/quy-nhon.webp",
+   "file": "Skyline_of_Quy_Nhon.jpg",
+   "author": "Vũ Tuấn Quy Nhơn",
+   "license": "CC BY 2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Skyline_of_Quy_Nhon.jpg",
+   "article": "https://en.wikipedia.org/wiki/Quy_Nh%C6%A1n"
+  },
+  "quang-ngai": {
+   "src": "/img/journey/photos/quang-ngai.webp",
+   "file": "Mot_phan_quang_canh_Ly_Son.jpg",
+   "author": "Từ Trung Tâm Dữ Liệu Hoàng Sa",
+   "license": "CC BY 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Mot_phan_quang_canh_Ly_Son.jpg",
+   "article": "https://en.wikipedia.org/wiki/L%C3%BD_S%C6%A1n_Island"
+  },
+  "hoi-an": {
+   "src": "/img/journey/photos/hoi-an.webp",
+   "file": "2024_Hội_An_-_Japanese_Covered_Bridge_(Chùa_Cầu)_after_renovation_-_img_11.jpg",
+   "author": "Chainwit.",
+   "license": "CC BY 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:2024_H%E1%BB%99i_An_-_Japanese_Covered_Bridge_(Ch%C3%B9a_C%E1%BA%A7u)_after_renovation_-_img_11.jpg",
+   "article": "https://en.wikipedia.org/wiki/Japanese_Covered_Bridge"
+  },
+  "da-nang": {
+   "src": "/img/journey/photos/da-nang.webp",
+   "file": "Cầu_Rồng.jpg",
+   "author": "Bùi Thụy Đào Nguyên",
+   "license": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:C%E1%BA%A7u_R%E1%BB%93ng.jpg",
+   "article": "https://en.wikipedia.org/wiki/Dragon_Bridge_%28Da_Nang%29"
+  },
+  "lang-co": {
+   "src": "/img/journey/photos/lang-co.webp",
+   "file": "Langco_in_Vietnam.jpg",
+   "author": "Genghiskhanviet",
+   "license": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File:Langco_in_Vietnam.jpg",
+   "article": "https://en.wikipedia.org/wiki/L%C4%83ng_C%C3%B4"
+  },
+  "hue": {
+   "src": "/img/journey/photos/hue.webp",
+   "file": "Đại_nội.jpg",
+   "author": "NguyenThanhBac123",
+   "license": "CC0",
+   "page": "https://commons.wikimedia.org/wiki/File:%C4%90%E1%BA%A1i_n%E1%BB%99i.jpg",
+   "article": "https://en.wikipedia.org/wiki/Imperial_City_of_Hu%E1%BA%BF"
+  },
+  "quang-tri": {
+   "src": "/img/journey/photos/quang-tri.webp",
+   "file": "Tour_of_the_DMZ,_Vietnam_(17100711821).jpg",
+   "author": "Ryan Milani",
+   "license": "CC BY-SA 2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Tour_of_the_DMZ,_Vietnam_(17100711821).jpg",
+   "article": "https://en.wikipedia.org/wiki/Hi%E1%BB%81n_L%C6%B0%C6%A1ng_Bridge"
+  },
+  "dong-hoi": {
+   "src": "/img/journey/photos/dong-hoi.webp",
+   "file": "Phongnhakebang6.jpg",
+   "author": "Genghiskhanviet",
+   "license": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File:Phongnhakebang6.jpg",
+   "article": "https://en.wikipedia.org/wiki/Phong_Nha-K%E1%BA%BB_B%C3%A0ng_National_Park"
+  },
+  "ky-anh": {
+   "src": "/img/journey/photos/ky-anh.webp",
+   "file": "ĐèoNgang-2073234670_e426170883_o.jpg",
+   "author": "onlynick",
+   "license": "CC BY 2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:%C4%90%C3%A8oNgang-2073234670_e426170883_o.jpg",
+   "article": "https://en.wikipedia.org/wiki/Ngang_Pass"
+  },
+  "ha-tinh": {
+   "src": "/img/journey/photos/ha-tinh.webp",
+   "file": "Thiencambeach.jpg",
+   "author": "Khoitran1957",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Thiencambeach.jpg",
+   "article": "https://en.wikipedia.org/wiki/H%C3%A0_T%C4%A9nh"
+  },
+  "thanh-hoa": {
+   "src": "/img/journey/photos/thanh-hoa.webp",
+   "file": "Tay_Do_castle_South_gate.JPG",
+   "author": "vi:Thành viên:Silviculture",
+   "license": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File:Tay_Do_castle_South_gate.JPG",
+   "article": "https://en.wikipedia.org/wiki/Citadel_of_the_H%E1%BB%93_Dynasty"
+  },
+  "ninh-binh": {
+   "src": "/img/journey/photos/ninh-binh.webp",
+   "file": "Muaxuantamcoc.jpg",
+   "author": "Kien1980v (thảo luận)",
+   "license": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File:Muaxuantamcoc.jpg",
+   "article": "https://en.wikipedia.org/wiki/Tr%C3%A0ng_An"
+  },
+  "nam-dinh": {
+   "src": "/img/journey/photos/nam-dinh.webp",
+   "file": "Tam_quan_Den_Tran.jpg",
+   "author": "Hoangvantoanajc",
+   "license": "CC0",
+   "page": "https://commons.wikimedia.org/wiki/File:Tam_quan_Den_Tran.jpg",
+   "article": "https://en.wikipedia.org/wiki/Nam_%C4%90%E1%BB%8Bnh"
+  },
+  "ha-noi": {
+   "src": "/img/journey/photos/ha-noi.webp",
+   "file": "Thap_Rua.jpg",
+   "author": "Cyril Doussin from London, United Kingdom",
+   "license": "CC BY-SA 2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Thap_Rua.jpg",
+   "article": "https://en.wikipedia.org/wiki/Ho%C3%A0n_Ki%E1%BA%BFm_Lake"
+  },
+  "hai-phong": {
+   "src": "/img/journey/photos/hai-phong.webp",
+   "file": "03-OPERA_HOUSE.jpg",
+   "author": "HoangTuanAnh",
+   "license": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:03-OPERA_HOUSE.jpg",
+   "article": "https://en.wikipedia.org/wiki/Haiphong_Opera_House"
+  },
+  "ha-long": {
+   "src": "/img/journey/photos/ha-long.webp",
+   "file": "Ha_Long_Bay_in_2019.jpg",
+   "author": "Taewangkorea",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Ha_Long_Bay_in_2019.jpg",
+   "article": "https://en.wikipedia.org/wiki/H%E1%BA%A1_Long_Bay"
+  },
+  "son-la": {
+   "src": "/img/journey/photos/son-la.webp",
+   "file": "Chemocchau.jpg",
+   "author": "ePi.Longo",
+   "license": "CC BY-SA 2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Chemocchau.jpg",
+   "article": "https://en.wikipedia.org/wiki/M%E1%BB%99c_Ch%C3%A2u"
+  },
+  "sapa": {
+   "src": "/img/journey/photos/sapa.webp",
+   "file": "Fansipan_Summit.jpg",
+   "author": "Isderion (talk)",
+   "license": "CC BY-SA 3.0 de",
+   "page": "https://commons.wikimedia.org/wiki/File:Fansipan_Summit.jpg",
+   "article": "https://en.wikipedia.org/wiki/Fansipan"
+  },
   "dinh-doc-lap": {
    "src": "/img/journey/photos/dinh-doc-lap.webp",
    "file": "20190923_Independence_Palace-10.jpg",

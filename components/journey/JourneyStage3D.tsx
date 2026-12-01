@@ -44,6 +44,7 @@ import { DETAIL_ZOOM, OVERLAY_BEFORE, buildStyle, satellite, type BaseMode } fro
 import { glyphDisc, limoMark, loadImage, originPin, peakMark, photoBubble, type Drawn } from './map3d/images';
 import { along, bearing as bearingOf, bounds, easeInOutCubic, headingAt, measure, slice, turn, type LngLat, type Measured } from './map3d/geo';
 import styles from './JourneyMap.module.css';
+import { GEO_URL } from './map3d/geoUrl';
 
 type Region = JourneyRegion | 'all';
 type Tab = 'see' | 'plan' | 'car';
@@ -307,6 +308,8 @@ const REGION_MATCH: ExpressionSpecification = [
   'highlands', REGION_COLOR.highlands,
   'mekong', REGION_COLOR.mekong,
   'business', REGION_COLOR.business,
+  'central', REGION_COLOR.central,
+  'north', REGION_COLOR.north,
   '#D69E4A',
 ];
 const inRegion: ExpressionSpecification = [
@@ -858,7 +861,7 @@ export default function JourneyStage3D({ locale = 'vi' }: { locale?: Locale }) {
     const warm = () => {
       void import('maplibre-gl');
       void fetch('/data/journey/basemap.json');
-      void fetch('/data/journey/geo.json');
+      void fetch(GEO_URL);
       void fetch(WORKER);
     };
     const w = window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number };
@@ -1007,7 +1010,7 @@ export default function JourneyStage3D({ locale = 'vi' }: { locale?: Locale }) {
         const [ml, base, geo, tilejson] = await Promise.all([
           import('maplibre-gl'),
           fetch('/data/journey/basemap.json').then((r) => r.json() as Promise<StyleSpecification>),
-          fetch('/data/journey/geo.json').then((r) => r.json() as Promise<GeoData>),
+          fetch(GEO_URL).then((r) => r.json() as Promise<GeoData>),
           // The current tile URLs, so the street map can be held back until zoom 8.
           fetch('https://tiles.openfreemap.org/planet')
             .then((r) => r.json() as Promise<{ tiles?: string[] }>)
