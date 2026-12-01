@@ -9,17 +9,13 @@ import styles from './JourneyMap.module.css';
 
 const C = {
   vi: {
-    title: 'Những chuyến đi khám phá Việt Nam rạng ngời',
-    lead:
-      'Mỗi điểm đến có lộ trình đường bộ thật, thời gian di chuyển và giá thuê xe trọn gói theo số khách trong đoàn. Quý khách chọn một điểm bên dưới để xem nơi nên ghé, nên đi mấy ngày và lịch trình HTH gợi ý.',
+    title: 'Những chuyến đi khám phá Việt Nam',
     credit:
       'Đường đi lấy từ OpenStreetMap qua OSRM; quãng đường tính từ Quận 1. Thời gian là của HTH với những tuyến đã chạy thực tế, các tuyến còn lại ước tính theo tốc độ xe thường gặp. Giá là ước tính, điều phối viên xác nhận khi đặt xe. Bản đồ: ' + (withMapbox ? '© Mapbox © OpenStreetMap contributors; địa hình 3D Mapbox Terrain.' : '© OpenStreetMap contributors qua OpenFreeMap/OpenMapTiles; ảnh vệ tinh toàn cảnh NASA Blue Marble; địa hình 3D Mapzen/AWS Terrain Tiles.'),
     photos: 'Nguồn ảnh (Wikimedia Commons, giấy phép mở)',
   },
   en: {
-    title: 'Journeys to discover a radiant Vietnam',
-    lead:
-      'See the real route, the drive time and an all-in price for the size of your group. Pick a destination below for what to see, how long to stay and a suggested plan HTH has put together for each trip.',
+    title: 'Journeys to discover Vietnam',
     credit:
       'Roads from OpenStreetMap via OSRM; distances from District 1. Times are HTH’s own on routes it has timed, and estimated at typical speeds elsewhere. Prices are estimates a coordinator confirms when you book. Map: ' + (withMapbox ? '© Mapbox © OpenStreetMap contributors; 3D terrain Mapbox Terrain.' : '© OpenStreetMap contributors via OpenFreeMap/OpenMapTiles; overview imagery NASA Blue Marble; 3D terrain Mapzen/AWS Terrain Tiles.'),
     photos: 'Photo credits (Wikimedia Commons, free licences)',
@@ -41,7 +37,6 @@ export default function JourneyMap({ locale = 'vi' }: { locale?: Locale }) {
           <div className="head-title">
             <h2>{c.title}</h2>
           </div>
-          <p className="u-lead">{c.lead}</p>
         </div>
       </div>
 
