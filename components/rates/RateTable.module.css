@@ -13,7 +13,7 @@
 }
 .table thead th {
   background: var(--ground-alt);
-  font-size: 10.5px;
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -29,17 +29,17 @@
   white-space: normal;
   min-width: 14rem;
   font-weight: 400;
-  font-size: 15px;
+  font-size: 17px;
   line-height: 1.5;
 }
-.duration { font-size: 13px; color: var(--ink-3); margin-top: 3px; }
+.duration { font-size: 14.5px; color: var(--ink-3); margin-top: 3px; }
 
-.amount { font-size: 14.5px; font-variant-numeric: tabular-nums; }
-.onRequest { font-size: 14px; color: var(--ink-3); }
+.amount { font-size: 16.5px; font-variant-numeric: tabular-nums; }
+.onRequest { font-size: 15.5px; color: var(--ink-3); }
 
 .note {
   margin-top: 16px;
-  font-size: 13.5px;
+  font-size: 15px;
   line-height: 1.75;
   color: var(--ink-3);
   max-width: 56rem;
