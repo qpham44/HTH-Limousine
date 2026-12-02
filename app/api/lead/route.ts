@@ -52,6 +52,50 @@ function cleanFields(value: unknown): Record<string, string> {
 
 type Channel = () => Promise<void>;
 
+const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+/**
+ * The dispatch desk reads leads on a phone, so the Telegram message is laid
+ * out for that: who and how to call first, then the trip, bold labels, the
+ * phone number as a tap-to-call link. Falls back to the plain message when the
+ * structured fields are missing.
+ */
+function telegramHtml(message: string, f: Record<string, string>): string {
+  if (!f.name && !f.phone) return esc(message);
+  const row = (label: string, value?: string) => (value ? `<b>${label}:</b> ${esc(value)}` : null);
+  const dmy = (iso?: string) => {
+    const m = iso?.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    return m ? `${m[3]}/${m[2]}/${m[1]}` : iso;
+  };
+  const digits = (f.phone ?? '').replace(/[^\d+]/g, '');
+  // Telegram makes a bare phone number tappable itself; tel: links are not accepted.
+  const phone = digits ? `<code>${esc(digits)}</code>` : '';
+  const when = [dmy(f.date), f.time].filter(Boolean).join(' ');
+  const zalo = digits ? `<a href="https://zalo.me/${esc(digits.replace(/^\+84/, '0'))}">Zalo</a>` : '';
+  return [
+    `🚘 <b>YÊU CẦU ĐẶT XE MỚI</b>${f.locale === 'en' ? ' (EN)' : ''}`,
+    '',
+    row('Khách', f.name),
+    phone ? `<b>Điện thoại:</b> ${phone}${zalo ? ` · ${zalo}` : ''}` : null,
+    '',
+    row('Dịch vụ', f.service),
+    row('Điểm đón', f.pickup),
+    row('Điểm đến', f.dropoff),
+    row('Ngày giờ đón', when),
+    row('Ngày về', dmy(f.returnDate)),
+    row('Số khách', [f.passengers, f.trip].filter(Boolean).join(' · ')),
+    row('Dòng xe', f.vehicle),
+    row('Giá tạm tính', f.estimate),
+    f.note ? '' : null,
+    f.note ? `<b>Ghi chú:</b> ${esc(f.note)}` : null,
+    '',
+    `<i>Gửi từ ${esc(f.page || '/')} · đồng ý xử lý dữ liệu ${esc(f.consentAt || '')}</i>`,
+  ]
+    .filter((line): line is string => line !== null)
+    .join('\n')
+    .slice(0, 4000);
+}
+
 function channels(summary: string, message: string, fields: Record<string, string>): Channel[] {
   const list: Channel[] = [];
 
@@ -81,7 +125,12 @@ function channels(summary: string, message: string, fields: Record<string, strin
       const response = await fetch(`https://api.telegram.org/bot${botToken}/sendMessage`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ chat_id: chatId, text: message, disable_web_page_preview: true }),
+        body: JSON.stringify({
+          chat_id: chatId,
+          text: telegramHtml(message, fields),
+          parse_mode: 'HTML',
+          disable_web_page_preview: true,
+        }),
         signal: AbortSignal.timeout(8000),
       });
       if (!response.ok) throw new Error(`telegram ${response.status}: ${await response.text()}`);

@@ -206,7 +206,7 @@ const vi: Dictionary = {
   },
 
   booking: {
-    title: 'Đặt xe hoặc nhận báo giá',
+    title: 'Đặt Xe / Nhận Báo Giá',
     note: 'Điều phối viên trực 24/7, cả ngoài giờ hành chính',
     pickup: 'Điểm đón',
     pickupPlaceholder: 'Khách sạn, địa chỉ, sân bay…',
