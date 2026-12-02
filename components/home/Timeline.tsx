@@ -100,7 +100,7 @@ const STOPS: Stop[] = [
       vi: 'Hơn 6.000 chuyến xe, hơn 40 xe, và những hành trình từ Sài Gòn ra tận Hà Nội, Sa Pa.',
       en: 'More than 6,000 trips, more than 40 vehicles, and journeys from Saigon as far as Hanoi and Sapa.',
     },
-    img: { src: '/img/hero-day-6.webp', w: 1377, h: 768, alt: { vi: 'Đội xe HTH Limousine trước nhà xưởng', en: 'The HTH Limousine fleet outside the depot' } },
+    img: { src: '/img/hero-day-8.webp', w: 1678, h: 937, alt: { vi: 'Đội xe HTH Limousine trước nhà xưởng', en: 'The HTH Limousine fleet outside the depot' } },
   },
 ];
 
