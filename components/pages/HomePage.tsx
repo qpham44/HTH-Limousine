@@ -82,7 +82,23 @@ const partners = [
   { id: 'saigontourist', name: 'Saigontourist', w: 192, h: 140, display: 46 },
   { id: 'vietravel', name: 'Vietravel', w: 520, h: 98, display: 30 },
   { id: 'datviet', name: 'Đất Việt Tour', w: 139, h: 140, display: 46 },
+  // Cut from HTH's client sheet by scripts/client-logos.py.
+  { id: 'intercontinental', name: 'InterContinental Hotels & Resorts', w: 216, h: 103, display: 46 },
+  { id: 'thegrand', name: 'The Grand Ho Tram Strip', w: 238, h: 57, display: 34 },
+  { id: 'pullman', name: 'Pullman Hotels and Resorts', w: 229, h: 57, display: 32 },
+  { id: 'thebluffs', name: 'The Bluffs Ho Tram Strip', w: 176, h: 60, display: 38 },
+  { id: 'senvang', name: 'Sen Vàng Travel', w: 215, h: 88, display: 40 },
+  { id: 'exotravel', name: 'EXO Travel', w: 177, h: 62, display: 36 },
+  { id: 'hongkongstag', name: 'Hong Kong Stag', w: 104, h: 90, display: 46 },
+  { id: 'hgtravel', name: 'HG Travel', w: 127, h: 80, display: 42 },
+  { id: 'auroratravel', name: 'Aurora Travel', w: 98, h: 82, display: 46 },
+  { id: 'vidotour', name: 'Vidotour Indochina Travel', w: 215, h: 47, display: 30 },
 ];
+
+/** Passes of the logos per marquee track: enough that one track outruns a 4K screen. */
+const PASSES = 2;
+/** Seconds per logo, so adding logos never speeds the strip up. */
+const SECONDS_PER_LOGO = 5.75;
 
 export default function HomePage({ locale = 'vi' }: { locale?: Locale }) {
   const copy = t(locale);
@@ -206,14 +222,23 @@ export default function HomePage({ locale = 'vi' }: { locale?: Locale }) {
           <div className={`wrap ${styles.partnersLabel}`}>
             <span className="label">{c.partnersLabel}</span>
           </div>
+          {/* Each track holds the logos PASSES times so one track is always wider
+              than the screen; two tracks then loop with no gap. */}
           <div className={styles.marquee}>
             {[0, 1].map((copyIndex) => (
-              <ul key={copyIndex} className={styles.marqueeTrack} aria-hidden={copyIndex === 1}>
-                {partners.map((p) => (
-                  <li key={p.id}>
-                    <Image src={`/img/partners/${p.id}.png`} alt={copyIndex === 0 ? p.name : ''} width={p.w} height={p.h} style={{ height: p.display, width: 'auto' }} />
-                  </li>
-                ))}
+              <ul
+                key={copyIndex}
+                className={styles.marqueeTrack}
+                aria-hidden={copyIndex === 1}
+                style={{ animationDuration: `${partners.length * PASSES * SECONDS_PER_LOGO}s` }}
+              >
+                {Array.from({ length: PASSES }, (_, rep) => rep).flatMap((rep) =>
+                  partners.map((p) => (
+                    <li key={`${rep}-${p.id}`} data-dup={rep > 0 ? '' : undefined}>
+                      <Image src={`/img/partners/${p.id}.png`} alt={copyIndex === 0 && rep === 0 ? p.name : ''} width={p.w} height={p.h} style={{ height: p.display, width: 'auto' }} />
+                    </li>
+                  )),
+                )}
               </ul>
             ))}
           </div>

@@ -373,6 +373,38 @@
 .timeOption[aria-selected='true'] { color: var(--gold-ink); font-weight: 600; }
 .timeOption[aria-disabled] { color: var(--ink-3); opacity: 0.4; cursor: default; background: none; }
 
+/* Place field: free text plus a chevron that always opens the full list. */
+.place { position: relative; }
+.place input { padding-right: 34px; }
+.placeToggle {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 34px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  background: none;
+  border: none;
+  color: var(--ink-3);
+  cursor: pointer;
+  transition: color 0.18s ease;
+}
+.placeToggle:hover, .placeToggle[aria-expanded='true'] { color: var(--gold-ink); }
+.placeToggle svg { transition: transform 0.18s ease; }
+.placeToggle[aria-expanded='true'] svg { transform: rotate(180deg); }
+.placeList {
+  right: 0;
+  max-height: 300px;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
 /* Phones: the calendar takes the field's full width. */
 @media (max-width: 720px) {
   .calendar { width: min(312px, calc(100vw - 48px)); }

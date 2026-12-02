@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import DatePicker, { formatDmy } from './DatePicker';
 import TimePicker from './TimePicker';
+import PlaceInput from './PlaceInput';
 import dynamic from 'next/dynamic';
 import {
   fare,
@@ -10,7 +11,6 @@ import {
   formatVnd,
   legFor,
   matchPlace,
-  places,
   typicalMinutes,
   type Place,
   type VehicleKey,
@@ -111,7 +111,7 @@ export default function BookingModule({
   const copy = t(locale).booking;
   const en = locale === 'en';
 
-  const [service, setService] = useState<string>(copy.services[0].id);
+  const [service, setService] = useState<string>('daily');
   const [pickup, setPickup] = useState('');
   const [dropoff, setDropoff] = useState('');
   const [vehicle, setVehicle] = useState<VehicleKey>('auto');
@@ -471,12 +471,6 @@ export default function BookingModule({
               </div>
 
               <form ref={formRef} onSubmit={onSubmit}>
-                <datalist id={listId}>
-                  {places.map((p) => (
-                    <option key={p.id} value={en ? p.en : p.vi} />
-                  ))}
-                </datalist>
-
                 {/* Hidden from people; bots fill it in. */}
                 <div className={styles.trap} aria-hidden="true">
                   <label>
@@ -488,31 +482,29 @@ export default function BookingModule({
                 {/* Narrow screens: two fields a row. Wide form: the rows dissolve
                     into one six-column grid (see .c1 / .c2 / .c3 / .c4). */}
                 <div className={styles.row}>
-                  <label className={`${styles.field} ${styles.c3}`}>
-                    <span className="label">{copy.pickup}</span>
-                    <input
+                  <div className={`${styles.field} ${styles.c3}`}>
+                    <span className="label" id={`${listId}-pickup`}>{copy.pickup}</span>
+                    <PlaceInput
                       name="pickup"
                       required
-                      maxLength={160}
-                      list={listId}
-                      autoComplete="off"
+                      en={en}
+                      labelId={`${listId}-pickup`}
                       placeholder={copy.pickupPlaceholder}
                       value={pickup}
-                      onChange={(e) => setPickup(e.target.value)}
+                      onChange={setPickup}
                     />
-                  </label>
-                  <label className={`${styles.field} ${styles.c3}`}>
-                    <span className="label">{copy.dropoff}</span>
-                    <input
+                  </div>
+                  <div className={`${styles.field} ${styles.c3}`}>
+                    <span className="label" id={`${listId}-dropoff`}>{copy.dropoff}</span>
+                    <PlaceInput
                       name="dropoff"
-                      maxLength={160}
-                      list={listId}
-                      autoComplete="off"
+                      en={en}
+                      labelId={`${listId}-dropoff`}
                       placeholder={copy.dropoffPlaceholder}
                       value={dropoff}
-                      onChange={(e) => setDropoff(e.target.value)}
+                      onChange={setDropoff}
                     />
-                  </label>
+                  </div>
                 </div>
 
                 <div className={styles.row}>

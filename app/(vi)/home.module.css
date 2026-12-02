@@ -517,7 +517,8 @@
   margin: 0;
   padding: 0 clamp(24px, 3vw, 44px);
   list-style: none;
-  animation: marquee 46s linear infinite;
+  /* Duration is set inline from the logo count (HomePage.tsx). */
+  animation: marquee 200s linear infinite;
 }
 .marqueeTrack li { display: flex; align-items: center; height: 52px; opacity: 0.72; transition: opacity 0.2s ease; }
 .marqueeTrack img { display: block; max-width: none; }
@@ -543,7 +544,7 @@
 @media (prefers-reduced-motion: reduce) {
   .marquee { -webkit-mask-image: none; mask-image: none; flex-wrap: wrap; justify-content: center; }
   .marqueeTrack { animation: none; flex-wrap: wrap; justify-content: center; row-gap: 24px; }
-  .marqueeTrack[aria-hidden='true'] { display: none; }
+  .marqueeTrack[aria-hidden='true'], .marqueeTrack li[data-dup] { display: none; }
 }
 
 /* Large screens: the story, rates and contact sections use the full 1560px
