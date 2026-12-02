@@ -52,6 +52,30 @@ function cleanFields(value: unknown): Record<string, string> {
 
 type Channel = () => Promise<void>;
 
+/**
+ * When TELEGRAM_CHAT_ID is wrong, list the chats the bot has recently seen so
+ * the right id can be read from the runtime log. Ids and titles only; the
+ * token never leaves the server.
+ */
+async function logKnownChats(botToken: string, configured: string) {
+  try {
+    const r = await fetch(`https://api.telegram.org/bot${botToken}/getUpdates?limit=50`, { signal: AbortSignal.timeout(5000) });
+    const data = (await r.json()) as { result?: { message?: { chat?: { id: number; type: string; title?: string; first_name?: string } }; my_chat_member?: { chat?: { id: number; type: string; title?: string } } }[] };
+    const seen = new Map<number, string>();
+    for (const u of data.result ?? []) {
+      for (const c of [u.message?.chat, u.my_chat_member?.chat]) {
+        if (c) seen.set(c.id, `${c.type} "${('title' in c && c.title) || ('first_name' in c && c.first_name) || ''}"`);
+      }
+    }
+    console.error(
+      `[lead] TELEGRAM_CHAT_ID (${configured.length} chars, starts "${configured.slice(0, 4)}") not found. Chats the bot has seen:`,
+      [...seen].map(([id, label]) => `${id} = ${label}`).join(' | ') || 'none (send the bot a message first)',
+    );
+  } catch (e) {
+    console.error('[lead] could not list chats', e);
+  }
+}
+
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 /**
@@ -119,7 +143,8 @@ function channels(summary: string, message: string, fields: Record<string, strin
   }
 
   const botToken = process.env.TELEGRAM_BOT_TOKEN;
-  const chatId = process.env.TELEGRAM_CHAT_ID;
+  // Pasted values often carry spaces or quotes; Telegram then answers "chat not found".
+  const chatId = process.env.TELEGRAM_CHAT_ID?.trim().replace(/^["']|["']$/g, '');
   if (botToken && chatId) {
     list.push(async () => {
       const response = await fetch(`https://api.telegram.org/bot${botToken}/sendMessage`, {
@@ -133,7 +158,11 @@ function channels(summary: string, message: string, fields: Record<string, strin
         }),
         signal: AbortSignal.timeout(8000),
       });
-      if (!response.ok) throw new Error(`telegram ${response.status}: ${await response.text()}`);
+      if (!response.ok) {
+        const detail = await response.text();
+        if (/chat not found/i.test(detail)) await logKnownChats(botToken, chatId);
+        throw new Error(`telegram ${response.status}: ${detail}`);
+      }
     });
   }
 
