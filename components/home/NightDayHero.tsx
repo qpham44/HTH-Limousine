@@ -166,9 +166,9 @@ const IMG_H = 768;
 /**
  * Where each vehicle's body is centred in the photograph, as a fraction of
  * its width, left to right: BMW 5 Series, Kia Carnival, Ford Transit,
- * Solati D'Car, Universe coach. Measured on hero-night-3.webp.
+ * Solati D'Car, Universe coach. Measured on hero-night-4.webp.
  */
-const VEHICLE_U = [0.147, 0.327, 0.501, 0.681, 0.84];
+const VEHICLE_U = [0.147, 0.327, 0.507, 0.683, 0.842];
 
 /** Gap between the fleet cards in the homepage row; matches .fleet in home.module.css. */
 const FLEET_GAP = 16;
@@ -306,7 +306,7 @@ export default function NightDayHero({
         <div className={styles.stageMedia}>
           <Image
             ref={nightRef}
-            src="/img/hero-night-3.webp"
+            src="/img/hero-night-4.webp"
             alt={nightAlt}
             fill
             priority
@@ -315,7 +315,7 @@ export default function NightDayHero({
           />
           <Image
             ref={dayRef}
-            src="/img/hero-day-3.webp"
+            src="/img/hero-day-4.webp"
             alt=""
             aria-hidden="true"
             fill
