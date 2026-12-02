@@ -222,7 +222,7 @@ export default function HomePage({ locale = 'vi' }: { locale?: Locale }) {
       </section>
 
       {/* Rates --------------------------------------------------------------- */}
-      <section className="section">
+      <section className={`section ${styles.wide}`}>
         <div className="wrap">
           <div className="head reveal">
             <div className="head-title">
@@ -285,7 +285,7 @@ export default function HomePage({ locale = 'vi' }: { locale?: Locale }) {
       </section>
 
       {/* Contact ----------------------------------------------------------------- */}
-      <section className="section section--alt section--rule-top">
+      <section className={`section section--alt section--rule-top ${styles.wide}`}>
         <div className="wrap">
           <div className={styles.contact}>
             <div className="stack stack-28 reveal">

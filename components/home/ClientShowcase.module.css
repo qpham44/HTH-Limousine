@@ -154,3 +154,13 @@
 @media (prefers-reduced-motion: reduce) {
   .photo img, .logo img { transition: none; }
 }
+
+/* Large screens: bigger type in the cards and the lead. */
+@media (min-width: 1100px) {
+  .head p { font-size: 1.3125rem; max-width: 44rem; }
+  .name { font-size: 1.75rem; }
+  .role { font-size: 16.5px; }
+  .quote p { font-size: 18px; }
+  .quote footer { font-size: 15px; }
+  .logosLabel { font-size: 13.5px; }
+}
