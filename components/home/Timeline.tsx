@@ -91,6 +91,7 @@ const STOPS: Stop[] = [
       vi: 'Thêm BMW 5 Series, Kia Carnival, Hyundai Solati D’Car và xe 16 chỗ: từ 4 đến 45 khách, một đầu mối điều phối.',
       en: 'BMW 5 Series, Kia Carnival, Hyundai Solati D’Car and sixteen-seaters join: four to forty-five guests, one dispatch desk.',
     },
+    img: { src: '/img/timeline/2017.webp', w: 1365, h: 768, alt: { vi: 'Xe khách Thaco Town mang logo HTH', en: 'An HTH Thaco Town coach' } },
   },
   {
     year: '2026',
