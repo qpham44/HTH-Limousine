@@ -238,6 +238,8 @@ p { margin: 0; text-wrap: pretty; }
   color: var(--gold-ink);
   transition: gap 0.2s ease, color 0.2s ease;
 }
+/* As a <button>: drop the browser's grey box so it reads as the link it is. */
+button.tlink { background: none; border: 0; padding-inline: 0; cursor: pointer; font-family: inherit; }
 .tlink:hover { gap: 14px; color: var(--gold-deep); }
 .tlink--onDark { color: var(--gold-warm); }
 .tlink--onDark:hover { color: var(--gold); }

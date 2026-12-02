@@ -441,7 +441,7 @@ export default function BookingModule({
 
               <button
                 type="button"
-                className="tlink"
+                className="tlink tlink--onDark"
                 onClick={() => {
                   setSent(null);
                   formRef.current?.reset();
