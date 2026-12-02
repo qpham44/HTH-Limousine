@@ -166,7 +166,7 @@ const IMG_H = 937;
 /**
  * Where each vehicle's body is centred in the photograph, as a fraction of
  * its width, left to right: BMW 5 Series, Kia Carnival, Ford Transit,
- * Solati D'Car, Universe coach. Measured on hero-night-8.webp.
+ * Solati D'Car, Universe coach. Measured on hero-night-9.webp.
  */
 const VEHICLE_U = [0.144, 0.326, 0.506, 0.682, 0.841];
 
@@ -306,7 +306,7 @@ export default function NightDayHero({
         <div className={styles.stageMedia}>
           <Image
             ref={nightRef}
-            src="/img/hero-night-8.webp"
+            src="/img/hero-night-9.webp"
             alt={nightAlt}
             fill
             priority
@@ -315,7 +315,7 @@ export default function NightDayHero({
           />
           <Image
             ref={dayRef}
-            src="/img/hero-day-8.webp"
+            src="/img/hero-day-9.webp"
             alt=""
             aria-hidden="true"
             fill
