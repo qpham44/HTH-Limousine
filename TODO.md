@@ -4,8 +4,12 @@ Updated 6 Sep 2026, after the first Vercel deployment.
 
 ## Cutover checklist — do these in order on the day hth.com.vn moves
 
-1. Fill `data/redirects.ts` with the old URL map (see the first item below).
-2. Point hth.com.vn at Vercel and attach the domain to the project.
+1. ~~Fill `data/redirects.ts`~~ — done 4 Dec 2026 (89 rules, all 129 real old pages tested).
+2. Attach hth.com.vn and www.hth.com.vn to the Vercel project, then ask PA Vietnam
+   (the registrar) to change DNS only: A record for `@` and CNAME for `www`, using the
+   exact values Vercel shows. No files are uploaded to PA Vietnam: the site keeps
+   running on Vercel. The old Joomla host has no HTTPS, so Vercel's certificate is
+   also an upgrade.
 3. **Set `NEXT_PUBLIC_ALLOW_INDEXING=true`** in the Vercel Production environment
    and redeploy. Until this is set, `robots.txt` says `Disallow: /` and every page
    carries `noindex`. That is deliberate while the site lives on
@@ -24,11 +28,12 @@ Updated 6 Sep 2026, after the first Vercel deployment.
 
 ## Blocking launch (not blocking the build)
 
-- [ ] **Old hth.com.vn URL export.** Roughly fourteen years of indexed Joomla URLs.
+- [x] **Old hth.com.vn URL export.** Done 4 Dec 2026 from the Wayback Machine index. Roughly fourteen years of indexed Joomla URLs.
       A one-hop 301 map must be in `next.config.mjs → redirects()` *before* the new
       site goes live. A crawl export or the old sitemap is enough. This is the
       single largest risk in the project.
-- [ ] **A lead delivery channel.** At least one of: `RESEND_API_KEY` +
+- [x] **A lead delivery channel.** `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID` are set in
+      Vercel Production (checked 4 Dec 2026). At least one of: `RESEND_API_KEY` +
       `LEAD_FROM_ADDRESS` (email), `TELEGRAM_BOT_TOKEN` + `TELEGRAM_CHAT_ID`, or
       `LEAD_WEBHOOK_URL` (the Google Sheets script in `scripts/` needs no paid
       account). Until one is set, `/api/lead` returns `delivered: false` and the
