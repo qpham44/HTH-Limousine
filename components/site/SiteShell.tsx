@@ -62,6 +62,8 @@ export function localBusinessLd(locale: Locale) {
       addressCountry: site.address.country,
     },
     geo: { '@type': 'GeoCoordinates', latitude: site.address.lat, longitude: site.address.lng },
+    hasMap: site.mapsProfile,
+    sameAs: [site.mapsProfile, ...site.social],
     openingHoursSpecification: {
       '@type': 'OpeningHoursSpecification',
       dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],

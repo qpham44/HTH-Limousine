@@ -17,7 +17,8 @@ export const site = {
     tel: '+84903760187',
     zalo: 'https://zalo.me/0903760187',
     whatsapp: 'https://wa.me/84903760187',
-    messenger: 'https://m.me/hthlimousine',
+    /** The page has no username yet, so Messenger is addressed by page ID. */
+    messenger: 'https://m.me/61563609891554',
   },
 
   email: 'sales4@hth.com.vn',
@@ -35,8 +36,14 @@ export const site = {
       'https://www.google.com/maps/search/?api=1&query=Chung%20c%C6%B0%20Millennium%2C%20132%20B%E1%BA%BFn%20V%C3%A2n%20%C4%90%E1%BB%93n%2C%20H%E1%BB%93%20Ch%C3%AD%20Minh',
   },
 
-  /** TODO — awaiting HTH: business registration number, tax code, social URLs. */
-  social: [] as string[],
+  /** Google Business Profile (CID from the owner's Maps link, 5 Dec 2026). */
+  mapsProfile: 'https://maps.google.com/?cid=9876039964222550765',
+
+  /** Profiles that are this same business. Feeds `sameAs` in the schema. */
+  social: [
+    'https://www.facebook.com/people/HTH-Limousine/61563609891554/',
+  ] as string[],
+  /** TODO — awaiting HTH: business registration number, tax code. */
 } as const;
 
 export const yearsInService = new Date().getFullYear() - site.foundedYear;
