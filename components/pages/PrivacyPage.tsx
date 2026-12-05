@@ -45,7 +45,7 @@ const C: Record<Locale, { title: string; description: string; h1: string; lead: 
           'Thời điểm Quý khách đánh dấu ô đồng ý, để làm bằng chứng về sự đồng ý.',
           'Nội dung Quý khách tự gửi qua Zalo, WhatsApp hoặc email khi liên hệ trực tiếp.',
         ],
-        p: ['Website không yêu cầu số căn cước, thông tin thẻ ngân hàng hay dữ liệu cá nhân nhạy cảm. Website hiện không dùng cookie theo dõi hay cookie quảng cáo.'],
+        p: ['Website không yêu cầu số căn cước, thông tin thẻ ngân hàng hay dữ liệu cá nhân nhạy cảm. Website dùng Google Analytics 4 để đếm lượt xem trang và các thao tác như bấm gọi, bấm Zalo hay gửi yêu cầu đặt xe. Công cụ này đặt cookie thống kê, ẩn bớt địa chỉ IP và không gắn với tên hay số điện thoại của Quý khách. Website không dùng cookie quảng cáo.'],
       },
       {
         h: '3. Mục đích sử dụng',
@@ -116,7 +116,7 @@ const C: Record<Locale, { title: string; description: string; h1: string; lead: 
           'The time you ticked the consent box, as a record of your consent.',
           'Anything you send us yourself by Zalo, WhatsApp or email.',
         ],
-        p: ['The site does not ask for ID numbers, card details or sensitive personal data. It currently sets no tracking or advertising cookies.'],
+        p: ['The site does not ask for ID numbers, card details or sensitive personal data. The site uses Google Analytics 4 to count page views and actions such as tapping the hotline, opening Zalo or sending a booking request. It sets statistics cookies, shortens your IP address and is not linked to your name or phone number. The site sets no advertising cookies.'],
       },
       {
         h: '3. What we use it for',

@@ -2,7 +2,12 @@
 
 Updated 6 Sep 2026, after the first Vercel deployment.
 
-## Cutover checklist — do these in order on the day hth.com.vn moves
+## Cutover checklist — DONE 4–5 Dec 2026
+
+hth.com.vn serves this site from Vercel (DNS edited in the PA Vietnam portal, Zoho
+MX/TXT kept), HTTPS issued, `NEXT_PUBLIC_ALLOW_INDEXING=true`, Search Console
+verified by DNS TXT and sitemap submitted, GA4 `G-76XRQ1PRY8` set in Production.
+The steps below are kept for reference.
 
 1. ~~Fill `data/redirects.ts`~~ — done 4 Dec 2026 (89 rules, all 129 real old pages tested).
 2. Attach hth.com.vn and www.hth.com.vn to the Vercel project, then ask PA Vietnam
