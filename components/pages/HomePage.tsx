@@ -118,6 +118,7 @@ export default function HomePage({ locale = 'vi' }: { locale?: Locale }) {
         clockLabel={en ? 'Dispatch on duty 24/7' : 'Điều phối viên trực 24/7'}
         cueLabel={en ? 'Scroll to book' : 'Cuộn xuống để đặt xe'}
         cueHref="#dat-xe"
+        actionLabel={en ? 'Book and get a quote' : 'Đặt xe và nhận báo giá'}
         after={<BookingModule locale={locale} variant="overlay" />}
       >
         <div className={`wrap ${styles.heroCopy}`}>

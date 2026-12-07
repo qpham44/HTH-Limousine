@@ -199,6 +199,7 @@ export default function NightDayHero({
   clockLabel,
   cueLabel,
   cueHref,
+  actionLabel,
   label,
 }: {
   children: ReactNode;
@@ -208,6 +209,8 @@ export default function NightDayHero({
   clockLabel: string;
   cueLabel: string;
   cueHref: string;
+  /** Phones and tablets: a real button to the booking panel in place of the scroll cue. */
+  actionLabel: string;
   label: string;
 }) {
   const heroRef = useRef<HTMLElement>(null);
@@ -338,6 +341,9 @@ export default function NightDayHero({
             <a className={styles.cue} href={cueHref}>
               {cueLabel}
               <span className={styles.cueLine} aria-hidden="true" />
+            </a>
+            <a className={`btn btn--gold ${styles.cueAction}`} href={cueHref}>
+              {actionLabel}
             </a>
           </div>
         </div>

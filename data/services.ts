@@ -480,7 +480,7 @@ export const services: Service[] = [
     h1: 'Thuê xe đi tỉnh và tour du lịch',
     title: 'Thuê xe đi tỉnh và tour du lịch có tài xế',
     description:
-      'Thuê xe có tài xế đi Vũng Tàu, Hồ Tràm, Phan Thiết, Đà Lạt, Nha Trang, miền Tây, và xa hơn tới Đà Nẵng, Huế, Hà Nội. Lộ trình sắp xếp theo giờ nhận phòng, giá trọn gói theo tuyến.',
+      'Thuê xe có tài xế từ TP.HCM đi Vũng Tàu, Phan Thiết, Đà Lạt, Nha Trang, miền Tây. Lộ trình xếp theo giờ nhận phòng, giá trọn gói theo tuyến.',
     eyebrow: 'Dịch vụ',
     lead:
       'Vũng Tàu, Hồ Tràm, Phan Thiết, Đà Lạt, Nha Trang, miền Tây, và những chuyến dài ra Đà Nẵng, Huế, Hà Nội. Lộ trình xếp theo giờ nhận phòng và sức của đoàn trên từng chặng.',

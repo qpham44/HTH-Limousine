@@ -139,6 +139,7 @@
   background: var(--gold-deep);
   animation: cue 2.4s cubic-bezier(0.2, 0.6, 0.2, 1) infinite;
 }
+.cueAction { display: none; }
 @keyframes cue {
   0% { transform: translateY(-100%); }
   70%, 100% { transform: translateY(250%); }
@@ -164,6 +165,9 @@
   .heroFacts { justify-content: flex-start; }
   .heroStat:first-child { padding-left: 0; }
   .clockLabel { display: none; }
+  /* A visitor from an ad should not have to guess that scrolling books a car. */
+  .cue { display: none; }
+  .cueAction { display: inline-flex; width: 100%; }
 }
 /* Clear the fixed call / Zalo bar (MobileBar, 56px under 768px). */
 @media (max-width: 767px) {
