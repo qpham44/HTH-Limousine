@@ -1,166 +1,276 @@
-/* A vertical timeline in the dark story section: a hairline spine down the
-   middle that fills with gold as the reader scrolls, stops alternating either
-   side on a wide screen, all on the left on a phone. */
-.timeline {
+/* The 3D timeline (Timeline.tsx, timeline3d/scene.ts).
+   A tall scroll track; its sticky stage holds the map canvas and one story card
+   at a time. Height = one screen of stage + 4.2 screens of drive, the
+   SCROLL_SCREENS constant in scene.ts. */
+
+.tl {
+  --tl-bg: #08090b;
+  --tl-hair: rgba(238, 234, 213, 0.14);
+  --tl-side: clamp(24px, 6vw, 104px);
   position: relative;
+  height: 520vh;
+  height: 520svh;
   margin-top: clamp(96px, 10vw, 150px);
-  padding-block: 72px 88px;
+  background: var(--tl-bg);
+  color: var(--ivory);
 }
 
-/* Start and finish: a chequered band across the spine, labelled. */
-.flag {
-  position: absolute;
-  left: 50%;
-  z-index: 2;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 10px;
-  transform: translateX(-50%);
-}
-.start { top: 0; }
-.finish { bottom: 0; flex-direction: column-reverse; }
-.checks {
-  display: block;
-  width: 132px;
-  height: 18px;
-  background: repeating-conic-gradient(var(--ivory) 0 25%, var(--ground) 0 50%) 0 0 / 9px 9px;
-  border: 1px solid rgba(238, 234, 213, 0.55);
-}
-.flagLabel {
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--gold);
-  white-space: nowrap;
-}
-
-/* The model van rides the spine side-on; GSAP moves the wrapper down. */
-.vanTrack { position: absolute; top: 40px; bottom: 40px; left: 50%; width: 0; z-index: 3; pointer-events: none; }
-.van { position: absolute; top: 0; left: -39px; width: 78px; height: 54px; will-change: transform; }
-.vanImg {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 78px;
-  height: auto;
-  transform: translate(-50%, -50%);
-  /* A dark van on a dark page: lift it with a soft ivory glow. */
-  filter: brightness(1.35) drop-shadow(0 0 14px rgba(238, 234, 213, 0.22));
-}
-
-.spine {
-  position: absolute;
+.stage {
+  position: sticky;
   top: 0;
-  bottom: 0;
-  left: 50%;
-  width: 1px;
-  transform: translateX(-0.5px);
-  background: rgba(238, 234, 213, 0.14);
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
 }
-.fill {
+/* The map fades in once it is drawn; until then the stage is plain night. */
+.gl {
   position: absolute;
   inset: 0;
-  background: var(--gold);
-  transform-origin: top center;
-  transform: scaleY(0);
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+.tl[data-ready] .gl { opacity: 1; }
+
+/* Calm space for the text column; the map stays untouched on the right.
+   The top band blends the stage into the dark story section above it. */
+.scrim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, var(--dark) 0%, rgba(5, 4, 3, 0) 14%),
+    linear-gradient(90deg, rgba(8, 7, 8, 0.94) 0%, rgba(8, 7, 8, 0.82) 32%, rgba(8, 7, 8, 0.3) 50%, rgba(8, 7, 8, 0) 62%),
+    linear-gradient(0deg, rgba(8, 7, 8, 0.7) 0%, rgba(8, 7, 8, 0) 18%);
 }
 
-.list {
+/* Text columns. `translate` rather than `transform`, which GSAP animates. */
+.col {
+  position: absolute;
+  left: var(--tl-side);
+  top: 50%;
+  width: min(520px, 38vw);
+  translate: 0 -50%;
+}
+/* Centred between the fixed header (~77px) and the year rail (~76px). */
+.cardCol { width: min(600px, 44vw); top: 50%; }
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.eyebrow::before { content: ''; width: 32px; height: 1px; background: currentColor; }
+
+.introTitle {
+  margin: 20px 0 16px;
+  font-size: clamp(2rem, 3.1vw, 2.9rem);
+  font-weight: 600;
+  line-height: 1.22;
+  letter-spacing: -0.01em;
+}
+.lede { margin: 0; max-width: 30ch; font-size: clamp(18px, 1.6vw, 22px); line-height: 1.6; color: var(--ivory-2); }
+.hint { display: inline-flex; align-items: center; gap: 10px; margin-top: 32px; font-size: 14px; font-weight: 500; color: var(--ink-3); }
+.hint i { width: 1px; height: 28px; background: linear-gradient(var(--gold), transparent); }
+
+/* Stop cards: one at a time, in the same place. */
+.cards { list-style: none; margin: 0; padding: 0; }
+/* A card never runs under the header or the rail: the photograph gives way first. */
+.card {
+  position: absolute;
+  left: 0;
+  top: 50%;
   display: flex;
   flex-direction: column;
-  gap: clamp(56px, 8vw, 112px);
-  margin: 0;
-  padding: 0;
-  list-style: none;
+  width: 100%;
+  max-height: calc(100vh - 190px);
+  max-height: calc(100svh - 190px);
+  translate: 0 -50%;
+  visibility: hidden;
 }
-
-/* Text on one side of the spine, photograph on the other. */
-.stop {
-  position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  column-gap: clamp(56px, 8vw, 128px);
-  align-items: center;
+.photo {
+  flex: 0 1 auto;
+  min-height: 0;
+  margin: 0 0 20px;
+  aspect-ratio: 16 / 9;
+  max-height: 40vh;
+  max-height: 40svh;
+  overflow: hidden;
+  border-radius: 3px;
+  background: #121315;
+  box-shadow: 0 24px 48px -24px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(214, 158, 74, 0.2);
 }
-.stop .text { grid-column: 1; grid-row: 1; text-align: right; justify-items: end; }
-.stop .photo { grid-column: 2; grid-row: 1; }
-.stop.right .text { grid-column: 2; text-align: left; justify-items: start; }
-.stop.right .photo { grid-column: 1; }
-
-/* Each year is a station, drawn like a stop on a transit map: a ring on the
-   line with a short platform bar, lit gold once the van has reached it. */
-.dot {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 18px;
-  height: 18px;
-  border-radius: 50%;
-  border: 2px solid var(--gold);
-  background: var(--ground);
-  transform: translate(-50%, -50%);
-  transition: background-color 0.4s cubic-bezier(0.23, 1, 0.32, 1), box-shadow 0.4s cubic-bezier(0.23, 1, 0.32, 1);
-}
-.dot::before {
-  content: '';
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 44px;
-  height: 2px;
-  background: rgba(214, 158, 74, 0.45);
-  transform: translate(-50%, -50%);
-  z-index: -1;
-}
-.stop[data-on] .dot { background: var(--gold); box-shadow: 0 0 0 6px rgba(214, 158, 74, 0.16); }
-
-.text { display: grid; gap: 12px; max-width: 30rem; }
-.stop:not(.right) .text { margin-left: auto; }
+.photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.text { flex: none; }
 .year {
-  font-size: clamp(2.25rem, 4vw, 3.5rem);
-  font-weight: 500;
-  line-height: 1;
+  display: block;
+  font-size: clamp(3.5rem, min(8vw, 12.5vh), 7.5rem);
+  font-weight: 600;
+  line-height: 0.95;
   letter-spacing: -0.02em;
   color: var(--gold);
   font-variant-numeric: tabular-nums;
 }
-.title { font-size: clamp(1.2rem, 1.7vw, 1.45rem); font-weight: 500; color: var(--ivory); }
-.body { font-size: 1rem; line-height: 1.75; color: var(--ivory-2); }
+.title { margin: 10px 0 12px; font-size: clamp(1.6rem, min(3.1vw, 5vh), 2.9rem); font-weight: 600; line-height: 1.2; letter-spacing: -0.01em; }
+.body { margin: 0; font-size: clamp(18px, min(1.8vw, 2.9vh), 26px); line-height: 1.55; color: var(--ivory-2); }
+.link {
+  display: inline-block;
+  margin-top: 14px;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--gold);
+  transition: color 0.2s ease;
+}
+.link:hover { color: var(--gold-warm); }
+.link:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
 
-.photo {
+/* 2026 and on: the brand, a line, and the booking button. */
+.outro { visibility: hidden; }
+.outroLogo { display: block; width: min(340px, 26vw); height: auto; margin: 0 0 clamp(28px, 5vh, 48px); }
+.outroTitle { margin: 0 0 14px; font-size: clamp(1.7rem, 2.6vw, 2.4rem); font-weight: 600; line-height: 1.25; }
+.outroBody { margin: 0 0 28px; max-width: 34ch; font-size: clamp(18px, 1.6vw, 22px); line-height: 1.6; color: var(--ivory-2); }
+
+/* Year rail: where you are, and a way to jump. Clear of the fixed contact dock. */
+.rail { position: absolute; left: var(--tl-side); right: clamp(112px, 9vw, 140px); bottom: 20px; }
+.railTrack { position: relative; }
+.railTrack::before,
+.fill { content: ''; position: absolute; left: 22px; right: 22px; top: 21px; height: 1px; background: var(--tl-hair); }
+.fill { background: var(--gold); transform-origin: 0 50%; transform: scaleX(0); }
+.rail ol { position: relative; display: flex; justify-content: space-between; margin: 0; padding: 0; list-style: none; }
+.rail button {
   position: relative;
-  overflow: hidden;
-  aspect-ratio: 16 / 10;
-  background: var(--dark-alt);
-  clip-path: inset(0% 0% 0% 0%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  min-width: 44px;
+  height: 56px;
+  padding: 15px 4px 0;
+  border: 0;
+  background: none;
+  color: var(--ink-3);
+  font: 500 14px/1 var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition: color 0.2s ease;
 }
-.photo img { width: 100%; height: 100%; object-fit: cover; }
+.rail button::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #2a2a2c;
+  box-shadow: 0 0 0 1px rgba(238, 234, 213, 0.28);
+  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+.rail button[data-past]::before { background: var(--gold); box-shadow: none; }
+.rail button[aria-current='step'] { color: var(--gold); }
+.rail button[aria-current='step']::before { background: var(--gold); box-shadow: 0 0 0 4px rgba(214, 158, 74, 0.2); }
+.rail button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; border-radius: 2px; }
+@media (hover: hover) and (pointer: fine) {
+  .rail button:hover { color: var(--ivory); }
+}
 
-/* Phones and narrow tablets: spine on the left, everything to its right. */
-@media (max-width: 900px) {
-  .timeline { padding-block: 64px 80px; }
-  .flag { left: 0; align-items: flex-start; transform: none; }
-  .checks { width: 64px; height: 14px; background-size: 7px 7px; }
-  .vanTrack { left: 6px; top: 34px; bottom: 34px; }
-  .van { left: -6px; width: 53px; height: 37px; }
-  .vanImg { width: 53px; }
-  .spine { left: 6px; }
-  .dot { left: 6px; top: 10px; transform: translate(-50%, 0); }
-  .stop,
-  .stop.right {
-    grid-template-columns: minmax(0, 1fr);
-    row-gap: 18px;
-    padding-left: 32px;
+.loading {
+  position: absolute;
+  right: clamp(112px, 9vw, 140px);
+  bottom: 88px;
+  margin: 0;
+  font-size: 12px;
+  color: var(--ink-3);
+  transition: opacity 0.4s ease;
+}
+.tl[data-ready] .loading { opacity: 0; }
+
+/* Phones: the map on top, the story as a sheet above the contact bar. */
+@media (max-width: 767px) {
+  .scrim {
+    background:
+      linear-gradient(180deg, var(--dark) 0%, rgba(5, 4, 3, 0) 12%),
+      linear-gradient(0deg, rgba(8, 7, 8, 0.96) 0%, rgba(8, 7, 8, 0.9) 44%, rgba(8, 7, 8, 0.35) 60%, rgba(8, 7, 8, 0) 70%);
   }
-  .stop .text,
-  .stop.right .text { grid-column: 1; grid-row: 1; text-align: left; justify-items: start; margin-left: 0; }
-  .stop .photo,
-  .stop.right .photo { grid-column: 1; grid-row: 2; }
+  .col,
+  .cardCol {
+    left: 20px;
+    right: 20px;
+    top: auto;
+    bottom: calc(124px + env(safe-area-inset-bottom));
+    width: auto;
+    translate: none;
+  }
+  .introTitle { margin: 14px 0 10px; font-size: 1.75rem; }
+  .lede { font-size: 16.5px; }
+  .hint { display: none; }
+  .card { top: auto; bottom: 0; max-height: calc(100svh - 340px - env(safe-area-inset-bottom)); translate: none; }
+  .photo { aspect-ratio: 21 / 9; max-height: none; margin-bottom: 14px; }
+  .year { font-size: 3rem; }
+  .title { margin: 8px 0 6px; font-size: 1.3rem; }
+  .body { font-size: 16.5px; line-height: 1.55; }
+  .link { margin-top: 8px; }
+  .outroLogo { width: 150px; margin-bottom: 16px; }
+  .outroBody { font-size: 16.5px; }
+  .rail { left: 20px; right: 20px; bottom: calc(64px + env(safe-area-inset-bottom)); }
+  .rail button { min-width: 32px; font-size: 0; }
+  .rail button[aria-current='step'] { font-size: 13px; }
+  .railTrack::before,
+  .fill { left: 16px; right: 16px; }
+  .loading { right: 20px; bottom: calc(140px + env(safe-area-inset-bottom)); }
+}
+@media (max-width: 767px) and (max-height: 700px) {
+  .photo { display: none; }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .dot { transition: none; }
-  .van { will-change: auto; }
+/* Reduced motion (still) and no WebGL (list): the stops as a plain list,
+   under a still map of the whole country when there is one. */
+.tl[data-mode='still'],
+.tl[data-mode='list'] { height: auto; }
+.tl[data-mode='still'] .stage,
+.tl[data-mode='list'] .stage { position: relative; height: auto; overflow: visible; }
+.tl[data-mode='still'] .stage { padding-top: 62vh; }
+.tl[data-mode='still'] .gl,
+.tl[data-mode='still'] .scrim { height: 62vh; bottom: auto; }
+.tl[data-mode='still'] .scrim { background: linear-gradient(180deg, var(--dark) 0%, rgba(5, 4, 3, 0) 14%), linear-gradient(0deg, var(--tl-bg) 0%, rgba(8, 9, 11, 0) 40%); }
+.tl[data-mode='still'] .intro { top: 31vh; }
+.tl[data-mode='list'] .gl,
+.tl[data-mode='list'] .scrim { display: none; }
+.tl[data-mode='list'] .intro { position: static; width: auto; max-width: 1180px; margin: 0 auto; padding: clamp(64px, 9vw, 112px) 24px 0; translate: none; }
+.tl[data-mode='still'] .cardCol,
+.tl[data-mode='list'] .cardCol { position: static; width: auto; translate: none; }
+.tl[data-mode='still'] .cards,
+.tl[data-mode='list'] .cards { display: grid; gap: 64px; max-width: 1180px; margin: 0 auto; padding: 48px 24px 96px; }
+.tl[data-mode='still'] .card,
+.tl[data-mode='list'] .card {
+  position: static;
+  max-height: none;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 40px;
+  align-items: center;
+  visibility: visible;
+  translate: none;
+}
+.tl[data-mode='still'] .photo,
+.tl[data-mode='list'] .photo { display: block; margin: 0; max-height: none; aspect-ratio: 16 / 9; }
+.tl[data-mode='still'] .outro,
+.tl[data-mode='list'] .outro { position: static; width: auto; max-width: 1180px; margin: 0 auto; padding: 0 24px 120px; visibility: visible; translate: none; }
+.tl[data-mode='still'] .rail,
+.tl[data-mode='list'] .rail,
+.tl[data-mode='still'] .hint,
+.tl[data-mode='list'] .hint,
+.tl[data-mode='still'] .loading,
+.tl[data-mode='list'] .loading { display: none; }
+@media (max-width: 767px) {
+  .tl[data-mode='still'] .card,
+  .tl[data-mode='list'] .card { grid-template-columns: 1fr; gap: 16px; }
+  .tl[data-mode='still'] .intro { bottom: auto; top: 30vh; }
 }

@@ -1,19 +1,21 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
-import gsap from 'gsap';
+import Link from 'next/link';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import type { Locale } from '@/lib/i18n';
+import { paths, type Locale } from '@/lib/i18n';
 import styles from './Timeline.module.css';
 
-gsap.registerPlugin(ScrollTrigger);
-
 /**
- * HTH from 2011 to 2026, a few markers rather than every year. A gold rule
- * fills down the spine as the page scrolls (scrubbed scaleY, so it can never
- * run ahead of the reader); each stop fades up and its photograph opens from
- * the bottom the first time it reaches the view.
+ * HTH from 2011 to 2026 as a drive: a night map of Việt Nam, one road out of
+ * Sài Gòn, and a model D'Car that reaches the next year as the page scrolls.
+ * At 2026 the camera lifts off and every route HTH drives lights up.
+ *
+ * The text is rendered here, so it is in the HTML; the 3D scene
+ * (timeline3d/scene.ts, three.js) loads only when the section comes near and
+ * drives the cards and the year rail. Reduced motion: a still map of the whole
+ * country over a plain list. No WebGL: the plain list.
  *
  * Photographs: "Về chúng tôi/timeline", dated by the owner. 2013 is the
  * D'Car handover VnExpress reported on 8/3/2013.
@@ -22,9 +24,11 @@ gsap.registerPlugin(ScrollTrigger);
 type Text = { vi: string; en: string };
 type Stop = {
   year: string;
+  /** Shorter label for the year rail. */
+  short?: string;
   title: Text;
   body: Text;
-  img?: { src: string; w: number; h: number; alt: Text };
+  img: { src: string; w: number; h: number; alt: Text };
   link?: { href: string; label: Text };
 };
 
@@ -55,7 +59,7 @@ const STOPS: Stop[] = [
       en: 'In March, D’Car hands HTH a Mercedes Sprinter and two Ford Transits with business-class interiors. By the year’s end, Asian Trails Vietnam honours HTH’s service with an award.',
     },
     img: { src: '/img/dcar-handover-2013.webp', w: 1376, h: 768, alt: { vi: 'Lễ bàn giao xe D’Car cho HTH tại nhà máy D’Car, Dĩ An', en: 'D’Car handing vehicles to HTH at its Di An factory' } },
-    link: { href: 'https://vnexpress.net/noi-that-oto-dang-cap-tai-viet-nam-2432281.html', label: { vi: 'VnExpress, 8/3/2013 →', en: 'VnExpress, 8 March 2013 →' } },
+    link: { href: 'https://vnexpress.net/noi-that-oto-dang-cap-tai-viet-nam-2432281.html', label: { vi: 'VnExpress, 8/3/2013', en: 'VnExpress, 8 March 2013' } },
   },
   {
     year: '2014',
@@ -86,6 +90,7 @@ const STOPS: Stop[] = [
   },
   {
     year: '2017 – 2025',
+    short: '2017–25',
     title: { vi: 'Đội xe đủ mọi cỡ đoàn', en: 'A car for every size of group' },
     body: {
       vi: 'Thêm BMW 5 Series, Kia Carnival, Hyundai Solati D’Car và xe 16 chỗ: từ 4 đến 45 khách, một đầu mối điều phối.',
@@ -104,119 +109,164 @@ const STOPS: Stop[] = [
   },
 ];
 
+const COPY = {
+  vi: {
+    eyebrow: 'Hành trình 15 năm',
+    title: 'Từ 2011 đến hôm nay, trên cùng một con đường',
+    lede: 'Cuộn xuống, chiếc D’Car sẽ đưa Quý khách qua từng cột mốc của HTH.',
+    hint: 'Cuộn để bắt đầu',
+    outroTitle: 'Con đường vẫn còn dài phía trước',
+    outroBody: 'Mỗi vệt sáng trên bản đồ là một điểm đến HTH phục vụ từ Sài Gòn. Chặng tiếp theo bắt đầu từ chuyến xe của Quý khách.',
+    cta: 'Đặt chuyến tiếp theo',
+    rail: 'Các mốc năm',
+    year: 'Năm',
+    loading: 'Đang tải bản đồ…',
+  },
+  en: {
+    eyebrow: 'Fifteen years on the road',
+    title: 'From 2011 to today, on one road',
+    lede: 'Scroll, and a D’Car will drive you past each of HTH’s milestones.',
+    hint: 'Scroll to begin',
+    outroTitle: 'The road goes on',
+    outroBody: 'Each line of light on the map is a place HTH drives to from Saigon. The next leg starts with your trip.',
+    cta: 'Book the next trip',
+    rail: 'Milestones by year',
+    year: 'Year',
+    loading: 'Loading the map…',
+  },
+} as const;
+
+/** live: the 3D drive. still: reduced motion, a still map over a list. list: no WebGL. */
+type Mode = 'live' | 'still' | 'list';
+
 export default function Timeline({ locale = 'vi' }: { locale?: Locale }) {
+  const t = COPY[locale];
   const root = useRef<HTMLDivElement>(null);
+  const [mode, setMode] = useState<Mode>('live');
+  const [ready, setReady] = useState(false);
 
   useEffect(() => {
     const el = root.current;
     if (!el) return;
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (typeof WebGL2RenderingContext === 'undefined') {
+      setMode('list');
+      return;
+    }
+    if (reduced) setMode('still');
 
-    const ctx = gsap.context(() => {
-      // The spine fills with the scroll: transform only, scrubbed.
-      gsap.fromTo(
-        `.${styles.fill}`,
-        { scaleY: 0 },
-        {
-          scaleY: 1,
-          ease: 'none',
-          scrollTrigger: { trigger: el, start: 'top 65%', end: 'bottom 65%', scrub: reduced ? true : 0.4 },
-        },
-      );
-
-      // The van drives down the spine with the scroll, on the same scrub as the fill.
-      const track = el.querySelector<HTMLElement>(`.${styles.vanTrack}`);
-      const van = el.querySelector<HTMLElement>(`.${styles.van}`);
-      if (track && van) {
-        gsap.fromTo(
-          van,
-          { y: 0 },
-          {
-            y: () => track.clientHeight - van.offsetHeight,
-            ease: 'none',
-            scrollTrigger: { trigger: el, start: 'top 65%', end: 'bottom 65%', scrub: reduced ? true : 0.4, invalidateOnRefresh: true },
-          },
-        );
-      }
-
-      el.querySelectorAll<HTMLElement>(`.${styles.stop}`).forEach((stop) => {
-        const photo = stop.querySelector<HTMLElement>(`.${styles.photo}`);
-        const tl = gsap.timeline({
-          scrollTrigger: {
-            trigger: stop,
-            start: 'top 62%',
-            // Play once and stay; not once: true, which kills the trigger mid-refresh
-            // when the page opens already scrolled past it.
-            toggleActions: 'play none none none',
-            onEnter: () => stop.setAttribute('data-on', ''),
-          },
+    const ac = new AbortController();
+    let cleanup: (() => void) | undefined;
+    const q = <T extends Element>(sel: string) => el.querySelector<T>(sel)!;
+    const start = () => {
+      import('./timeline3d/scene')
+        .then(({ mountTimelineScene }) =>
+          mountTimelineScene(
+            {
+              section: el,
+              canvas: q<HTMLCanvasElement>('canvas'),
+              intro: q<HTMLElement>('[data-intro]'),
+              outro: q<HTMLElement>('[data-outro]'),
+              cards: [...el.querySelectorAll<HTMLElement>('[data-card]')],
+              railBtns: [...el.querySelectorAll<HTMLButtonElement>('[data-rail] button')],
+              fill: q<HTMLElement>('[data-fill]'),
+            },
+            { locale, reduced, signal: ac.signal },
+          ),
+        )
+        .then((c) => {
+          if (ac.signal.aborted) c();
+          else { cleanup = c; setReady(true); }
+        })
+        .catch(() => {
+          if (!ac.signal.aborted) setMode('list');
         });
-        tl.from(stop.querySelectorAll(`.${styles.text} > *`), {
-          autoAlpha: 0,
-          y: reduced ? 0 : 24,
-          duration: reduced ? 0.3 : 0.7,
-          ease: 'power3.out',
-          stagger: 0.06,
-        });
-        if (photo) {
-          tl.from(
-            photo,
-            reduced
-              ? { autoAlpha: 0, duration: 0.3 }
-              : { clipPath: 'inset(100% 0% 0% 0%)', duration: 1, ease: 'power3.out' },
-            0.1,
-          );
-        }
-      });
-    }, el);
+    };
+    // Start loading a screen and a half before the section arrives.
+    const io = new IntersectionObserver(
+      ([e]) => { if (e.isIntersecting) { io.disconnect(); start(); } },
+      { rootMargin: '150% 0px' },
+    );
+    io.observe(el);
+    return () => { ac.abort(); io.disconnect(); cleanup?.(); };
+  }, [locale]);
 
-    return () => ctx.revert();
-  }, []);
+  // The list layouts are shorter than the drive: measure the page again.
+  useEffect(() => { if (mode !== 'live') ScrollTrigger.refresh(); }, [mode]);
 
   return (
-    <div ref={root} className={styles.timeline} data-no-split>
-      <div className={styles.spine} aria-hidden="true">
-        <span className={styles.fill} />
-      </div>
-      {/* Start line, and the van that drives down the spine. */}
-      <div className={`${styles.flag} ${styles.start}`} aria-hidden="true">
-        <span className={styles.checks} />
-        <span className={styles.flagLabel}>{locale === 'en' ? 'Start · 2011' : 'Xuất phát · 2011'}</span>
-      </div>
-      <div className={styles.vanTrack} aria-hidden="true">
-        <div className={styles.van}>
-          {/* eslint-disable-next-line @next/next/no-img-element -- a small decorative cut-out, rotated by CSS */}
-          <img className={styles.vanImg} src="/img/timeline/model-van-2.webp" alt="" width={480} height={331} loading="lazy" decoding="async" />
+    <div
+      ref={root}
+      id="hanh-trinh"
+      className={styles.tl}
+      data-mode={mode}
+      data-ready={ready ? '' : undefined}
+      data-no-split
+      role="region"
+      aria-labelledby="tl-title"
+    >
+      <div className={styles.stage}>
+        <canvas className={styles.gl} aria-hidden="true" />
+        <div className={styles.scrim} aria-hidden="true" />
+
+        <header className={`${styles.col} ${styles.intro}`} data-intro>
+          <p className={styles.eyebrow} data-part>{t.eyebrow}</p>
+          <h2 id="tl-title" className={styles.introTitle} data-part>{t.title}</h2>
+          <p className={styles.lede} data-part>{t.lede}</p>
+          <span className={styles.hint} aria-hidden="true" data-part><i />{t.hint}</span>
+        </header>
+
+        <div className={`${styles.col} ${styles.cardCol}`}>
+          <ol className={styles.cards}>
+            {STOPS.map((s) => (
+              <li key={s.year} className={styles.card} data-card>
+                <figure className={styles.photo} data-photo>
+                  <Image
+                    src={s.img.src}
+                    alt={s.img.alt[locale]}
+                    width={s.img.w}
+                    height={s.img.h}
+                    sizes="(max-width: 767px) 92vw, 600px"
+                  />
+                </figure>
+                <div className={styles.text}>
+                  <span className={styles.year} data-part>{s.year}</span>
+                  <h3 className={styles.title} data-part>{s.title[locale]}</h3>
+                  <p className={styles.body} data-part>{s.body[locale]}</p>
+                  {s.link ? (
+                    <a className={styles.link} href={s.link.href} target="_blank" rel="noopener" data-part>
+                      {s.link.label[locale]} <span aria-hidden="true">→</span>
+                    </a>
+                  ) : null}
+                </div>
+              </li>
+            ))}
+          </ol>
         </div>
+
+        <div className={`${styles.col} ${styles.outro}`} data-outro>
+          {/* eslint-disable-next-line @next/next/no-img-element -- small fixed logo, already sized */}
+          <img className={styles.outroLogo} src="/img/logo-on-dark.webp" alt="HTH Limousine" width={760} height={492} loading="lazy" decoding="async" data-part />
+          <h3 className={styles.outroTitle} data-part>{t.outroTitle}</h3>
+          <p className={styles.outroBody} data-part>{t.outroBody}</p>
+          <Link className="btn btn--gold" href={paths.booking(locale)} data-part>{t.cta}</Link>
+        </div>
+
+        <nav className={styles.rail} aria-label={t.rail} data-rail>
+          <div className={styles.railTrack}>
+            <span className={styles.fill} aria-hidden="true" data-fill />
+            <ol>
+              {STOPS.map((s) => (
+                <li key={s.year}>
+                  <button type="button" aria-label={`${t.year} ${s.year}`}>{s.short ?? s.year}</button>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </nav>
+
+        <p className={styles.loading} aria-hidden="true">{t.loading}</p>
       </div>
-      <ol className={styles.list}>
-        {STOPS.map((s, i) => (
-          <li key={s.year} className={`${styles.stop} ${i % 2 ? styles.right : ''}`}>
-            <span className={styles.dot} aria-hidden="true" />
-            <div className={styles.text}>
-              <span className={styles.year}>{s.year}</span>
-              <h3 className={styles.title}>{s.title[locale]}</h3>
-              <p className={styles.body}>{s.body[locale]}</p>
-              {s.link ? (
-                <a href={s.link.href} target="_blank" rel="noopener" className="tlink tlink--onDark">
-                  {s.link.label[locale]}
-                </a>
-              ) : null}
-            </div>
-            {s.img ? (
-              <div className={styles.photo}>
-                <Image
-                  src={s.img.src}
-                  alt={s.img.alt[locale]}
-                  width={s.img.w}
-                  height={s.img.h}
-                  sizes="(max-width: 900px) 88vw, 40vw"
-                />
-              </div>
-            ) : null}
-          </li>
-        ))}
-      </ol>
     </div>
   );
 }

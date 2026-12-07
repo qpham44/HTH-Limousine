@@ -470,7 +470,8 @@
 
 /* About HTH -------------------------------------------------------------------- */
 
-.story { overflow: hidden; }
+/* clip, not hidden: the timeline's stage is position: sticky inside. */
+.story { overflow-x: clip; }
 .storyGrid {
   display: grid;
   grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);

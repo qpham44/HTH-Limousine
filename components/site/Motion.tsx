@@ -33,12 +33,14 @@ export default function Motion() {
       anchors: { offset: -90 },
     });
     lenis.on('scroll', ScrollTrigger.update);
-    if (process.env.NODE_ENV !== 'production') (window as unknown as { __lenis?: Lenis }).__lenis = lenis;
+    // Shared so other components (the timeline's year rail) can scroll with it.
+    (window as unknown as { __lenis?: Lenis }).__lenis = lenis;
     const tick = (time: number) => lenis.raf(time * 1000);
     gsap.ticker.add(tick);
     gsap.ticker.lagSmoothing(0);
     return () => {
       gsap.ticker.remove(tick);
+      delete (window as unknown as { __lenis?: Lenis }).__lenis;
       lenis.destroy();
     };
   }, []);

@@ -215,9 +215,10 @@ export default function HomePage({ locale = 'vi' }: { locale?: Locale }) {
             </figure>
           </div>
 
-          {/* HTH from 2011 to 2026, under the D'Car story. */}
-          <Timeline locale={locale} />
         </div>
+
+        {/* HTH from 2011 to 2026, under the D'Car story: full width, its own scroll. */}
+        <Timeline locale={locale} />
 
         <div className={styles.partners} aria-label={c.partnersLabel} role="region">
           <div className={`wrap ${styles.partnersLabel}`}>
