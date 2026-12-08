@@ -111,9 +111,8 @@ const STOPS: Stop[] = [
 
 const COPY = {
   vi: {
-    eyebrow: 'Hành trình 15 năm',
-    title: 'Từ 2011 đến hôm nay, trên cùng một con đường',
-    lede: 'Cuộn xuống, chiếc D’Car sẽ đưa Quý khách qua từng cột mốc của HTH.',
+    title: 'Hành trình từ 2011 đến hiện tại',
+    lede: 'Theo chân chúng tôi qua từng dấu ấn phát triển của HTH Limousine suốt hơn một thập kỷ.',
     hint: 'Cuộn để bắt đầu',
     outroTitle: 'Con đường vẫn còn dài phía trước',
     outroBody: 'Mỗi vệt sáng trên bản đồ là một điểm đến HTH phục vụ từ Sài Gòn. Chặng tiếp theo bắt đầu từ chuyến xe của Quý khách.',
@@ -123,9 +122,8 @@ const COPY = {
     loading: 'Đang tải bản đồ…',
   },
   en: {
-    eyebrow: 'Fifteen years on the road',
-    title: 'From 2011 to today, on one road',
-    lede: 'Scroll, and a D’Car will drive you past each of HTH’s milestones.',
+    title: 'The road from 2011 to today',
+    lede: 'Follow HTH Limousine through each milestone of more than a decade on the road.',
     hint: 'Scroll to begin',
     outroTitle: 'The road goes on',
     outroBody: 'Each line of light on the map is a place HTH drives to from Saigon. The next leg starts with your trip.',
@@ -210,7 +208,6 @@ export default function Timeline({ locale = 'vi' }: { locale?: Locale }) {
         <div className={styles.scrim} aria-hidden="true" />
 
         <header className={`${styles.col} ${styles.intro}`} data-intro>
-          <p className={styles.eyebrow} data-part>{t.eyebrow}</p>
           <h2 id="tl-title" className={styles.introTitle} data-part>{t.title}</h2>
           <p className={styles.lede} data-part>{t.lede}</p>
           <span className={styles.hint} aria-hidden="true" data-part><i />{t.hint}</span>

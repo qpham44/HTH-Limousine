@@ -680,6 +680,7 @@ export async function mountTimelineScene(dom: TimelineDom, opts: { locale: 'vi' 
     return { vs, pose, finale, trail: trail < 0 ? vs : trail };
   }
 
+  const GAP = -2;   // between two stops: no card
   function cardFor(b: number) {
     if (b < beats[0].b1 - 0.15) return -1;
     for (let i = 0; i < dwellBeats.length; i++) {
@@ -687,7 +688,8 @@ export async function mountTimelineScene(dom: TimelineDom, opts: { locale: 'vi' 
       const hold = next.kind === 'finale' ? 0.6 : 0.3;   // 2026 stays while the country lights up
       if (b >= d.b0 - 0.15 && b < next.b0 + next.len * hold) return i;
     }
-    return cards.length;
+    // Between two years the van drives with no text; the outro only comes after 2026.
+    return b >= finaleBeat.b0 ? cards.length : GAP;
   }
   function stopIndexAt(vs: number) {
     for (let i = 0; i < STOP_S.length - 1; i++) if (vs < STOP_S[i + 1]) return i + (vs - STOP_S[i]) / (STOP_S[i + 1] - STOP_S[i]);
@@ -704,7 +706,7 @@ export async function mountTimelineScene(dom: TimelineDom, opts: { locale: 'vi' 
       gsap.killTweensOf(out);
       gsap.to(out, { autoAlpha: 0, y: reduced ? 0 : -14, duration: 0.28, ease: 'power2.out' });
     }
-    railBtns.forEach((b, i) => (i === next ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current')));
+    if (next !== GAP) railBtns.forEach((b, i) => (i === next ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current')));
     if (!inn) return;
     gsap.killTweensOf(inn);
     gsap.set(inn, { autoAlpha: 1, y: 0 });

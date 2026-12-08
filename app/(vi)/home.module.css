@@ -446,7 +446,7 @@
   font-weight: 500;
   line-height: 1;
   letter-spacing: -0.02em;
-  color: #fff;
+  color: var(--gold);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
@@ -481,6 +481,18 @@
 .storyText { display: flex; flex-direction: column; gap: 22px; }
 .storyText h2 { max-width: 22ch; }
 .storyText p { color: var(--ivory-2); font-size: 1.1875rem; line-height: 1.8; }
+.storySource {
+  align-self: flex-start;
+  margin-top: -6px;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--gold);
+  transition: color 0.2s ease;
+}
+.storySource:hover { color: var(--gold-warm); }
+.storySource:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
 
 .storyFigure { margin: 0; display: flex; flex-direction: column; gap: 14px; }
 .storyPhoto { position: relative; overflow: hidden; aspect-ratio: 1238 / 1135; background: var(--dark-alt); }

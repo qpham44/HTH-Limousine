@@ -27,6 +27,7 @@ const C = {
     ],
     fleetH2: 'Dòng xe',
     dcarH2: 'Đơn vị đầu tiên đưa D’Car Limousine vào khai thác tại Việt Nam',
+    dcarSource: 'VnExpress, 8/3/2013',
     dcarBody: [
       'Tháng 3/2013, HTH hợp tác với hãng D’Car để lần đầu đưa dòng D’Car Limousine 10 chỗ vào chở khách tại Việt Nam: xe nâng cấp từ Ford Transit và Mercedes Sprinter 16 chỗ, giá thuê vừa túi tiền người Việt. Sau hơn 15 năm hoạt động và hơn 6.000 chuyến xe an toàn, mỗi chiếc xe của HTH vẫn được bố trí như một khoang hạng thương gia: đủ yên tĩnh để nghỉ, đủ rộng để làm việc.',
       'Khách của HTH có tập đoàn đa quốc gia, tổ chức quốc tế và nghệ sĩ nước ngoài: AmCham Vietnam, Unilever, Uber, Logitem, Asian Trails, và đoàn của DJ Hardwell khi biểu diễn tại Việt Nam. Nhờ xe đời mới, tài xế gắn bó lâu năm và lịch chạy đúng hẹn, HTH nhiều năm được Asian Trails cùng một số hãng lữ hành bình chọn là “Nhà cung cấp tiêu biểu của năm” (Supplier of the Year).',
@@ -53,6 +54,7 @@ const C = {
     ],
     fleetH2: 'The fleet',
     dcarH2: 'HTH: fifteen years setting the standard for chauffeured travel in Vietnam',
+    dcarSource: 'VnExpress, 8 March 2013',
     dcarBody: [
       'In March 2013 HTH worked with D’Car to bring the 10-seat D’Car limousine into passenger service in Vietnam for the first time: Ford Transit and Mercedes Sprinter vans converted from sixteen seats, at a price Vietnamese travellers could afford. Fifteen years and more than 6,000 safe trips later, HTH provides more than a vehicle: a quiet, business-class space to rest or work on the road.',
       'That reputation rests on the trust of multinationals, international organisations and visiting artists, among them AmCham Vietnam, Unilever, Uber, Logitem and Asian Trails, and on events such as DJ Hardwell’s visit to Vietnam. Strict operating discipline, a young fleet and professional chauffeurs have earned HTH “Supplier of the Year” from Asian Trails and other leading tour operators, several years running.',
@@ -196,6 +198,15 @@ export default function HomePage({ locale = 'vi' }: { locale?: Locale }) {
           <div className={styles.storyGrid}>
             <div className={`${styles.storyText} reveal`}>
               <h2>{c.dcarH2}</h2>
+              {/* The 2013 press report of the first D’Car limousines (also in the timeline). */}
+              <a
+                className={styles.storySource}
+                href="https://vnexpress.net/noi-that-oto-dang-cap-tai-viet-nam-2432281.html"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {c.dcarSource} <span aria-hidden="true">→</span>
+              </a>
               {c.dcarBody.map((para) => (
                 <p key={para.slice(0, 24)}>{para}</p>
               ))}
