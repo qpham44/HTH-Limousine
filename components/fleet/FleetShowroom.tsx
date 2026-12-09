@@ -117,6 +117,17 @@ export default function FleetShowroom({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ended && shape]);
 
+  // On phones the selector is a horizontal strip: bring the chosen car to
+  // its centre so the visitor can see which one is playing. Scroll the strip
+  // itself, not the page, so the card does not jump.
+  useEffect(() => {
+    const tab = tabRefs.current[active];
+    const strip = tab?.parentElement;
+    if (!tab || !strip || strip.scrollWidth <= strip.clientWidth) return;
+    const left = tab.offsetLeft - strip.offsetLeft - (strip.clientWidth - tab.offsetWidth) / 2;
+    strip.scrollTo({ left, behavior: still ? 'auto' : 'smooth' });
+  }, [active, still]);
+
   const select = (index: number) => {
     if (index === active) {
       replay();
