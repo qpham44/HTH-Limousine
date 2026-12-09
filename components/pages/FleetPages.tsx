@@ -132,6 +132,27 @@ function showroomCars(locale: Locale): ShowroomCar[] {
     });
 }
 
+/** The six-film showroom, wired to the fleet data. Used on /doi-xe and the home page. */
+export function LocalShowroom({ locale = 'vi' }: { locale?: Locale }) {
+  const copy = t(locale);
+  const c = copyFor[locale];
+  return (
+    <FleetShowroom
+      cars={showroomCars(locale)}
+      copy={{
+        selectorLabel: c.selectorLabel,
+        seats: c.seats,
+        luggage: c.luggage,
+        from: c.from,
+        details: copy.cta.readMore,
+        book: c.bookCar,
+        bookHref: paths.booking(locale),
+        replay: c.replay,
+      }}
+    />
+  );
+}
+
 export function FleetIndexPage({ locale = 'vi' }: { locale?: Locale }) {
   const copy = t(locale);
   const c = copyFor[locale];
@@ -146,16 +167,7 @@ export function FleetIndexPage({ locale = 'vi' }: { locale?: Locale }) {
         {/* The heading stays for search engines and screen readers; the films carry the page. */}
         <h1 id="fleet-h1" className={styles.srOnly}>{c.indexH1}</h1>
         <div className={styles.showWrap}>
-          <FleetShowroom cars={showroomCars(locale)} copy={{
-            selectorLabel: c.selectorLabel,
-            seats: c.seats,
-            luggage: c.luggage,
-            from: c.from,
-            details: copy.cta.readMore,
-            book: c.bookCar,
-            bookHref: paths.booking(locale),
-            replay: c.replay,
-          }} />
+          <LocalShowroom locale={locale} />
         </div>
       </section>
     </>

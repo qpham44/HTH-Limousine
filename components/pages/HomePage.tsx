@@ -8,7 +8,7 @@ import JourneyMap from '@/components/journey/JourneyMap';
 import ClientShowcase from '@/components/home/ClientShowcase';
 import Timeline from '@/components/home/Timeline';
 import NightDayHero from '@/components/home/NightDayHero';
-import { fleet } from '@/data/fleet';
+import { LocalShowroom } from '@/components/pages/FleetPages';
 import { featuredRates, rateColumns } from '@/data/rates';
 import { formatVnd } from '@/lib/quote';
 import { site } from '@/lib/site';
@@ -145,8 +145,8 @@ export default function HomePage({ locale = 'vi' }: { locale?: Locale }) {
         </div>
       </NightDayHero>
 
-      {/* Fleet: all six in one row on a desktop screen ------------------------ */}
-      <section className={`section section--alt section--rule-top ${styles.fleetSection}`}>
+      {/* Fleet: the video showroom ------------------------------------------- */}
+      <section className={`section section--alt section--rule-top`}>
         <div className="wrap">
           <div className="head reveal">
             <div className="head-title">
@@ -155,40 +155,9 @@ export default function HomePage({ locale = 'vi' }: { locale?: Locale }) {
           </div>
         </div>
 
-        {/* Full width on a desktop screen, so each card sits under its vehicle
-            in the hero photograph above (left to right, the same line-up). */}
-        <div className={`wrap ${styles.fleetRow}`}>
-          <div className={styles.fleet} data-stagger>
-            {fleet.map((vehicle) => (
-              <Link
-                key={vehicle.slug}
-                href={paths.vehicle(locale, vehicle.slug)}
-                className={styles.card}
-              >
-                <div className={styles.cardMedia} data-parallax="6">
-                  <Image
-                    src={vehicle.hero}
-                    alt={vehicle.heroAlt}
-                    width={1200}
-                    height={900}
-                    sizes="(max-width: 620px) 100vw, (max-width: 1000px) 50vw, (max-width: 1179px) 33vw, 17vw"
-                  />
-                </div>
-                <span className="label">{en ? vehicle.categoryEn : vehicle.category}</span>
-                <h3 className={styles.cardName}>{en ? vehicle.nameEn : vehicle.name}</h3>
-                <p className={styles.cardBlurb}>{en ? vehicle.blurbEn : vehicle.blurb}</p>
-                <div className={styles.cardFoot}>
-                  <span className={styles.cardPrice}>
-                    {formatVnd(vehicle.from.amount, locale)}₫{' '}
-                    <small>{en ? vehicle.from.labelEn : vehicle.from.label}</small>
-                  </span>
-                  <span className="u-quiet" style={{ fontSize: 13 }}>
-                    {en ? vehicle.seatsEn : vehicle.seats}
-                  </span>
-                </div>
-              </Link>
-            ))}
-          </div>
+        {/* The same six-film showroom as the fleet page. */}
+        <div className={`${styles.showWrap} reveal`}>
+          <LocalShowroom locale={locale} />
         </div>
       </section>
 
