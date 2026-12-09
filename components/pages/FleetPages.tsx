@@ -17,10 +17,10 @@ import {
   Facts,
   Gallery,
   LinkList,
-  PageHero,
   pageStyles,
 } from '@/components/site/PageParts';
 import RateTable from '@/components/rates/RateTable';
+import FleetShowroom, { type ShowroomCar } from '@/components/fleet/FleetShowroom';
 import styles from '@/app/(vi)/doi-xe/fleet.module.css';
 
 const copyFor = {
@@ -41,6 +41,11 @@ const copyFor = {
     ratesCaption: (name: string) => `Đơn vị: đồng. Giá tham chiếu cho ${name}.`,
     ratesNote:
       'Với tuyến ngoài bảng, Quý khách có thể dùng công cụ tính giá ở trang chủ hoặc gọi hotline để nhận báo giá theo lịch trình thực tế.',
+    selectorLabel: 'Chọn dòng xe',
+    from: 'Giá từ',
+    bookCar: 'Đặt xe',
+    replay: 'Xem lại',
+    filmAlt: (name: string) => `${name} chạy vào khung hình và dừng lại`,
     noRates: 'Báo giá theo lịch trình',
     noRatesLead: (name: string) =>
       `${name} chủ yếu phục vụ tuyến cố định và hợp đồng tháng, nên giá phụ thuộc vào số chuyến và khung giờ. Quý khách gửi tuyến, chúng tôi sẽ khảo sát rồi báo giá.`,
@@ -68,6 +73,11 @@ const copyFor = {
     ratesCaption: (name: string) => `In Vietnamese dong. Reference prices for the ${name}.`,
     ratesNote:
       'For a route outside the table, use the quote tool on the home page or call the hotline for a price against your actual plan.',
+    selectorLabel: 'Choose a car',
+    from: 'From',
+    bookCar: 'Book a car',
+    replay: 'Play again',
+    filmAlt: (name: string) => `The ${name} drives into frame and parks`,
     noRates: 'Priced against your schedule',
     noRatesLead: (name: string) =>
       `The ${name} mostly runs fixed routes and monthly contracts, so the price depends on the number of runs and the hours. Send the route and we survey it before quoting.`,
@@ -97,6 +107,31 @@ export function fleetIndexMetadata(locale: Locale): Metadata {
   };
 }
 
+/** DCar President (Solati) first: it is the default film. */
+const SHOWROOM_FIRST = 'hyundai-solati-dcar-limousine';
+
+function showroomCars(locale: Locale): ShowroomCar[] {
+  const c = copyFor[locale];
+  const en = locale === 'en';
+  return [...fleet]
+    .sort((a, b) => Number(b.slug === SHOWROOM_FIRST) - Number(a.slug === SHOWROOM_FIRST))
+    .map((v) => {
+      const name = en ? v.nameEn : v.name;
+      return {
+        key: v.key,
+        label: name,
+        name,
+        category: en ? v.categoryEn : v.category,
+        seats: en ? v.seatsEn : v.seats,
+        luggage: en ? v.luggageEn : v.luggage,
+        price: formatVnd(v.from.amount, locale),
+        priceLabel: en ? v.from.labelEn : v.from.label,
+        href: paths.vehicle(locale, v.slug),
+        alt: c.filmAlt(name),
+      };
+    });
+}
+
 export function FleetIndexPage({ locale = 'vi' }: { locale?: Locale }) {
   const copy = t(locale);
   const c = copyFor[locale];
@@ -107,65 +142,20 @@ export function FleetIndexPage({ locale = 'vi' }: { locale?: Locale }) {
       <JsonLd data={breadcrumbLd(trail)} />
       <Breadcrumbs trail={trail} locale={locale} />
 
-      <PageHero
-        eyebrow={copy.eyebrow.fleet}
-        title={c.indexH1}
-        lead={c.indexLead}
-        image="/img/solati.webp"
-        imageAlt="Hai xe Hyundai Solati D’Car Limousine của HTH đỗ trước sảnh khách sạn"
-        locale={locale}
-      />
-
-      <section className="section--tight">
-        <div className="wrap">
-          <div className={styles.list}>
-            {fleet.map((vehicle) => {
-              const name = locale === 'en' ? vehicle.nameEn : vehicle.name;
-              return (
-                <article key={vehicle.slug} className={`${styles.item} reveal`}>
-                  <Link href={paths.vehicle(locale, vehicle.slug)} className={styles.media}>
-                    <Image
-                      src={vehicle.hero}
-                      alt={vehicle.heroAlt}
-                      width={1400}
-                      height={963}
-                      sizes="(max-width: 760px) 100vw, 48vw"
-                    />
-                  </Link>
-                  <div className="stack stack-10">
-                    <span className="label">
-                      {locale === 'en' ? vehicle.categoryEn : vehicle.category}
-                    </span>
-                    <h2 className={styles.name}>
-                      <Link href={paths.vehicle(locale, vehicle.slug)}>{name}</Link>
-                    </h2>
-                    <p className={styles.blurb}>
-                      {locale === 'en' ? vehicle.blurbEn : vehicle.blurb}
-                    </p>
-                  </div>
-                  <div className={styles.meta}>
-                    <span>{c.seats} <strong>{locale === 'en' ? vehicle.seatsEn : vehicle.seats}</strong></span>
-                    <span>{c.luggage} <strong>{locale === 'en' ? vehicle.luggageEn : vehicle.luggage}</strong></span>
-                  </div>
-                  <div className={styles.priceRow}>
-                    <span className={styles.price}>
-                      {formatVnd(vehicle.from.amount, locale)}₫{' '}
-                      <small>· {locale === 'en' ? vehicle.from.labelEn : vehicle.from.label}</small>
-                    </span>
-                    <Link href={paths.vehicle(locale, vehicle.slug)} className="tlink">
-                      {copy.cta.details}
-                    </Link>
-                  </div>
-                </article>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      <section className="section">
-        <div className="wrap">
-          <CtaBand title={c.ctaTitle} body={c.ctaBody} locale={locale} />
+      <section className={styles.showSection} aria-labelledby="fleet-h1">
+        {/* The heading stays for search engines and screen readers; the films carry the page. */}
+        <h1 id="fleet-h1" className={styles.srOnly}>{c.indexH1}</h1>
+        <div className={styles.showWrap}>
+          <FleetShowroom cars={showroomCars(locale)} copy={{
+            selectorLabel: c.selectorLabel,
+            seats: c.seats,
+            luggage: c.luggage,
+            from: c.from,
+            details: copy.cta.readMore,
+            book: c.bookCar,
+            bookHref: paths.booking(locale),
+            replay: c.replay,
+          }} />
         </div>
       </section>
     </>

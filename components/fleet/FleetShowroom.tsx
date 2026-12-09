@@ -1,0 +1,235 @@
+'use client';
+
+import Link from 'next/link';
+import { useEffect, useRef, useState } from 'react';
+import styles from './FleetShowroom.module.css';
+
+export interface ShowroomCar {
+  key: string;
+  /** Short name on the selector button. */
+  label: string;
+  name: string;
+  category: string;
+  seats: string;
+  luggage: string;
+  price: string;
+  priceLabel: string;
+  href: string;
+  /** Video description for screen readers. */
+  alt: string;
+}
+
+const VIDEO_DIR = '/video/fleet/v1';
+
+/**
+ * The fleet showroom: one cream card, one short film per car. The car drives in,
+ * opens its door where it has a sliding door, and stays parked. The selector
+ * swaps the film; nothing plays by itself after that.
+ */
+export default function FleetShowroom({
+  cars,
+  copy,
+}: {
+  cars: ShowroomCar[];
+  copy: {
+    selectorLabel: string;
+    seats: string;
+    luggage: string;
+    from: string;
+    details: string;
+    book: string;
+    bookHref: string;
+    replay: string;
+  };
+}) {
+  const [active, setActive] = useState(0);
+  const [tall, setTall] = useState(false);
+  const [still, setStill] = useState(false);
+  const [ended, setEnded] = useState(false);
+  const [seen, setSeen] = useState(false);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
+  const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
+
+  // Portrait film on phones, landscape film everywhere else.
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 640px)');
+    const rm = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const sync = () => {
+      setTall(mq.matches);
+      setStill(rm.matches);
+    };
+    sync();
+    mq.addEventListener('change', sync);
+    rm.addEventListener('change', sync);
+    return () => {
+      mq.removeEventListener('change', sync);
+      rm.removeEventListener('change', sync);
+    };
+  }, []);
+
+  // The first film waits until the card is mostly on screen, so the drive-in is not missed.
+  useEffect(() => {
+    const el = stageRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setSeen(true);
+          io.disconnect();
+        }
+      },
+      { threshold: 0.75 },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  const car = cars[active];
+  const shape = tall ? 'tall' : 'wide';
+  const src = `${VIDEO_DIR}/${car.key}-${shape}.mp4`;
+  const poster = `${VIDEO_DIR}/${car.key}-${shape}.webp`;
+
+  useEffect(() => {
+    setEnded(false);
+    const v = videoRef.current;
+    if (!v || still || !seen) return;
+    v.currentTime = 0;
+    const p = v.play();
+    if (p) p.catch(() => setEnded(true));
+  }, [active, shape, still, seen]);
+
+  // Warm the next films once the first one has played, so switching is instant.
+  useEffect(() => {
+    if (!ended) return;
+    const links = cars
+      .filter((_, i) => i !== active)
+      .map((c) => {
+        const l = document.createElement('link');
+        l.rel = 'prefetch';
+        l.as = 'video';
+        l.href = `${VIDEO_DIR}/${c.key}-${shape}.mp4`;
+        document.head.appendChild(l);
+        return l;
+      });
+    return () => links.forEach((l) => l.remove());
+    // Only once per shape: the browser cache keeps them.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [ended && shape]);
+
+  const select = (index: number) => {
+    if (index === active) {
+      replay();
+      return;
+    }
+    setActive(index);
+  };
+
+  const replay = () => {
+    const v = videoRef.current;
+    if (!v || still) return;
+    setEnded(false);
+    v.currentTime = 0;
+    v.play().catch(() => setEnded(true));
+  };
+
+  const onKeyDown = (e: React.KeyboardEvent, index: number) => {
+    let next = -1;
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') next = (index + 1) % cars.length;
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') next = (index - 1 + cars.length) % cars.length;
+    if (e.key === 'Home') next = 0;
+    if (e.key === 'End') next = cars.length - 1;
+    if (next < 0) return;
+    e.preventDefault();
+    setActive(next);
+    tabRefs.current[next]?.focus();
+  };
+
+  return (
+    <div className={styles.showroom}>
+      <div className={styles.selector} role="tablist" aria-label={copy.selectorLabel}>
+        {cars.map((c, i) => (
+          <button
+            key={c.key}
+            ref={(el) => {
+              tabRefs.current[i] = el;
+            }}
+            type="button"
+            role="tab"
+            id={`showroom-tab-${c.key}`}
+            aria-selected={i === active}
+            aria-controls="showroom-panel"
+            tabIndex={i === active ? 0 : -1}
+            className={styles.tab}
+            onClick={() => select(i)}
+            onKeyDown={(e) => onKeyDown(e, i)}
+          >
+            {c.label}
+          </button>
+        ))}
+      </div>
+
+      <div
+        className={styles.panel}
+        id="showroom-panel"
+        role="tabpanel"
+        aria-labelledby={`showroom-tab-${car.key}`}
+      >
+        <div ref={stageRef} className={`${styles.stage} ${tall ? styles.stageTall : ''}`}>
+          {still ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img key={poster} src={poster} alt={car.alt} className={styles.film} />
+          ) : (
+            <video
+              key={src}
+              ref={videoRef}
+              className={styles.film}
+              src={src}
+              muted
+              playsInline
+              preload="auto"
+              aria-label={car.alt}
+              onEnded={() => setEnded(true)}
+            />
+          )}
+          {ended && !still ? (
+            <button type="button" className={styles.replay} onClick={replay}>
+              {copy.replay}
+            </button>
+          ) : null}
+        </div>
+
+        <div className={styles.info} aria-live="polite">
+          <div className={styles.titleBlock}>
+            <span className="label">{car.category}</span>
+            <h2 className={styles.name}>{car.name}</h2>
+          </div>
+          <dl className={styles.specs}>
+            <div>
+              <dt>{copy.seats}</dt>
+              <dd>{car.seats}</dd>
+            </div>
+            <div>
+              <dt>{copy.luggage}</dt>
+              <dd>{car.luggage}</dd>
+            </div>
+            <div>
+              <dt>{copy.from}</dt>
+              <dd>
+                {car.price}₫ <small>· {car.priceLabel}</small>
+              </dd>
+            </div>
+          </dl>
+          <div className={styles.actions}>
+            <Link href={copy.bookHref} className="btn btn--gold">
+              {copy.book}
+            </Link>
+            <Link href={car.href} className="tlink">
+              {copy.details}
+            </Link>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
