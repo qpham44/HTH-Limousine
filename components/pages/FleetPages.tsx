@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { fleet, fleetBySlug } from '@/data/fleet';
+import { fleet, fleetBySlug, priceText } from '@/data/fleet';
 import { rateRows } from '@/data/rates';
 import { serviceBySlug } from '@/data/services';
 import { formatVnd } from '@/lib/quote';
@@ -25,10 +25,10 @@ import styles from '@/app/(vi)/doi-xe/fleet.module.css';
 
 const copyFor = {
   vi: {
-    indexTitle: 'Dòng xe: limousine D’Car, MPV và xe 45 chỗ',
+    indexTitle: 'Dòng xe: limousine D’Car, MPV, xe 29 và 45 chỗ',
     indexDescription:
-      'Các dòng xe của HTH Limousine: BMW 5 Series, Kia Carnival, limousine D’Car trên nền Ford Transit và Hyundai Solati, Ford Transit 16 chỗ và xe khách Universe 45 chỗ.',
-    indexH1: 'Sáu dòng xe, chọn theo số khách và hành lý',
+      'Các dòng xe của HTH Limousine: BMW 5 Series, Kia Carnival, limousine D’Car trên nền Ford Transit và Hyundai Solati, Ford Transit 16 chỗ, xe khách Thaco 29 chỗ và Universe 45 chỗ.',
+    indexH1: 'Bảy dòng xe, chọn theo số khách và hành lý',
     indexLead:
       'Số ghế hiếm khi là yếu tố quyết định. Hành lý mới là điều dễ khiến một chuyến đón sân bay gặp trục trặc, vì vậy mỗi dòng xe dưới đây đều ghi rõ sức chứa hành lý.',
     ctaTitle: 'Chưa chắc nên chọn xe nào?',
@@ -43,6 +43,8 @@ const copyFor = {
       'Với tuyến ngoài bảng, Quý khách có thể dùng công cụ tính giá ở trang chủ hoặc gọi hotline để nhận báo giá theo lịch trình thực tế.',
     selectorLabel: 'Chọn dòng xe',
     from: 'Giá từ',
+    price: 'Giá',
+    onRequest: 'Liên hệ báo giá',
     bookCar: 'Đặt xe',
     replay: 'Xem lại',
     filmAlt: (name: string) => `${name} chạy vào khung hình và dừng lại`,
@@ -52,6 +54,10 @@ const copyFor = {
     bookThis: 'Đặt dòng xe này',
     suits: (name: string) => `${name} thường được đặt cho`,
     otherVehicles: 'Các dòng xe khác',
+    quoteLead: (name: string) =>
+      `Giá ${name} tính theo lịch trình, số ngày và quãng đường. Quý khách gửi hành trình, điều phối viên báo một giá trọn gói trước khi xe lăn bánh.`,
+    metaDescriptionQuote: (name: string, seats: string) =>
+      `Thuê ${name} có tài xế tại TP.HCM. ${seats}. Báo giá trọn gói theo lịch trình.`,
     metaDescription: (name: string, seats: string, _luggage: string, price: string, label: string) =>
       `Thuê ${name} có tài xế tại TP.HCM. ${seats}. Giá trọn gói từ ${price}₫ cho ${label.toLowerCase()}.`,
     metaTitle: (name: string) => `Thuê ${name} có tài xế`,
@@ -59,8 +65,8 @@ const copyFor = {
   en: {
     indexTitle: 'Fleet: D’Car limousines and coaches',
     indexDescription:
-      'The HTH fleet: BMW 5 Series, Kia Carnival, D’Car limousines on the Ford Transit and Hyundai Solati, a 16-seat Transit and 45-seat Universe coaches.',
-    indexH1: 'Six classes, chosen on passengers and cases',
+      'The HTH fleet: BMW 5 Series, Kia Carnival, D’Car limousines on the Ford Transit and Hyundai Solati, a 16-seat Transit, a 29-seat Thaco and 45-seat Universe coaches.',
+    indexH1: 'Seven classes, chosen on passengers and cases',
     indexLead:
       'Seats are rarely what decides it. Luggage is what ruins an airport pickup, so every car below says how many cases it actually takes.',
     ctaTitle: 'Not sure which car?',
@@ -75,6 +81,8 @@ const copyFor = {
       'For a route outside the table, use the quote tool on the home page or call the hotline for a price against your actual plan.',
     selectorLabel: 'Choose a car',
     from: 'From',
+    price: 'Price',
+    onRequest: 'Price on request',
     bookCar: 'Book a car',
     replay: 'Play again',
     filmAlt: (name: string) => `The ${name} drives into frame and parks`,
@@ -84,6 +92,10 @@ const copyFor = {
     bookThis: 'Book this car',
     suits: (name: string) => `People usually book the ${name} for`,
     otherVehicles: 'Other classes',
+    quoteLead: (name: string) =>
+      `The ${name} is priced on the schedule, the days and the distance. Send the plan and the coordinator quotes one all-in price before the car sets off.`,
+    metaDescriptionQuote: (name: string, seats: string) =>
+      `Chauffeured ${name} hire in Ho Chi Minh City. ${seats}. One all-in quote for your schedule.`,
     metaDescription: (name: string, seats: string, _luggage: string, price: string, label: string) =>
       `Chauffeured ${name} hire in Ho Chi Minh City. ${seats}. All-in from ${price}₫ for an ${label.toLowerCase()}.`,
     metaTitle: (name: string) => `Chauffeured ${name} hire`,
@@ -124,15 +136,15 @@ function showroomCars(locale: Locale): ShowroomCar[] {
         category: en ? v.categoryEn : v.category,
         seats: en ? v.seatsEn : v.seats,
         luggage: en ? v.luggageEn : v.luggage,
-        price: formatVnd(v.from.amount, locale),
-        priceLabel: en ? v.from.labelEn : v.from.label,
+        price: v.from ? formatVnd(v.from.amount, locale) : null,
+        priceLabel: v.from ? (en ? v.from.labelEn : v.from.label) : '',
         href: paths.vehicle(locale, v.slug),
         alt: c.filmAlt(name),
       };
     });
 }
 
-/** The six-film showroom, wired to the fleet data. Used on /doi-xe and the home page. */
+/** The fleet film showroom, wired to the fleet data. Used on /doi-xe and the home page. */
 export function LocalShowroom({ locale = 'vi' }: { locale?: Locale }) {
   const copy = t(locale);
   const c = copyFor[locale];
@@ -144,6 +156,8 @@ export function LocalShowroom({ locale = 'vi' }: { locale?: Locale }) {
         seats: c.seats,
         luggage: c.luggage,
         from: c.from,
+        price: c.price,
+        onRequest: c.onRequest,
         details: copy.cta.readMore,
         book: c.bookCar,
         bookHref: paths.booking(locale),
@@ -183,11 +197,13 @@ export function vehicleMetadata(slug: string, locale: Locale): Metadata {
   const name = locale === 'en' ? vehicle.nameEn : vehicle.name;
   const seats = locale === 'en' ? vehicle.seatsEn : vehicle.seats;
   const luggage = locale === 'en' ? vehicle.luggageEn : vehicle.luggage;
-  const label = locale === 'en' ? vehicle.from.labelEn : vehicle.from.label;
 
   return {
     title: c.metaTitle(name),
-    description: c.metaDescription(name, seats, luggage, formatVnd(vehicle.from.amount, locale), label),
+    description: vehicle.from
+      ? c.metaDescription(name, seats, luggage, formatVnd(vehicle.from.amount, locale),
+          locale === 'en' ? vehicle.from.labelEn : vehicle.from.label)
+      : c.metaDescriptionQuote(name, seats),
     alternates: {
       canonical: paths.vehicle(locale, vehicle.slug),
       languages: alternates(`/doi-xe/${vehicle.slug}`),
@@ -232,14 +248,16 @@ export function VehiclePage({ slug, locale = 'vi' }: { slug: string; locale?: Lo
     description: en ? vehicle.introEn : vehicle.intro,
     image: `${site.url}${vehicle.hero}`,
     brand: { '@type': 'Brand', name: 'HTH Limousine' },
-    offers: {
-      '@type': 'Offer',
-      priceCurrency: 'VND',
-      price: vehicle.from.amount,
-      availability: 'https://schema.org/InStock',
-      url: `${site.url}${paths.vehicle(locale, vehicle.slug)}`,
-      seller: { '@type': 'Organization', name: site.legalName },
-    },
+    ...(vehicle.from && {
+      offers: {
+        '@type': 'Offer',
+        priceCurrency: 'VND',
+        price: vehicle.from.amount,
+        availability: 'https://schema.org/InStock',
+        url: `${site.url}${paths.vehicle(locale, vehicle.slug)}`,
+        seller: { '@type': 'Organization', name: site.legalName },
+      },
+    }),
   };
 
   return (
@@ -269,8 +287,8 @@ export function VehiclePage({ slug, locale = 'vi' }: { slug: string; locale?: Lo
                   { key: copy.facts.seats, value: en ? vehicle.seatsEn : vehicle.seats },
                   { key: copy.facts.luggage, value: en ? vehicle.luggageEn : vehicle.luggage },
                   {
-                    key: en ? vehicle.from.labelEn : vehicle.from.label,
-                    value: `${formatVnd(vehicle.from.amount, locale)}₫`,
+                    key: vehicle.from ? (en ? vehicle.from.labelEn : vehicle.from.label) : c.price,
+                    value: priceText(vehicle, locale),
                   },
                 ]}
               />
@@ -303,7 +321,7 @@ export function VehiclePage({ slug, locale = 'vi' }: { slug: string; locale?: Lo
               <div className="eyebrow">{copy.eyebrow.rates}</div>
               <h2>{rows.length > 0 ? c.ratesFor(name) : c.noRates}</h2>
             </div>
-            <p className="u-lead">{rows.length > 0 ? c.ratesLead : c.noRatesLead(name)}</p>
+            <p className="u-lead">{rows.length > 0 ? c.ratesLead : vehicle.from ? c.noRatesLead(name) : c.quoteLead(name)}</p>
           </div>
           {rows.length > 0 ? (
             <RateTable
@@ -369,7 +387,7 @@ export function VehiclePage({ slug, locale = 'vi' }: { slug: string; locale?: Lo
                 <h3 className={pageStyles.cardName}>{en ? other.nameEn : other.name}</h3>
                 <p className={pageStyles.cardMeta}>{en ? other.seatsEn : other.seats}</p>
                 <div className={pageStyles.cardFoot}>
-                  <span>{formatVnd(other.from.amount, locale)}₫</span>
+                  <span>{priceText(other, locale)}</span>
                   <span className="tlink" style={{ fontSize: 11 }}>{copy.cta.details}</span>
                 </div>
               </Link>

@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { routes, routeBySlug } from '@/data/routes';
 import { rateRows } from '@/data/rates';
-import { fleetBySlug } from '@/data/fleet';
+import { fleetBySlug, priceText } from '@/data/fleet';
 import { formatDuration, formatVnd } from '@/lib/quote';
 import { site } from '@/lib/site';
 import { localised, paths, t, type Locale } from '@/lib/i18n';
@@ -300,7 +300,7 @@ export function RouteDetailPage({ slug, locale = 'vi' }: { slug: string; locale?
               seats: locale === 'en' ? vehicle.seatsEn : vehicle.seats,
               hero: vehicle.hero,
               heroAlt: vehicle.heroAlt,
-              priceLabel: `${formatVnd(vehicle.from.amount, locale)}₫`,
+              priceLabel: priceText(vehicle, locale),
             }))}
           />
         </div>

@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { rateRows } from '@/data/rates';
-import { fleetBySlug } from '@/data/fleet';
+import { fleetBySlug, priceText } from '@/data/fleet';
 import { serviceBySlug, services } from '@/data/services';
 import { formatVnd } from '@/lib/quote';
 import { site } from '@/lib/site';
@@ -162,7 +162,7 @@ export default function ServicePage({ slug, locale = 'vi' }: { slug: string; loc
                 seats: locale === 'en' ? vehicle.seatsEn : vehicle.seats,
                 hero: vehicle.hero,
                 heroAlt: vehicle.heroAlt,
-                priceLabel: `${formatVnd(vehicle.from.amount, locale)}₫`,
+                priceLabel: priceText(vehicle, locale),
               }))}
             />
           </div>

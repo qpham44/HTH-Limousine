@@ -12,7 +12,8 @@ export interface ShowroomCar {
   category: string;
   seats: string;
   luggage: string;
-  price: string;
+  /** Formatted amount, or null when HTH quotes per trip. */
+  price: string | null;
   priceLabel: string;
   href: string;
   /** Video description for screen readers. */
@@ -36,6 +37,8 @@ export default function FleetShowroom({
     seats: string;
     luggage: string;
     from: string;
+    price: string;
+    onRequest: string;
     details: string;
     book: string;
     bookHref: string;
@@ -225,9 +228,15 @@ export default function FleetShowroom({
               <dd>{car.luggage}</dd>
             </div>
             <div>
-              <dt>{copy.from}</dt>
+              <dt>{car.price ? copy.from : copy.price}</dt>
               <dd>
-                {car.price}₫ <small>· {car.priceLabel}</small>
+                {car.price ? (
+                  <>
+                    {car.price}₫ <small>· {car.priceLabel}</small>
+                  </>
+                ) : (
+                  copy.onRequest
+                )}
               </dd>
             </div>
           </dl>

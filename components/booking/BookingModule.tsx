@@ -15,7 +15,7 @@ import {
   type Place,
   type VehicleKey,
 } from '@/lib/quote';
-import { fleet } from '@/data/fleet';
+import { bookableFleet, fleet } from '@/data/fleet';
 import { site } from '@/lib/site';
 import Link from 'next/link';
 import { paths, t, type Locale } from '@/lib/i18n';
@@ -572,7 +572,7 @@ export default function BookingModule({
                       onChange={(e) => setVehicle(e.target.value as VehicleKey)}
                     >
                       <option value="auto">{copy.vehicleAuto}</option>
-                      {fleet.map((v) => (
+                      {bookableFleet.map((v) => (
                         <option key={v.key} value={v.key}>
                           {en ? v.nameEn : v.name}
                         </option>

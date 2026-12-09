@@ -1,4 +1,4 @@
-import type { VehicleKey } from '@/lib/quote';
+import { formatVnd, type VehicleKey } from '@/lib/quote';
 import type { RateColumn } from '@/data/rates';
 import fleetPhotos from '@/data/fleetPhotos.json';
 
@@ -10,7 +10,8 @@ import fleetPhotos from '@/data/fleetPhotos.json';
 
 export interface Vehicle {
   slug: string;
-  key: Exclude<VehicleKey, 'auto'>;
+  /** bus29 has no tariff in the quote tool yet, so it is not offered in the booking form. */
+  key: Exclude<VehicleKey, 'auto'> | 'bus29';
   name: string;
   nameEn: string;
   category: string;
@@ -27,8 +28,8 @@ export interface Vehicle {
   hero: string;
   heroAlt: string;
   gallery: { src: string; alt: string; altEn: string }[];
-  /** Anchored to the published reference table. */
-  from: { label: string; labelEn: string; amount: number };
+  /** Anchored to the published reference table. Absent = price on request (no verified price yet). */
+  from?: { label: string; labelEn: string; amount: number };
   /** Column in the published rate table, when the survey covers this class. */
   rateColumn?: RateColumn;
   /** Services this vehicle is actually the right answer for. */
@@ -196,7 +197,35 @@ const baseFleet: Vehicle[] = [
     rateColumn: 'bus45',
     services: ['thue-xe-doanh-nghiep', 'tour-du-lich'],
   },
+  {
+    slug: 'thaco-29-cho',
+    key: 'bus29',
+    name: 'Thaco 29 chỗ',
+    nameEn: 'Thaco 29-seat',
+    category: 'Xe khách · 29 chỗ',
+    categoryEn: 'Coach · 29 seats',
+    seats: '29 chỗ',
+    seatsEn: '29 seats',
+    luggage: 'Khoang hành lý dưới sàn',
+    luggageEn: 'Under-floor luggage hold',
+    blurb: 'Cỡ xe cho đoàn hai, ba chục người, khi xe 16 chỗ không đủ và xe 45 chỗ thì thừa.',
+    blurbEn: 'For groups of twenty or so: too many for the 16-seat, too few for a 45-seat coach.',
+    intro:
+      'Đoàn công ty đi hội nghị, khách mời đám cưới, một chuyến tham quan ngắn ngày. Hành lý để dưới sàn, khoang khách có rèm che từng ô cửa.',
+    introEn:
+      'A company group heading to a conference, wedding guests, a short sightseeing trip. Cases go in the hold under the floor, and every window has its own curtain.',
+    hero: '/img/thaco29.webp',
+    heroAlt: 'Xe khách Thaco 29 chỗ của HTH Limousine nhìn ngang',
+    gallery: [],
+    services: ['thue-xe-doanh-nghiep', 'tour-du-lich'],
+  },
 ];
+
+/** Price line for a card: "1.200.000₫", or "price on request" where HTH has not set one. */
+export function priceText(v: Vehicle, locale: 'vi' | 'en' = 'vi'): string {
+  if (v.from) return `${formatVnd(v.from.amount, locale)}₫`;
+  return locale === 'en' ? 'Price on request' : 'Liên hệ báo giá';
+}
 
 /**
  * Photography comes from the folders HTH maintains (see scripts/fleet-photos.py):
@@ -213,6 +242,7 @@ const ORDER = [
   'ford-transit-dcar-limousine',
   'ford-transit-16-cho',
   'hyundai-solati-dcar-limousine',
+  'thaco-29-cho',
   'hyundai-universe-45-cho',
 ];
 const rank = (slug: string) => {
@@ -231,3 +261,8 @@ export const fleet: Vehicle[] = baseFleet
 
 export const fleetBySlug = Object.fromEntries(fleet.map((v) => [v.slug, v]));
 export const fleetByKey = Object.fromEntries(fleet.map((v) => [v.key, v]));
+
+/** Cars the booking form can quote: every class with a tariff in lib/quote. */
+export const bookableFleet = fleet.filter(
+  (v): v is Vehicle & { key: Exclude<VehicleKey, 'auto'> } => v.key !== 'bus29',
+);

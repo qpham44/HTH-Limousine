@@ -155,7 +155,7 @@ export default function HomePage({ locale = 'vi' }: { locale?: Locale }) {
           </div>
         </div>
 
-        {/* The same six-film showroom as the fleet page. */}
+        {/* The same film showroom as the fleet page. */}
         <div className={`${styles.showWrap} reveal`}>
           <LocalShowroom locale={locale} />
         </div>
