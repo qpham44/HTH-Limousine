@@ -66,6 +66,8 @@ export default function FleetShowroom({
   const [photoAt, setPhotoAt] = useState<number | null>(null);
   const swipeX = useRef<number | null>(null);
   const photosRef = useRef<HTMLDivElement>(null);
+  const photoOpen = useRef(false);
+  photoOpen.current = photoAt !== null;
   const videoRef = useRef<HTMLVideoElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
@@ -109,11 +111,16 @@ export default function FleetShowroom({
   const src = `${VIDEO_DIR}/${car.key}-${shape}.mp4`;
   const poster = `${VIDEO_DIR}/${car.key}-${shape}.webp`;
 
+  // A different car always opens on its film.
+  useEffect(() => {
+    setPhotoAt(null);
+  }, [active]);
+
   useEffect(() => {
     setEnded(false);
-    setPhotoAt(null);
     const v = videoRef.current;
-    if (!v || still || !seen) return;
+    // Photos already open (opened before the card was fully in view): leave them be.
+    if (!v || still || !seen || photoOpen.current) return;
     v.currentTime = 0;
     const p = v.play();
     if (p) p.catch(() => setEnded(true));
