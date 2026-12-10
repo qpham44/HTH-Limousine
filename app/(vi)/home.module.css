@@ -112,6 +112,13 @@
   padding-bottom: clamp(24px, 4svh, 40px);
 }
 .stageFootRow { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; }
+/* The floating contact dock (64px wide, 24px from the edge, desktop only) sits
+   over the right end of this row on laptop widths: keep the cue clear of it. */
+@media (min-width: 768px) {
+  .stageFoot .stageFootRow {
+    padding-right: max(var(--gutter), calc(112px - max(0px, (100vw - var(--maxw)) / 2)));
+  }
+}
 .clock { display: flex; align-items: baseline; gap: 14px; }
 .clockLabel { font-size: 13px; color: var(--ink-2); }
 .cue {

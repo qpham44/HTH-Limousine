@@ -217,6 +217,18 @@
   .photo { display: none; }
 }
 
+/* Browsers without the `translate` property (Chrome/Edge before 104, Safari
+   before 14.1): `translate: 0 -50%` is ignored there, so each card started at
+   the middle of the screen and ran off the bottom. Centre with auto margins
+   instead; GSAP keeps `transform` for the fades. Modern browsers skip this. */
+@supports not (translate: 0 0) {
+  @media (min-width: 768px) {
+    .col { top: 0; bottom: 0; height: max-content; margin: auto 0; }
+    .cardCol { top: 95px; bottom: 95px; height: auto; margin: 0; }
+    .card { top: 0; bottom: 0; height: max-content; margin: auto 0; }
+  }
+}
+
 /* Reduced motion (still) and no WebGL (list): the stops as a plain list,
    under a still map of the whole country when there is one. */
 .tl[data-mode='still'],
