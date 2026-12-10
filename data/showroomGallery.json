@@ -1,0 +1,308 @@
+{
+ "bmw": [
+  {
+   "src": "/img/gallery/v1/bmw/01",
+   "alt": "BMW 5 Series của HTH lúc hoàng hôn",
+   "altEn": "The HTH BMW 5 Series at sunset",
+   "width": 1536,
+   "height": 1024
+  },
+  {
+   "src": "/img/gallery/v1/bmw/02",
+   "alt": "BMW 5 Series nhìn thẳng từ phía trước",
+   "altEn": "BMW 5 Series, front view",
+   "width": 1536,
+   "height": 1024
+  },
+  {
+   "src": "/img/gallery/v1/bmw/03",
+   "alt": "BMW 5 Series nhìn ngang",
+   "altEn": "BMW 5 Series, side view",
+   "width": 1536,
+   "height": 1024
+  },
+  {
+   "src": "/img/gallery/v1/bmw/04",
+   "alt": "BMW 5 Series nhìn từ phía sau",
+   "altEn": "BMW 5 Series, rear view",
+   "width": 1086,
+   "height": 1448
+  },
+  {
+   "src": "/img/gallery/v1/bmw/05",
+   "alt": "Hàng ghế sau bọc da của BMW 5 Series",
+   "altEn": "Leather rear seats of the BMW 5 Series",
+   "width": 1535,
+   "height": 1024
+  },
+  {
+   "src": "/img/gallery/v1/bmw/06",
+   "alt": "Khoang lái BMW 5 Series",
+   "altEn": "BMW 5 Series cockpit",
+   "width": 1447,
+   "height": 1087
+  }
+ ],
+ "carnival": [
+  {
+   "src": "/img/gallery/v1/carnival/01",
+   "alt": "Kia Carnival của HTH mở cửa trượt",
+   "altEn": "The HTH Kia Carnival with its sliding door open",
+   "width": 1580,
+   "height": 995
+  },
+  {
+   "src": "/img/gallery/v1/carnival/02",
+   "alt": "Kia Carnival nhìn từ phía trước",
+   "altEn": "Kia Carnival, front view",
+   "width": 1448,
+   "height": 1086
+  },
+  {
+   "src": "/img/gallery/v1/carnival/03",
+   "alt": "Kia Carnival nhìn chéo phía trước",
+   "altEn": "Kia Carnival, front three-quarter view",
+   "width": 1184,
+   "height": 862
+  },
+  {
+   "src": "/img/gallery/v1/carnival/04",
+   "alt": "Kia Carnival nhìn ngang",
+   "altEn": "Kia Carnival, side view",
+   "width": 1446,
+   "height": 1087
+  },
+  {
+   "src": "/img/gallery/v1/carnival/05",
+   "alt": "Kia Carnival nhìn từ phía sau",
+   "altEn": "Kia Carnival, rear view",
+   "width": 1448,
+   "height": 1086
+  },
+  {
+   "src": "/img/gallery/v1/carnival/06",
+   "alt": "Ghế thương gia hàng hai của Kia Carnival",
+   "altEn": "Captain seats in the second row of the Kia Carnival",
+   "width": 1310,
+   "height": 736
+  },
+  {
+   "src": "/img/gallery/v1/carnival/07",
+   "alt": "Khoang khách Kia Carnival nhìn từ trên",
+   "altEn": "Kia Carnival cabin seen from above",
+   "width": 1448,
+   "height": 1086
+  },
+  {
+   "src": "/img/gallery/v1/carnival/08",
+   "alt": "Khoang lái Kia Carnival",
+   "altEn": "Kia Carnival cockpit",
+   "width": 1672,
+   "height": 941
+  }
+ ],
+ "transitdcar": [
+  {
+   "src": "/img/gallery/v1/transitdcar/01",
+   "alt": "Ford Transit D’Car của HTH mở cửa trượt",
+   "altEn": "The HTH Ford Transit D’Car with its sliding door open",
+   "width": 1248,
+   "height": 832
+  },
+  {
+   "src": "/img/gallery/v1/transitdcar/02",
+   "alt": "Ford Transit D’Car nhìn chéo phía trước",
+   "altEn": "Ford Transit D’Car, front three-quarter view",
+   "width": 1446,
+   "height": 1088
+  },
+  {
+   "src": "/img/gallery/v1/transitdcar/03",
+   "alt": "Ford Transit D’Car mở cửa lúc hoàng hôn",
+   "altEn": "Ford Transit D’Car, door open at sunset",
+   "width": 1678,
+   "height": 937
+  },
+  {
+   "src": "/img/gallery/v1/transitdcar/04",
+   "alt": "Ford Transit D’Car nhìn ngang, cửa mở",
+   "altEn": "Ford Transit D’Car from the side, door open",
+   "width": 1448,
+   "height": 1086
+  },
+  {
+   "src": "/img/gallery/v1/transitdcar/05",
+   "alt": "Khoang khách Ford Transit D’Car ban ngày",
+   "altEn": "Ford Transit D’Car cabin by day",
+   "width": 1535,
+   "height": 1024
+  },
+  {
+   "src": "/img/gallery/v1/transitdcar/06",
+   "alt": "Ghế thương gia trong Ford Transit D’Car",
+   "altEn": "Business-class seats in the Ford Transit D’Car",
+   "width": 1536,
+   "height": 1024
+  },
+  {
+   "src": "/img/gallery/v1/transitdcar/07",
+   "alt": "Hàng ghế Ford Transit D’Car nhìn từ cửa",
+   "altEn": "Ford Transit D’Car seats seen from the door",
+   "width": 1664,
+   "height": 928
+  },
+  {
+   "src": "/img/gallery/v1/transitdcar/08",
+   "alt": "Khoang hành lý Ford Transit D’Car chở túi golf",
+   "altEn": "Ford Transit D’Car luggage space with golf bags",
+   "width": 1672,
+   "height": 941
+  }
+ ],
+ "solati": [
+  {
+   "src": "/img/gallery/v1/solati/01",
+   "alt": "Hyundai Solati D’Car của HTH mở cửa",
+   "altEn": "The HTH Hyundai Solati D’Car with its door open",
+   "width": 1248,
+   "height": 826
+  },
+  {
+   "src": "/img/gallery/v1/solati/02",
+   "alt": "Hyundai Solati D’Car nhìn thẳng phía trước",
+   "altEn": "Hyundai Solati D’Car, front view",
+   "width": 953,
+   "height": 1056
+  },
+  {
+   "src": "/img/gallery/v1/solati/03",
+   "alt": "Hyundai Solati D’Car nhìn ngang",
+   "altEn": "Hyundai Solati D’Car, side view",
+   "width": 1536,
+   "height": 1024
+  },
+  {
+   "src": "/img/gallery/v1/solati/04",
+   "alt": "Hai xe Solati D’Car của HTH",
+   "altEn": "Two HTH Solati D’Car vans",
+   "width": 1664,
+   "height": 928
+  },
+  {
+   "src": "/img/gallery/v1/solati/05",
+   "alt": "Solati D’Car mở cửa buổi tối",
+   "altEn": "Solati D’Car with doors open at night",
+   "width": 1086,
+   "height": 1448
+  },
+  {
+   "src": "/img/gallery/v1/solati/06",
+   "alt": "Solati D’Car mở cửa ban ngày",
+   "altEn": "Solati D’Car with doors open by day",
+   "width": 1086,
+   "height": 1448
+  },
+  {
+   "src": "/img/gallery/v1/solati/07",
+   "alt": "Khoang khách Solati D’Car",
+   "altEn": "Solati D’Car cabin",
+   "width": 1086,
+   "height": 1448
+  },
+  {
+   "src": "/img/gallery/v1/solati/08",
+   "alt": "Khoang khách Solati D’Car, rèm mở",
+   "altEn": "Solati D’Car cabin, curtains open",
+   "width": 1086,
+   "height": 1448
+  },
+  {
+   "src": "/img/gallery/v1/solati/09",
+   "alt": "Khoang khách Solati D’Car, rèm đóng",
+   "altEn": "Solati D’Car cabin, curtains closed",
+   "width": 1086,
+   "height": 1448
+  },
+  {
+   "src": "/img/gallery/v1/solati/10",
+   "alt": "Hàng ghế sau Solati D’Car nhìn về phía trước",
+   "altEn": "Solati D’Car rear seats looking forward",
+   "width": 1086,
+   "height": 1448
+  },
+  {
+   "src": "/img/gallery/v1/solati/11",
+   "alt": "Khoang hành lý Solati D’Car với vali",
+   "altEn": "Solati D’Car luggage hold with suitcases",
+   "width": 1760,
+   "height": 894
+  }
+ ],
+ "bus29": [
+  {
+   "src": "/img/gallery/v1/bus29/01",
+   "alt": "Xe Thaco 29 chỗ của HTH lúc hoàng hôn",
+   "altEn": "The HTH Thaco 29-seat coach at sunset",
+   "width": 1020,
+   "height": 1448
+  },
+  {
+   "src": "/img/gallery/v1/bus29/02",
+   "alt": "Lối đi và hàng ghế xe 29 chỗ",
+   "altEn": "Aisle and seats of the 29-seat coach",
+   "width": 1086,
+   "height": 1448
+  }
+ ],
+ "bus45": [
+  {
+   "src": "/img/gallery/v1/bus45/01",
+   "alt": "Xe Hyundai Universe 45 chỗ của HTH",
+   "altEn": "The HTH Hyundai Universe 45-seat coach",
+   "width": 1446,
+   "height": 1088
+  },
+  {
+   "src": "/img/gallery/v1/bus45/02",
+   "alt": "Hai xe Universe 45 chỗ trên đường",
+   "altEn": "Two Universe 45-seat coaches on the road",
+   "width": 1450,
+   "height": 1085
+  },
+  {
+   "src": "/img/gallery/v1/bus45/03",
+   "alt": "Xe Universe 45 chỗ đỗ trước tòa nhà",
+   "altEn": "A Universe 45-seat coach parked outside a building",
+   "width": 1087,
+   "height": 1447
+  },
+  {
+   "src": "/img/gallery/v1/bus45/04",
+   "alt": "Đội xe Universe của HTH xếp hàng trước nhà ga",
+   "altEn": "A row of HTH Universe coaches outside a terminal",
+   "width": 1671,
+   "height": 941
+  },
+  {
+   "src": "/img/gallery/v1/bus45/05",
+   "alt": "Đội xe Universe của HTH trong thành phố",
+   "altEn": "The HTH Universe coaches in the city",
+   "width": 1448,
+   "height": 1086
+  },
+  {
+   "src": "/img/gallery/v1/bus45/06",
+   "alt": "Khoang khách xe Universe 45 chỗ",
+   "altEn": "Universe 45-seat cabin",
+   "width": 1683,
+   "height": 935
+  },
+  {
+   "src": "/img/gallery/v1/bus45/07",
+   "alt": "Hàng ghế bọc da xe Universe 45 chỗ",
+   "altEn": "Leather seats in the Universe 45-seat coach",
+   "width": 1679,
+   "height": 937
+  }
+ ]
+}

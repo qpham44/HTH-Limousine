@@ -41,17 +41,16 @@ export default function Header({ locale = 'vi', groups = [] }: { locale?: Locale
   const pathname = usePathname() ?? '/';
 
   const nav = [
-    { href: paths.services(locale), label: copy.nav.services },
     { href: paths.fleet(locale), label: copy.nav.fleet },
     { href: paths.rates(locale), label: copy.nav.rates },
     { href: paths.about(locale), label: copy.nav.about },
     { href: paths.journal(locale), label: copy.nav.journal },
     { href: paths.contact(locale), label: copy.nav.contact },
   ];
-  // On the bar itself: three links left of the mark, two right of it. The
-  // guides stay in the menu panel and the footer.
-  const barLeft = nav.slice(0, 3);
-  const barRight = [nav[3], nav[5]];
+  // On the bar itself: fleet and rates left of the mark, about and contact
+  // right of it. The guides stay in the menu panel and the footer.
+  const barLeft = nav.slice(0, 2);
+  const barRight = [nav[2], nav[4]];
   const overHero = pathname === paths.home(locale) && !compact && !open;
 
   useEffect(() => {

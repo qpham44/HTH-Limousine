@@ -18,6 +18,15 @@ export interface ShowroomCar {
   href: string;
   /** Video description for screen readers. */
   alt: string;
+  /** Photo set shown inside the card; base path without the -800/-1600.webp suffix. */
+  photos?: ShowroomPhoto[];
+}
+
+export interface ShowroomPhoto {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
 }
 
 const VIDEO_DIR = '/video/fleet/v1';
@@ -43,6 +52,9 @@ export default function FleetShowroom({
     book: string;
     bookHref: string;
     replay: string;
+    photos: string;
+    prev: string;
+    next: string;
   };
 }) {
   const [active, setActive] = useState(0);
@@ -50,6 +62,10 @@ export default function FleetShowroom({
   const [still, setStill] = useState(false);
   const [ended, setEnded] = useState(false);
   const [seen, setSeen] = useState(false);
+  // Photo mode: the card shows the car's photos instead of the film.
+  const [photoAt, setPhotoAt] = useState<number | null>(null);
+  const swipeX = useRef<number | null>(null);
+  const photosRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
@@ -95,6 +111,7 @@ export default function FleetShowroom({
 
   useEffect(() => {
     setEnded(false);
+    setPhotoAt(null);
     const v = videoRef.current;
     if (!v || still || !seen) return;
     v.currentTime = 0;
@@ -139,7 +156,43 @@ export default function FleetShowroom({
     setActive(index);
   };
 
+  const photos = car.photos ?? [];
+  const showing = photoAt !== null && photos.length > 0;
+  const photo = showing ? photos[photoAt] : null;
+
+  const openPhotos = () => {
+    videoRef.current?.pause();
+    setPhotoAt(0);
+  };
+  const step = (dir: number) =>
+    setPhotoAt((i) => (i === null ? i : (i + dir + photos.length) % photos.length));
+
+  // Move focus into the photos when they open, so arrow keys and Escape work at once.
+  useEffect(() => {
+    if (showing) photosRef.current?.focus({ preventScroll: true });
+  }, [showing]);
+
+  // Fetch the neighbouring photos while one is on screen, so stepping is instant.
+  useEffect(() => {
+    if (photoAt === null || !photos.length) return;
+    const w = tall ? 800 : 1600;
+    for (const d of [1, -1]) {
+      const n = photos[(photoAt + d + photos.length) % photos.length];
+      const img = new Image();
+      img.src = `${n.src}-${w}.webp`;
+    }
+  }, [photoAt, photos, tall]);
+
+  const onPhotoKey = (e: React.KeyboardEvent) => {
+    if (e.key === 'ArrowRight') step(1);
+    else if (e.key === 'ArrowLeft') step(-1);
+    else if (e.key === 'Escape') replay();
+    else return;
+    e.preventDefault();
+  };
+
   const replay = () => {
+    setPhotoAt(null);
     const v = videoRef.current;
     if (!v || still) return;
     setEnded(false);
@@ -206,7 +259,58 @@ export default function FleetShowroom({
               onEnded={() => setEnded(true)}
             />
           )}
-          {ended && !still ? (
+          {photo ? (
+            <div
+              className={styles.photos}
+              role="group"
+              aria-roledescription="carousel"
+              aria-label={`${car.name}: ${photoAt! + 1} / ${photos.length}`}
+              tabIndex={-1}
+              ref={photosRef}
+              onKeyDown={onPhotoKey}
+              onTouchStart={(e) => {
+                swipeX.current = e.touches[0].clientX;
+              }}
+              onTouchEnd={(e) => {
+                if (swipeX.current === null) return;
+                const dx = e.changedTouches[0].clientX - swipeX.current;
+                swipeX.current = null;
+                if (Math.abs(dx) > 40) step(dx < 0 ? 1 : -1);
+              }}
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                key={photo.src}
+                className={styles.photo}
+                src={`${photo.src}-1600.webp`}
+                srcSet={`${photo.src}-800.webp 800w, ${photo.src}-1600.webp 1600w`}
+                sizes="(max-width: 640px) 100vw, min(1480px, 92vw)"
+                width={photo.width}
+                height={photo.height}
+                alt={photo.alt}
+                draggable={false}
+              />
+              {photos.length > 1 ? (
+                <>
+                  <button type="button" className={`${styles.arrow} ${styles.arrowPrev}`} onClick={() => step(-1)} aria-label={copy.prev}>
+                    <span aria-hidden="true">‹</span>
+                  </button>
+                  <button type="button" className={`${styles.arrow} ${styles.arrowNext}`} onClick={() => step(1)} aria-label={copy.next}>
+                    <span aria-hidden="true">›</span>
+                  </button>
+                </>
+              ) : null}
+              <span className={styles.count} aria-hidden="true">
+                {photoAt! + 1} / {photos.length}
+              </span>
+            </div>
+          ) : photos.length ? (
+            <button type="button" className={styles.photosBtn} onClick={openPhotos}>
+              {copy.photos}
+              <span className={styles.photosNum}>{photos.length}</span>
+            </button>
+          ) : null}
+          {(ended && !still) || showing ? (
             <button type="button" className={styles.replay} onClick={replay}>
               {copy.replay}
             </button>

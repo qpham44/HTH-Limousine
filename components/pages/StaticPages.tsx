@@ -23,7 +23,6 @@ import {
   pageStyles,
 } from '@/components/site/PageParts';
 import RateTable from '@/components/rates/RateTable';
-import serviceStyles from '@/app/(vi)/dich-vu/services.module.css';
 import clientStyles from '@/app/(vi)/khach-hang/clients.module.css';
 import aboutStyles from '@/app/(vi)/ve-chung-toi/about.module.css';
 import contactStyles from '@/app/(vi)/lien-he/contact.module.css';
@@ -166,12 +165,6 @@ const C = {
     contactLead:
       'Điều phối viên trực suốt ngày đêm. Gọi điện là được trả lời ngay: người nghe máy báo luôn xe nào còn trống, giá bao nhiêu.',
     urgent: 'Hotline · 24/7',
-    contactWhichEyebrow: 'Gọi điện hay nhắn tin',
-    contactWhichH2: 'Nên chọn cách nào',
-    contactWhich: [
-      'Nếu cần xe trong hôm nay hoặc ngày mai, Quý khách nên gọi điện. Điều phối viên nắm ngay xe nào còn trống và báo giá ngay trong cuộc gọi.',
-      'Với lịch trình dài, nhiều điểm dừng hoặc hợp đồng doanh nghiệp, Quý khách nên nhắn Zalo hoặc gửi email. Có tin nhắn để đối chiếu thì cả hai bên đều tiện.',
-    ],
     sendRequest: 'Gửi yêu cầu và nhận báo giá →',
     officeName: 'Millennium, Bến Vân Đồn',
 
@@ -332,12 +325,6 @@ const C = {
     contactLead:
       'A coordinator is on duty through the night. If you can call, call: it is faster than the form, and whoever answers can tell you about cars, prices and availability on the spot.',
     urgent: 'Hotline · 24/7',
-    contactWhichEyebrow: 'Call or message',
-    contactWhichH2: 'Which is quicker',
-    contactWhich: [
-      'If you need a car today or tomorrow, call. The coordinator knows immediately what is free and can quote on that call.',
-      'For a long itinerary, several stops or a company contract, use Zalo or email. Having it in writing is easier for both sides.',
-    ],
     sendRequest: 'Send a request and get a quote →',
     officeName: 'Millennium, Ben Van Don',
 
@@ -362,82 +349,6 @@ const C = {
     whichServiceLead: 'Each service page sets out what it covers and what it costs. Or just send the plan and we will suggest one.',
   },
 } as const;
-
-/* Services index ------------------------------------------------------------ */
-
-export function servicesIndexMetadata(locale: Locale): Metadata {
-  return {
-    title: C[locale].servicesTitle,
-    description: C[locale].servicesDescription,
-    alternates: { canonical: paths.services(locale), languages: alternates('/dich-vu') },
-    openGraph: pageOpenGraph({
-      locale,
-      title: C[locale].servicesTitle,
-      description: C[locale].servicesDescription,
-      path: paths.services(locale),
-    }),
-  };
-}
-
-export function ServicesIndexPage({ locale = 'vi' }: { locale?: Locale }) {
-  const copy = t(locale);
-  const c = C[locale];
-  const trail = [{ name: copy.nav.services, href: paths.services(locale) }];
-
-  return (
-    <>
-      <JsonLd data={breadcrumbLd(trail)} />
-      <Breadcrumbs trail={trail} locale={locale} />
-
-      <PageHero
-        eyebrow={copy.eyebrow.services}
-        title={c.servicesH1}
-        lead={c.servicesLead}
-        image="/img/transit-dcar.webp"
-        imageAlt="Ford Transit D’Car Limousine của HTH mở cửa trượt, lộ ghế da khoang khách"
-        locale={locale}
-      />
-
-      <section className="section--tight">
-        <div className="wrap">
-          <div className={serviceStyles.list}>
-            {services.map((base) => {
-              const service = localised(base, locale);
-              return (
-                <article key={base.slug} className={`${serviceStyles.item} reveal`}>
-                  <Link href={paths.service(locale, service.slug)} className={serviceStyles.media}>
-                    <Image
-                      src={base.image}
-                      alt={base.imageAlt}
-                      width={1200}
-                      height={900}
-                      sizes="(max-width: 760px) 100vw, 33vw"
-                    />
-                  </Link>
-                  <div className="stack stack-10">
-                    <h2 className={serviceStyles.name}>
-                      <Link href={paths.service(locale, service.slug)}>{service.h1}</Link>
-                    </h2>
-                    <p className={serviceStyles.lead}>{service.lead}</p>
-                  </div>
-                  <Link href={paths.service(locale, service.slug)} className="tlink">
-                    {c.servicesMore}
-                  </Link>
-                </article>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      <section className="section">
-        <div className="wrap">
-          <CtaBand title={c.servicesCtaTitle} body={c.servicesCtaBody} locale={locale} />
-        </div>
-      </section>
-    </>
-  );
-}
 
 /* Rates --------------------------------------------------------------------- */
 
@@ -853,22 +764,6 @@ export function ContactPage({ locale = 'vi' }: { locale?: Locale }) {
                   {copy.contactLabels.openMap}
                 </a>
               </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="section">
-        <div className="wrap">
-          <div className={pageStyles.split}>
-            <div className="stack stack-20">
-              <div className="eyebrow">{c.contactWhichEyebrow}</div>
-              <h2>{c.contactWhichH2}</h2>
-            </div>
-            <div className="stack stack-20">
-              {c.contactWhich.map((paragraph) => (
-                <p key={paragraph.slice(0, 24)} className="u-lead">{paragraph}</p>
-              ))}
             </div>
           </div>
         </div>

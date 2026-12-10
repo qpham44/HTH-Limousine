@@ -491,7 +491,6 @@ export function localised<T extends { en: Partial<T> }>(item: T, locale: Locale)
 /** Path builders, so a link is written once and resolves per language. */
 export const paths = {
   home: (l: Locale) => localeHref(l, '/'),
-  services: (l: Locale) => localeHref(l, l === 'en' ? '/services' : '/dich-vu'),
   service: (l: Locale, slug: string) => localeHref(l, `/${slug}`),
   fleet: (l: Locale) => localeHref(l, l === 'en' ? '/fleet' : '/doi-xe'),
   vehicle: (l: Locale, slug: string) => localeHref(l, `${l === 'en' ? '/fleet' : '/doi-xe'}/${slug}`),

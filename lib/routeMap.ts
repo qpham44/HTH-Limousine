@@ -18,7 +18,6 @@ export interface PagePair {
 
 export const pagePairs: PagePair[] = [
   { vi: '/', en: '/en' },
-  { vi: '/dich-vu', en: '/en/services' },
   { vi: '/doi-xe', en: '/en/fleet' },
   { vi: '/tuyen-duong', en: '/en/routes' },
   { vi: '/bang-gia', en: '/en/rates' },
