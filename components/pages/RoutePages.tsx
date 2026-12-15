@@ -127,7 +127,7 @@ export function RoutesIndexPage({ locale = 'vi' }: { locale?: Locale }) {
                   <div className={styles.itemMeta}>
                     <span>{base.km} km</span>
                     <span>{formatDuration(base.minutes, locale)}</span>
-                    <span className="tlink" style={{ fontSize: 11 }}>{copy.cta.details}</span>
+                    <span className="tlink">{copy.cta.details}</span>
                   </div>
                 </Link>
               );

@@ -399,7 +399,7 @@ export function VehiclePage({ slug, locale = 'vi' }: { slug: string; locale?: Lo
                 <p className={pageStyles.cardMeta}>{en ? other.seatsEn : other.seats}</p>
                 <div className={pageStyles.cardFoot}>
                   <span>{priceText(other, locale)}</span>
-                  <span className="tlink" style={{ fontSize: 11 }}>{copy.cta.details}</span>
+                  <span className="tlink">{copy.cta.details}</span>
                 </div>
               </Link>
             ))}
