@@ -88,7 +88,6 @@
   gap: 16px;
   margin: clamp(56px, 7vw, 96px) 0 22px;
 }
-.logosHead::after { content: ''; flex: 1; height: 1px; background: var(--iv-rule); }
 .logosLabel {
   font-size: 12.5px;
   font-weight: 600;

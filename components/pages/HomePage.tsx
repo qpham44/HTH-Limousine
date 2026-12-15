@@ -118,7 +118,6 @@ export default function HomePage({ locale = 'vi' }: { locale?: Locale }) {
             : 'Đội xe HTH Limousine xếp hàng trước xưởng lúc chạng vạng: BMW 5 Series, Kia Carnival, Ford Transit, Hyundai Solati D’Car và xe khách Hyundai Universe 45 chỗ'
         }
         clockLabel={en ? 'Dispatch on duty 24/7' : 'Điều phối viên trực 24/7'}
-        cueLabel={en ? 'Scroll to book' : 'Cuộn xuống để đặt xe'}
         cueHref="#dat-xe"
         actionLabel={en ? 'Book and get a quote' : 'Đặt xe và nhận báo giá'}
         after={<BookingModule locale={locale} variant="overlay" />}

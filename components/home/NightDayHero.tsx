@@ -197,7 +197,6 @@ export default function NightDayHero({
   after,
   nightAlt,
   clockLabel,
-  cueLabel,
   cueHref,
   actionLabel,
   label,
@@ -207,9 +206,9 @@ export default function NightDayHero({
   after: ReactNode;
   nightAlt: string;
   clockLabel: string;
-  cueLabel: string;
   cueHref: string;
-  /** Phones and tablets: a real button to the booking panel in place of the scroll cue. */
+  /** A real button to the booking panel, at every width: a visitor from an ad
+   *  should not have to guess that scrolling books a car. */
   actionLabel: string;
   label: string;
 }) {
@@ -278,7 +277,7 @@ export default function NightDayHero({
         // The headline sits low over the forecourt, so it is gone before the
         // rising booking panel reaches it.
         .to(copyRef.current, { autoAlpha: 0, y: reduced ? 0 : -48, duration: 0.1, ease: 'power1.in' }, 0.02)
-        // The clock and cue leave as the booking panel starts to rise under them.
+        // The clock and button leave as the booking panel starts to rise under them.
         .to(footRef.current, { autoAlpha: 0, duration: 0.1 }, 0.04)
         .to(dimRef.current, { opacity: 0.35, duration: 0.5 }, 0.5);
 
@@ -338,10 +337,6 @@ export default function NightDayHero({
             <div className={styles.clock}>
               <span className={styles.clockLabel}>{clockLabel}</span>
             </div>
-            <a className={styles.cue} href={cueHref}>
-              {cueLabel}
-              <span className={styles.cueLine} aria-hidden="true" />
-            </a>
             <a className={`btn btn--gold ${styles.cueAction}`} href={cueHref}>
               {actionLabel}
             </a>

@@ -256,7 +256,7 @@
 .detailTop { display: flex; justify-content: space-between; align-items: center; }
 
 .detailNum {
-  font-size: 10.5px;
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.18em;
   text-transform: uppercase;
@@ -269,7 +269,7 @@
   border: 0;
   background: none;
   padding: 6px 0 6px 10px;
-  font-size: 10.5px;
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -291,14 +291,14 @@
 
 .facts { margin: 14px 0 0; display: flex; flex-direction: column; gap: 8px; }
 .facts div { display: grid; grid-template-columns: 112px 1fr; gap: 10px; font-size: 13.5px; line-height: 1.55; }
-.facts dt { color: var(--ink-3); font-size: 10.5px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; padding-top: 2px; }
+.facts dt { color: var(--ink-3); font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; padding-top: 2px; }
 .facts dd { margin: 0; color: var(--ink); }
 
 .actions { margin-top: 12px; display: flex; flex-direction: column; align-items: flex-start; gap: 0; }
 
 .indexHead {
   margin: 26px 0 8px;
-  font-size: 10.5px;
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.18em;
   text-transform: uppercase;
@@ -337,7 +337,7 @@
 .indexItem[aria-pressed='true'] { color: var(--gold-deep); }
 .indexItem[aria-pressed='true'] .indexName { font-weight: 600; }
 
-.indexNum { flex: none; font-size: 10.5px; font-weight: 600; letter-spacing: 0.08em; color: var(--gold-ink); font-variant-numeric: tabular-nums; }
+.indexNum { flex: none; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; color: var(--gold-ink); font-variant-numeric: tabular-nums; }
 .indexName { font-size: 14px; line-height: 1.4; }
 
 /* Foot ------------------------------------------------------------------- */

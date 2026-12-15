@@ -250,7 +250,7 @@ export function VehicleCards({
           <p className={styles.cardMeta}>{vehicle.seats}</p>
           <div className={styles.cardFoot}>
             <span>{vehicle.priceLabel}</span>
-            <span className="tlink" style={{ fontSize: 11 }}>{copy.cta.details}</span>
+            <span className="tlink">{copy.cta.details}</span>
           </div>
         </Link>
       ))}

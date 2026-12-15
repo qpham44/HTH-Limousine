@@ -240,7 +240,6 @@ export function ArticlePage({ slug, locale = 'vi' }: { slug: string; locale?: Lo
           <div className="wrap">
             <div className="head">
               <div className="head-title">
-                <div className="eyebrow">{copy.eyebrow.journal}</div>
                 <h2>{c.next}</h2>
               </div>
               <p className="u-lead">

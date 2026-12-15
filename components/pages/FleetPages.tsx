@@ -332,7 +332,6 @@ export function VehiclePage({ slug, locale = 'vi' }: { slug: string; locale?: Lo
         <div className="wrap">
           <div className="head">
             <div className="head-title">
-              <div className="eyebrow">{copy.eyebrow.rates}</div>
               <h2>{rows.length > 0 ? c.ratesFor(name) : c.noRates}</h2>
             </div>
             <p className="u-lead">{rows.length > 0 ? c.ratesLead : vehicle.from ? c.noRatesLead(name) : c.quoteLead(name)}</p>
@@ -354,7 +353,6 @@ export function VehiclePage({ slug, locale = 'vi' }: { slug: string; locale?: Lo
           <div className="wrap">
             <div className="head">
               <div className="head-title">
-                <div className="eyebrow">{copy.eyebrow.suitsYou}</div>
                 <h2>{c.suits(name)}</h2>
               </div>
             </div>
@@ -378,7 +376,6 @@ export function VehiclePage({ slug, locale = 'vi' }: { slug: string; locale?: Lo
         <div className="wrap">
           <div className="head">
             <div className="head-title">
-              <div className="eyebrow">{copy.eyebrow.fleet}</div>
               <h2>{c.otherVehicles}</h2>
             </div>
             <p className="u-lead">

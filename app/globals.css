@@ -127,32 +127,25 @@ p { margin: 0; text-wrap: pretty; }
 .u-quiet { color: var(--ink-3); }
 .u-num   { font-variant-numeric: tabular-nums; }
 
-/* Small-caps eyebrow with the gold hairline. Used once per section. */
+/* The page kicker above an h1 (a vehicle's category, "Liên hệ"). Section h2s
+   carry no eyebrow: a label that repeats its own heading adds nothing. No
+   hairline beside it and nothing below 12px, which read as template filler. */
 .eyebrow {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  font-size: 11px;
+  display: block;
+  font-size: 13px;
   font-weight: 600;
   line-height: 1.6;
-  letter-spacing: 0.22em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--gold-ink);
-}
-.eyebrow::before {
-  content: "";
-  flex: none;
-  width: 34px;
-  height: 1px;
-  background: var(--gold);
 }
 .eyebrow--dark { color: var(--gold-warm); }
 
 .label {
-  font-size: 10.5px;
+  font-size: 12px;
   font-weight: 600;
   line-height: 1.5;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--gold-ink);
 }
@@ -304,7 +297,7 @@ button.tlink { background: none; border: 0; padding-inline: 0; cursor: pointer; 
   border: 2px solid var(--gold-ink);
 }
 .hth-tag {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 500;
   letter-spacing: 0.04em;
   color: var(--ink);
