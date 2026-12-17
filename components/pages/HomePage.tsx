@@ -7,9 +7,10 @@ import InView from '@/components/site/InView';
 import JourneyMap from '@/components/journey/JourneyMap';
 import ClientShowcase from '@/components/home/ClientShowcase';
 import Timeline from '@/components/home/Timeline';
+import RatesBoard from '@/components/home/RatesBoard';
 import NightDayHero from '@/components/home/NightDayHero';
 import { LocalShowroom } from '@/components/pages/FleetPages';
-import { featuredRates, rateColumns } from '@/data/rates';
+import { featuredRates } from '@/data/rates';
 import { formatVnd } from '@/lib/quote';
 import { site } from '@/lib/site';
 import { paths, t, type Locale } from '@/lib/i18n';
@@ -228,7 +229,7 @@ export default function HomePage({ locale = 'vi' }: { locale?: Locale }) {
       </section>
 
       {/* Rates --------------------------------------------------------------- */}
-      <section className={`section ${styles.wide}`}>
+      <section className={`section ${styles.wide} ${styles.ratesLight}`}>
         <div className="wrap">
           <div className="head reveal">
             <div className="head-title">
@@ -237,43 +238,15 @@ export default function HomePage({ locale = 'vi' }: { locale?: Locale }) {
             <p className="u-lead">{c.ratesLead}</p>
           </div>
 
-          <div className={`${styles.rateTableWrap} reveal`}>
-            <table className={styles.rateTable}>
-              <caption
-                className="u-quiet"
-                style={{ captionSide: 'bottom', textAlign: 'left', padding: '14px 18px', fontSize: 13 }}
-              >
-                {c.ratesCaption}
-              </caption>
-              <thead>
-                <tr>
-                  <th scope="col">{copy.rates.route}</th>
-                  {rateColumns.map((column) => (
-                    <th key={column.key} scope="col" style={{ textAlign: 'right' }}>
-                      {column.short}
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {featuredRates.map((row) => (
-                  <tr key={`${row.route}-${row.duration}`}>
-                    <th scope="row" className={styles.rateRoute} style={{ fontWeight: 400 }}>
-                      {en ? row.routeEn : row.route}
-                      <div className={styles.rateDur}>{en ? row.durationEn : row.duration}</div>
-                    </th>
-                    {rateColumns.map((column) => {
-                      const value = row.prices[column.key];
-                      return (
-                        <td key={column.key}>
-                          {value === null ? copy.rates.onRequest : formatVnd(value, locale)}
-                        </td>
-                      );
-                    })}
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+          <div className="reveal">
+            <RatesBoard
+              rows={featuredRates}
+              locale={locale}
+              routeLabel={copy.rates.route}
+              onRequest={copy.rates.onRequest}
+              caption={c.ratesCaption}
+              pickLabel={en ? 'Choose a vehicle' : 'Chọn dòng xe'}
+            />
           </div>
           <p className={styles.rateNote}>{c.ratesNote}</p>
           <p style={{ marginTop: 18 }}>

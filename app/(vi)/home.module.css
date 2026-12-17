@@ -511,3 +511,6 @@
   .detailPhone { font-size: 2.25rem; }
   .channel { font-size: 17px; }
 }
+
+/* Rates keep the page's dark ground; the class stays as a hook for the board. */
+.ratesLight :global(.tlink) { text-transform: none; letter-spacing: 0; font-size: 15px; font-weight: 600; }

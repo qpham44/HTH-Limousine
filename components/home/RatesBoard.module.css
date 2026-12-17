@@ -1,0 +1,121 @@
+/* Rate board: a dark card on the page ground, gold for the chosen vehicle.
+   Colours come from the site tokens (globals.css). */
+
+.board { --spring: cubic-bezier(0.32, 0.72, 0, 1); }
+
+/* Segmented control ----------------------------------------------------------- */
+
+.seg {
+  position: relative;
+  display: inline-flex;
+  gap: 2px;
+  padding: 3px;
+  margin-bottom: 22px;
+  border-radius: 12px;
+  background: rgba(214, 158, 74, 0.08);
+  isolation: isolate;
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.seg::-webkit-scrollbar { display: none; }
+.thumb {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: -1;
+  border-radius: 9px;
+  background: var(--gold);
+  box-shadow: 0 6px 16px -8px rgba(0, 0, 0, 0.6);
+  transition: transform 0.38s var(--spring), width 0.38s var(--spring);
+}
+.segItem {
+  flex: 0 0 auto;
+  min-height: 40px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink-2);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+.segItem:hover { color: var(--ink); }
+.segItem[aria-pressed='true'] { color: var(--ground); font-weight: 600; }
+.segItem:active { transform: scale(0.97); }
+.segItem:focus-visible { outline: 2px solid var(--gold); outline-offset: 1px; }
+
+/* Card and table ---------------------------------------------------------------- */
+
+.card {
+  background: var(--ground);
+  border: 1px solid var(--rule);
+  border-radius: 22px;
+  overflow: hidden;
+}
+.table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.caption {
+  caption-side: bottom;
+  text-align: left;
+  padding: 14px 24px 18px;
+  font-size: 13px;
+  color: var(--ink-3);
+}
+.table th,
+.table td {
+  padding: 18px 20px;
+  text-align: right;
+  vertical-align: middle;
+  border-bottom: 1px solid var(--rule);
+  white-space: nowrap;
+}
+.table th:first-child { text-align: left; padding-left: 24px; white-space: normal; }
+.table tbody tr:last-child th,
+.table tbody tr:last-child td { border-bottom: 0; }
+.table thead th { padding-block: 14px; font-size: 13px; font-weight: 500; color: var(--ink-3); background: var(--ground-alt); }
+.table tbody th { font-weight: 400; }
+
+.route { display: block; font-size: 16px; font-weight: 600; color: var(--ink); letter-spacing: -0.01em; }
+.dur { display: block; margin-top: 2px; font-size: 13px; color: var(--ink-3); }
+
+.table td { font-size: 16px; color: var(--ink-3); transition: color 0.3s ease, background-color 0.3s ease; }
+.table td.on { color: var(--ink); font-weight: 700; font-size: 17px; background: rgba(214, 158, 74, 0.09); }
+.table thead th.on { color: var(--gold-ink); font-weight: 700; background: rgba(214, 158, 74, 0.12); }
+.table tbody tr { transition: background-color 0.2s ease; }
+.table tbody tr:hover { background: var(--ground-alt); }
+
+.colBtn {
+  border: 0;
+  padding: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+.flip { display: inline-block; animation: flip 0.42s var(--spring); }
+@keyframes flip {
+  from { opacity: 0; transform: translateY(10px); filter: blur(2px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+
+/* Phones: one vehicle at a time, the segmented control is the column switch. */
+@media (max-width: 760px) {
+  .table th.off,
+  .table td.off { display: none; }
+  .table thead th.on { text-align: right; }
+  .table th:first-child { padding-left: 18px; }
+  .table th, .table td { padding: 16px 18px; }
+  .table td.on { background: none; font-size: 17px; }
+  .table thead th.on { background: none; }
+  .caption { padding-inline: 18px; }
+  .card { border-radius: 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .thumb { transition: none; }
+  .flip { animation: none; }
+}

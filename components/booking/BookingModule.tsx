@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import DatePicker, { formatDmy } from './DatePicker';
 import TimePicker from './TimePicker';
 import PlaceInput from './PlaceInput';
@@ -98,6 +98,100 @@ function useResolvedPlace(text: string) {
 
   const place: (Place & { full?: string }) | null = local ?? found[q] ?? null;
   return { place, searching: !local && !known && q.length >= 3 };
+}
+
+/* Apple-style segmented control: one white thumb slides under the chosen
+   option instead of each button repainting on its own. */
+function Segmented<T extends string>({
+  options,
+  value,
+  onChange,
+  label,
+  className,
+}: {
+  options: readonly { id: T; label: string }[];
+  value: T;
+  onChange: (id: T) => void;
+  label: string;
+  className?: string;
+}) {
+  const rootRef = useRef<HTMLDivElement | null>(null);
+  const [thumb, setThumb] = useState<{ x: number; y: number; w: number; h: number } | null>(null);
+
+  const measure = useCallback(() => {
+    const root = rootRef.current;
+    const active = root?.querySelector<HTMLButtonElement>('[aria-pressed="true"]');
+    if (!root || !active) return;
+    setThumb({ x: active.offsetLeft, y: active.offsetTop, w: active.offsetWidth, h: active.offsetHeight });
+    if (root.scrollWidth > root.clientWidth) {
+      root.scrollTo({ left: active.offsetLeft - (root.clientWidth - active.offsetWidth) / 2, behavior: 'smooth' });
+    }
+  }, []);
+
+  useLayoutEffect(measure, [value, measure]);
+  useEffect(() => {
+    const root = rootRef.current;
+    if (!root || typeof ResizeObserver === 'undefined') return;
+    const ro = new ResizeObserver(measure);
+    ro.observe(root);
+    return () => ro.disconnect();
+  }, [measure]);
+
+  return (
+    <div ref={rootRef} className={`${styles.seg} ${className ?? ''}`} role="group" aria-label={label}>
+      {thumb ? (
+        <span
+          className={styles.segThumb}
+          aria-hidden="true"
+          style={{ width: thumb.w, height: thumb.h, transform: `translate(${thumb.x}px, ${thumb.y}px)` }}
+        />
+      ) : null}
+      {options.map((o) => (
+        <button
+          key={o.id}
+          type="button"
+          className={styles.segItem}
+          aria-pressed={value === o.id}
+          onClick={() => onChange(o.id)}
+        >
+          {o.label}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+/* Eases a number to its new value, so the estimate counts rather than jumps. */
+function useTween(target: number | null, ms = 520): number | null {
+  const [shown, setShown] = useState(target);
+  const from = useRef(target);
+  useEffect(() => {
+    if (target === null) {
+      from.current = null;
+      setShown(null);
+      return;
+    }
+    const start = from.current;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (start === null || reduce || start === target) {
+      from.current = target;
+      setShown(target);
+      return;
+    }
+    let raf = 0;
+    const t0 = performance.now();
+    const step = (now: number) => {
+      const k = Math.min(1, (now - t0) / ms);
+      const e = 1 - Math.pow(1 - k, 3);
+      const v = start + (target - start) * e;
+      from.current = v;
+      setShown(k < 1 ? Math.round(v / 10000) * 10000 : target);
+      if (k < 1) raf = requestAnimationFrame(step);
+    };
+    raf = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(raf);
+  }, [target, ms]);
+  return shown;
 }
 
 export default function BookingModule({
@@ -400,6 +494,8 @@ export default function BookingModule({
     : `mailto:${site.email}`;
 
   const listId = `hth-places-${locale}`;
+  const low = useTween(estimate ? estimate.band.low : null);
+  const high = useTween(estimate ? estimate.band.high : null);
 
   return (
     <div className={`${styles.module} ${variant === 'overlay' ? styles.overlay : ''}`} id="dat-xe">
@@ -415,7 +511,7 @@ export default function BookingModule({
               <div className={styles.sentTop}>
                 <span className={styles.tick} aria-hidden="true">
                   <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-                    <path d="m4.5 10.5 3.8 3.8L15.5 6" stroke="currentColor" strokeWidth="1.5" />
+                    <path className={styles.tickPath} d="m4.5 10.5 3.8 3.8L15.5 6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
                   </svg>
                 </span>
                 <div className="stack stack-10">
@@ -429,7 +525,7 @@ export default function BookingModule({
               <p className={styles.sentSummary}>{sent.summary}</p>
 
               <div className={styles.sentActions}>
-                <a href={site.phone.zalo} target="_blank" rel="noopener" className="btn btn--gold">
+                <a href={site.phone.zalo} target="_blank" rel="noopener" className={`btn ${styles.submit}`}>
                   {copy.sendZalo}
                 </a>
                 <a href={waHref} target="_blank" rel="noopener" className="btn btn--outline">WhatsApp</a>
@@ -456,19 +552,13 @@ export default function BookingModule({
             </div>
           ) : (
             <>
-              <div className={styles.tabs} role="group" aria-label={copy.serviceGroup}>
-                {copy.services.map((s) => (
-                  <button
-                    key={s.id}
-                    type="button"
-                    className={styles.tab}
-                    aria-pressed={service === s.id}
-                    onClick={() => setService(s.id)}
-                  >
-                    {s.label}
-                  </button>
-                ))}
-              </div>
+              <Segmented
+                className={styles.tabs}
+                label={copy.serviceGroup}
+                options={copy.services}
+                value={service}
+                onChange={setService}
+              />
 
               <form ref={formRef} onSubmit={onSubmit}>
                 {/* Hidden from people; bots fill it in. */}
@@ -508,7 +598,21 @@ export default function BookingModule({
                 </div>
 
                 <div className={styles.row}>
-                  <div className={`${styles.field} ${styles.c1}`}>
+                  <div className={`${styles.field} ${styles.c2}`}>
+                    <span className="label">{copy.trip}</span>
+                    <input type="hidden" name="trip" value={roundTrip ? 'round' : 'one'} />
+                    <Segmented
+                      className={styles.segFill}
+                      label={copy.trip}
+                      options={[
+                        { id: 'round', label: copy.roundTrip },
+                        { id: 'one', label: copy.oneWay },
+                      ]}
+                      value={roundTrip ? 'round' : 'one'}
+                      onChange={(id) => setRoundTrip(id === 'round')}
+                    />
+                  </div>
+                  <div className={`${styles.field} ${styles.c2}`}>
                     <span className="label" id={`${listId}-date`}>{copy.date}</span>
                     <DatePicker
                       name="date"
@@ -521,7 +625,7 @@ export default function BookingModule({
                       labels={{ prevMonth: copy.prevMonth, nextMonth: copy.nextMonth, choose: copy.chooseDate }}
                     />
                   </div>
-                  <div className={`${styles.field} ${styles.c1}`}>
+                  <div className={`${styles.field} ${styles.c2}`}>
                     <span className="label" id={`${listId}-time`}>{copy.time}</span>
                     <TimePicker
                       name="time"
@@ -536,18 +640,7 @@ export default function BookingModule({
                 </div>
 
                 <div className={styles.row}>
-                  <label className={`${styles.field} ${styles.c1}`}>
-                    <span className="label">{copy.trip}</span>
-                    <select
-                      name="trip"
-                      value={roundTrip ? 'round' : 'one'}
-                      onChange={(e) => setRoundTrip(e.target.value === 'round')}
-                    >
-                      <option value="round">{copy.roundTrip}</option>
-                      <option value="one">{copy.oneWay}</option>
-                    </select>
-                  </label>
-                  <div className={`${styles.field} ${styles.c1}`}>
+                  <div className={`${styles.field} ${styles.c2}`}>
                     <span className="label" id={`${listId}-return`}>{copy.returnDate}</span>
                     <DatePicker
                       name="returnDate"
@@ -579,14 +672,14 @@ export default function BookingModule({
                       ))}
                     </select>
                   </label>
-                  <label className={`${styles.field} ${styles.c1}`}>
+                  <label className={`${styles.field} ${styles.c2}`}>
                     <span className="label">{copy.passengers}</span>
                     <input name="pax" type="number" inputMode="numeric" min={1} max={47} defaultValue={2} required />
                   </label>
                 </div>
 
                 <div className={styles.row}>
-                  <label className={`${styles.field} ${styles.c2}`}>
+                  <label className={`${styles.field} ${styles.c3}`}>
                     <span className="label">{copy.phone}</span>
                     <input
                       name="phone"
@@ -618,7 +711,7 @@ export default function BookingModule({
                     <input name="note" maxLength={300} placeholder={copy.notePlaceholder} />
                   </label>
                   <div className={`${styles.submitCell} ${styles.c2}`}>
-                    <button type="submit" className="btn btn--gold" disabled={sending} aria-busy={sending}>
+                    <button type="submit" className={`btn ${styles.submit}`} disabled={sending} aria-busy={sending}>
                       {sending ? copy.sending : copy.submit}
                     </button>
                   </div>
@@ -670,8 +763,8 @@ export default function BookingModule({
           <div aria-live="polite">
             <div className="label" style={{ marginBottom: 7 }}>{copy.estimate}</div>
             <div className={styles.quoteValue}>
-              {estimate
-                ? `${formatVnd(estimate.band.low, locale)} – ${formatVnd(estimate.band.high, locale)}₫`
+              {low !== null && high !== null
+                ? `${formatVnd(low, locale)} – ${formatVnd(high, locale)}₫`
                 : '—'}
             </div>
             <p className={styles.quoteNote}>
