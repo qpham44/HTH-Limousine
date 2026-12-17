@@ -8,8 +8,8 @@
   --tl-hair: rgba(238, 234, 213, 0.14);
   --tl-side: clamp(24px, 6vw, 104px);
   position: relative;
-  height: 520vh;
-  height: 520svh;
+  height: 600vh;
+  height: 600svh;
   margin-top: clamp(96px, 10vw, 150px);
   background: var(--tl-bg);
   color: var(--ivory);
@@ -31,6 +31,8 @@
   height: 100%;
   opacity: 0;
   transition: opacity 0.8s ease;
+  /* Sideways drags turn the map (scene.ts); vertical swipes still scroll the page. */
+  touch-action: pan-y;
 }
 .tl[data-ready] .gl { opacity: 1; }
 
@@ -166,6 +168,8 @@
 .rail button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; border-radius: 2px; }
 @media (hover: hover) and (pointer: fine) {
   .rail button:hover { color: var(--ivory); }
+  .tl[data-ready] .gl { cursor: grab; }
+  .tl[data-ready] .gl[data-dragging] { cursor: grabbing; }
 }
 
 .loading {

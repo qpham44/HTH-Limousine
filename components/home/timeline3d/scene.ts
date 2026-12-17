@@ -19,6 +19,9 @@ import { ShaderPass } from 'three/examples/jsm/postprocessing/ShaderPass.js';
 import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
+import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
+import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
@@ -436,6 +439,8 @@ export async function mountTimelineScene(dom: TimelineDom, opts: { locale: 'vi' 
   const decalTex = decal();
   function buildVan() {
     const g = new THREE.Group();
+    // The drawn van: shown until the real van (loadRealVan) arrives, and kept if it cannot load.
+    const box = new THREE.Group(); g.add(box);
     const W = 0.84, B = 0.04;
     const paint = new THREE.MeshPhysicalMaterial({ color: 0x0b0b0d, metalness: 0.3, roughness: 0.38, clearcoat: 0.8, clearcoatRoughness: 0.18, envMapIntensity: 0.45 });
     const glass = new THREE.MeshPhysicalMaterial({ color: 0x06080b, metalness: 0.3, roughness: 0.06, envMapIntensity: 2.2 });
@@ -451,40 +456,40 @@ export async function mountTimelineScene(dom: TimelineDom, opts: { locale: 'vi' 
     p.quadraticCurveTo(-1.2, 0.54, -1.2, 0.46); p.lineTo(-1.2, 0.16); p.closePath();
     const shell = new THREE.ExtrudeGeometry(p, { depth: W - 2 * B, bevelEnabled: true, bevelThickness: B, bevelSize: B, bevelSegments: 4, curveSegments: 12 });
     shell.translate(0, 0, -(W - 2 * B) / 2); shell.rotateY(-Math.PI / 2);
-    g.add(new THREE.Mesh(shell, paint));
+    box.add(new THREE.Mesh(shell, paint));
 
     const sideX = W / 2 + 0.003;
     const labelMat = new THREE.MeshBasicMaterial({ map: decalTex, transparent: true });
     for (const side of [-1, 1]) {
-      const band = new THREE.Mesh(new THREE.BoxGeometry(0.01, 0.27, 1.72), glass); band.position.set(side * sideX, 0.8, 0.3); g.add(band);
-      for (const z of [-0.2, 0.3, 0.8]) { const post = new THREE.Mesh(new THREE.BoxGeometry(0.012, 0.28, 0.05), paint); post.position.set(side * (sideX + 0.002), 0.8, z); g.add(post); }
-      const door = new THREE.Mesh(new THREE.BoxGeometry(0.012, 0.26, 0.24), glass); door.position.set(side * sideX, 0.79, -0.68); g.add(door);
-      const stripe = new THREE.Mesh(new THREE.BoxGeometry(0.006, 0.012, 2.25), gold); stripe.position.set(side * (sideX + 0.001), 0.42, 0.02); g.add(stripe);
+      const band = new THREE.Mesh(new THREE.BoxGeometry(0.01, 0.27, 1.72), glass); band.position.set(side * sideX, 0.8, 0.3); box.add(band);
+      for (const z of [-0.2, 0.3, 0.8]) { const post = new THREE.Mesh(new THREE.BoxGeometry(0.012, 0.28, 0.05), paint); post.position.set(side * (sideX + 0.002), 0.8, z); box.add(post); }
+      const door = new THREE.Mesh(new THREE.BoxGeometry(0.012, 0.26, 0.24), glass); door.position.set(side * sideX, 0.79, -0.68); box.add(door);
+      const stripe = new THREE.Mesh(new THREE.BoxGeometry(0.006, 0.012, 2.25), gold); stripe.position.set(side * (sideX + 0.001), 0.42, 0.02); box.add(stripe);
       const lab = new THREE.Mesh(new THREE.PlaneGeometry(1.3, 0.122), labelMat);
-      lab.position.set(side * (sideX + 0.004), 0.55, 0.32); lab.rotation.y = (side * Math.PI) / 2; g.add(lab);
-      const mirror = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.1, 0.04), paint); mirror.position.set(side * (W / 2 + 0.05), 0.72, -0.74); g.add(mirror);
+      lab.position.set(side * (sideX + 0.004), 0.55, 0.32); lab.rotation.y = (side * Math.PI) / 2; box.add(lab);
+      const mirror = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.1, 0.04), paint); mirror.position.set(side * (W / 2 + 0.05), 0.72, -0.74); box.add(mirror);
       for (const z of [-0.78, 0.74]) {
         const arch = new THREE.Mesh(new THREE.RingGeometry(0.17, 0.2, 24, 1, 0, Math.PI), trim);
-        arch.rotation.y = (side * Math.PI) / 2; arch.position.set(side * (sideX + 0.002), 0.16, z); g.add(arch);
+        arch.rotation.y = (side * Math.PI) / 2; arch.position.set(side * (sideX + 0.002), 0.16, z); box.add(arch);
       }
     }
     // Windscreen, leaning back with the bodywork.
     const ws = new THREE.Mesh(new THREE.PlaneGeometry(W - 0.12, 0.33), glass);
     const c0 = new THREE.Vector3(0, 0.79, -0.9), n0 = new THREE.Vector3(0, 0.2, -0.34).normalize();
-    ws.position.copy(c0).addScaledVector(n0, 0.045); ws.lookAt(ws.position.clone().add(n0)); g.add(ws);
-    const rear = new THREE.Mesh(new THREE.PlaneGeometry(0.62, 0.28), glass); rear.position.set(0, 0.79, 1.2 + B + 0.003); g.add(rear);
+    ws.position.copy(c0).addScaledVector(n0, 0.045); ws.lookAt(ws.position.clone().add(n0)); box.add(ws);
+    const rear = new THREE.Mesh(new THREE.PlaneGeometry(0.62, 0.28), glass); rear.position.set(0, 0.79, 1.2 + B + 0.003); box.add(rear);
     // Front: lamps, grille, bumper.
     const lamp = new THREE.MeshBasicMaterial({ color: new THREE.Color(9, 8, 6.5) });
     const tail = new THREE.MeshBasicMaterial({ color: new THREE.Color(6, 0.25, 0.12) });
     const fz = -1.2 - B - 0.004;
     for (const side of [-1, 1]) {
-      const h = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.06, 0.02), lamp); h.position.set(side * 0.27, 0.48, fz); g.add(h);
-      const t = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.28, 0.02), tail); t.position.set(side * 0.36, 0.62, 1.2 + B + 0.006); g.add(t);
+      const h = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.06, 0.02), lamp); h.position.set(side * 0.27, 0.48, fz); box.add(h);
+      const t = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.28, 0.02), tail); t.position.set(side * 0.36, 0.62, 1.2 + B + 0.006); box.add(t);
     }
-    const grille = new THREE.Mesh(new THREE.BoxGeometry(0.4, 0.12, 0.02), trim); grille.position.set(0, 0.35, fz); g.add(grille);
-    for (const y of [0.32, 0.36, 0.4]) { const bar = new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.008, 0.024), chrome); bar.position.set(0, y, fz); g.add(bar); }
-    const badge = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.02, 20).rotateX(Math.PI / 2), gold); badge.position.set(0, 0.36, fz - 0.01); g.add(badge);
-    for (const z of [fz - 0.02, 1.2 + B + 0.02]) { const bump = new THREE.Mesh(new THREE.BoxGeometry(W + 0.02, 0.09, 0.06), trim); bump.position.set(0, 0.2, z); g.add(bump); }
+    const grille = new THREE.Mesh(new THREE.BoxGeometry(0.4, 0.12, 0.02), trim); grille.position.set(0, 0.35, fz); box.add(grille);
+    for (const y of [0.32, 0.36, 0.4]) { const bar = new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.008, 0.024), chrome); bar.position.set(0, y, fz); box.add(bar); }
+    const badge = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.02, 20).rotateX(Math.PI / 2), gold); badge.position.set(0, 0.36, fz - 0.01); box.add(badge);
+    for (const z of [fz - 0.02, 1.2 + B + 0.02]) { const bump = new THREE.Mesh(new THREE.BoxGeometry(W + 0.02, 0.09, 0.06), trim); bump.position.set(0, 0.2, z); box.add(bump); }
 
     // Wheels: a visible five-spoke rim so the turning reads.
     const tyreG = new THREE.CylinderGeometry(0.16, 0.16, 0.11, 32).rotateZ(Math.PI / 2);
@@ -503,7 +508,7 @@ export async function mountTimelineScene(dom: TimelineDom, opts: { locale: 'vi' 
       }
       const hub = new THREE.Mesh(hubG, chrome); hub.position.x = side * 0.066; w.add(hub);
       w.position.set(side * (W / 2 - 0.03), 0.16, z);
-      g.add(w); wheels.push(w);
+      box.add(w); wheels.push(w);
     }
     const blob = new THREE.Mesh(new THREE.PlaneGeometry(1.15, 2.7).rotateX(-Math.PI / 2),
       new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.7, depthWrite: false, alphaMap: gradientTexture([[0, '#fff'], [0.55, '#888'], [1, '#000']], 128, 0, true) }));
@@ -512,10 +517,152 @@ export async function mountTimelineScene(dom: TimelineDom, opts: { locale: 'vi' 
     const spot = new THREE.SpotLight(0xffefd2, 26, 11, 0.5, 0.6, 1.4);
     spot.position.set(0, 0.5, -1.15); spot.target.position.set(0, 0, -6);
     g.add(spot, spot.target);
-    return { g, wheels };
+    return { g, box, wheels };
   }
   const van = buildVan();
   scene.add(van.g);
+  // What the scroll turns: the drawn wheels about x until the real vehicle replaces them.
+  const spinner = { set: (a: number) => van.wheels.forEach((w) => { w.rotation.x = -a; }), r: 0.16 };
+
+  /* The real vehicle: "Kia Carnival" by geyges on Sketchfab (Free Standard
+     licence), simplified and compressed with glTF-Transform. In the file the
+     nose points to -x, y is up, the car is about 5.17 long and the wheels stand
+     on y = 0. 'tire 1' and 'tire 2' are the front wheels and 'tire 3' the rear
+     axle, each pivoting on its own centre. 'Doors_Open' swings the front doors
+     and slides the side doors; 'Lights_LowBeam' switches the lamps on. */
+  const REAL = { url: BASE + 'hth-carnival.glb', len: 2.2, r: 0.371, wheels: ['tire 1', 'tire 2', 'tire 3'] };
+  let doors: { mixer: THREE.AnimationMixer; action: THREE.AnimationAction; t0: number; t1: number; open: number } | null = null;
+  let closed = false;
+
+  // The first moment any track of a clip moves: the door clip sits late on its timeline.
+  function motionStart(clip: THREE.AnimationClip) {
+    let t0 = clip.duration;
+    for (const tr of clip.tracks) {
+      const n = tr.values.length / tr.times.length;
+      for (let k = 1; k < tr.times.length; k++) {
+        let moved = false;
+        for (let c = 0; c < n; c++) if (Math.abs(tr.values[k * n + c] - tr.values[c]) > 1e-4) { moved = true; break; }
+        if (moved) { t0 = Math.min(t0, tr.times[k - 1]); break; }
+      }
+    }
+    return t0;
+  }
+
+  // A float copy of the attributes a merge needs, so world matrices can be baked
+  // into geometry that arrives quantized.
+  function floatGeometry(src: THREE.BufferGeometry, m: THREE.Matrix4) {
+    const g = new THREE.BufferGeometry();
+    for (const name of ['position', 'normal', 'uv']) {
+      const a = src.getAttribute(name);
+      if (!a) continue;
+      const f = new Float32Array(a.count * a.itemSize);
+      for (let i = 0; i < a.count; i++) for (let c = 0; c < a.itemSize; c++) f[i * a.itemSize + c] = a.getComponent(i, c);
+      g.setAttribute(name, new THREE.BufferAttribute(f, a.itemSize));
+    }
+    const idx = src.index ? Uint32Array.from(src.index.array) : Uint32Array.from({ length: g.getAttribute('position').count }, (_, i) => i);
+    // a mirrored part keeps its faces pointing out once its matrix is baked in
+    if (m.determinant() < 0) for (let i = 0; i < idx.length; i += 3) { const t = idx[i + 1]; idx[i + 1] = idx[i + 2]; idx[i + 2] = t; }
+    g.setIndex(new THREE.BufferAttribute(idx, 1));
+    g.applyMatrix4(m);
+    return g;
+  }
+
+  async function loadRealVan() {
+    const loader = new GLTFLoader();
+    loader.setMeshoptDecoder(MeshoptDecoder);
+    const gltf = await loader.loadAsync(REAL.url);
+    const root = gltf.scene;
+    const textures = new Set<THREE.Texture>();
+    root.traverse((o) => {
+      const m = o as THREE.Mesh;
+      if (!m.isMesh) return;
+      for (const mat of [m.material].flat() as THREE.MeshStandardMaterial[]) {
+        for (const t of [mat.map, mat.normalMap, mat.roughnessMap, mat.metalnessMap, mat.emissiveMap]) if (t) { t.anisotropy = Math.min(8, maxAniso); textures.add(t); }
+        mat.envMapIntensity = 1.6;
+        // only the lamps glow through the bloom; the dashboard screen and tyre lettering stay dim
+        if (!mat.name.startsWith('light_')) mat.emissiveIntensity = Math.min(mat.emissiveIntensity, 0.2);
+      }
+    });
+    if (closed || signal.aborted) {
+      root.traverse((o) => { const m = o as THREE.Mesh; if (m.isMesh) { m.geometry.dispose(); [m.material].flat().forEach((x) => x.dispose()); } });
+      textures.forEach((t) => t.dispose());
+      return;
+    }
+    textures.forEach((t) => track(t));
+
+    // Lamps on, as for a night drive, and the door clip ready to be scrubbed.
+    const mixer = new THREE.AnimationMixer(root);
+    const clip = (name: string) => gltf.animations.find((c) => c.name === name);
+    const low = clip('Lights_LowBeam');
+    if (low) {
+      const a = mixer.clipAction(low);
+      a.setLoop(THREE.LoopOnce, 1); a.clampWhenFinished = true; a.play(); a.time = low.duration;
+    }
+    const doorClip = clip('Doors_Open');
+    let doorAction: THREE.AnimationAction | null = null;
+    if (doorClip) {
+      doorAction = mixer.clipAction(doorClip);
+      doorAction.setLoop(THREE.LoopOnce, 1); doorAction.clampWhenFinished = true; doorAction.play();
+      doorAction.time = motionStart(doorClip);
+    }
+    mixer.update(0);
+    root.updateMatrixWorld(true);
+
+    // The wheels turn about the car's side axis, expressed in each wheel's own frame.
+    const q = new THREE.Quaternion(), side = new THREE.Vector3(0, 0, 1);
+    const rig = REAL.wheels.map((n) => root.getObjectByName(n)).filter((o): o is THREE.Object3D => !!o).map((o) => ({
+      o, q0: o.quaternion.clone(), ax: side.clone().applyQuaternion(o.getWorldQuaternion(q).invert()).normalize(),
+    }));
+
+    // Fewer draw calls: every part that never moves on its own is baked into
+    // one mesh per material. Lamps switched off (scaled to nothing) are dropped.
+    const moving = new Set<THREE.Object3D>(rig.map((w) => w.o));
+    doorClip?.tracks.forEach((tr) => { const o = root.getObjectByName(THREE.PropertyBinding.parseTrackName(tr.name).nodeName); if (o) moving.add(o); });
+    const movesWith = (o: THREE.Object3D | null): boolean => !!o && (moving.has(o) || movesWith(o.parent));
+    const groups = new Map<string, { mat: THREE.Material; geos: THREE.BufferGeometry[] }>();
+    const baked: THREE.Mesh[] = [];
+    root.traverse((o) => {
+      const m = o as THREE.Mesh;
+      if (!m.isMesh || Array.isArray(m.material) || movesWith(m)) return;
+      baked.push(m);
+      if (Math.abs(m.matrixWorld.determinant()) < 1e-12) return;
+      const g = floatGeometry(m.geometry, m.matrixWorld);
+      const key = m.material.uuid + Object.keys(g.attributes).join();
+      const e = groups.get(key) ?? { mat: m.material, geos: [] };
+      e.geos.push(g); groups.set(key, e);
+    });
+    const still = new THREE.Group();
+    for (const { mat, geos } of groups.values()) {
+      const merged = mergeGeometries(geos, false);
+      geos.forEach((g) => g.dispose());
+      if (merged) still.add(new THREE.Mesh(merged, mat));
+    }
+    const used = new Set<THREE.Material>([...groups.values()].map((e) => e.mat));
+    for (const m of baked) {
+      m.removeFromParent(); m.geometry.dispose();
+      if (!used.has(m.material as THREE.Material)) (m.material as THREE.Material).dispose();
+    }
+    root.add(still);
+
+    const bb = new THREE.Box3().setFromObject(root);
+    const level = new THREE.Group();
+    level.add(root);
+    level.position.set(-(bb.min.x + bb.max.x) / 2, -bb.min.y, -(bb.min.z + bb.max.z) / 2);
+    const S = REAL.len / (bb.max.x - bb.min.x);
+    const fit = new THREE.Group();
+    fit.rotation.y = -Math.PI / 2;   // nose from -x to -z, like the drawn van
+    fit.scale.setScalar(S);
+    fit.add(level);
+
+    van.g.remove(van.box);
+    van.box.traverse((o) => { const m = o as THREE.Mesh; if (m.isMesh) { m.geometry.dispose(); [m.material].flat().forEach((x) => x.dispose()); } });
+    van.g.add(fit);
+    const spin = new THREE.Quaternion();
+    // rolling toward -x turns the wheels positively about +z
+    Object.assign(spinner, { set: (a: number) => rig.forEach((w) => w.o.quaternion.copy(w.q0).multiply(spin.setFromAxisAngle(w.ax, a))), r: REAL.r * S });
+    if (doorAction && doorClip) doors = { mixer, action: doorAction, t0: motionStart(doorClip), t1: doorClip.duration - 1e-3, open: 0 };
+    dirty = true;
+  }
 
   /* ---------------------------------------------------------------- checkpoints */
 
@@ -615,7 +762,8 @@ export async function mountTimelineScene(dom: TimelineDom, opts: { locale: 'vi' 
 
   /* ---------------------------------------------------------------- the story, in beats */
 
-  const DWELL = 0.55, TRAVEL = 0.5, CREEP = 1.2, ROLL = 0.8;
+  // At each year the car stands still while its doors open and close again.
+  const DWELL = 0.85, TRAVEL = 0.45, CREEP = 0, ROLL = 0.8;
   const beats: Beat[] = [];
   let bt = 0;
   const push = (o: Omit<Beat, 'b0' | 'b1'>): Beat => { const b = { ...o, b0: bt, b1: bt + o.len } as Beat; bt += o.len; beats.push(b); return b; };
@@ -632,23 +780,33 @@ export async function mountTimelineScene(dom: TimelineDom, opts: { locale: 'vi' 
 
   const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
   const clamp01 = (v: number) => Math.min(Math.max(v, 0), 1);
+  const smooth = (a: number, b: number, v: number) => { const x = clamp01((v - a) / (b - a)); return x * x * (3 - 2 * x); };
   const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
   const D2R = Math.PI / 180;
   const rot = ([x, z]: [number, number], a: number): [number, number] => { const c = Math.cos(a), s = Math.sin(a); return [x * c - z * s, x * s + z * c]; };
-  const norm = ([x, z]: [number, number]): [number, number] => { const l = Math.hypot(x, z) || 1; return [x / l, z / l]; };
-  const mixDir = (a: [number, number], b: [number, number], t: number) => norm([lerp(a[0], b[0], t), lerp(a[1], b[1], t)]);
+  // Directions blend by angle, the short way round: the chase camera now looks
+  // back at the van while the overviews look north, and a straight blend of two
+  // far-apart vectors would cut through the middle and swing the view.
+  const mixDir = (a: [number, number], b: [number, number], t: number): [number, number] => {
+    const a0 = Math.atan2(a[1], a[0]);
+    let d = Math.atan2(b[1], b[0]) - a0;
+    if (d > Math.PI) d -= 2 * Math.PI; else if (d < -Math.PI) d += 2 * Math.PI;
+    const r = a0 + d * t;
+    return [Math.cos(r), Math.sin(r)];
+  };
 
   const NORTH: [number, number] = [0, -1];
   const camNear = () => (isPhone() ? 18 : 12.5);
   const OVER_SOUTH: Pose = { x: 70, z: 560, D: 520, pitch: 58, dir: NORTH };
   const OVER_ALL = (): Pose => (isPhone() ? { x: 270, z: 70, D: 8200, pitch: 70, dir: NORTH } : { x: 150, z: 40, D: 3500, pitch: 64, dir: NORTH });
 
-  // The camera sits behind and to the left of the van, so the van always heads
-  // to the right of the screen, away from the text.
+  // The camera waits ahead of the van and looks back at it, so the van drives
+  // toward the reader, top to bottom, its nose turned a little to the right,
+  // away from the text.
   function chase(vs: number, Z: number): Pose {
     const p = at(vs);
     const h = mixDir(headingAt(vs, false), headingAt(vs, true), clamp01((Z - 1.5) / 8));
-    const dir = mixDir(rot(h, -0.5), NORTH, clamp01((Z - 8) / 30));
+    const dir = mixDir(rot([-h[0], -h[1]], 0.3), NORTH, clamp01((Z - 8) / 30));
     return { x: p.x, z: p.z, D: camNear() * Z, pitch: 34 + 26 * clamp01((Z - 1) / 10), dir };
   }
   const blendPose = (a: Pose, b: Pose, t: number): Pose => ({
@@ -659,11 +817,12 @@ export async function mountTimelineScene(dom: TimelineDom, opts: { locale: 'vi' 
     const k = beats.findIndex((x) => b < x.b1);
     const bk = beats[k < 0 ? beats.length - 1 : k];
     const t = clamp01((b - bk.b0) / bk.len);
-    let vs = 0, pose: Pose, finale = 0, trail = -1;
+    let vs = 0, pose: Pose, finale = 0, trail = -1, door = 0;
     if (bk.kind === 'intro') {
       pose = blendPose(OVER_SOUTH, chase(0, 1), ease(t));
     } else if (bk.kind === 'dwell') {
       vs = lerp(bk.s0!, bk.s1!, t); pose = chase(vs, 1);
+      door = smooth(0.04, 0.3, t) * (1 - smooth(0.72, 0.95, t));
     } else if (bk.kind === 'travel') {
       vs = lerp(bk.s0!, bk.s1!, ease(t));
       const zmax = Math.min(Math.max(1 + bk.d! / 40, 1.35), 16);
@@ -677,7 +836,7 @@ export async function mountTimelineScene(dom: TimelineDom, opts: { locale: 'vi' 
     } else {
       vs = finaleBeat.s1!; pose = OVER_ALL(); finale = 1 + t; trail = TOTAL;
     }
-    return { vs, pose, finale, trail: trail < 0 ? vs : trail };
+    return { vs, pose, finale, trail: trail < 0 ? vs : trail, door };
   }
 
   const GAP = -2;   // between two stops: no card
@@ -723,23 +882,30 @@ export async function mountTimelineScene(dom: TimelineDom, opts: { locale: 'vi' 
   /* ---------------------------------------------------------------- apply a frame */
 
   const camTarget = new THREE.Vector3();
+  /** The reader's own turn of the view (drag to turn, below), in radians round the target. */
+  let orbit = 0, orbitV = 0;
   function apply(b: number, withText: boolean) {
-    const { vs, pose, finale, trail } = evaluate(b);
+    const { vs, pose, finale, trail, door } = evaluate(b);
     const p = at(vs), rx = -p.tz, rz = p.tx;
     van.g.position.set(p.x + rx * LANE, DECK, p.z + rz * LANE);
     van.g.rotation.y = yawOf(p.tx, p.tz);
-    const spin = -vs / 0.16;   // wheel radius 0.16: the wheels turn with the distance driven
-    van.wheels.forEach((w) => { w.rotation.x = spin; });
+    spinner.set(vs / spinner.r);   // the wheels turn with the distance driven
+    if (doors && Math.abs(door - doors.open) > 1e-4) {
+      doors.open = door;
+      doors.action.time = lerp(doors.t0, doors.t1, door);
+      doors.mixer.update(0);
+    }
     updateLamps(trail, lampPrevS < 0);
 
-    const pitch = pose.pitch * D2R, [dx, dz] = pose.dir;
+    const pitch = pose.pitch * D2R, [dx, dz] = orbit ? rot(pose.dir, orbit) : pose.dir;
     camTarget.set(pose.x, DECK + 0.3, pose.z);
     camera.position.set(pose.x - dx * Math.cos(pitch) * pose.D, DECK + 0.3 + Math.sin(pitch) * pose.D, pose.z - dz * Math.cos(pitch) * pose.D);
     camera.lookAt(camTarget);
     camera.near = Math.max(0.05, pose.D * 0.02); camera.far = pose.D * 40 + 400; camera.updateProjectionMatrix();
     const fogNear = pose.D * 1.6, fogFar = pose.D * 9;
     fog.near = fogNear; fog.far = fogFar; fogUniform.value.set(fogNear, fogFar);
-    moon.position.set(pose.x - 60, 120, pose.z + 40); moon.target.position.set(pose.x, 0, pose.z);
+    // moonlight from behind the camera's left shoulder, so the side we see is lit
+    moon.position.set(pose.x + 60 * dz - 40 * dx, 120, pose.z - 60 * dx - 40 * dz); moon.target.position.set(pose.x, 0, pose.z);
 
     // labels keep a steady size on screen and turn to face the camera
     const yaw = Math.atan2(-dx, -dz);
@@ -778,6 +944,47 @@ export async function mountTimelineScene(dom: TimelineDom, opts: { locale: 'vi' 
 
   const cleanups: (() => void)[] = [];
   let raf = 0;
+  /** Asks for a frame after the reader turns the view (the reduced-motion branch has no loop). */
+  let wake = () => { dirty = true; };
+
+  /* Drag to turn: dragging sideways on the map swings the camera round the van,
+     or round the whole country in the overview. A flick keeps it turning for a
+     moment; scrolling on eases the view back to the front of the van. */
+  const TURN = (2 * Math.PI) / 1100;   // one full turn for about 1100 px of drag
+  let dragId = -1, dragX = 0, dragT = 0;
+  const onDown = (e: PointerEvent) => {
+    if (e.button !== 0 || dragId !== -1) return;
+    dragId = e.pointerId; dragX = e.clientX; dragT = e.timeStamp; orbitV = 0;
+    canvas.setPointerCapture(e.pointerId);
+    canvas.dataset.dragging = '';
+    if (e.pointerType === 'mouse') e.preventDefault();   // no text selection while dragging
+  };
+  const onMove = (e: PointerEvent) => {
+    if (e.pointerId !== dragId) return;
+    const d = (e.clientX - dragX) * TURN, dtm = Math.max(e.timeStamp - dragT, 1);
+    dragX = e.clientX; dragT = e.timeStamp;
+    orbit += d;
+    orbitV = orbitV * 0.6 + ((d / dtm) * 1000) * 0.4;   // rad/s, smoothed for the flick
+    wake();
+  };
+  const onUp = (e: PointerEvent) => {
+    if (e.pointerId !== dragId) return;
+    dragId = -1;
+    if (canvas.hasPointerCapture(e.pointerId)) canvas.releasePointerCapture(e.pointerId);
+    delete canvas.dataset.dragging;
+    // a flick only if the pointer was still moving when it let go
+    if (reduced || e.type === 'pointercancel' || e.timeStamp - dragT > 80) orbitV = 0;
+  };
+  canvas.addEventListener('pointerdown', onDown);
+  canvas.addEventListener('pointermove', onMove);
+  canvas.addEventListener('pointerup', onUp);
+  canvas.addEventListener('pointercancel', onUp);
+  cleanups.push(() => {
+    canvas.removeEventListener('pointerdown', onDown);
+    canvas.removeEventListener('pointermove', onMove);
+    canvas.removeEventListener('pointerup', onUp);
+    canvas.removeEventListener('pointercancel', onUp);
+  });
 
   if (reduced) {
     // A still overview with every route lit; the stops are a plain list (CSS).
@@ -787,6 +994,9 @@ export async function mountTimelineScene(dom: TimelineDom, opts: { locale: 'vi' 
     const onResize = () => { resize(); apply(TOTAL_B - 0.01, false); composer.render(); };
     window.addEventListener('resize', onResize);
     cleanups.push(() => window.removeEventListener('resize', onResize));
+    wake = () => {
+      if (!raf) raf = requestAnimationFrame(() => { raf = 0; apply(TOTAL_B - 0.01, false); composer.render(); });
+    };
   } else {
     gsap.set([...cards, outro], { autoAlpha: 0 });
     let target = 0, cur = 0;
@@ -817,7 +1027,20 @@ export async function mountTimelineScene(dom: TimelineDom, opts: { locale: 'vi' 
       if (!visible) return;
       const dt = Math.min((now - last) / 1000, 0.1); last = now;
       const k = 1 - Math.exp(-dt * 6);
-      if (Math.abs(target - cur) > 1e-4) { cur += (target - cur) * k; dirty = true; }
+      if (Math.abs(target - cur) > 1e-4) {
+        const step = (target - cur) * k;
+        cur += step; dirty = true;
+        // scrolling on brings the view back to the front of the van, the short way round
+        if (dragId === -1 && !orbitV && orbit) {
+          orbit = Math.atan2(Math.sin(orbit), Math.cos(orbit)) * Math.exp(-Math.abs(step) * 5);
+          if (Math.abs(orbit) < 1e-3) orbit = 0;
+        }
+      }
+      if (dragId === -1 && orbitV) {
+        orbit += orbitV * dt; orbitV *= Math.exp(-dt * 4);
+        if (Math.abs(orbitV) < 0.02) orbitV = 0;
+        dirty = true;
+      }
       if (dirty) { apply(cur, true); composer.render(); dirty = false; }
       raf = requestAnimationFrame(tick);
     };
@@ -832,7 +1055,15 @@ export async function mountTimelineScene(dom: TimelineDom, opts: { locale: 'vi' 
     cleanups.push(() => window.removeEventListener('resize', onResize));
   }
 
+  // The real van follows once the scene runs; the drawn van stays if it cannot load.
+  loadRealVan().then(() => {
+    if (closed || !reduced) return;
+    apply(TOTAL_B - 0.01, false);
+    composer.render();
+  }).catch(() => {});
+
   return () => {
+    closed = true;
     if (raf) cancelAnimationFrame(raf);
     cleanups.forEach((f) => f());
     gsap.killTweensOf([intro, outro, ...cards, ...pins, ...pins.map((p) => p.mat), ...pins.map((p) => p.ringMat), ...pins.map((p) => p.ring.scale)]);
