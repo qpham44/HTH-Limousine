@@ -317,7 +317,7 @@ export default function NightDayHero({
           />
           <Image
             ref={dayRef}
-            src="/img/hero-day-9.webp"
+            src="/img/hero-day-10.webp"
             alt=""
             aria-hidden="true"
             fill
