@@ -159,9 +159,7 @@ const C = {
     contactTitle: 'Liên hệ HTH Limousine',
     contactDescription:
       'Hotline 0903 760 187 trực 24/7, Zalo, WhatsApp và email sales4@hth.com.vn. Văn phòng tại tòa nhà Millennium, 132 Bến Vân Đồn, TP. Hồ Chí Minh.',
-    contactH1: 'Gọi bất kể giờ nào cũng có người nghe máy',
-    contactLead:
-      'Điều phối viên trực suốt ngày đêm. Gọi điện là được trả lời ngay: người nghe máy báo luôn xe nào còn trống, giá bao nhiêu.',
+    contactH1: 'Liên hệ HTH Limousine',
     urgent: 'Hotline · 24/7',
     sendRequest: 'Gửi yêu cầu và nhận báo giá →',
     officeName: 'Millennium, Bến Vân Đồn',
@@ -319,9 +317,7 @@ const C = {
     contactTitle: 'Contact HTH Limousine',
     contactDescription:
       'Hotline 0903 760 187 staffed 24/7, plus Zalo, WhatsApp and sales4@hth.com.vn. Office at Millennium tower, 132 Ben Van Don, Ho Chi Minh City.',
-    contactH1: 'Someone answers, whatever the hour',
-    contactLead:
-      'A coordinator is on duty through the night. If you can call, call: it is faster than the form, and whoever answers can tell you about cars, prices and availability on the spot.',
+    contactH1: 'Contact HTH Limousine',
     urgent: 'Hotline · 24/7',
     sendRequest: 'Send a request and get a quote →',
     officeName: 'Millennium, Ben Van Don',
@@ -597,13 +593,11 @@ export function ContactPage({ locale = 'vi' }: { locale?: Locale }) {
 
       <section className="section--tight">
         <div className="wrap">
-          <div className={contactStyles.top}>
-            <div className="stack stack-20">
-              <div className="eyebrow">{copy.eyebrow.contact}</div>
-              <h1>{c.contactH1}</h1>
-              <p className="u-lead" style={{ maxWidth: '34rem' }}>{c.contactLead}</p>
-            </div>
-
+          {/* Only the ways to reach the desk: hotline, Zalo, WhatsApp, Messenger. */}
+          <div className={contactStyles.top} style={{ gridTemplateColumns: 'minmax(0, 44rem)' }}>
+            <h1 style={{ position: 'absolute', width: 1, height: 1, overflow: 'hidden', clip: 'rect(0 0 0 0)', whiteSpace: 'nowrap' }}>
+              {c.contactH1}
+            </h1>
             <div className={contactStyles.callCard}>
               <span className="label">{c.urgent}</span>
               <a href={`tel:${site.phone.tel}`} className={contactStyles.phone}>{site.phone.display}</a>
@@ -613,6 +607,9 @@ export function ContactPage({ locale = 'vi' }: { locale?: Locale }) {
                 </a>
                 <a href={site.phone.whatsapp} target="_blank" rel="noopener" className="btn btn--outline">
                   WhatsApp
+                </a>
+                <a href={site.phone.messenger} target="_blank" rel="noopener" className="btn btn--outline">
+                  Facebook Messenger
                 </a>
               </div>
             </div>
