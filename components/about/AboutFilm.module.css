@@ -1,0 +1,259 @@
+/* About page: the advert full screen, then the story beside a film strip.
+   Header heights come from Header.module.css (the spacer the page starts under). */
+
+/* The advert ----------------------------------------------------------------- */
+
+.hero {
+  --hdr: 121px;
+  position: relative;
+  isolation: isolate;
+  height: 100vh;
+  height: 100svh;
+  margin-top: calc(-1 * var(--hdr));
+  overflow: hidden;
+  background: #050403;
+}
+@media (max-width: 1000px) { .hero { --hdr: 81px; } }
+
+.poster,
+.video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.video { opacity: 0; transition: opacity 0.6s ease; }
+.hero[data-on] .video { opacity: 1; }
+
+/* A soft hand-off into the dark page below, and a shade under the bar. */
+.hero::before,
+.hero::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+.hero::before { top: 0; height: 180px; background: linear-gradient(180deg, rgba(10, 7, 8, 0.5), rgba(10, 7, 8, 0)); }
+.hero::after { bottom: 0; height: clamp(120px, 16vh, 200px); background: linear-gradient(180deg, rgba(10, 7, 8, 0), var(--ground)); }
+
+.toggle {
+  position: absolute;
+  z-index: 2;
+  left: clamp(16px, 3vw, 40px);
+  bottom: clamp(18px, 3vw, 32px);
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(238, 234, 213, 0.28);
+  background: rgba(10, 7, 8, 0.45);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: #fff;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.1s ease-out;
+}
+.toggle:hover { background: rgba(10, 7, 8, 0.7); }
+.toggle:active { transform: scale(0.95); }
+.toggle:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+.cue {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  bottom: clamp(18px, 3vw, 32px);
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.8);
+}
+.cue i { width: 1px; height: 32px; background: linear-gradient(var(--gold), transparent); }
+
+/* The story ------------------------------------------------------------------ */
+
+.story { position: relative; background: var(--ground); }
+
+/* The scroll the stage plays over: one screen plus the strip's run. */
+.run { position: relative; height: 300vh; }
+
+.stick {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(320px, 30vw, 460px);
+  gap: clamp(40px, 6vw, 112px);
+  width: min(100% - 2 * clamp(24px, 6vw, 104px), 1440px);
+  margin-inline: auto;
+}
+
+.text {
+  align-self: center;
+  max-width: 40rem;
+  padding-top: 78px; /* the compact bar */
+}
+
+.eyebrow {
+  margin: 0 0 18px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.h1 {
+  margin: 0;
+  font-size: clamp(2.1rem, 3.5vw, 3.5rem);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* Each word in its own box so it can rise on its own. */
+.w { display: inline-block; will-change: transform; }
+
+.beats {
+  display: grid;
+  gap: clamp(14px, 2vh, 22px);
+  margin-top: clamp(26px, 4.5vh, 44px);
+}
+.beat {
+  margin: 0;
+  font-size: clamp(1.125rem, 1.45vw, 1.4rem);
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 28px;
+  margin: clamp(26px, 4vh, 40px) 0 0;
+}
+
+/* The film strip --------------------------------------------------------------- */
+
+.window {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  /* the strip runs in and out under soft edges rather than a hard cut */
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 16%, #000 86%, transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0, #000 16%, #000 86%, transparent 100%);
+}
+
+.filmLabel {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.strip {
+  --perf: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='22'%3E%3Crect x='3.5' y='6' width='7' height='10' rx='1.6' fill='%23EEEAD5' fill-opacity='.16'/%3E%3C/svg%3E");
+  position: relative;
+  margin: 0;
+  padding: 18px 30px;
+  list-style: none;
+  background: #050403;
+  will-change: transform;
+}
+/* sprocket holes down both edges */
+.strip::before,
+.strip::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 14px;
+  background: var(--perf) repeat-y center top;
+}
+.strip::before { left: 8px; }
+.strip::after { right: 8px; }
+
+.frame + .frame { margin-top: 26px; }
+.frame figure { margin: 0; }
+.shot { overflow: hidden; background: var(--ground-alt); }
+.shot img { display: block; width: 100%; height: auto; }
+
+.frame figcaption {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 12px 0 6px;
+  font-size: 13.5px;
+  line-height: 1.45;
+}
+.frame figcaption strong { font-weight: 600; color: var(--ink); }
+.frame figcaption span { color: var(--ink-3); }
+
+/* Phones and small tablets: no stage. The sentences come in as they are
+   reached and the strip lies on its side, to be swiped. */
+@media (max-width: 1000px) {
+  .run { height: auto; }
+  .stick {
+    position: static;
+    height: auto;
+    display: block;
+    width: auto;
+    padding: clamp(56px, 12vw, 88px) 0 clamp(48px, 10vw, 72px);
+  }
+  .text { padding: 0 clamp(20px, 6vw, 40px); max-width: 40rem; }
+  .window {
+    height: auto;
+    margin-top: clamp(40px, 9vw, 56px);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .window::-webkit-scrollbar { display: none; }
+  .strip {
+    --perf: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='14'%3E%3Crect x='6' y='3.5' width='10' height='7' rx='1.6' fill='%23EEEAD5' fill-opacity='.16'/%3E%3C/svg%3E");
+    display: flex;
+    width: max-content;
+    padding: 30px clamp(20px, 6vw, 40px);
+    gap: 14px;
+    will-change: auto;
+  }
+  .strip::before,
+  .strip::after {
+    top: auto;
+    bottom: auto;
+    left: 0;
+    right: 0;
+    width: auto;
+    height: 14px;
+    background: var(--perf) repeat-x left center;
+  }
+  .strip::before { top: 8px; }
+  .strip::after { bottom: 8px; }
+  .frame + .frame { margin-top: 0; }
+  .frame { scroll-snap-align: center; }
+  .shot { height: min(62vw, 360px); }
+  .shot img { width: auto; height: 100%; }
+  .frame figcaption { max-width: 72vw; }
+}
+
+/* Reduced motion on wide screens: no stage, the strip is simply a column. */
+@media (min-width: 1001px) and (prefers-reduced-motion: reduce) {
+  .run { height: auto; }
+  .stick { position: relative; height: auto; padding: 140px 0 96px; align-items: start; }
+  .text { position: sticky; top: 140px; padding-top: 0; }
+  .window { height: auto; -webkit-mask-image: none; mask-image: none; }
+}

@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import Image from 'next/image';
 import Link from 'next/link';
 import { rateRows } from '@/data/rates';
 import { routes } from '@/data/routes';
@@ -9,6 +8,7 @@ import { localised, paths, t, type Locale } from '@/lib/i18n';
 import { alternates } from '@/lib/routeMap';
 import { pageOpenGraph } from '@/lib/seo';
 import BookingModule from '@/components/booking/BookingModule';
+import AboutFilm from '@/components/about/AboutFilm';
 import GoogleMapEmbed from '@/components/site/GoogleMapEmbed';
 import InView from '@/components/site/InView';
 import JsonLd, { breadcrumbLd, faqLd } from '@/components/site/JsonLd';
@@ -19,12 +19,10 @@ import {
   FaqList,
   LinkList,
   PageHero,
-  Steps,
   pageStyles,
 } from '@/components/site/PageParts';
 import RateTable from '@/components/rates/RateTable';
 import clientStyles from '@/app/(vi)/khach-hang/clients.module.css';
-import aboutStyles from '@/app/(vi)/ve-chung-toi/about.module.css';
 import contactStyles from '@/app/(vi)/lien-he/contact.module.css';
 import bookingStyles from '@/app/(vi)/dat-xe/booking.module.css';
 
@@ -556,95 +554,12 @@ export function aboutMetadata(locale: Locale): Metadata {
 
 export function AboutPage({ locale = 'vi' }: { locale?: Locale }) {
   const copy = t(locale);
-  const c = C[locale];
   const trail = [{ name: copy.nav.about, href: paths.about(locale) }];
 
   return (
     <>
       <JsonLd data={breadcrumbLd(trail)} />
-      <Breadcrumbs trail={trail} locale={locale} />
-
-      <PageHero
-        eyebrow={copy.eyebrow.about}
-        title={c.aboutH1}
-        lead={c.aboutLead(site.foundedYear)}
-        image="/img/universe-fleet.webp"
-        imageAlt="Đội xe khách Hyundai Universe của HTH xếp hàng chờ đón đoàn trước nhà ga"
-        locale={locale}
-      />
-
-      <section className="section--tight">
-        <div className="wrap">
-          <div className={pageStyles.split}>
-            <div className="stack stack-20">
-              <h2>{c.dcarH2}</h2>
-            </div>
-            <div className="stack stack-20">
-              {c.dcar.map((paragraph) => (
-                <p key={paragraph.slice(0, 24)} className="u-lead">{paragraph}</p>
-              ))}
-              <div>
-                <Link href={paths.fleet(locale)} className="tlink">{c.seeFleet}</Link>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="section section--alt section--rule-top">
-        <div className="wrap">
-          <div className="head">
-            <div className="head-title">
-              <h2>{c.principlesH2}</h2>
-            </div>
-          </div>
-          <div className={aboutStyles.principles}>
-            {c.principles.map((point) => (
-              <article key={point.title} className={aboutStyles.principle}>
-                <h3 className={aboutStyles.principleTitle}>{point.title}</h3>
-                <p>{point.body}</p>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="section">
-        <div className="wrap">
-          <div className={aboutStyles.media}>
-            <figure className={aboutStyles.mediaWide}>
-              <Image
-                src="/img/solati-luggage.webp"
-                alt="Khoang hành lý phía sau xe Solati D’Car xếp năm vali nhôm và hai túi xách"
-                width={1760}
-                height={894}
-                sizes="(max-width: 820px) 100vw, 62vw"
-              />
-            </figure>
-            <figure className={aboutStyles.mediaTall}>
-              <Image
-                src="/img/solati-cabin-portrait.webp"
-                alt="Khoang khách D’Car với ghế da nâu và bó hoa đặt sẵn trên ghế trước chuyến đón khách"
-                width={1122}
-                height={1402}
-                sizes="(max-width: 820px) 100vw, 34vw"
-              />
-            </figure>
-          </div>
-        </div>
-      </section>
-
-      <section className="section section--alt section--rule-top">
-        <div className="wrap">
-          <div className="head">
-            <div className="head-title">
-              <h2>{c.processH2}</h2>
-            </div>
-          </div>
-          <Steps steps={[...c.process]} />
-        </div>
-      </section>
-
+      <AboutFilm locale={locale} />
       <section className="section--tight">
         <div className="wrap">
           <CtaBand locale={locale} />

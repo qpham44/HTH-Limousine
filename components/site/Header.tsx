@@ -51,7 +51,8 @@ export default function Header({ locale = 'vi', groups = [] }: { locale?: Locale
   // right of it. The guides stay in the menu panel and the footer.
   const barLeft = nav.slice(0, 2);
   const barRight = [nav[2], nav[4]];
-  const overHero = pathname === paths.home(locale) && !compact && !open;
+  // The homepage and the About page open on full-screen pictures, so the bar sits in them.
+  const overHero = (pathname === paths.home(locale) || pathname === paths.about(locale)) && !compact && !open;
 
   useEffect(() => {
     const onScroll = () => setCompact(window.scrollY > 64);
