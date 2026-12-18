@@ -218,13 +218,13 @@ export default function AboutFilm({ locale = 'vi' }: { locale?: Locale }) {
     <>
       <section className={styles.hero} data-on={started || undefined} aria-label={c.video}>
         <picture>
-          <source media="(orientation: portrait)" srcSet="/video/about-film-tall-v2.webp" />
+          <source media="(orientation: portrait)" srcSet="/video/about-film-tall-v3.webp" />
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img className={styles.poster} src="/video/about-film-wide-v2.webp" alt="" fetchPriority="high" />
+          <img className={styles.poster} src="/video/about-film-wide-v3.webp" alt="" fetchPriority="high" />
         </picture>
         <video ref={video} className={styles.video} muted playsInline preload="auto" aria-hidden="true">
-          <source src="/video/about-film-tall-v2.mp4" type="video/mp4" media="(orientation: portrait)" />
-          <source src="/video/about-film-wide-v2.mp4" type="video/mp4" />
+          <source src="/video/about-film-tall-v3.mp4" type="video/mp4" media="(orientation: portrait)" />
+          <source src="/video/about-film-wide-v3.mp4" type="video/mp4" />
         </video>
         <button type="button" className={styles.toggle} onClick={toggle} aria-label={playing ? c.pause : c.play}>
           {playing ? (
