@@ -3,6 +3,8 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { articles, articleBySlug } from '@/data/journal';
+import { fleetBySlug } from '@/data/fleet';
+import { routeBySlug } from '@/data/routes';
 import { site } from '@/lib/site';
 import { localised, paths, t, type Locale } from '@/lib/i18n';
 import { alternates } from '@/lib/routeMap';
@@ -23,6 +25,7 @@ const copyFor = {
     ctaBody: 'Quý khách cho biết số khách, số vali và lịch trình; điều phối viên sẽ đề xuất dòng xe phù hợp và báo giá trọn gói.',
     readTime: (m: number) => `${m} phút đọc`,
     next: 'Đọc tiếp',
+    seeAlso: 'Xem thêm',
     footNote: 'Nếu câu hỏi của Quý khách chưa có ở đây, vui lòng gọi',
     footNoteEnd: '. Điều phối viên sẽ giải đáp ngay.',
   },
@@ -37,6 +40,7 @@ const copyFor = {
     ctaBody: 'Give us the passengers, the cases and the plan. The coordinator suggests a class and quotes one price.',
     readTime: (m: number) => `${m} min read`,
     next: 'Read next',
+    seeAlso: 'See also',
     footNote: 'If your question is not here, call',
     footNoteEnd: '. A coordinator can answer straight away.',
   },
@@ -158,6 +162,19 @@ export function ArticlePage({ slug, locale = 'vi' }: { slug: string; locale?: Lo
   ];
 
   const related = base.related.map((s) => articleBySlug[s]).filter(Boolean);
+  const seeAlso = [
+    ...(base.routes ?? [])
+      .map((s) => routeBySlug[s])
+      .filter(Boolean)
+      .map((r) => {
+        const lr = localised(r, locale);
+        return { href: paths.route(locale, lr.slug), label: lr.nav };
+      }),
+    ...(base.vehicles ?? [])
+      .map((s) => fleetBySlug[s])
+      .filter(Boolean)
+      .map((v) => ({ href: paths.vehicle(locale, v.slug), label: v.name })),
+  ];
 
   const articleLd = {
     '@context': 'https://schema.org',
@@ -172,6 +189,7 @@ export function ArticlePage({ slug, locale = 'vi' }: { slug: string; locale?: Lo
       name: site.legalName,
       logo: { '@type': 'ImageObject', url: `${site.url}/img/logo.png` },
     },
+    ...(base.published ? { datePublished: base.published, dateModified: base.published } : {}),
     mainEntityOfPage: `${site.url}${paths.article(locale, article.slug)}`,
   };
 
@@ -215,6 +233,19 @@ export function ArticlePage({ slug, locale = 'vi' }: { slug: string; locale?: Lo
                 </section>
               ))}
             </div>
+
+            {seeAlso.length > 0 ? (
+              <nav className={styles.section} aria-label={c.seeAlso}>
+                <h2 className={styles.sectionHeading}>{c.seeAlso}</h2>
+                <ul>
+                  {seeAlso.map((item) => (
+                    <li key={item.href}>
+                      <Link href={item.href} className="tlink">{item.label}</Link>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            ) : null}
 
             <div className={styles.footNote}>
               <p className="u-quiet" style={{ fontSize: 14.5 }}>

@@ -34,6 +34,12 @@ export interface Article {
   imageAlt: string;
   sections: Section[];
   related: string[];
+  /** ISO date the guide was first published. */
+  published?: string;
+  /** Route pages (data/routes.ts slugs) the guide points readers to. */
+  routes?: string[];
+  /** Vehicle pages (data/fleet.ts slugs) the guide points readers to. */
+  vehicles?: string[];
   /** Written for an English reader, not translated. */
   en: ArticleCopy;
 }
@@ -299,6 +305,573 @@ export const articles: Article[] = [
         {
           paragraphs: [
             'The fastest way to get this right is to give the passenger count and the case count together. If the numbers do not match the car you had in mind, the coordinator will say so straight away, including when the answer is a cheaper car.',
+          ],
+        },
+      ],
+    },
+  },
+  {
+    slug: 'di-vung-tau-trong-ngay-lich-trinh-mau',
+    title: 'Đi Vũng Tàu trong ngày: lịch trình mẫu từ 6 giờ sáng',
+    metaTitle: 'Đi Vũng Tàu trong ngày bằng xe riêng: lịch trình mẫu',
+    description:
+      'Lịch trình đi Vũng Tàu và về trong ngày bằng xe có tài xế: giờ khởi hành, giờ về, chọn xe theo số người và giá trọn gói đã gồm những gì.',
+    category: 'Tuyến đường',
+    minutes: 4,
+    published: '2026-12-17',
+    lead:
+      'Rời thành phố lúc 6 giờ sáng thì tới biển trước 9 giờ, và khoảng 7 giờ tối đã về lại thành phố. Một ngày như vậy vẫn đủ cho bãi biển, bữa trưa và một vòng Núi Nhỏ, miễn là giờ đi và giờ về được chốt từ trước.',
+    image: '/img/carnival-hotel.webp',
+    imageAlt: 'Kia Carnival đỗ trước lối vào khách sạn',
+    sections: [
+      {
+        paragraphs: [
+          'Quãng đường Sài Gòn – Vũng Tàu dài 125 km tính từ trung tâm Quận 1. Ngoài giờ cao điểm, xe chạy khoảng 2 giờ 15 phút. Đây là tuyến HTH chạy nhiều nhất, và khung giờ dưới đây cũng là lịch mà phần lớn khách đi tuyến này lựa chọn.',
+        ],
+      },
+      {
+        heading: 'Lịch trình mẫu',
+        list: [
+          '6 giờ: xe đón tại nhà hoặc khách sạn. Nếu đoàn ở hai, ba địa chỉ, tài xế đón lần lượt rồi mới ra cao tốc.',
+          'Khoảng 8 giờ 30: tới Vũng Tàu. Buổi sáng trời còn mát, hợp để tắm biển Bãi Sau hoặc leo lên Núi Nhỏ.',
+          '11 giờ 30: ăn trưa. Bánh khọt là món riêng của Vũng Tàu, đáng để dành cho nó một bữa.',
+          '13 giờ 30 đến 16 giờ: nghỉ trưa, dạo Bãi Trước, ghé Bạch Dinh hoặc ngọn hải đăng.',
+          '16 giờ 30: lên xe về, khoảng 19 giờ tới thành phố.',
+        ],
+      },
+      {
+        paragraphs: [
+          'Gói trong ngày đã gồm thời gian chờ. Tài xế đỗ xe gần nơi Quý khách nghỉ và quay lại ngay khi được gọi, nên đoàn muốn ở bãi biển lâu hơn hay bỏ bớt một điểm thì chỉ cần báo tài xế.',
+        ],
+      },
+      {
+        heading: 'Giờ về khó tính hơn giờ đi',
+        paragraphs: [
+          'Đi từ sáng sớm thì đường thường thưa. Chiều về mới khó đoán, nhất là chiều Chủ nhật và ngày cuối của kỳ nghỉ lễ, khi xe từ biển cùng lúc đổ về thành phố. Nếu sáng hôm sau Quý khách có việc sớm, nên rời Vũng Tàu trước 16 giờ.',
+          'Đường đi cũng đang thay đổi. Cao tốc Biên Hòa – Vũng Tàu đã thông tuyến chính từ tháng 5/2026, còn quy định cho từng loại xe vẫn đang được điều chỉnh. Tài xế sẽ chọn đường theo loại xe của đoàn và tình hình hôm đó.',
+        ],
+      },
+      {
+        heading: 'Chọn xe theo số người',
+        list: [
+          'Hai, ba người: BMW 5 Series, chở 3 khách và 2 vali lớn.',
+          'Bốn đến sáu người: Kia Carnival, chở 6 khách và 4 vali lớn.',
+          'Từ sáu người trở lên: Solati D’Car (9 đến 12 khách) hoặc Ford Transit D’Car (9 đến 11 khách). Phần lớn đoàn đông đi tuyến này chọn D’Car.',
+          'Đoàn đông hơn nữa: xe 45 chỗ Hyundai Universe.',
+        ],
+      },
+      {
+        heading: 'Giá trọn gói gồm những gì',
+        paragraphs: [
+          'Theo bảng giá tháng 12/2026, gói đi về Vũng Tàu trong ngày là 3.800.000 đồng với Kia Carnival, 4.000.000 đồng với Ford Transit D’Car, 4.600.000 đồng với Solati D’Car, 4.900.000 đồng với BMW 5 Series và 5.600.000 đồng với xe 45 chỗ.',
+          'Giá tính cho cả xe, không tính theo đầu người, và đã gồm tài xế, nhiên liệu, phí cầu đường và bảo hiểm hành khách. Nếu muốn ở lại một đêm, Quý khách chọn gói 2 ngày 1 đêm; xe và tài xế lưu lại cùng đoàn.',
+          'Khi đặt xe, Quý khách cho biết số người, số vali, các địa chỉ đón và giờ muốn rời Vũng Tàu.',
+        ],
+      },
+    ],
+    related: ['gia-dinh-6-nguoi-carnival-hay-solati', 'doan-16-khach-nen-di-xe-gi'],
+    routes: ['sai-gon-di-vung-tau', 'sai-gon-di-ho-tram'],
+    vehicles: ['kia-carnival', 'hyundai-solati-dcar-limousine'],
+    en: {
+      slug: 'vung-tau-day-trip-sample-itinerary',
+      title: 'Vung Tau in a day: a sample itinerary from 6 a.m.',
+      metaTitle: 'Vung Tau day trip by private car: a sample itinerary',
+      description:
+        'A day trip from Ho Chi Minh City to Vung Tau with a driver: when to leave, when to head back, which car for how many people, and what the price covers.',
+      category: 'Routes',
+      lead:
+        'Leave the city at six and you reach the sea before nine, then you are back in town around seven in the evening. That still leaves time for the beach, a long lunch and the walk up Small Mountain, as long as the departure and return times are settled beforehand.',
+      sections: [
+        {
+          paragraphs: [
+            'Vung Tau is 125 km from District 1. Outside peak hours the drive takes about 2 hours 15 minutes. It is the route we drive most, and the timings below are the ones most of our guests on this route end up choosing.',
+          ],
+        },
+        {
+          heading: 'A sample day',
+          list: [
+            '6:00: pickup at your home or hotel. If the group is spread over two or three addresses, the driver collects everyone before joining the expressway.',
+            'Around 8:30: arrive in Vung Tau. The morning is the cool part of the day, good for a swim at Back Beach or the climb up Small Mountain.',
+            '11:30: lunch. Banh khot, small crisp rice cakes with shrimp, is the dish Vung Tau is known for.',
+            '13:30 to 16:00: rest, walk Front Beach, visit the White Palace or the lighthouse.',
+            '16:30: head back, reaching the city around 19:00.',
+          ],
+        },
+        {
+          paragraphs: [
+            'The day rate includes waiting time. The driver parks near wherever you are and comes back as soon as you call, so staying longer at the beach or skipping a stop is just a matter of telling the driver.',
+          ],
+        },
+        {
+          heading: 'The trip back is the part to plan',
+          paragraphs: [
+            'Early mornings are usually clear. The return is harder to predict, especially on Sunday afternoons and the last day of a public holiday, when everyone at the coast drives back at once. If you have an early start the next day, leave Vung Tau before 16:00.',
+            'The road itself is changing. The main line of the Bien Hoa to Vung Tau expressway opened in May 2026, and the rules for different vehicle sizes are still being adjusted. Your driver picks the route that suits your vehicle and the traffic on the day.',
+          ],
+        },
+        {
+          heading: 'Which car for how many people',
+          list: [
+            'Two or three people: BMW 5 Series, 3 passengers and 2 large cases.',
+            'Four to six: Kia Carnival, 6 passengers and 4 large cases.',
+            'Six or more: Solati D’Car (9 to 12 passengers) or Ford Transit D’Car (9 to 11). Most larger groups on this route take a D’Car.',
+            'Bigger groups: the 45-seat Hyundai Universe coach.',
+          ],
+        },
+        {
+          heading: 'What the price covers',
+          paragraphs: [
+            'On our December 2026 rates, a Vung Tau day trip costs 3,800,000 dong in a Kia Carnival, 4,000,000 in a Ford Transit D’Car, 4,600,000 in a Solati D’Car, 4,900,000 in a BMW 5 Series and 5,600,000 in the 45-seat coach.',
+            'That is the price for the whole car, not per person, and it includes the driver, fuel, tolls and passenger insurance. If you would rather stay the night, the two-day rate keeps the car and driver with you.',
+            'When you book, tell us how many people, how many cases, every pickup address and what time you want to leave Vung Tau.',
+          ],
+        },
+      ],
+    },
+  },
+  {
+    slug: 'di-da-lat-cung-ong-ba-va-tre-nho',
+    title: 'Đi Đà Lạt cùng ông bà và trẻ nhỏ: bảy tiếng đường sao cho nhẹ',
+    metaTitle: 'Đi Đà Lạt cùng người lớn tuổi và trẻ nhỏ bằng xe riêng',
+    description:
+      'Kinh nghiệm đi Sài Gòn – Đà Lạt bằng xe riêng khi có người lớn tuổi và trẻ nhỏ: giờ khởi hành, chỗ ngồi qua đèo Bảo Lộc, điểm dừng nghỉ và đồ cần mang.',
+    category: 'Tuyến đường',
+    minutes: 5,
+    published: '2026-12-17',
+    lead:
+      'Quãng đường 305 km, khoảng bảy tiếng kể cả hai lần dừng nghỉ. Người khỏe đi một mạch còn thấy mệt; nhà có ông bà và con nhỏ thì nên tính trước giờ đi, chỗ ngồi và chỗ dừng.',
+    image: '/img/solati-cabin.webp',
+    imageAlt: 'Khoang khách Hyundai Solati D’Car với ghế da ngả sâu',
+    sections: [
+      {
+        heading: 'Đi ban ngày, khởi hành sớm',
+        paragraphs: [
+          'Nhiều đoàn đi đêm, khởi hành khoảng 22 giờ để sáng sớm có mặt ở Đà Lạt. Cách này hợp với người trẻ, ngủ được trên xe. Với ông bà và trẻ nhỏ, chúng tôi khuyên đi ban ngày: rời thành phố khoảng 6 giờ sáng thì đầu giờ chiều tới nơi, kịp nhận phòng và nghỉ ngơi trước khi trời trở lạnh.',
+        ],
+      },
+      {
+        heading: 'Chỗ ngồi khi qua đèo Bảo Lộc',
+        paragraphs: [
+          'Đèo Bảo Lộc là đoạn chậm nhất của tuyến, cũng là đoạn dễ say xe nhất. Người hay say nên ngồi hàng ghế đầu, nhìn thẳng ra đường phía trước và đừng xem điện thoại khi xe đang vào cua. Hàng ghế cuối lắc nhiều nhất, nên để cho người không say xe hoặc để đồ.',
+          'Quý khách cứ báo tài xế chạy chậm lại ở các khúc cua. Tài xế tuyến này đã quen đường đèo và quen cả việc khách nhờ như thế.',
+          'Nếu trong nhà có người hay say xe, nên hỏi bác sĩ hoặc dược sĩ về thuốc chống say trước chuyến đi, vì có loại phải uống trước khi lên xe một khoảng thời gian mới có tác dụng.',
+        ],
+      },
+      {
+        heading: 'Dừng nghỉ theo sức của người lớn tuổi',
+        paragraphs: [
+          'Lịch thường lệ có hai điểm dừng: ở Dầu Giây và trước khi lên đèo. Với người lớn tuổi, hai lần có thể chưa đủ. Quý khách báo khi đặt xe để chúng tôi đưa thêm điểm dừng vào lịch, mỗi lần đủ để đi vệ sinh và đứng dậy đi lại cho đỡ mỏi chân. Dừng nhiều hơn thì chuyến đi dài hơn bảy tiếng một chút, đổi lại cả nhà đến nơi còn sức.',
+          'Gia đình ba thế hệ không muốn ngồi xe cả ngày có thể đề nghị chia đôi chặng, nghỉ một đêm ở Bảo Lộc rồi sáng hôm sau đi tiếp. Lịch nhiều ngày được báo giá riêng, trong đó ghi rõ chi phí ăn nghỉ của tài xế.',
+        ],
+      },
+      {
+        heading: 'Chọn xe',
+        paragraphs: [
+          'Trên chặng bảy tiếng, D’Car là xe khách đi Đà Lạt chọn nhiều nhất: ghế ngả sâu, trần cao, đứng thẳng người được trong khoang. Với người lớn tuổi, lên xuống dễ và đứng dậy duỗi lưng được giữa đường cũng quan trọng như chiếc ghế.',
+          'Solati D’Car chở 9 đến 12 khách, khoang hành lý riêng phía sau chứa 5 vali lớn. Nhà sáu người trở xuống có thể đi Kia Carnival, xe có cửa trượt điện và hai ghế rời ở hàng thứ hai, nhưng cốp chỉ chứa 4 vali lớn.',
+        ],
+      },
+      {
+        heading: 'Đồ nên để trong khoang khách',
+        list: [
+          'Thuốc uống hằng ngày của ông bà, để trong túi xách tay chứ đừng xếp vào vali.',
+          'Áo ấm cho cả nhà. Đà Lạt ở độ cao khoảng 1.500 m, lạnh hơn Sài Gòn rõ rệt, nhất là về đêm.',
+          'Đồ ăn nhẹ, nước uống, túi nôn và khăn ướt cho trẻ.',
+          'Ghế ngồi ô tô của bé, nếu gia đình đang dùng. Quý khách báo trước khi đặt xe để chúng tôi xếp chỗ phù hợp.',
+        ],
+      },
+      {
+        heading: 'Giá',
+        paragraphs: [
+          'Theo bảng giá tháng 12/2026, một chiều Sài Gòn – Đà Lạt là 5.500.000 đồng với Kia Carnival, 6.000.000 đồng với Ford Transit D’Car và 6.800.000 đồng với Solati D’Car. Giá tính cho cả xe, đã gồm tài xế, nhiên liệu, phí cầu đường và bảo hiểm hành khách. Nếu muốn xe ở lại đưa cả nhà đi trong Đà Lạt, Quý khách chọn gói 2 ngày 1 đêm hoặc 3 ngày 2 đêm.',
+        ],
+      },
+    ],
+    related: ['sai-gon-da-lat-xe-rieng-hay-xe-giuong-nam', 'gia-dinh-6-nguoi-carnival-hay-solati'],
+    routes: ['sai-gon-di-da-lat'],
+    vehicles: ['hyundai-solati-dcar-limousine', 'kia-carnival'],
+    en: {
+      slug: 'da-lat-with-grandparents-and-children',
+      title: 'Da Lat with grandparents and small children: making seven hours easier',
+      metaTitle: 'Saigon to Da Lat by private car with elderly parents and kids',
+      description:
+        'Driving from Ho Chi Minh City to Da Lat with older relatives and young children: when to leave, where to sit over the Bao Loc pass, rest stops and what to keep in the cabin.',
+      category: 'Routes',
+      lead:
+        'It is 305 km and about seven hours, two rest stops included. That is tiring even for fit adults. With grandparents and small children in the car, it pays to plan the departure time, the seating and the stops in advance.',
+      sections: [
+        {
+          heading: 'Go by day, and start early',
+          paragraphs: [
+            'Plenty of groups drive overnight, leaving around 22:00 and arriving in Da Lat at dawn. That works for younger travellers who can sleep in a car. With grandparents and children we recommend daylight: leave the city around 6:00 and you arrive in the early afternoon, with time to check in and rest before the evening cold sets in.',
+          ],
+        },
+        {
+          heading: 'Where to sit for the Bao Loc pass',
+          paragraphs: [
+            'The Bao Loc pass is the slowest part of the drive and the part most likely to make someone carsick. Anyone prone to it should sit in the front row, look out at the road ahead and leave the phone alone on the bends. The back row moves the most, so give it to the people who never get sick, or to the bags.',
+            'Ask the driver to take the bends more slowly. Our drivers on this route know the pass well and are used to the request.',
+            'If someone in the family suffers from motion sickness, talk to a doctor or pharmacist about medication before the trip. Some kinds only work if taken a while before you set off.',
+          ],
+        },
+        {
+          heading: 'Stops that suit older passengers',
+          paragraphs: [
+            'The usual plan has two stops, at Dau Giay and before the pass. For older passengers that may not be enough. Tell us when you book and we will add stops, each long enough for the toilet and a short walk to loosen stiff legs. More stops make the trip a little longer than seven hours, and everyone arrives in better shape.',
+            'A three-generation family that would rather not spend a whole day in the car can ask to split the trip, staying a night in Bao Loc and carrying on the next morning. Multi-day trips are quoted separately, with the driver’s meals and lodging listed in the quote.',
+          ],
+        },
+        {
+          heading: 'Choosing the car',
+          paragraphs: [
+            'For seven hours, the D’Car is what most of our Da Lat guests choose: deep-reclining seats and a roof high enough to stand up straight. For older passengers, getting in and out easily and being able to stand and stretch matters as much as the seat.',
+            'The Solati D’Car takes 9 to 12 passengers and has a separate rear hold for five large cases. A family of six or fewer can go in a Kia Carnival, which has power sliding doors and two captain seats in the second row, but its boot takes only four large cases.',
+          ],
+        },
+        {
+          heading: 'What to keep in the cabin',
+          list: [
+            'Daily medication for the grandparents, in a hand bag rather than a suitcase.',
+            'Warm layers for everyone. Da Lat sits at around 1,500 m and is much cooler than Saigon, particularly at night.',
+            'Snacks, water, sick bags and wet wipes for the children.',
+            'Your child’s car seat if you use one. Mention it when you book so we can plan the seating.',
+          ],
+        },
+        {
+          heading: 'Price',
+          paragraphs: [
+            'On our December 2026 rates, one way from Saigon to Da Lat costs 5,500,000 dong in a Kia Carnival, 6,000,000 in a Ford Transit D’Car and 6,800,000 in a Solati D’Car. That is for the whole car and includes the driver, fuel, tolls and passenger insurance. If you want the car to stay and drive the family around Da Lat, choose the two-day or three-day rate.',
+          ],
+        },
+      ],
+    },
+  },
+  {
+    slug: 'sai-gon-da-lat-xe-rieng-hay-xe-giuong-nam',
+    title: 'Sài Gòn – Đà Lạt: thuê xe riêng hay đi xe giường nằm?',
+    metaTitle: 'Sài Gòn đi Đà Lạt: thuê xe riêng hay xe giường nằm?',
+    description:
+      'So sánh thuê xe riêng có tài xế với xe giường nằm tuyến Sài Gòn – Đà Lạt: giá cho cả nhóm, giờ đi, điểm đón, hành lý, và khi nào đi xe khách hợp lý hơn.',
+    category: 'Tuyến đường',
+    minutes: 4,
+    published: '2026-12-17',
+    lead:
+      'Với một hai người, xe giường nằm rẻ hơn thuê xe riêng nhiều lần. Từ năm, sáu người trở lên, khoảng cách về tiền thu hẹp lại, còn khác biệt về giờ giấc và sự tiện lợi thì vẫn còn nguyên.',
+    image: '/img/solati-cabin-sunset.webp',
+    imageAlt: 'Khoang khách D’Car nhìn ra hoàng hôn trên đường đi tỉnh',
+    sections: [
+      {
+        heading: 'Xe giường nằm',
+        paragraphs: [
+          'Tuyến Sài Gòn – Đà Lạt có nhiều nhà xe chạy, phần lớn là chuyến đêm, mất khoảng 6 đến 8 tiếng. Theo giá các nhà xe công bố cuối năm 2026, vé dao động từ khoảng 260.000 đồng cho giường thường đến khoảng 850.000 đồng cho loại phòng riêng có nhà vệ sinh trên xe. Dịp lễ, Tết giá thường thay đổi.',
+          'Quý khách đi theo giờ chạy của nhà xe, lên xe ở văn phòng hoặc điểm đón của nhà xe. Nhiều nhà xe có xe trung chuyển, nhưng vẫn theo lịch chung của cả chuyến.',
+        ],
+      },
+      {
+        heading: 'Xe riêng',
+        paragraphs: [
+          'Xe riêng đón ở cửa nhà và trả ở cửa khách sạn. Giờ đi do Quý khách chọn, muốn dừng ở đâu thì dừng, và trên xe chỉ có người và hành lý của đoàn mình. Chặng đường mất khoảng 7 tiếng, đã tính hai lần nghỉ.',
+          'Giá tính cho cả xe. Theo bảng giá tháng 12/2026, một chiều Sài Gòn – Đà Lạt là 5.500.000 đồng với Kia Carnival (6 khách), 6.000.000 đồng với Ford Transit D’Car (9 đến 11 khách) và 6.800.000 đồng với Solati D’Car (9 đến 12 khách).',
+        ],
+      },
+      {
+        heading: 'Đặt hai phép tính cạnh nhau',
+        list: [
+          'Hai người: vé xe giường nằm khoảng 520.000 đến 1.700.000 đồng cho cả hai. Thuê xe riêng đắt hơn nhiều lần; nếu không có lý do riêng, đi xe khách hợp lý hơn.',
+          'Sáu người: vé xe khoảng 1.560.000 đến 5.100.000 đồng. Kia Carnival một chiều 5.500.000 đồng, gần bằng sáu vé phòng riêng loại đắt nhất.',
+          'Mười người: vé xe khoảng 2.600.000 đến 8.500.000 đồng. Ford Transit D’Car một chiều 6.000.000 đồng, nằm trong khoảng đó.',
+        ],
+      },
+      {
+        paragraphs: [
+          'Các con số trên chưa tính tiền taxi từ nhà ra bến và từ bến về khách sạn. Đi xe riêng thì không có hai khoản này.',
+        ],
+      },
+      {
+        heading: 'Khi nào nên chọn xe riêng',
+        list: [
+          'Đi cùng người lớn tuổi hoặc trẻ nhỏ, cần dừng nghỉ theo sức của cả nhà.',
+          'Muốn đi ban ngày và ghé vài điểm trên đường.',
+          'Mang nhiều hành lý, xe đẩy em bé hoặc đồ cồng kềnh.',
+          'Cần xe ở lại Đà Lạt để đi lại trong những ngày lưu trú. Khi đó Quý khách chọn gói 2 ngày 1 đêm hoặc 3 ngày 2 đêm.',
+        ],
+      },
+      {
+        paragraphs: [
+          'Nếu chỉ đi một hai người, hành lý gọn và ngủ được trên xe, xe giường nằm là lựa chọn hợp lý.',
+        ],
+      },
+    ],
+    related: ['di-da-lat-cung-ong-ba-va-tre-nho', 'doan-16-khach-nen-di-xe-gi'],
+    routes: ['sai-gon-di-da-lat'],
+    vehicles: ['kia-carnival', 'ford-transit-dcar-limousine'],
+    en: {
+      slug: 'saigon-to-da-lat-private-car-or-sleeper-bus',
+      title: 'Saigon to Da Lat: private car or sleeper bus?',
+      metaTitle: 'Saigon to Da Lat: private car with driver or sleeper bus?',
+      description:
+        'An honest comparison of a private car with driver and the sleeper bus from Ho Chi Minh City to Da Lat: cost for the whole group, timing, pickup, luggage, and when the bus makes more sense.',
+      category: 'Routes',
+      lead:
+        'For one or two people, the sleeper bus costs a fraction of a private car. From five or six people up, the gap in price narrows a lot, while the difference in timing and convenience stays the same.',
+      sections: [
+        {
+          heading: 'The sleeper bus',
+          paragraphs: [
+            'Many companies run sleeper buses to Da Lat, mostly overnight, taking 6 to 8 hours. On the fares operators published in late 2026, a ticket runs from about 260,000 dong for a standard berth to about 850,000 for a private cabin on a bus with a toilet. Fares change around public holidays and Tet.',
+            'You travel on the company’s timetable and board at its office or pickup point. Many operators run a shuttle to the bus, but it still works to the schedule of the whole coach.',
+          ],
+        },
+        {
+          heading: 'A private car',
+          paragraphs: [
+            'A private car collects you at your door and drops you at your hotel. You choose when to leave and where to stop, and the only people and bags on board are your own. The drive takes about 7 hours with two rest stops.',
+            'The price is per car. On our December 2026 rates, one way to Da Lat costs 5,500,000 dong in a Kia Carnival (6 passengers), 6,000,000 in a Ford Transit D’Car (9 to 11) and 6,800,000 in a Solati D’Car (9 to 12).',
+          ],
+        },
+        {
+          heading: 'The two sums side by side',
+          list: [
+            'Two people: bus tickets come to about 520,000 to 1,700,000 dong for both. A private car costs several times more, and unless you have a particular reason, the bus is the sensible choice.',
+            'Six people: tickets come to about 1,560,000 to 5,100,000 dong. A Kia Carnival one way is 5,500,000, close to six of the most expensive cabin tickets.',
+            'Ten people: tickets come to about 2,600,000 to 8,500,000 dong. A Ford Transit D’Car one way is 6,000,000, inside that range.',
+          ],
+        },
+        {
+          paragraphs: [
+            'None of these figures include taxis from home to the bus office and from the bus station to your hotel. With a private car those two fares disappear.',
+          ],
+        },
+        {
+          heading: 'When a private car makes sense',
+          list: [
+            'You are travelling with older relatives or small children and need to stop when they need to.',
+            'You want to travel by day and see a few places on the way.',
+            'You have a lot of luggage, a pushchair or anything bulky.',
+            'You want the car in Da Lat for the days you are there. In that case, choose the two-day or three-day rate.',
+          ],
+        },
+        {
+          paragraphs: [
+            'If it is just one or two of you, travelling light and able to sleep on the road, the sleeper bus is a perfectly good choice.',
+          ],
+        },
+      ],
+    },
+  },
+  {
+    slug: 'the-bluffs-ho-tram-tinh-gio-don-theo-gio-tee-off',
+    title: 'Đánh golf ở The Bluffs Hồ Tràm: tính giờ đón theo giờ tee-off',
+    metaTitle: 'The Bluffs Hồ Tràm: mấy giờ xe đón để kịp tee-off?',
+    description:
+      'Cách tính giờ xe đón từ Sài Gòn để kịp tee-off ở sân golf The Bluffs Hồ Tràm: 130 km, khoảng 2 giờ 30 phút, và xe nào xếp vừa bốn bộ gậy.',
+    category: 'Golf',
+    minutes: 3,
+    published: '2026-12-17',
+    lead:
+      'Quý khách chỉ cần báo giờ tee-off. Từ giờ đó, chúng tôi tính ngược ra giờ xe đến đón, và với phần lớn các nhóm, giờ rời thành phố rơi vào khoảng 4 giờ sáng.',
+    image: '/img/transit-dcar-golf.webp',
+    imageAlt: 'Bốn bộ gậy golf xếp trong cốp sau xe Ford Transit D’Car của HTH',
+    sections: [
+      {
+        heading: 'Cách tính',
+        paragraphs: [
+          'The Bluffs là sân 18 lỗ do Greg Norman thiết kế, nằm trên đồi cát sát biển Hồ Tràm. Từ trung tâm Quận 1 tới đây khoảng 130 km. Ngoài giờ cao điểm, xe chạy khoảng 2 giờ 30 phút; khởi hành từ 4 đến 5 giờ sáng thì đường gần như vắng xe.',
+          'Tới sân, golfer còn cần thời gian làm thủ tục, thay giày, khởi động và ra sân tập, nên tới nơi trước giờ tee-off chừng một tiếng là vừa.',
+        ],
+        list: [
+          'Tee-off 6 giờ 30: tới sân khoảng 5 giờ 30, xe đón khoảng 3 giờ.',
+          'Tee-off 7 giờ 30: tới sân khoảng 6 giờ 30, xe đón khoảng 4 giờ.',
+          'Tee-off 9 giờ: tới sân khoảng 8 giờ, xe đón khoảng 5 giờ 30. Khởi hành càng muộn thì càng phải trừ hao thời gian ra khỏi thành phố.',
+        ],
+      },
+      {
+        paragraphs: [
+          'Các mốc trên tính từ trung tâm. Nếu đón ở Thủ Đức, Quận 7 hoặc nhiều địa chỉ khác nhau, điều phối viên sẽ chốt giờ cụ thể khi nhận đặt xe.',
+        ],
+      },
+      {
+        heading: 'Bốn bộ gậy, một chiếc Transit D’Car',
+        paragraphs: [
+          'Ford Transit D’Car là xe các nhóm golf chọn nhiều nhất cho tuyến này: cốp sau đủ sâu để xếp đứng bốn bộ gậy mà không phải gập ghế, khoang khách chở 9 đến 11 người. Nhóm mang hơn bốn bộ gậy thì báo trước để chúng tôi đổi xe lớn hơn hoặc thêm xe.',
+          'Nhóm nhỏ muốn đi BMW 5 Series nên báo số túi gậy khi đặt xe để điều phối viên xem cốp có xếp vừa không.',
+        ],
+      },
+      {
+        heading: 'Đi thẳng từ sân bay',
+        paragraphs: [
+          'Khách bay vào Tân Sơn Nhất có thể đi thẳng tới Hồ Tràm mà không ghé thành phố. Quý khách gửi số hiệu chuyến bay, tài xế đón ở cửa ra. Các resort dọc Hồ Tràm cách nhau vài cây số, nên Quý khách cho biết tên resort để tài xế đưa đến tận nơi.',
+        ],
+      },
+      {
+        heading: 'Giá',
+        paragraphs: [
+          'Theo bảng giá tháng 12/2026, gói một ngày Sài Gòn – sân The Bluffs là 3.800.000 đồng với Ford Transit D’Car hoặc Kia Carnival, 4.400.000 đồng với Solati D’Car và 5.000.000 đồng với BMW 5 Series. Giá tính cho cả xe, đã gồm tài xế, nhiên liệu, phí cầu đường và bảo hiểm hành khách.',
+        ],
+      },
+    ],
+    related: ['chon-xe-theo-so-vali', 'di-vung-tau-trong-ngay-lich-trinh-mau'],
+    routes: ['sai-gon-di-ho-tram'],
+    vehicles: ['ford-transit-dcar-limousine', 'bmw-520i'],
+    en: {
+      slug: 'the-bluffs-ho-tram-pickup-time-from-tee-time',
+      title: 'Golf at The Bluffs Ho Tram: working out the pickup from your tee time',
+      metaTitle: 'The Bluffs Ho Tram: what time to leave Saigon for your tee time',
+      description:
+        'How to time a pickup from Ho Chi Minh City for a tee time at The Bluffs Ho Tram: 130 km, about 2 hours 30 minutes, and which car takes four golf bags.',
+      category: 'Golf',
+      lead:
+        'Give us your tee time and we work backwards to the pickup. For most groups that means leaving the city at around four in the morning.',
+      sections: [
+        {
+          heading: 'How we work it out',
+          paragraphs: [
+            'The Bluffs is an 18-hole Greg Norman design set on the sand dunes above the beach at Ho Tram. It is about 130 km from District 1. Outside peak hours the drive takes about 2 hours 30 minutes, and if you leave between four and five in the morning the road is almost empty.',
+            'Once there, you need time to check in, change shoes and warm up on the range, so arriving about an hour before the tee time is right.',
+          ],
+          list: [
+            'Tee time 6:30: arrive around 5:30, pickup around 3:00.',
+            'Tee time 7:30: arrive around 6:30, pickup around 4:00.',
+            'Tee time 9:00: arrive around 8:00, pickup around 5:30. The later you leave, the more time you need to allow for getting out of the city.',
+          ],
+        },
+        {
+          paragraphs: [
+            'These times assume a pickup in the centre. If you are staying in Thu Duc or District 7, or the group is at several addresses, the coordinator confirms the exact time when you book.',
+          ],
+        },
+        {
+          heading: 'Four golf bags, one Transit D’Car',
+          paragraphs: [
+            'The Ford Transit D’Car is what most golf groups take on this route. Its rear hold is deep enough for four bags standing upright without folding a seat, and the cabin seats 9 to 11. If you are bringing more than four bags, tell us and we will send a bigger vehicle or a second car.',
+            'If a smaller group would like the BMW 5 Series, tell us how many bags when you book so the coordinator can check they fit in the boot.',
+          ],
+        },
+        {
+          heading: 'Straight from the airport',
+          paragraphs: [
+            'If you land at Tan Son Nhat, you can go straight to Ho Tram without stopping in the city. Send us the flight number and the driver meets you at arrivals. The Ho Tram resorts are a few kilometres apart, so give us the name of yours and the driver takes you to the door.',
+          ],
+        },
+        {
+          heading: 'Price',
+          paragraphs: [
+            'On our December 2026 rates, a day trip from Saigon to The Bluffs costs 3,800,000 dong in a Ford Transit D’Car or Kia Carnival, 4,400,000 in a Solati D’Car and 5,000,000 in a BMW 5 Series. That is for the whole car and includes the driver, fuel, tolls and passenger insurance.',
+          ],
+        },
+      ],
+    },
+  },
+  {
+    slug: 'gia-dinh-6-nguoi-carnival-hay-solati',
+    title: 'Gia đình sáu người: Kia Carnival hay Solati D’Car?',
+    metaTitle: 'Gia đình 6 người nên thuê Kia Carnival hay Solati D’Car?',
+    description:
+      'Gia đình sáu người nên thuê Kia Carnival hay Hyundai Solati D’Car: số chỗ, số vali, độ dài chặng đường và chênh lệch giá ra sân bay, đi Vũng Tàu, Đà Lạt.',
+    category: 'Chọn xe',
+    minutes: 3,
+    published: '2026-12-17',
+    lead:
+      'Sáu người ngồi vừa một chiếc Kia Carnival. Có nên đi Carnival hay không thì tùy vào hai điều: nhà mình mang bao nhiêu vali, và sẽ ngồi trên xe bao lâu.',
+    image: '/img/carnival.webp',
+    imageAlt: 'Kia Carnival của HTH Limousine chụp nghiêng trước lúc hoàng hôn',
+    sections: [
+      {
+        heading: 'Kia Carnival',
+        paragraphs: [
+          'Carnival chở 6 khách và 4 vali lớn. Xe có cửa trượt điện, hàng ghế thứ hai là hai ghế rời. Đi trong thành phố, ra sân bay hoặc những chặng hai, ba tiếng như Vũng Tàu, Hồ Tràm, Carnival gọn và rẻ hơn.',
+          'Giới hạn của Carnival nằm ở cốp: nếu cả sáu người đều mang vali lớn thì xe không chứa hết.',
+        ],
+      },
+      {
+        heading: 'Solati D’Car',
+        paragraphs: [
+          'Solati D’Car chở 9 đến 12 khách, khoang hành lý riêng phía sau chứa 5 vali lớn cùng túi xách. Ghế da ngả sâu, giữa các hàng ghế có bàn gỗ, trần đủ cao để đứng thẳng người.',
+          'Sáu người đi chiếc xe chín chỗ trở lên thì ai cũng rộng chỗ, còn ghế trống để túi xách tay. Nếu nhà mang sáu vali lớn, năm chiếc xếp vào khoang sau, chiếc còn lại đặt ở hàng ghế trống.',
+        ],
+      },
+      {
+        heading: 'Chênh lệch giá',
+        paragraphs: ['Theo bảng giá tháng 12/2026, giá tính cho cả xe:'],
+        list: [
+          'Sân bay Tân Sơn Nhất về trung tâm, một chiều: Carnival 1.200.000 đồng, Solati D’Car 1.800.000 đồng.',
+          'Vũng Tàu đi về trong ngày: Carnival 3.800.000 đồng, Solati D’Car 4.600.000 đồng.',
+          'Đà Lạt một chiều: Carnival 5.500.000 đồng, Solati D’Car 6.800.000 đồng.',
+        ],
+      },
+      {
+        paragraphs: [
+          'Ford Transit D’Car (9 đến 11 khách) có giá nằm giữa hai xe trên ở cả ba chặng này: 1.600.000 đồng ra sân bay, 4.000.000 đồng đi Vũng Tàu trong ngày và 6.000.000 đồng đi Đà Lạt.',
+        ],
+      },
+      {
+        heading: 'Cách chúng tôi tư vấn',
+        list: [
+          'Đi trong thành phố hoặc ra sân bay, không quá 4 vali lớn: Carnival.',
+          'Vũng Tàu, Hồ Tràm, hành lý gọn: Carnival.',
+          'Năm, sáu vali lớn, hoặc mang theo xe đẩy em bé: Solati D’Car.',
+          'Đà Lạt, Phan Thiết hay chặng nào từ bốn tiếng trở lên: Solati D’Car hoặc Transit D’Car. Trên chặng Đà Lạt, Solati đắt hơn Carnival 1.300.000 đồng cho cả xe, tức khoảng 217.000 đồng mỗi người.',
+        ],
+      },
+      {
+        paragraphs: [
+          'Khi gọi đặt xe, Quý khách báo cùng lúc số người và số vali lớn để điều phối viên chọn đúng xe ngay từ đầu.',
+        ],
+      },
+    ],
+    related: ['chon-xe-theo-so-vali', 'doan-16-khach-nen-di-xe-gi'],
+    routes: ['sai-gon-di-vung-tau', 'sai-gon-di-da-lat'],
+    vehicles: ['kia-carnival', 'hyundai-solati-dcar-limousine', 'ford-transit-dcar-limousine'],
+    en: {
+      slug: 'family-of-six-carnival-or-solati',
+      title: 'A family of six: Kia Carnival or Solati D’Car?',
+      metaTitle: 'Family of six: hire a Kia Carnival or a Solati D’Car?',
+      description:
+        'Should a family of six hire a Kia Carnival or a Hyundai Solati D’Car? Seats, suitcases, trip length and the price difference to the airport, Vung Tau and Da Lat.',
+      category: 'Choosing a car',
+      lead:
+        'Six people fit in a Kia Carnival. Whether it is the right car depends on two things: how many suitcases you are bringing, and how long you will be on the road.',
+      sections: [
+        {
+          heading: 'Kia Carnival',
+          paragraphs: [
+            'The Carnival takes 6 passengers and 4 large cases. It has power sliding doors and two captain seats in the second row. Around the city, to the airport, or on a two or three hour run like Vung Tau or Ho Tram, it is the neater and cheaper choice.',
+            'The limit is the boot. If all six of you bring a large case, they will not fit.',
+          ],
+        },
+        {
+          heading: 'Solati D’Car',
+          paragraphs: [
+            'The Solati D’Car seats 9 to 12 and has a separate rear hold for five large cases plus soft bags. The seats are deep-reclining leather, there is a wood table between the rows, and the roof is high enough to stand up straight.',
+            'Six people in a car built for nine or more all get plenty of room, with spare seats for hand luggage. With six large cases, five go in the rear hold and the sixth rides on a spare seat.',
+          ],
+        },
+        {
+          heading: 'The price difference',
+          paragraphs: ['On our December 2026 rates, per car:'],
+          list: [
+            'Tan Son Nhat Airport to the city centre, one way: Carnival 1,200,000 dong, Solati D’Car 1,800,000.',
+            'Vung Tau day trip: Carnival 3,800,000 dong, Solati D’Car 4,600,000.',
+            'Da Lat one way: Carnival 5,500,000 dong, Solati D’Car 6,800,000.',
+          ],
+        },
+        {
+          paragraphs: [
+            'The Ford Transit D’Car (9 to 11 passengers) sits between the two on all three trips: 1,600,000 dong to the airport, 4,000,000 for a Vung Tau day trip and 6,000,000 to Da Lat.',
+          ],
+        },
+        {
+          heading: 'How we advise it',
+          list: [
+            'Around the city or to the airport with no more than 4 large cases: Carnival.',
+            'Vung Tau or Ho Tram with light luggage: Carnival.',
+            'Five or six large cases, or a pushchair: Solati D’Car.',
+            'Da Lat, Phan Thiet or any trip of four hours or more: Solati D’Car or Transit D’Car. To Da Lat the Solati costs 1,300,000 dong more than the Carnival for the whole car, about 217,000 per person.',
+          ],
+        },
+        {
+          paragraphs: [
+            'When you call, give us the number of people and the number of large cases together, so the coordinator can pick the right car the first time.',
           ],
         },
       ],
