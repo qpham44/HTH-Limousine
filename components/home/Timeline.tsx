@@ -120,6 +120,8 @@ const COPY = {
     rail: 'Các mốc năm',
     year: 'Năm',
     loading: 'Đang tải bản đồ…',
+    skip: 'Bỏ qua',
+    skipLabel: 'Bỏ qua hành trình, đến bảng giá các tuyến phổ biến',
   },
   en: {
     title: 'The road from 2011 to today',
@@ -131,8 +133,29 @@ const COPY = {
     rail: 'Milestones by year',
     year: 'Year',
     loading: 'Loading the map…',
+    skip: 'Skip',
+    skipLabel: 'Skip the story and go to popular route prices',
   },
 } as const;
+
+/** The section after the timeline that "skip" lands on (the rates board on the home page). */
+const SKIP_TO = 'tuyen-pho-bien';
+
+/** Scroll past the drive to the next section, under the fixed header, and move focus there. */
+function skipPast(e: React.MouseEvent<HTMLAnchorElement>) {
+  const target = document.getElementById(SKIP_TO);
+  if (!target) return;
+  e.preventDefault();
+  // Lenis also handles in-page anchors (with its own offset): keep this one to ourselves.
+  e.stopPropagation();
+  const header = [...document.querySelectorAll<HTMLElement>('header')].find((h) => getComputedStyle(h).position === 'fixed');
+  const y = target.getBoundingClientRect().top + window.scrollY - (header?.offsetHeight ?? 0);
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const lenis = (window as unknown as { __lenis?: { scrollTo: (y: number, o?: { duration?: number; immediate?: boolean }) => void } }).__lenis;
+  if (lenis) lenis.scrollTo(y, reduced ? { immediate: true } : { duration: 1.2 });
+  else window.scrollTo({ top: y, behavior: reduced ? 'auto' : 'smooth' });
+  (target.querySelector<HTMLElement>('h2') ?? target).focus({ preventScroll: true });
+}
 
 /** live: the 3D drive. still: reduced motion, a still map over a list. list: no WebGL. */
 type Mode = 'live' | 'still' | 'list';
@@ -263,6 +286,11 @@ export default function Timeline({ locale = 'vi' }: { locale?: Locale }) {
         </nav>
 
         <p className={styles.loading} aria-hidden="true">{t.loading}</p>
+
+        <a className={styles.skip} href={`#${SKIP_TO}`} onClick={skipPast} aria-label={t.skipLabel}>
+          {t.skip}
+          <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 5.5 7 9.5l4-4" fill="none" stroke="currentColor" strokeWidth="1.5" /></svg>
+        </a>
       </div>
     </div>
   );

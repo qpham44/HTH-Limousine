@@ -221,6 +221,38 @@
   .photo { display: none; }
 }
 
+/* Skip: straight past the drive to the rates board, for readers who do not want
+   to scroll the whole story. Top right, clear of the fixed header and the rail. */
+.skip {
+  position: absolute;
+  z-index: 3;
+  top: 100px;
+  right: var(--tl-side);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 18px 0 20px;
+  border: 1px solid rgba(238, 234, 213, 0.24);
+  border-radius: 999px;
+  background: rgba(8, 7, 8, 0.55);
+  color: var(--ivory);
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: border-color 160ms ease, color 160ms ease;
+}
+.skip:active { scale: 0.97; }
+.skip:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+@media (hover: hover) and (pointer: fine) {
+  .skip:hover { border-color: var(--gold); color: var(--gold); }
+}
+@media (max-width: 767px) {
+  .skip { top: 82px; right: 20px; padding: 0 14px 0 16px; }
+}
+
 /* Browsers without the `translate` property (Chrome/Edge before 104, Safari
    before 14.1): `translate: 0 -50%` is ignored there, so each card started at
    the middle of the screen and ran off the bottom. Centre with auto margins

@@ -229,11 +229,11 @@ export default function HomePage({ locale = 'vi' }: { locale?: Locale }) {
       </section>
 
       {/* Rates --------------------------------------------------------------- */}
-      <section className={`section ${styles.wide} ${styles.ratesLight}`}>
+      <section id="tuyen-pho-bien" className={`section ${styles.wide} ${styles.ratesLight}`}>
         <div className="wrap">
           <div className="head reveal">
             <div className="head-title">
-              <h2>{c.ratesH2}</h2>
+              <h2 tabIndex={-1}>{c.ratesH2}</h2>
             </div>
             <p className="u-lead">{c.ratesLead}</p>
           </div>
