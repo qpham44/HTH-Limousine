@@ -110,7 +110,14 @@ const WORKER = '/vendor/maplibre-gl-worker.mjs?v=6.19.0';
 const TOUR_MS = 12000;
 /** 3D terrain switches on from this zoom, or as soon as a place is chosen. */
 const TERRAIN_ZOOM = 8.6;
-const EXAGGERATION = 1.4;
+const EXAGGERATION = 1.8;
+/** Every HTH drive is drawn in one gold; the region shows in its dot and chip. */
+const ROUTE_GOLD = '#F6C453';
+/** Dash steps that make the pale line on each route look like it is moving. */
+const FLOW_DASH: number[][] = [
+  [0, 4, 3], [0.5, 4, 2.5], [1, 4, 2], [1.5, 4, 1.5], [2, 4, 1], [2.5, 4, 0.5], [3, 4, 0],
+  [0, 0.5, 3, 3.5], [0, 1, 3, 3], [0, 1.5, 3, 2.5], [0, 2, 3, 2], [0, 2.5, 3, 1.5], [0, 3, 3, 1], [0, 3.5, 3, 0.5],
+];
 
 /** Names shown on the quiet overview, before the street map loads. */
 const PLACES: { vi: string; en: string; at: LngLat; kind: 'country' | 'sea' | 'city' }[] = [
@@ -402,8 +409,8 @@ const inRegion: ExpressionSpecification = [
 ];
 const noActive: ExpressionSpecification = ['==', ['global-state', 'active'], ''];
 // Imagery far out, a night map close in: labels stay light on a dark halo throughout.
-const labelColor = '#3A3631';
-const labelHalo = 'rgba(255, 255, 255, 0.95)';
+const labelColor = '#FFF6E8';
+const labelHalo = 'rgba(40, 28, 36, 0.75)';
 
 /** Our own sources and layers on top of the basemap. */
 function overlayLayers(locale: Locale): LayerSpecification[] {
@@ -424,11 +431,45 @@ function overlayLayers(locale: Locale): LayerSpecification[] {
         ],
       },
     },
+    // A soft gold halo under every drive, so the routes read as light trails.
+    {
+      id: 'jm-routes-glow', type: 'line', source: 'jm-routes', layout: { 'line-join': 'round', 'line-cap': 'round' },
+      paint: {
+        'line-color': '#FFB23E',
+        'line-width': ['interpolate', ['linear'], ['zoom'], 6, 7, 10, 14],
+        'line-blur': ['interpolate', ['linear'], ['zoom'], 6, 5, 10, 9],
+        'line-opacity': ['*', 0.55, [
+          'case',
+          ['boolean', ['feature-state', 'hot'], false], 1,
+          ['==', ['get', 'id'], ['global-state', 'active']], 0,
+          ['!', noActive], 0.22,
+          ['!', inRegion], 0.12,
+          0.9,
+        ]],
+      },
+    },
     {
       id: 'jm-routes', type: 'line', source: 'jm-routes', layout: { 'line-join': 'round', 'line-cap': 'round' },
       paint: {
-        'line-color': REGION_MATCH,
+        'line-color': ROUTE_GOLD,
         'line-width': ['interpolate', ['linear'], ['zoom'], 6, ['case', ['boolean', ['feature-state', 'hot'], false], 3.4, 1.9], 10, ['case', ['boolean', ['feature-state', 'hot'], false], 5, 3.2], 14, 5],
+        'line-opacity': [
+          'case',
+          ['boolean', ['feature-state', 'hot'], false], 1,
+          ['==', ['get', 'id'], ['global-state', 'active']], 0,
+          ['!', noActive], 0.22,
+          ['!', inRegion], 0.12,
+          0.9,
+        ],
+      },
+    },
+    // A pale dash that runs along each drive (animated in the flow effect below).
+    {
+      id: 'jm-flow', type: 'line', source: 'jm-routes', layout: { 'line-join': 'round', 'line-cap': 'round' },
+      paint: {
+        'line-color': '#FFF7DA',
+        'line-width': ['interpolate', ['linear'], ['zoom'], 6, 1.2, 10, 2.2],
+        'line-dasharray': FLOW_DASH[0],
         'line-opacity': [
           'case',
           ['boolean', ['feature-state', 'hot'], false], 1,
@@ -463,8 +504,8 @@ function overlayLayers(locale: Locale): LayerSpecification[] {
         'text-allow-overlap': false, 'symbol-sort-key': 90,
       },
       paint: {
-        'text-color': ['match', ['get', 'kind'], 'sea', '#5F7C86', 'country', 'rgba(58,54,49,0.7)', '#3A3631'],
-        'text-halo-color': 'rgba(255, 255, 255, 0.9)', 'text-halo-width': 1.2,
+        'text-color': ['match', ['get', 'kind'], 'sea', '#C9D6F0', 'country', 'rgba(255,246,232,0.7)', '#FFF6E8'],
+        'text-halo-color': 'rgba(40, 28, 36, 0.7)', 'text-halo-width': 1.2,
         'text-opacity': ['interpolate', ['linear'], ['zoom'], DETAIL_ZOOM, 1, DETAIL_ZOOM + 0.8, 0],
       },
     },
@@ -477,7 +518,7 @@ function overlayLayers(locale: Locale): LayerSpecification[] {
         'symbol-sort-key': 50,
       },
       paint: {
-        'text-color': '#5E5446',
+        'text-color': '#F3E2C7',
         'text-halo-color': labelHalo, 'text-halo-width': 1.3,
         'icon-opacity': ['case', noActive, 1, 0.75],
         'text-opacity': ['case', noActive, 1, 0.75],
@@ -613,8 +654,8 @@ export default function JourneyStageMapbox({ locale = 'vi' }: { locale?: Locale 
   const mbRef = useRef<typeof import('mapbox-gl').default | null>(null);
   const glowRef = useRef<{ remove: () => void } | null>(null);
   const [destView, setDestView] = useState<'dest' | 'route'>('dest');
-  const [light, setLight] = useState<LightPreset>('day');
-  const lightRef = useRef<LightPreset>('day');
+  const [light, setLight] = useState<LightPreset>('dusk');
+  const lightRef = useRef<LightPreset>('dusk');
   lightRef.current = light;
 
   /** Low, tilted close-up on the place itself: 3D buildings show from zoom 15. */
@@ -1293,6 +1334,25 @@ export default function JourneyStageMapbox({ locale = 'vi' }: { locale?: Locale 
     mapRef.current?.remove();
     mapRef.current = null;
   }, []);
+
+  /* The gold routes flow: step the dash pattern about 12 times a second.
+     Off for reduced motion, where the dash simply stays still. */
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !ready || reduced) return;
+    let raf = 0;
+    let last = 0;
+    let step = 0;
+    const tick = (t: number) => {
+      raf = requestAnimationFrame(tick);
+      if (t - last < 80) return;
+      last = t;
+      step = (step + 1) % FLOW_DASH.length;
+      if (map.getLayer('jm-flow')) map.setPaintProperty('jm-flow', 'line-dasharray', FLOW_DASH[step]);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [ready, reduced]);
 
   /* ------------------------------------------------------- pointer input */
 

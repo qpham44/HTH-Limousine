@@ -82,6 +82,12 @@ export function applyStandardTheme(map: MBMap, light: LightPreset = 'day') {
   set('show3dFacades', false);
   set('showPedestrianRoads', false);
   set('show3dObjects', true);
+  // Dusk haze on the horizon, so the tilted relief reads with depth.
+  try {
+    map.setFog({ range: [1, 9], color: '#F3C9A0', 'high-color': '#6E7FB0', 'horizon-blend': 0.18, 'space-color': '#2A2F4A', 'star-intensity': 0.1 });
+  } catch {
+    /* fog not supported here */
+  }
   if (!map.getSource('mapbox-dem')) {
     map.addSource('mapbox-dem', { type: 'raster-dem', url: 'mapbox://mapbox.mapbox-terrain-dem-v1', tileSize: 512, maxzoom: 14 });
   }
