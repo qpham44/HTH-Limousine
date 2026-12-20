@@ -82,6 +82,27 @@ export function applyStandardTheme(map: MBMap, light: LightPreset = 'day') {
   set('show3dFacades', false);
   set('showPedestrianRoads', false);
   set('show3dObjects', true);
+  // Close in, buildings rise in 3D and are coloured by height (our own layer below);
+  // Mapbox's landmark models (where it has them) stay on.
+  set('show3dBuildings', false);
+  set('show3dLandmarks', true);
+  set('colorBuildingHighlight', '#F6C453');
+  if (!map.getSource('jm-streets')) map.addSource('jm-streets', { type: 'vector', url: 'mapbox://mapbox.mapbox-streets-v8' });
+  if (!map.getLayer('jm-buildings')) {
+    map.addLayer({
+      id: 'jm-buildings', type: 'fill-extrusion', source: 'jm-streets', 'source-layer': 'building', minzoom: 13.5,
+      filter: ['==', ['get', 'extrude'], 'true'],
+      slot: 'middle',
+      paint: {
+        // Low houses warm stone, mid-rise champagne, towers deep gold.
+        'fill-extrusion-color': ['interpolate', ['linear'], ['get', 'height'], 0, '#E8CFA6', 12, '#D9AE6A', 30, '#C98B3E', 80, '#A8652A', 200, '#7E3F1A'],
+        'fill-extrusion-height': ['interpolate', ['linear'], ['zoom'], 13.5, 0, 14.5, ['get', 'height']],
+        'fill-extrusion-base': ['get', 'min_height'],
+        'fill-extrusion-opacity': 0.92,
+        'fill-extrusion-emissive-strength': 0.35,
+      },
+    } as never);
+  }
   // Dusk haze on the horizon, so the tilted relief reads with depth.
   try {
     map.setFog({ range: [1, 9], color: '#F3C9A0', 'high-color': '#6E7FB0', 'horizon-blend': 0.18, 'space-color': '#2A2F4A', 'star-intensity': 0.1 });

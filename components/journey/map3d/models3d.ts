@@ -13,6 +13,10 @@
  */
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
+import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
+import { MAP_CARS, type MapCarId } from './cars';
+import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import type { CustomLayerInterface, Map as MLMap } from 'maplibre-gl';
 import type { LngLat } from './geo';
 
@@ -39,6 +43,8 @@ export interface Bridge {
 export interface ModelsHandle {
   layer: CustomLayerInterface;
   setCar(pos: LngLat | null, heading: number): void;
+  /** Swap the car for one of MAP_CARS; the drawn van stays until the model has loaded. */
+  setCarModel(id: MapCarId): void;
   refreshTrees(): void;
   /** Relight the models to match the basemap's day, dusk or night preset. */
   setLight(light: 'day' | 'dusk' | 'night'): void;
@@ -53,7 +59,6 @@ const LIGHTS = {
 
 const RAD = Math.PI / 180;
 const VAN_LENGTH = 6.2;
-
 /* ------------------------------------------------------------------ helpers */
 
 function mat(color: string | number, opts: Partial<THREE.MeshStandardMaterialParameters> = {}) {
@@ -661,13 +666,64 @@ export function createModels(
   const van = buildVan();
   const car: Item & { on: boolean; heading: number } = {
     obj: van, at: [0, 0], minZoom: 0, radiusKm: Infinity, rot: 0, on: false, heading: 0,
-    // Readable at every zoom: ~58 px long far out, ~30 px close in, never smaller than life.
+    // Readable at every zoom: ~58 px long far out, ~46 px close in (the trip camera), never smaller than life.
     scale: (z) => {
       const lat = car.at[1] * RAD;
       const mpp = (40075016.686 * Math.cos(lat)) / (512 * 2 ** z);
-      const px = z <= 10 ? 58 : z >= 15 ? 30 : 58 - ((z - 10) / 5) * 28;
+      const px = z <= 10 ? 58 : z >= 15 ? 46 : 58 - ((z - 10) / 5) * 12;
       return Math.max(1, (px * mpp) / VAN_LENGTH);
     },
+  };
+
+  // Detailed car models replace the drawn van once loaded; the van stays if one fails.
+  const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
+  const carCache = new Map<string, Promise<THREE.Group>>();
+  let carEnv: THREE.Texture | null = null;
+  let wantedCar = '';
+  const lightUp = (root: THREE.Object3D) => {
+    if (!carEnv) return;
+    root.traverse((o) => {
+      if (!(o instanceof THREE.Mesh)) return;
+      for (const m of Array.isArray(o.material) ? o.material : [o.material]) {
+        if (m instanceof THREE.MeshStandardMaterial) { m.envMap = carEnv; m.needsUpdate = true; }
+      }
+    });
+  };
+  const loadCar = (id: MapCarId) => {
+    let p = carCache.get(id);
+    if (!p) {
+      const spec = MAP_CARS.find((c) => c.id === id)!;
+      p = loader.loadAsync(`/models/cars/${id}.glb`).then((gltf) => {
+        const model = gltf.scene;
+        model.rotation.y = spec.turn;
+        model.updateMatrixWorld(true);
+        const box = new THREE.Box3().setFromObject(model, true);
+        const size = box.getSize(new THREE.Vector3());
+        model.position.set(-(box.min.x + box.max.x) / 2, -box.min.y, -(box.min.z + box.max.z) / 2);
+        const holder = new THREE.Group();
+        holder.add(model);
+        holder.scale.setScalar(VAN_LENGTH / Math.max(size.x, size.z));
+        lightUp(holder);
+        return holder;
+      });
+      carCache.set(id, p);
+    }
+    return p;
+  };
+  const showCar = (id: MapCarId) => {
+    wantedCar = id;
+    loadCar(id)
+      .then((holder) => {
+        if (wantedCar !== id) return;
+        van.children.forEach((c) => {
+          if (!c.userData.car) c.traverse((o) => { if (o instanceof THREE.Mesh) o.geometry.dispose(); });
+        });
+        van.clear();
+        holder.userData.car = true;
+        van.add(holder);
+        map.triggerRepaint();
+      })
+      .catch((err) => console.warn('[journey map] car model unavailable', id, err));
   };
 
   // Trees: one instanced batch per shape, anchored where they were scattered.
@@ -712,6 +768,12 @@ export function createModels(
       renderer = new THREE.WebGLRenderer({ canvas: map.getCanvas(), context: gl, antialias: true });
       renderer.autoClear = false;
       renderer.outputColorSpace = THREE.SRGBColorSpace;
+      // Reflections for the cars' paint and glass; without them metal paint renders black.
+      const pmrem = new THREE.PMREMGenerator(renderer);
+      carEnv = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+      pmrem.dispose();
+      renderer.resetState();
+      for (const p of carCache.values()) void p.then(lightUp).catch(() => {});
       opts.onReady?.();
     },
     render(_gl, args) {
@@ -745,6 +807,9 @@ export function createModels(
   let lastKey = '';
   const handle: ModelsHandle = {
     layer,
+    setCarModel(id) {
+      showCar(id);
+    },
     setCar(pos, heading) {
       if (!pos) { car.on = false; map.triggerRepaint(); return; }
       car.on = true;
