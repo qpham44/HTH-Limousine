@@ -307,8 +307,8 @@ export default function FleetShowroom({
               key={`${model.still}-${shape}`}
               src={`${model.still}-${shape}.webp`}
               alt={model.alt}
-              width={tall ? 1512 : 2028}
-              height={tall ? 1200 : 960}
+              width={tall ? 2268 : 3042}
+              height={tall ? 1800 : 1440}
               className={`${styles.film} ${styles.still}`}
             />
           ) : still ? (

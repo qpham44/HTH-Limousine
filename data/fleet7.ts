@@ -8,7 +8,7 @@ export interface SevenSeater {
   name: string;
 }
 
-export const SEVEN_DIR = '/img/fleet7/v1';
+export const SEVEN_DIR = '/img/fleet7/v2';
 
 export const sevenSeaters: SevenSeater[] = [
   { key: 'innova', name: 'Toyota Innova Cross' },
