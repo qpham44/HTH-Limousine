@@ -666,11 +666,11 @@ export function createModels(
   const van = buildVan();
   const car: Item & { on: boolean; heading: number } = {
     obj: van, at: [0, 0], minZoom: 0, radiusKm: Infinity, rot: 0, on: false, heading: 0,
-    // Readable at every zoom: ~58 px long far out, ~46 px close in (the trip camera), never smaller than life.
+    // Readable at every zoom: ~288 px long far out, ~252 px close in (the trip camera), never smaller than life.
     scale: (z) => {
       const lat = car.at[1] * RAD;
       const mpp = (40075016.686 * Math.cos(lat)) / (512 * 2 ** z);
-      const px = z <= 10 ? 58 : z >= 15 ? 46 : 58 - ((z - 10) / 5) * 12;
+      const px = z <= 10 ? 288 : z >= 15 ? 252 : 288 - ((z - 10) / 5) * 36;
       return Math.max(1, (px * mpp) / VAN_LENGTH);
     },
   };
@@ -685,7 +685,13 @@ export function createModels(
     root.traverse((o) => {
       if (!(o instanceof THREE.Mesh)) return;
       for (const m of Array.isArray(o.material) ? o.material : [o.material]) {
-        if (m instanceof THREE.MeshStandardMaterial) { m.envMap = carEnv; m.needsUpdate = true; }
+        if (!(m instanceof THREE.MeshStandardMaterial)) continue;
+        m.envMap = carEnv;
+        // Fully metallic paint under a clear coat reads as chrome at map scale; tone it
+        // down so the body shows its real colour (the yellow 911, the Maybach's two-tone).
+        if (!m.metalnessMap && m.metalness > 0.5) m.metalness = 0.3;
+        if (m instanceof THREE.MeshPhysicalMaterial && m.clearcoat > 0.4) m.clearcoat = 0.4;
+        m.needsUpdate = true;
       }
     });
   };

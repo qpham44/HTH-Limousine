@@ -194,7 +194,6 @@ const C = {
     lightDay: 'Ban ngày',
     lightDusk: 'Hoàng hôn',
     lightNight: 'Buổi tối',
-    car: 'Xe chạy trên bản đồ',
     idealStyle: 'Nên đi theo kiểu',
     tourStop: 'Dừng',
     surprise: 'Gợi ý ngẫu nhiên',
@@ -276,7 +275,6 @@ const C = {
     lightDay: 'Day',
     lightDusk: 'Dusk',
     lightNight: 'Night',
-    car: 'Car on the map',
     idealStyle: 'Ideal trip style',
     tourStop: 'Stop',
     surprise: 'Surprise me',
@@ -810,7 +808,6 @@ export default function JourneyStageMapbox({ locale = 'vi' }: { locale?: Locale 
 
   const modelsRef = useRef<import('./map3d/models3d').ModelsHandle | null>(null);
   const carRef = useRef<{ pos: LngLat | null; brg: number }>({ pos: null, brg: 0 });
-  const [carId, setCarId] = useState<MapCarId>(MAP_CARS[0].id);
   const carIdRef = useRef<MapCarId>(MAP_CARS[0].id);
   const seq = useRef(0); // bumps on every new choice; stale animation steps check it
   const busy = useRef(false); // a choose-and-drive sequence is running
@@ -1319,8 +1316,12 @@ export default function JourneyStageMapbox({ locale = 'vi' }: { locale?: Locale 
           map.getContainer().querySelectorAll('.mapboxgl-compact-show').forEach((n) => n.classList.remove('mapboxgl-compact-show'));
           setReady(true);
         });
-        map.once('load', () => {
-          // The 3D miniatures (three.js) arrive once the map itself is on screen.
+        // The 3D miniatures and the car (three.js) arrive once the map is on screen: at the
+        // map's load event, or 2 s after the style if tiles (relief, buildings) keep it loading.
+        let modelsStarted = false;
+        const startModels = () => {
+          if (modelsStarted) return;
+          modelsStarted = true;
           const go = () => {
             if (cancelled || modelsRef.current) return;
             Promise.all([import('./map3d/models3d'), import('@/data/journey/models.json')])
@@ -1341,7 +1342,9 @@ export default function JourneyStageMapbox({ locale = 'vi' }: { locale?: Locale 
           const w = window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number };
           if (w.requestIdleCallback) w.requestIdleCallback(go, { timeout: 2500 });
           else window.setTimeout(go, 800);
-        });
+        };
+        map.once('load', startModels);
+        map.once('style.load', () => window.setTimeout(startModels, 2000));
         map.on('error', (e) => {
           // Tile hiccups are normal on mobile networks; only log them.
           if (process.env.NODE_ENV !== 'production') console.warn('[journey map]', e.error?.message ?? e);
@@ -2061,22 +2064,6 @@ export default function JourneyStageMapbox({ locale = 'vi' }: { locale?: Locale 
                   {label}
                 </button>
               ))}
-            </div>
-            <div className={styles.layerToggles}>
-              <select
-                aria-label={c.car}
-                className={styles.layerBtn}
-                value={carId}
-                disabled={!ready}
-                onChange={(e) => {
-                  const id = e.target.value as MapCarId;
-                  setCarId(id);
-                  carIdRef.current = id;
-                  modelsRef.current?.setCarModel(id);
-                }}
-              >
-                {MAP_CARS.map((car) => <option key={car.id} value={car.id}>{car.label}</option>)}
-              </select>
             </div>
             <div className={styles.layerToggles} role="group" aria-label={c.light}>
               {LIGHT_PRESETS.map((k) => (
