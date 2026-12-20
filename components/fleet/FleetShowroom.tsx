@@ -15,11 +15,22 @@ export interface ShowroomCar {
   /** Formatted amount, or null when HTH quotes per trip. */
   price: string | null;
   priceLabel: string;
-  href: string;
+  /** Detail page; absent for a class without one. */
+  href?: string;
   /** Video description for screen readers. */
   alt: string;
   /** Photo set shown inside the card; base path without the -800/-1600.webp suffix. */
   photos?: ShowroomPhoto[];
+  /** A class offered in several models: shown as stills, one per model, instead of a film. */
+  models?: ShowroomModel[];
+}
+
+export interface ShowroomModel {
+  key: string;
+  name: string;
+  /** Still base path; -wide.webp and -tall.webp are appended. */
+  still: string;
+  alt: string;
 }
 
 export interface ShowroomPhoto {
@@ -43,6 +54,7 @@ export default function FleetShowroom({
   cars: ShowroomCar[];
   copy: {
     selectorLabel: string;
+    modelLabel: string;
     seats: string;
     luggage: string;
     from: string;
@@ -58,6 +70,8 @@ export default function FleetShowroom({
   };
 }) {
   const [active, setActive] = useState(0);
+  const [modelAt, setModelAt] = useState(0);
+  const modelRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const [tall, setTall] = useState(false);
   const [still, setStill] = useState(false);
   const [ended, setEnded] = useState(false);
@@ -107,6 +121,8 @@ export default function FleetShowroom({
   }, []);
 
   const car = cars[active];
+  const models = car.models ?? [];
+  const model = models.length ? models[Math.min(modelAt, models.length - 1)] : null;
   const shape = tall ? 'tall' : 'wide';
   const src = `${VIDEO_DIR}/${car.key}-${shape}.mp4`;
   const poster = `${VIDEO_DIR}/${car.key}-${shape}.webp`;
@@ -114,6 +130,7 @@ export default function FleetShowroom({
   // A different car always opens on its film.
   useEffect(() => {
     setPhotoAt(null);
+    setModelAt(0);
   }, [active]);
 
   useEffect(() => {
@@ -130,7 +147,7 @@ export default function FleetShowroom({
   useEffect(() => {
     if (!ended) return;
     const links = cars
-      .filter((_, i) => i !== active)
+      .filter((c, i) => i !== active && !c.models)
       .map((c) => {
         const l = document.createElement('link');
         l.rel = 'prefetch';
@@ -219,6 +236,18 @@ export default function FleetShowroom({
     tabRefs.current[next]?.focus();
   };
 
+  const onModelKey = (e: React.KeyboardEvent, index: number) => {
+    let next = -1;
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') next = (index + 1) % models.length;
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') next = (index - 1 + models.length) % models.length;
+    if (e.key === 'Home') next = 0;
+    if (e.key === 'End') next = models.length - 1;
+    if (next < 0) return;
+    e.preventDefault();
+    setModelAt(next);
+    modelRefs.current[next]?.focus();
+  };
+
   return (
     <div className={styles.showroom}>
       <div className={styles.selector} role="tablist" aria-label={copy.selectorLabel}>
@@ -249,8 +278,40 @@ export default function FleetShowroom({
         role="tabpanel"
         aria-labelledby={`showroom-tab-${car.key}`}
       >
+        {model ? (
+          <div className={styles.models} role="radiogroup" aria-label={copy.modelLabel}>
+            {models.map((m, i) => (
+              <button
+                key={m.key}
+                ref={(el) => {
+                  modelRefs.current[i] = el;
+                }}
+                type="button"
+                role="radio"
+                aria-checked={m === model}
+                tabIndex={m === model ? 0 : -1}
+                className={styles.model}
+                onClick={() => setModelAt(i)}
+                onKeyDown={(e) => onModelKey(e, i)}
+              >
+                {m.name}
+              </button>
+            ))}
+          </div>
+        ) : null}
+
         <div ref={stageRef} className={`${styles.stage} ${tall ? styles.stageTall : ''}`}>
-          {still ? (
+          {model ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              key={`${model.still}-${shape}`}
+              src={`${model.still}-${shape}.webp`}
+              alt={model.alt}
+              width={tall ? 1512 : 2028}
+              height={tall ? 1200 : 960}
+              className={`${styles.film} ${styles.still}`}
+            />
+          ) : still ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img key={poster} src={poster} alt={car.alt} className={styles.film} />
           ) : (
@@ -317,7 +378,7 @@ export default function FleetShowroom({
               <span className={styles.photosNum}>{photos.length}</span>
             </button>
           ) : null}
-          {(ended && !still) || showing ? (
+          {(ended && !still && !model) || showing ? (
             <button type="button" className={styles.replay} onClick={replay}>
               {copy.replay}
             </button>
@@ -327,7 +388,7 @@ export default function FleetShowroom({
         <div className={styles.info} aria-live="polite">
           <div className={styles.titleBlock}>
             <span className="label">{car.category}</span>
-            <h2 className={styles.name}>{car.name}</h2>
+            <h2 className={styles.name}>{model ? model.name : car.name}</h2>
           </div>
           <dl className={styles.specs}>
             <div>
@@ -355,9 +416,11 @@ export default function FleetShowroom({
             <Link href={copy.bookHref} className="btn btn--gold">
               {copy.book}
             </Link>
-            <Link href={car.href} className="tlink">
-              {copy.details}
-            </Link>
+            {car.href ? (
+              <Link href={car.href} className="tlink">
+                {copy.details}
+              </Link>
+            ) : null}
           </div>
         </div>
       </div>

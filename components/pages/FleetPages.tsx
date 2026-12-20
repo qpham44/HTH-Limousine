@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { fleet, fleetBySlug, priceText } from '@/data/fleet';
 import showroomGallery from '@/data/showroomGallery.json';
+import { SEVEN_DIR, sevenCopy, sevenSeaters } from '@/data/fleet7';
 import { rateRows } from '@/data/rates';
 import { serviceBySlug } from '@/data/services';
 import { formatVnd } from '@/lib/quote';
@@ -135,7 +136,7 @@ const gallery = showroomGallery as Record<string, GalleryPhoto[]>;
 function showroomCars(locale: Locale): ShowroomCar[] {
   const c = copyFor[locale];
   const en = locale === 'en';
-  return [...fleet]
+  const cars: ShowroomCar[] = [...fleet]
     .sort((a, b) => Number(b.slug === SHOWROOM_FIRST) - Number(a.slug === SHOWROOM_FIRST))
     .map((v) => {
       const name = en ? v.nameEn : v.name;
@@ -153,6 +154,24 @@ function showroomCars(locale: Locale): ShowroomCar[] {
         photos: (gallery[v.key] ?? []).map((p) => ({ src: p.src, alt: en ? p.altEn : p.alt, width: p.width, height: p.height })),
       };
     });
+
+  // The 7-seat class sits right after the Kia Carnival, the other 7-seater.
+  const s = sevenCopy[locale];
+  const seven: ShowroomCar = {
+    key: 'suv7',
+    label: s.label,
+    name: s.label,
+    category: s.category,
+    seats: s.seats,
+    luggage: s.luggage,
+    price: null,
+    priceLabel: '',
+    alt: s.label,
+    models: sevenSeaters.map((m) => ({ key: m.key, name: m.name, still: `${SEVEN_DIR}/${m.key}`, alt: s.alt(m.name) })),
+  };
+  const at = cars.findIndex((c) => c.key === 'carnival');
+  cars.splice(at === -1 ? cars.length : at + 1, 0, seven);
+  return cars;
 }
 
 /** The fleet film showroom, wired to the fleet data. Used on /doi-xe and the home page. */
@@ -164,6 +183,7 @@ export function LocalShowroom({ locale = 'vi' }: { locale?: Locale }) {
       cars={showroomCars(locale)}
       copy={{
         selectorLabel: c.selectorLabel,
+        modelLabel: sevenCopy[locale].modelLabel,
         seats: c.seats,
         luggage: c.luggage,
         from: c.from,
