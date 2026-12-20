@@ -70,6 +70,16 @@ export function applyStandardTheme(map: MBMap, light: LightPreset = 'day') {
   // No highway shields or road names (QL50, CT.01 …): the 25 HTH routes
   // drawn on top are the only roads the map is about.
   set('showRoadLabels', false);
+  // White-model look: pale land, white buildings, blue-grey water, moss parks,
+  // and no basemap place names (the "Khu phố …" wards); our own labels name the places.
+  set('theme', 'faded');
+  set('showPlaceLabels', false);
+  set('colorLand', '#F3F2EE');
+  set('colorGreenspace', '#9DB184');
+  set('colorWater', '#B9CCD2');
+  set('colorBuildings', '#FBFBFA');
+  set('colorAdminBoundaries', '#C9C3B8');
+  set('show3dFacades', false);
   set('showPedestrianRoads', false);
   set('show3dObjects', true);
   if (!map.getSource('mapbox-dem')) {
@@ -83,9 +93,9 @@ export function applyStandardTheme(map: MBMap, light: LightPreset = 'day') {
    roads, so their colours go transparent instead. */
 export const BASEMAP_ROADS_FROM_ZOOM = 11;
 const ROAD_COLOURS = {
-  colorMotorways: 'hsl(214, 23%, 70%)',
-  colorTrunks: 'hsl(235, 20%, 70%)',
-  colorRoads: 'hsl(224, 25%, 80%)',
+  colorMotorways: '#D8D4CB',
+  colorTrunks: '#DDD9D0',
+  colorRoads: '#E2DFD8',
 };
 const CLEAR = 'hsla(0, 0%, 0%, 0)';
 

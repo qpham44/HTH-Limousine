@@ -402,8 +402,8 @@ const inRegion: ExpressionSpecification = [
 ];
 const noActive: ExpressionSpecification = ['==', ['global-state', 'active'], ''];
 // Imagery far out, a night map close in: labels stay light on a dark halo throughout.
-const labelColor = '#ffffff';
-const labelHalo = 'rgba(8, 12, 22, 0.82)';
+const labelColor = '#3A3631';
+const labelHalo = 'rgba(255, 255, 255, 0.95)';
 
 /** Our own sources and layers on top of the basemap. */
 function overlayLayers(locale: Locale): LayerSpecification[] {
@@ -463,8 +463,8 @@ function overlayLayers(locale: Locale): LayerSpecification[] {
         'text-allow-overlap': false, 'symbol-sort-key': 90,
       },
       paint: {
-        'text-color': ['match', ['get', 'kind'], 'sea', '#bcd6ff', 'country', 'rgba(255,255,255,0.78)', 'rgba(255,255,255,0.9)'],
-        'text-halo-color': 'rgba(5, 10, 20, 0.7)', 'text-halo-width': 1.2,
+        'text-color': ['match', ['get', 'kind'], 'sea', '#5F7C86', 'country', 'rgba(58,54,49,0.7)', '#3A3631'],
+        'text-halo-color': 'rgba(255, 255, 255, 0.9)', 'text-halo-width': 1.2,
         'text-opacity': ['interpolate', ['linear'], ['zoom'], DETAIL_ZOOM, 1, DETAIL_ZOOM + 0.8, 0],
       },
     },
@@ -477,7 +477,7 @@ function overlayLayers(locale: Locale): LayerSpecification[] {
         'symbol-sort-key': 50,
       },
       paint: {
-        'text-color': '#f3e2c7',
+        'text-color': '#5E5446',
         'text-halo-color': labelHalo, 'text-halo-width': 1.3,
         'icon-opacity': ['case', noActive, 1, 0.75],
         'text-opacity': ['case', noActive, 1, 0.75],
@@ -487,7 +487,7 @@ function overlayLayers(locale: Locale): LayerSpecification[] {
       id: 'jm-sights', type: 'symbol', source: 'jm-sights', minzoom: 11.2,
       filter: ['!=', ['get', 'dest'], ['global-state', 'active']],
       layout: {
-        'icon-image': ['coalesce', ['image', ['get', 'photo']], ['image', ['get', 'glyph']]],
+        'icon-image': ['image', ['get', 'glyph']],
         'icon-size': ['interpolate', ['linear'], ['zoom'], 11.2, 0.62, 15, 0.9],
         'icon-anchor': 'bottom', 'icon-allow-overlap': false,
         'text-field': ['get', 'name'], 'text-font': font, 'text-size': 11.5, 'text-anchor': 'top', 'text-offset': [0, 0.2],
@@ -512,12 +512,10 @@ function overlayLayers(locale: Locale): LayerSpecification[] {
       id: 'jm-dest', type: 'symbol', source: 'jm-dest',
       filter: ['all', inRegion, ['!=', ['get', 'id'], ['global-state', 'active']]],
       layout: {
-        'icon-image': ['coalesce', ['image', ['get', 'icon']], ['image', 'jm-fallback']],
-        'icon-size': ['interpolate', ['linear'], ['zoom'], 5, 0.58, 7.5, 0.74, 11, 0.86],
-        'icon-anchor': 'bottom', 'icon-allow-overlap': false, 'icon-padding': 1,
+        // No photo bubbles: the dot (jm-dest-dots) and the name carry each place.
         'text-field': ['get', 'name'], 'text-font': font,
         'text-size': ['interpolate', ['linear'], ['zoom'], 6, 11.5, 11, 13.5],
-        'text-anchor': 'top', 'text-offset': [0, 0.35], 'text-optional': true, 'text-max-width': 8,
+        'text-anchor': 'left', 'text-offset': [0.8, 0], 'text-optional': true, 'text-max-width': 8,
         'symbol-sort-key': ['get', 'sort'],
       },
       paint: {
@@ -529,7 +527,7 @@ function overlayLayers(locale: Locale): LayerSpecification[] {
     {
       id: 'jm-pins', type: 'symbol', source: 'jm-pins',
       layout: {
-        'icon-image': ['coalesce', ['image', ['get', 'icon']], ['image', ['get', 'glyph']]],
+        'icon-image': ['image', ['get', 'glyph']],
         'icon-size': ['case', ['==', ['get', 'id'], ['global-state', 'focus']], 1.12, ['>', ['get', 'n'], 0], 0.86, 0.66],
         'icon-anchor': 'bottom', 'icon-allow-overlap': true, 'icon-ignore-placement': false,
         'text-field': ['get', 'name'], 'text-font': font, 'text-size': ['case', ['>', ['get', 'n'], 0], 12.5, 11.5],
@@ -542,11 +540,9 @@ function overlayLayers(locale: Locale): LayerSpecification[] {
       id: 'jm-dest-active', type: 'symbol', source: 'jm-dest',
       filter: ['==', ['get', 'id'], ['global-state', 'active']],
       layout: {
-        'icon-image': ['coalesce', ['image', ['get', 'iconActive']], ['image', 'jm-fallback']],
-        'icon-size': ['interpolate', ['linear'], ['zoom'], 6, 0.85, 12, 1],
-        'icon-anchor': 'bottom', 'icon-allow-overlap': true, 'text-allow-overlap': true,
+        'text-allow-overlap': true,
         'text-field': ['get', 'name'], 'text-font': font, 'text-size': 15,
-        'text-anchor': 'top', 'text-offset': [0, 0.35],
+        'text-anchor': 'left', 'text-offset': [0.9, 0],
       },
       paint: { 'text-color': labelColor, 'text-halo-color': labelHalo, 'text-halo-width': 1.8 },
     },
@@ -1865,7 +1861,6 @@ export default function JourneyStageMapbox({ locale = 'vi' }: { locale?: Locale 
           onFocus={() => hoverChip(p.j.id, true)}
           onBlur={() => hoverChip(p.j.id, false)}
         >
-          {photos[p.j.id] ? <img className={styles.chipPhoto} src={photos[p.j.id].src} alt="" loading="lazy" decoding="async" /> : null}
           <span className={styles.chipNum}>{pad2(p.index)}</span>
           {name(p)}
         </button>

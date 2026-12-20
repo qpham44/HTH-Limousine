@@ -20,11 +20,11 @@ export interface Insets { l: number; r: number; t: number; b: number }
 export const PLATE = { w: 1200, h: 890 };
 export const NO_INSETS: Insets = { l: 0, r: 0, t: 0, b: 0 };
 
-/** One colour per region (teal, emerald, jade, champagne, slate), for markers, routes, chips and the key. */
+/** One earthy colour per region (no greens, which vanish on the moss parks), for markers, routes, chips and the key. */
 export const REGION_COLOR: Record<JourneyRegion, string> = {
   coast: '#1d6f80',
-  highlands: '#2e7a52',
-  mekong: '#6f8a2c',
+  highlands: '#7a5a46',
+  mekong: '#b5895a',
   nearby: '#b07d2a',
   business: '#4a5a6e',
   central: '#a3613b',
