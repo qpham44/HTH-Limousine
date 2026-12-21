@@ -1,37 +1,37 @@
 /* ==========================================================================
    HTH Limousine — design tokens
-   Dark-dominant obsidian/gold, from the HTH Limousine.dc.html redesign.
-   Gold is the only accent. Crimson is the logo, nowhere else.
+   Light-dominant: warm ivory ground, espresso ink, burgundy accent.
+   Burgundy is the only accent; one espresso passage gives contrast.
    ========================================================================== */
 
 :root {
   /* surfaces */
-  --ground:      #0A0708;  /* page */
-  --ground-alt:  #14100E;  /* alternating band, header wash, footer */
-  --cream:       #111113;  /* booking module, elevated panels */
-  --dark:        #050403;  /* the one deliberate near-black passage (D'Car band) */
-  --dark-alt:    #211913;  /* raised surface / hover */
+  --ground:      #F8F5EE;  /* page */
+  --ground-alt:  #F0EBE0;  /* alternating band, header wash, footer */
+  --cream:       #FFFDF8;  /* booking module, elevated panels */
+  --dark:        #201D19;  /* the one deliberate near-black passage (D'Car band) */
+  --dark-alt:    #2E2A24;  /* raised surface / hover */
 
   /* ink */
-  --ink:         #EEEAD5;
-  --ink-2:       #C9BFAC;
-  --ink-3:       #9C9384;
-  --ivory:       #EEEAD5;  /* text on the darkest passage */
-  --ivory-2:     #C9BFAC;
+  --ink:         #201D19;
+  --ink-2:       #4A443C;
+  --ink-3:       #6B6357;
+  --ivory:       #F8F5EE;  /* text on the darkest passage */
+  --ivory-2:     #D9D2C4;
 
-  /* rules — bronze hairlines on dark */
-  --rule:        rgba(97, 69, 44, 0.55);
-  --rule-2:      rgba(97, 69, 44, 0.7);
-  --rule-dark:   rgba(214, 158, 74, 0.26);
+  /* rules — espresso hairlines on ivory */
+  --rule:        rgba(32, 29, 25, 0.14);
+  --rule-2:      rgba(32, 29, 25, 0.24);
+  --rule-dark:   rgba(248, 245, 238, 0.18);
 
   /* accent — two values, one colour */
-  --gold:        #D69E4A;  /* rules, marks, fills */
-  --gold-ink:    #D69E4A;  /* gold as text, resting state */
-  --gold-deep:   #EEA943;  /* hover / emphasis gold */
-  --gold-warm:   #EEA943;  /* gold as text on the darkest passage */
+  --gold:        #771F24;  /* burgundy: rules, marks, fills */
+  --gold-ink:    #771F24;  /* burgundy as text, resting state */
+  --gold-deep:   #5E181C;  /* hover / emphasis burgundy */
+  --gold-warm:   #E3B7B1;  /* accent text on the espresso passage */
 
   /* logo only */
-  --crimson:     #B02026;
+  --crimson:     #771F24;
 
   /* type */
   --font-sans: var(--font-montserrat), system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -46,8 +46,7 @@
   --maxw: 1240px;
   --prose: 34rem;
 
-  /* Native date/time pickers, dropdown lists and scrollbars render dark too. */
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 select option { background: var(--ground-alt); color: var(--ink); }

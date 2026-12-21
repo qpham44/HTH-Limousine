@@ -5,7 +5,7 @@
 .module {
   --fill: rgba(214, 158, 74, 0.08);
   --fill-2: rgba(214, 158, 74, 0.16);
-  --field: #0b0908;
+  --field: #F8F5EE;
   --focus: rgba(214, 158, 74, 0.3);
   --spring: cubic-bezier(0.32, 0.72, 0, 1);
 
@@ -17,15 +17,15 @@
   box-shadow: 0 18px 48px -34px rgba(27, 25, 22, 0.4);
   overflow: clip;
 }
-.module select option { background: #17130f; color: var(--ink); }
+.module select option { background: #FFFDF8; color: var(--ink); }
 
 /* Over the hero photograph: dark glass, the photo faintly present behind it. */
 .overlay {
-  background: rgba(14, 11, 11, 0.78);
+  background: rgba(255, 253, 248, 0.94);
   backdrop-filter: blur(22px) saturate(0.9);
   -webkit-backdrop-filter: blur(22px) saturate(0.9);
   border: 1px solid rgba(214, 158, 74, 0.22);
-  box-shadow: 0 32px 80px -32px rgba(0, 0, 0, 0.7);
+  box-shadow: 0 32px 80px -32px rgba(32, 29, 25, 0.28);
 }
 
 /* Labels: sentence case, no tracking. */
@@ -94,7 +94,7 @@
   z-index: -1;
   border-radius: 9px;
   background: var(--gold);
-  box-shadow: 0 6px 16px -8px rgba(0, 0, 0, 0.6);
+  box-shadow: 0 6px 16px -8px rgba(32, 29, 25, 0.3);
   transition: transform 0.38s var(--spring), width 0.38s var(--spring), height 0.38s var(--spring);
 }
 .segItem {
@@ -174,7 +174,7 @@
 }
 .field input:hover,
 .field select:hover,
-.pickerBtn:hover:not(:disabled) { background-color: #14100d; }
+.pickerBtn:hover:not(:disabled) { background-color: #F0EBE0; }
 .field input:focus-visible,
 .field select:focus-visible,
 .pickerBtn:focus-visible,
@@ -273,13 +273,13 @@
 .mapBox {
   position: relative;
   aspect-ratio: 16 / 10;
-  background: #0b0908;
+  background: #F0EBE0;
   border-radius: 14px;
   overflow: hidden;
 }
 /* The site darkens map tiles for its dark pages; this sheet is light. */
-.mapBox :global(.leaflet-container) { background: #0b0908; }
-.mapBox :global(.leaflet-bar a) { background: #17130f !important; color: var(--ink) !important; }
+.mapBox :global(.leaflet-container) { background: #F0EBE0; }
+.mapBox :global(.leaflet-bar a) { background: #FFFDF8 !important; color: var(--ink) !important; }
 @media (max-width: 1060px) {
   .mapBox { aspect-ratio: 16 / 9; max-height: 300px; }
 }
@@ -290,7 +290,7 @@
   padding: 10px 14px;
   pointer-events: none;
   border-radius: 12px;
-  background: rgba(10, 7, 8, 0.85);
+  background: rgba(255, 253, 248, 0.9);
   backdrop-filter: blur(16px) saturate(1.6);
   -webkit-backdrop-filter: blur(16px) saturate(1.6);
   z-index: 500;
@@ -389,12 +389,12 @@
   top: calc(100% + 8px);
   left: 0;
   z-index: 40;
-  background: #17130f;
+  background: #FFFDF8;
   backdrop-filter: blur(24px) saturate(1.8);
   -webkit-backdrop-filter: blur(24px) saturate(1.8);
   border: 1px solid rgba(214, 158, 74, 0.26);
   border-radius: 14px;
-  box-shadow: 0 24px 60px -18px rgba(0, 0, 0, 0.75);
+  box-shadow: 0 24px 60px -18px rgba(32, 29, 25, 0.3);
   transform-origin: top left;
   animation: popIn 0.26s var(--spring);
 }
@@ -516,5 +516,5 @@
 
 /* Phones: the hero photo behind is dark, so the material thickens. */
 @media (max-width: 720px) {
-  .overlay { background: rgba(14, 11, 11, 0.95); }
+  .overlay { background: rgba(255, 253, 248, 0.97); }
 }

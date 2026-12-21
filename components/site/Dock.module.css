@@ -23,7 +23,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: var(--dark-alt);
+  background: var(--cream);
   border: 1px solid var(--rule-2);
   color: var(--ink);
   font-size: 15px;
