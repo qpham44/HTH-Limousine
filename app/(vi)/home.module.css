@@ -367,14 +367,14 @@
   gap: 10px;
   padding: 2px clamp(28px, 3.4vw, 52px);
 }
-.heroStat + .heroStat { border-left: 1px solid rgba(248, 245, 238, 0.32); }
+.heroStat + .heroStat { border-left: 1px solid rgba(214, 158, 74, 0.38); }
 .heroStat dd {
   margin: 0;
   font-size: clamp(3rem, 4.8vw, 4.125rem);
   font-weight: 500;
   line-height: 1;
   letter-spacing: -0.02em;
-  color: var(--ivory);
+  color: var(--gold-classic);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }

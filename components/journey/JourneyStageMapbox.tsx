@@ -1,6 +1,5 @@
 'use client';
 
-import { MAP_CARS, type MapCarId } from './map3d/cars';
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { preconnect } from 'react-dom';
 import Image from 'next/image';
@@ -808,7 +807,6 @@ export default function JourneyStageMapbox({ locale = 'vi' }: { locale?: Locale 
 
   const modelsRef = useRef<import('./map3d/models3d').ModelsHandle | null>(null);
   const carRef = useRef<{ pos: LngLat | null; brg: number }>({ pos: null, brg: 0 });
-  const carIdRef = useRef<MapCarId>(MAP_CARS[0].id);
   const seq = useRef(0); // bumps on every new choice; stale animation steps check it
   const busy = useRef(false); // a choose-and-drive sequence is running
   const tilesRef = useRef<string[] | undefined>(undefined);
@@ -1271,7 +1269,8 @@ export default function JourneyStageMapbox({ locale = 'vi' }: { locale?: Locale 
           cooperativeGestures: window.matchMedia('(pointer: coarse)').matches,
           scrollZoom: false,
           attributionControl: false,
-          antialias: true,
+          // Antialiasing a full-width 3D map costs more than it shows; off for smoother trips.
+          antialias: false,
           fadeDuration: 220,
           locale: {
             'ScrollZoomBlocker.CtrlMessage': c.gestureWin,
@@ -1346,7 +1345,6 @@ export default function JourneyStageMapbox({ locale = 'vi' }: { locale?: Locale 
                 modelsRef.current = h;
                 h.setLight(lightRef.current);
                 h.setCar(carRef.current.pos, carRef.current.brg);
-                h.setCarModel(carIdRef.current);
                 h.refreshTrees();
               })
               .catch((err) => console.warn('[journey map] 3D models unavailable', err));

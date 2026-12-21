@@ -30,6 +30,9 @@
   --gold-deep:   #5E181C;  /* hover / emphasis burgundy */
   --gold-warm:   #E3B7B1;  /* accent text on the espresso passage */
 
+  /* gold kept for the hero figures and the night timeline */
+  --gold-classic: #D69E4A;
+
   /* logo only */
   --crimson:     #771F24;
 

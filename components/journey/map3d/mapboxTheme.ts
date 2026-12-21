@@ -81,22 +81,22 @@ export function applyStandardTheme(map: MBMap, light: LightPreset = 'day') {
   set('colorAdminBoundaries', '#C9C3B8');
   set('show3dFacades', false);
   set('showPedestrianRoads', false);
-  set('show3dObjects', true);
-  // Close in, buildings rise in 3D and are coloured by height (our own layer below);
-  // Mapbox's landmark models (where it has them) stay on.
+  // Mapbox's own 3D trees, objects and landmark models are off: they cost frames on
+  // every trip. Close in, our own buildings rise in 3D, coloured by height (below).
+  set('show3dObjects', false);
   set('show3dBuildings', false);
-  set('show3dLandmarks', true);
+  set('show3dLandmarks', false);
   set('colorBuildingHighlight', '#F6C453');
   if (!map.getSource('jm-streets')) map.addSource('jm-streets', { type: 'vector', url: 'mapbox://mapbox.mapbox-streets-v8' });
   if (!map.getLayer('jm-buildings')) {
     map.addLayer({
-      id: 'jm-buildings', type: 'fill-extrusion', source: 'jm-streets', 'source-layer': 'building', minzoom: 13.5,
+      id: 'jm-buildings', type: 'fill-extrusion', source: 'jm-streets', 'source-layer': 'building', minzoom: 14,
       filter: ['==', ['get', 'extrude'], 'true'],
       slot: 'middle',
       paint: {
         // Low houses warm stone, mid-rise champagne, towers deep gold.
         'fill-extrusion-color': ['interpolate', ['linear'], ['get', 'height'], 0, '#E8CFA6', 12, '#D9AE6A', 30, '#C98B3E', 80, '#A8652A', 200, '#7E3F1A'],
-        'fill-extrusion-height': ['interpolate', ['linear'], ['zoom'], 13.5, 0, 14.5, ['get', 'height']],
+        'fill-extrusion-height': ['interpolate', ['linear'], ['zoom'], 14, 0, 15, ['get', 'height']],
         'fill-extrusion-base': ['get', 'min_height'],
         'fill-extrusion-opacity': 0.92,
         'fill-extrusion-emissive-strength': 0.35,

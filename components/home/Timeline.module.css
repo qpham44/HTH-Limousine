@@ -4,6 +4,15 @@
    SCROLL_SCREENS constant in scene.ts. */
 
 .tl {
+  /* A night passage: keeps the gold accent and light ink of the original dark
+     theme, whatever the page palette is. */
+  --gold: var(--gold-classic);
+  --gold-ink: var(--gold-classic);
+  --gold-deep: #EEA943;
+  --gold-warm: #EEA943;
+  --ink: #EEEAD5;
+  --ink-2: #C9BFAC;
+  --ink-3: #9C9384;
   --tl-bg: #08090b;
   --tl-hair: rgba(238, 234, 213, 0.14);
   --tl-side: clamp(24px, 6vw, 104px);
