@@ -3,14 +3,13 @@
 /* Wider than the text sections, like the fleet row, so the photographs read. */
 .section {
   --maxw: 1560px;
-  /* Black passage (owner's choice); the logo tiles stay ivory so the
-     white-backed logo files read cleanly. */
-  --iv-bg: #050404;
-  --iv-card: #141110;
-  --iv-ink: var(--ivory);
-  --iv-ink-2: var(--ivory-2);
+  /* Same ivory ground as the rest of the page; logo tiles stay white-backed. */
+  --iv-bg: var(--ground);
+  --iv-card: var(--cream);
+  --iv-ink: var(--ink);
+  --iv-ink-2: var(--ink-2);
   --iv-ink-3: var(--ink-3);
-  --iv-rule: rgba(238, 234, 213, 0.12);
+  --iv-rule: var(--rule);
   background: var(--iv-bg);
   color: var(--iv-ink);
   padding-block: clamp(72px, 9vw, 132px);

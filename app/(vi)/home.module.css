@@ -408,7 +408,7 @@
 }
 .storyText { display: flex; flex-direction: column; gap: 22px; }
 .storyText h2 { max-width: 22ch; }
-.storyText p { color: var(--ivory-2); font-size: 1.1875rem; line-height: 1.8; }
+.storyText p { color: var(--ink-2); font-size: 1.1875rem; line-height: 1.8; }
 .storySource {
   align-self: flex-start;
   margin-top: -6px;
@@ -419,11 +419,11 @@
   color: var(--gold);
   transition: color 0.2s ease;
 }
-.storySource:hover { color: var(--gold-warm); }
+.storySource:hover { color: var(--gold-deep); }
 .storySource:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
 
 .storyFigure { margin: 0; display: flex; flex-direction: column; gap: 14px; }
-.storyPhoto { position: relative; overflow: hidden; aspect-ratio: 1238 / 1135; background: var(--dark-alt); }
+.storyPhoto { position: relative; overflow: hidden; aspect-ratio: 1238 / 1135; background: var(--ground-alt); }
 .storyPhoto img { width: 100%; height: 100%; object-fit: cover; }
 .storyCaption { font-size: 14px; color: var(--ink-3); }
 .storyQuote {
@@ -431,7 +431,7 @@
   padding: 4px 0 4px 22px;
   border-left: 2px solid var(--gold);
 }
-.storyQuote p { font-size: 1.05rem; line-height: 1.7; color: var(--ivory); }
+.storyQuote p { font-size: 1.05rem; line-height: 1.7; color: var(--ink); }
 .storyQuote footer {
   display: flex;
   flex-direction: column;
@@ -445,7 +445,7 @@
 .partners {
   margin-top: clamp(48px, 7vw, 84px);
   padding-block: 26px 30px;
-  border-block: 1px solid var(--rule-dark);
+  border-block: 1px solid var(--rule);
 }
 .partnersLabel { margin-bottom: 22px; }
 .marquee {
@@ -480,7 +480,7 @@
   max-width: 46rem;
   margin-top: clamp(40px, 6vw, 72px);
 }
-.storyClosing p { font-size: clamp(1.15rem, 1.8vw, 1.4rem); line-height: 1.6; color: var(--ivory); }
+.storyClosing p { font-size: clamp(1.15rem, 1.8vw, 1.4rem); line-height: 1.6; color: var(--ink); }
 
 @media (max-width: 900px) {
   .storyGrid { grid-template-columns: 1fr; }

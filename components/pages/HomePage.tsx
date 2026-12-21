@@ -113,10 +113,10 @@ export default function HomePage({ locale = 'vi' }: { locale?: Locale }) {
       {/* Hero: the depot from dusk to daylight as the page scrolls ---------- */}
       <NightDayHero
         label={en ? 'HTH Limousine' : 'Giới thiệu HTH Limousine'}
-        nightAlt={
+        imageAlt={
           en
-            ? 'The HTH Limousine fleet outside the depot at dusk: BMW 5 Series, Kia Carnival, Ford Transit, Hyundai Solati D’Car and a 45-seat Hyundai Universe coach'
-            : 'Đội xe HTH Limousine xếp hàng trước xưởng lúc chạng vạng: BMW 5 Series, Kia Carnival, Ford Transit, Hyundai Solati D’Car và xe khách Hyundai Universe 45 chỗ'
+            ? 'The HTH Limousine fleet outside the depot in the afternoon: BMW 5 Series, Kia Carnival, Ford Transit, Hyundai Solati D’Car and a 45-seat Hyundai Universe coach'
+            : 'Đội xe HTH Limousine xếp hàng trước xưởng vào buổi chiều: BMW 5 Series, Kia Carnival, Ford Transit, Hyundai Solati D’Car và xe khách Hyundai Universe 45 chỗ'
         }
         clockLabel={en ? 'Dispatch on duty 24/7' : 'Điều phối viên trực 24/7'}
         cueHref="#dat-xe"
@@ -162,7 +162,7 @@ export default function HomePage({ locale = 'vi' }: { locale?: Locale }) {
       </section>
 
       {/* About HTH: the one deliberate dark passage ----------------------------- */}
-      <section className={`section section--dark ${styles.story}`} id="gioi-thieu">
+      <section className={`section ${styles.story}`} id="gioi-thieu">
         <div className="wrap">
           <div className={styles.storyGrid}>
             <div className={`${styles.storyText} reveal`}>
