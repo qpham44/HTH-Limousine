@@ -465,8 +465,14 @@
   /* Duration is set inline from the logo count (HomePage.tsx). */
   animation: marquee 200s linear infinite;
 }
-.marqueeTrack li { display: flex; align-items: center; height: 52px; opacity: 0.72; transition: opacity 0.2s ease; }
-.marqueeTrack img { display: block; max-width: none; }
+.marqueeTrack li { display: flex; align-items: center; height: 52px; opacity: 0.85; transition: opacity 0.2s ease; }
+.marqueeTrack img {
+  display: block;
+  max-width: none;
+  /* The logo files are ivory (cut for a dark band); on the ivory page they are
+     drawn in espresso so they read clearly. */
+  filter: brightness(0) invert(11%) sepia(8%) saturate(900%) hue-rotate(350deg);
+}
 @media (hover: hover) and (pointer: fine) {
   .marquee:hover .marqueeTrack { animation-play-state: paused; }
   .marqueeTrack li:hover { opacity: 1; }
