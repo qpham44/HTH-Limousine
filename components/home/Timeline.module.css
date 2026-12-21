@@ -8,8 +8,8 @@
   --tl-hair: rgba(238, 234, 213, 0.14);
   --tl-side: clamp(24px, 6vw, 104px);
   position: relative;
-  height: 600vh;
-  height: 600svh;
+  height: 440vh;
+  height: 440svh;
   margin-top: clamp(96px, 10vw, 150px);
   background: var(--tl-bg);
   color: var(--ivory);
