@@ -762,15 +762,16 @@ export async function mountTimelineScene(dom: TimelineDom, opts: { locale: 'vi' 
 
   /* ---------------------------------------------------------------- the story, in beats */
 
-  // At each year the car stands still while its doors open and close again.
-  const DWELL = 0.85, TRAVEL = 0.45, CREEP = 0, ROLL = 0.8;
+  // The doors open once, at the first year (the start of the story). Later years
+  // are short pauses, so one scroll reads the card and the next drives on.
+  const DWELL = 0.85, STOP = 0.35, TRAVEL = 0.45, CREEP = 0, ROLL = 0.8;
   const beats: Beat[] = [];
   let bt = 0;
   const push = (o: Omit<Beat, 'b0' | 'b1'>): Beat => { const b = { ...o, b0: bt, b1: bt + o.len } as Beat; bt += o.len; beats.push(b); return b; };
   push({ kind: 'intro', len: 0.6 });
   const dwellBeats: Beat[] = [];
   STOP_S.forEach((s, i) => {
-    dwellBeats.push(push({ kind: 'dwell', i, len: DWELL, s0: s, s1: s + CREEP }));
+    dwellBeats.push(push({ kind: 'dwell', i, len: i === 0 ? DWELL : STOP, s0: s, s1: s + CREEP }));
     if (i < STOP_S.length - 1) push({ kind: 'travel', i, len: TRAVEL, s0: s + CREEP, s1: STOP_S[i + 1], d: STOP_S[i + 1] - s - CREEP });
   });
   const FIN_S = STOP_S[STOP_S.length - 1] + CREEP;
@@ -822,7 +823,7 @@ export async function mountTimelineScene(dom: TimelineDom, opts: { locale: 'vi' 
       pose = blendPose(OVER_SOUTH, chase(0, 1), ease(t));
     } else if (bk.kind === 'dwell') {
       vs = lerp(bk.s0!, bk.s1!, t); pose = chase(vs, 1);
-      door = smooth(0.04, 0.3, t) * (1 - smooth(0.72, 0.95, t));
+      if (bk.i === 0) door = smooth(0.04, 0.3, t) * (1 - smooth(0.72, 0.95, t));
     } else if (bk.kind === 'travel') {
       vs = lerp(bk.s0!, bk.s1!, ease(t));
       const zmax = Math.min(Math.max(1 + bk.d! / 40, 1.35), 16);
