@@ -666,11 +666,11 @@ export function createModels(
   const van = buildVan();
   const car: Item & { on: boolean; heading: number } = {
     obj: van, at: [0, 0], minZoom: 0, radiusKm: Infinity, rot: 0, on: false, heading: 0,
-    // Readable at every zoom: ~288 px long far out, ~252 px close in (the trip camera), never smaller than life.
+    // Readable at every zoom: ~150 px long far out, ~130 px close in (the trip camera), never smaller than life.
     scale: (z) => {
       const lat = car.at[1] * RAD;
       const mpp = (40075016.686 * Math.cos(lat)) / (512 * 2 ** z);
-      const px = z <= 10 ? 288 : z >= 15 ? 252 : 288 - ((z - 10) / 5) * 36;
+      const px = z <= 10 ? 150 : z >= 15 ? 130 : 150 - ((z - 10) / 5) * 20;
       return Math.max(1, (px * mpp) / VAN_LENGTH);
     },
   };

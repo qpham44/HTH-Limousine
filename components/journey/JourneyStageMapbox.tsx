@@ -925,6 +925,7 @@ export default function JourneyStageMapbox({ locale = 'vi' }: { locale?: Locale 
       park(id);
       if (!m || reduced) { arrive(); return; }
       // A destination picked by the visitor: the camera drops onto the car and follows the trip.
+      startModelsRef.current?.();
       if (!opts.fromTour && flyRouteRef.current) {
         setDestView('dest');
         flyRouteRef.current();
@@ -1058,6 +1059,8 @@ export default function JourneyStageMapbox({ locale = 'vi' }: { locale?: Locale 
   }, [destCamera, setActiveLine, stopFly, syncTerrain]);
 
   const flyRouteRef = useRef<(() => void) | null>(null);
+  /** Loads the three.js models now (a trip needs the car) instead of waiting for idle time. */
+  const startModelsRef = useRef<(() => void) | null>(null);
   flyRouteRef.current = flyRoute;
 
   /* ------------------------------------------------------- map lifecycle */
@@ -1080,18 +1083,27 @@ export default function JourneyStageMapbox({ locale = 'vi' }: { locale?: Locale 
     return () => { pre.disconnect(); io.disconnect(); };
   }, []);
 
-  // Fetch the map library and its data while the visitor reads the top of the page.
+  // Fetch the map library and its data once the visitor starts scrolling, in idle time,
+  // so the hero and booking form load and respond first (the library is ~500 KB of JS).
   useEffect(() => {
-    TILE_HOSTS.forEach((h) => preconnect(h, { crossOrigin: 'anonymous' }));
+    let done = false;
     const warm = () => {
+      if (done) return;
+      done = true;
+      TILE_HOSTS.forEach((h) => preconnect(h, { crossOrigin: 'anonymous' }));
       void import('mapbox-gl');
       void fetch('/data/journey/basemap.json');
       void fetch(GEO_URL);
       void fetch(WORKER);
     };
     const w = window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number };
-    if (w.requestIdleCallback) w.requestIdleCallback(warm, { timeout: 2500 });
-    else window.setTimeout(warm, 1500);
+    const onFirstScroll = () => {
+      window.removeEventListener('scroll', onFirstScroll);
+      if (w.requestIdleCallback) w.requestIdleCallback(warm, { timeout: 1500 });
+      else window.setTimeout(warm, 300);
+    };
+    window.addEventListener('scroll', onFirstScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onFirstScroll);
   }, []);
 
   useEffect(() => {
@@ -1340,11 +1352,13 @@ export default function JourneyStageMapbox({ locale = 'vi' }: { locale?: Locale 
               .catch((err) => console.warn('[journey map] 3D models unavailable', err));
           };
           const w = window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number };
-          if (w.requestIdleCallback) w.requestIdleCallback(go, { timeout: 2500 });
-          else window.setTimeout(go, 800);
+          if (w.requestIdleCallback) w.requestIdleCallback(go, { timeout: 6000 });
+          else window.setTimeout(go, 3000);
         };
         map.once('load', startModels);
-        map.once('style.load', () => window.setTimeout(startModels, 2000));
+        startModelsRef.current = startModels;
+        // The map's load event can wait on every tile; start the car soon after the style anyway.
+        map.once('style.load', () => window.setTimeout(startModels, 2500));
         map.on('error', (e) => {
           // Tile hiccups are normal on mobile networks; only log them.
           if (process.env.NODE_ENV !== 'production') console.warn('[journey map]', e.error?.message ?? e);
@@ -1382,36 +1396,41 @@ export default function JourneyStageMapbox({ locale = 'vi' }: { locale?: Locale 
 
   /* Lights run out from Saigon to every destination; each place glows and its name
      warms as the light arrives. Off for reduced motion: places keep a steady glow. */
+  // Performance: runs only while the map is on screen, at ~15 fps,
+  // and leaves the map idle (no repaints) between runs.
   useEffect(() => {
     const map = mapRef.current;
-    if (!map || !ready || reduced) return;
-    const cream = [255, 246, 232];
-    const gold = [255, 214, 120];
+    if (!map || !ready || reduced || !onScreen) return;
     let raf = 0;
     let last = 0;
+    let resting = false;
     const start = performance.now();
     const tick = (now: number) => {
       raf = requestAnimationFrame(tick);
-      if (now - last < 33) return;
+      if (now - last < 66) return;
       last = now;
       const t = (now - start) % COMET_CYCLE_MS;
       const head = (t / COMET_RUN_MS) * 1.25;
       const since = t - COMET_RUN_MS / 1.25;
       const pulse = since >= 0 ? Math.exp(-since / 700) : 0;
+      // Between runs nothing moves: paint once more at rest, then stop touching the map.
+      if (head > 1.25 && pulse < 0.02) {
+        if (resting) return;
+        resting = true;
+      } else resting = false;
       if (map.getLayer('jm-flow')) map.setPaintProperty('jm-flow', 'line-gradient', cometGradient(head));
       if (map.getLayer('jm-dest-glow')) {
         const k = 1 + 0.7 * pulse;
         map.setPaintProperty('jm-dest-glow', 'circle-radius', ['interpolate', ['linear'], ['zoom'], 5, 9 * k, 10, 16 * k]);
         map.setPaintProperty('jm-dest-glow', 'circle-opacity', (0.4 + 0.5 * pulse) * (activeRef.current ? 0.4 : 1));
       }
-      if (map.getLayer('jm-dest')) {
-        const [r, g, b] = cream.map((c, i) => Math.round(c + (gold[i] - c) * pulse));
-        map.setPaintProperty('jm-dest', 'text-color', `rgb(${r}, ${g}, ${b})`);
-      }
     };
     raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
-  }, [ready, reduced]);
+    return () => {
+      cancelAnimationFrame(raf);
+      if (map.getLayer('jm-flow')) map.setPaintProperty('jm-flow', 'line-gradient', cometGradient(-1));
+    };
+  }, [ready, reduced, onScreen]);
 
   /* ------------------------------------------------------- pointer input */
 
