@@ -121,12 +121,23 @@
 }
 .clock { display: flex; align-items: baseline; gap: 14px; }
 .clockLabel { font-size: 13px; color: var(--ink-2); }
-/* Laptops: no room for the button beside the figures without covering the last
-   one, so it takes its own centred row right under them. */
+/* Laptops: a shorter screen, so the copy has to stay a low band under the
+   vehicles. One line of headline, the figures under it on the left, the button
+   on the right of the same row, all clear of the contact dock. */
 @media (min-width: 1001px) and (max-width: 1679px) {
-  .stageCopy { padding-bottom: calc(clamp(24px, 4svh, 40px) + 48px + 24px); }
-  .heroCopy { gap: clamp(20px, 3svh, 32px); }
-  .stageFoot .stageFootRow { justify-content: center; padding-right: var(--gutter); }
+  .stageCopy { padding-bottom: clamp(20px, 3.4svh, 36px); }
+  .stageFoot { padding-bottom: clamp(20px, 3.4svh, 36px); }
+  .heroCopy { align-items: flex-start; gap: clamp(16px, 2.6svh, 28px); text-align: left; }
+  .heroText { align-items: flex-start; }
+  .heroTitle { font-size: 2.7vw; line-height: 1.15; }
+  .heroLine { display: inline; }
+  .heroFacts { align-self: stretch; justify-content: flex-start; }
+  .heroFacts .heroStats { margin-top: 0; }
+  .heroFacts .heroStat { gap: 8px; padding: 0 2vw; }
+  .heroFacts .heroStat:first-child { padding-left: 0; }
+  .heroFacts .heroStat dd { font-size: 3.4vw; }
+  .heroFacts .heroStat dt { font-size: 12px; letter-spacing: 0.1em; }
+  .stageFoot .stageFootRow { justify-content: flex-end; }
   .stageFootRow .clock { display: none; }
 }
 /* A real button, not a scroll cue: no one should have to guess that scrolling books a car. */
