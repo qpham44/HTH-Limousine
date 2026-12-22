@@ -46,12 +46,12 @@ const baseFleet: Vehicle[] = [
     categoryEn: 'D’Car limousine · 9–12 seats',
     seats: '9 – 12 khách',
     seatsEn: '9 – 12 passengers',
-    luggage: 'Khoang hành lý riêng phía sau, chứa được 5 vali lớn và túi xách',
+    luggage: 'Khoang sau để được 5 vali lớn và túi xách.',
     luggageEn: 'A separate rear hold that takes five large cases and soft bags',
     blurb: 'Trần cao, có thể đứng thẳng trong khoang. Dòng xe được khách hàng đặt nhiều nhất.',
     blurbEn: 'A high roof you can stand up in. The car our customers ask for most.',
     intro:
-      'Ghế da ngả sâu, bàn gỗ giữa hai hàng ghế và khoang hành lý tách riêng phía sau. Xe phù hợp cả những chặng ngắn trong nội thành lẫn cung đường dài Sài Gòn – Đà Lạt, để khách vẫn thoải mái, tỉnh táo khi xuống xe.',
+      'Trên đường đi Đà Lạt, bạn có thể ngả ghế da để nghỉ hoặc dùng bàn gỗ giữa hai hàng ghế. Vali được xếp ở khoang riêng phía sau, để lối đi trong xe thông thoáng.',
     introEn:
       'Deep-reclining leather seats, a wood table between the rows, and a separate luggage hold at the back. It handles a city morning and a Saigon–Đà Lạt run equally well.',
     hero: '/img/solati.webp',
@@ -79,7 +79,7 @@ const baseFleet: Vehicle[] = [
     blurb: 'Ghế da ngả, bàn gấp và rèm che riêng cho từng khoang.',
     blurbEn: 'Reclining leather, folding tables, a curtain for each bay.',
     intro:
-      'Phiên bản D’Car trên nền Ford Transit với khoang khách rộng rãi; vừa mở cửa trượt đã thấy hàng ghế thương gia. Đây là xe quen của các đoàn khách nước ngoài và những chuyến ra sân golf từ sáng sớm.',
+      'Từ những chuyến đón đoàn ở sân bay đến buổi đi chơi golf lúc sáng sớm, Ford Transit D’Car có đủ không gian để khách ngả ghế nghỉ trong khi hành lý được xếp riêng ở phía sau.',
     introEn:
       'The D’Car conversion on a Ford Transit: a wide cabin, and business-class seats the moment the sliding door opens. A familiar choice for foreign delegations and early tee times.',
     hero: '/img/transit-dcar.webp',
@@ -107,7 +107,7 @@ const baseFleet: Vehicle[] = [
     blurb: 'Khoang xe yên tĩnh, hợp với những buổi cần chỉn chu và kín đáo.',
     blurbEn: 'A quiet cabin, for arrivals that call for composure.',
     intro:
-      'Đón đối tác tại sảnh khách sạn, đưa ban giám đốc đi họp hay tháp tùng đoàn ngoại giao. Tài xế hiểu khi nào nên trò chuyện và khi nào cần giữ yên lặng.',
+      'BMW 5 Series phù hợp khi cần đón đối tác tại khách sạn hoặc đưa khách đến cuộc họp. Khoang xe riêng tư để khách nghỉ ngơi hay xem lại tài liệu trên đường.',
     introEn:
       'Meeting a partner under a hotel portico, taking the board to a meeting, following a diplomatic party. The chauffeur knows when to speak and when not to.',
     hero: '/img/bmw.webp',
@@ -134,7 +134,7 @@ const baseFleet: Vehicle[] = [
     blurb: 'Cửa trượt điện, hàng ghế thứ hai là ghế thương gia độc lập.',
     blurbEn: 'Power sliding doors and captain seats in the second row.',
     intro:
-      'Đủ rộng cho một gia đình hoặc nhóm công tác bốn, năm người mà cốp vẫn còn chỗ cho hành lý. Cửa trượt điện giúp lên xuống xe dễ dàng ở những điểm đỗ chật hẹp trong trung tâm.',
+      'Với gia đình hoặc nhóm công tác 4–5 người, Kia Carnival còn khá nhiều chỗ để hành lý. Cửa trượt điện giúp khách lên xuống dễ dàng khi xe đỗ sát lề hoặc cạnh xe khác.',
     introEn:
       'Room for a family or a working group of four or five, with the boot still free. The power sliding doors make boarding easy in tight downtown kerbside spots.',
     hero: '/img/carnival.webp',
@@ -161,7 +161,7 @@ const baseFleet: Vehicle[] = [
     blurb: 'Dòng xe đảm nhận phần lớn các chuyến hằng ngày của HTH.',
     blurbEn: 'The car that does most of HTH’s daily work.',
     intro:
-      'Xe phục vụ tuyến đưa đón nhân viên buổi sáng, tuyến nhà máy và các đoàn du lịch cuối tuần. Điều khách hàng cần ở dòng xe này rất rõ ràng: sạch sẽ và đúng giờ, ngày này qua ngày khác.',
+      'HTH thường bố trí Ford Transit 16 chỗ cho các tuyến đưa đón nhân viên theo ca. Đây cũng là lựa chọn cho nhóm bạn đi chơi cuối tuần muốn ngồi chung một xe.',
     introEn:
       'Morning staff routes, factory shuttles, weekend tour groups. Nothing showy about it. A clean car that turns up on time, day after day.',
     hero: '/img/transit16.webp',
@@ -184,7 +184,7 @@ const baseFleet: Vehicle[] = [
     blurb: 'Phục vụ hội nghị, team building và đưa đón sự kiện.',
     blurbEn: 'Conferences, company trips, event shuttles.',
     intro:
-      'Ghế ngả có tựa chân, khoang hành lý dưới sàn, hệ thống âm thanh và micro cho hướng dẫn viên. Kể cả với đoàn vài trăm khách, Quý khách vẫn chỉ làm việc với một đầu mối điều phối.',
+      'Hyundai Universe có ghế ngả với tựa chân, khoang hành lý dưới sàn và micro cho hướng dẫn viên. Nếu đoàn cần nhiều xe, một điều phối viên của HTH sẽ phụ trách chung.',
     introEn:
       'Reclining seats with footrests, an under-floor hold, and a PA system for the guide. A movement of several hundred guests still runs through one coordinator.',
     hero: '/img/universe.webp',
@@ -211,7 +211,7 @@ const baseFleet: Vehicle[] = [
     blurb: 'Cỡ xe cho đoàn hai, ba chục người, khi xe 16 chỗ không đủ và xe 45 chỗ thì thừa.',
     blurbEn: 'For groups of twenty or so: too many for the 16-seat, too few for a 45-seat coach.',
     intro:
-      'Đoàn công ty đi hội nghị, khách mời đám cưới, một chuyến tham quan ngắn ngày. Hành lý để dưới sàn, khoang khách có rèm che từng ô cửa.',
+      'Thaco 29 chỗ phù hợp để đưa khách đi dự tiệc cưới, hội nghị hoặc tham quan trong ngày. Mỗi ô cửa có rèm che nắng. Vali được xếp trong khoang dưới sàn xe.',
     introEn:
       'A company group heading to a conference, wedding guests, a short sightseeing trip. Cases go in the hold under the floor, and every window has its own curtain.',
     hero: '/img/thaco29.webp',

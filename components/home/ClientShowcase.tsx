@@ -108,7 +108,7 @@ const LOGOS: { id: string; name: string; w: number; h: number }[] = [
 const C = {
   vi: {
     h2: 'Khách hàng tiêu biểu',
-    lead: 'Nghệ sĩ, vận động viên, khách gia đình và các hãng lữ hành quốc tế đã đi xe HTH. Phần lớn quay lại vì cùng một lý do: xe chạy đúng lịch đã hẹn.',
+    lead: 'Từ gia đình đi nghỉ đến các đoàn khách quốc tế, mỗi chuyến xe của HTH đều bắt đầu từ một giờ hẹn. Dưới đây là một số chuyến đi chúng tôi từng phục vụ.',
     logos: 'Khách hàng doanh nghiệp',
   },
   en: {

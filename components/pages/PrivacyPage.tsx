@@ -25,9 +25,9 @@ const C: Record<Locale, { title: string; description: string; h1: string; lead: 
   vi: {
     title: 'Chính sách bảo mật',
     description:
-      'HTH Limousine thu thập những thông tin nào khi Quý khách đặt xe, dùng vào việc gì, lưu bao lâu, và cách rút lại sự đồng ý hoặc yêu cầu xóa dữ liệu.',
+      'Tìm hiểu cách HTH tiếp nhận, sử dụng và lưu thông tin đặt xe, cùng cách yêu cầu chỉnh sửa hoặc xóa dữ liệu.',
     h1: 'Chính sách bảo mật',
-    lead: 'HTH chỉ dùng thông tin Quý khách gửi qua website để báo giá, xác nhận và thực hiện chuyến đi. Trang này nói rõ thông tin nào được thu thập, ai nhận được, lưu bao lâu và cách Quý khách rút lại sự đồng ý.',
+    lead: 'HTH sử dụng thông tin Quý khách gửi qua website để báo giá, xác nhận và phục vụ chuyến đi. Chính sách này giải thích ai có thể tiếp nhận thông tin, thời gian lưu trữ và cách Quý khách rút lại sự đồng ý.',
     effective: `Có hiệu lực từ ${EFFECTIVE}`,
     sections: [
       {
@@ -40,34 +40,34 @@ const C: Record<Locale, { title: string; description: string; h1: string; lead: 
       {
         h: '2. Thông tin chúng tôi thu thập',
         list: [
-          'Họ tên và số điện thoại (hoặc Zalo) Quý khách nhập vào bảng đặt xe.',
-          'Thông tin chuyến đi: điểm đón, điểm đến, ngày giờ, ngày về, số khách, dòng xe và ghi chú, ví dụ số hiệu chuyến bay.',
-          'Thời điểm Quý khách đánh dấu ô đồng ý, để làm bằng chứng về sự đồng ý.',
+          'Họ tên và số điện thoại hoặc số Zalo Quý khách dùng để đặt xe.',
+          'Thông tin chuyến đi gồm điểm đón, điểm đến, ngày giờ đi, ngày về, số khách, dòng xe và ghi chú như số hiệu chuyến bay.',
+          'Thời điểm Quý khách chọn ô đồng ý trên biểu mẫu để HTH ghi nhận việc đồng ý.',
           'Nội dung Quý khách tự gửi qua Zalo, WhatsApp hoặc email khi liên hệ trực tiếp.',
         ],
-        p: ['Website không yêu cầu số căn cước, thông tin thẻ ngân hàng hay dữ liệu cá nhân nhạy cảm. Website dùng Google Analytics 4 để đếm lượt xem trang và các thao tác như bấm gọi, bấm Zalo hay gửi yêu cầu đặt xe. Công cụ này đặt cookie thống kê, ẩn bớt địa chỉ IP và không gắn với tên hay số điện thoại của Quý khách. Website không dùng cookie quảng cáo.'],
+        p: ['Website không yêu cầu Quý khách cung cấp số căn cước, thông tin thẻ ngân hàng hoặc dữ liệu cá nhân nhạy cảm. HTH dùng Google Analytics 4 để thống kê lượt xem trang và các thao tác như nhấn nút gọi điện, liên hệ qua Zalo hoặc gửi yêu cầu đặt xe. Công cụ này sử dụng cookie thống kê, ẩn một phần địa chỉ IP và không liên kết dữ liệu với họ tên hay số điện thoại của Quý khách. Website không sử dụng cookie quảng cáo.'],
       },
       {
         h: '3. Mục đích sử dụng',
         list: [
-          'Báo giá và xác nhận xe, tài xế cho đúng chuyến Quý khách yêu cầu.',
-          'Liên hệ Quý khách về chuyến đi đó: gọi lại, nhắn thông tin tài xế, báo khi lịch trình thay đổi.',
+          'Báo giá và xác nhận xe cùng tài xế phụ trách chuyến đi.',
+          'Gọi lại cho Quý khách, gửi thông tin tài xế và thông báo khi lịch trình thay đổi.',
           'Lập hóa đơn và đối soát khi Quý khách sử dụng dịch vụ.',
         ],
-        p: ['HTH không dùng số điện thoại của Quý khách để gửi quảng cáo, trừ khi Quý khách đồng ý riêng cho việc đó.'],
+        p: ['HTH chỉ gửi quảng cáo qua số điện thoại khi Quý khách đồng ý riêng cho mục đích này.'],
       },
       {
         h: '4. Ai nhận được thông tin',
         p: [
-          'Điều phối viên và tài xế được giao chuyến của HTH. Yêu cầu đặt xe được chuyển tới bộ phận điều phối qua email và ứng dụng nhắn tin nội bộ.',
-          'Một số nhà cung cấp dịch vụ kỹ thuật xử lý dữ liệu thay cho HTH: máy chủ lưu website (Vercel), dịch vụ gửi email và nhắn tin, dịch vụ bản đồ (Mapbox, OpenStreetMap) nhận địa chỉ Quý khách gõ vào ô điểm đón, điểm đến để vẽ lộ trình, nhưng không nhận họ tên hay số điện thoại. Một số máy chủ này đặt ở nước ngoài.',
-          'HTH không bán, cho thuê hay trao đổi dữ liệu cá nhân của Quý khách với bên thứ ba.',
+          'HTH chuyển yêu cầu đặt xe đến bộ phận điều phối qua email và ứng dụng nhắn tin nội bộ. Điều phối viên và tài xế được phân công tiếp nhận thông tin chuyến đi.',
+          'Các đơn vị hỗ trợ HTH xử lý dữ liệu gồm Vercel (lưu trữ website), nhà cung cấp dịch vụ email, tin nhắn và bản đồ. Mapbox và OpenStreetMap nhận địa chỉ Quý khách nhập để xác định lộ trình. HTH không gửi họ tên hay số điện thoại cho hai dịch vụ bản đồ này. Một số máy chủ đặt ngoài Việt Nam.',
+          'HTH không bán, cho thuê hoặc trao đổi dữ liệu cá nhân của Quý khách.',
         ],
       },
       {
         h: '5. Thời gian lưu trữ',
         p: [
-          'Thông tin chuyến đi được lưu trong thời gian cần để thực hiện và đối soát chuyến, tối đa 24 tháng kể từ chuyến gần nhất. Chứng từ kế toán được lưu theo thời hạn pháp luật yêu cầu. Yêu cầu không thành chuyến đi được xóa sau 6 tháng.',
+          'HTH lưu thông tin để phục vụ và đối soát chuyến đi, tối đa 24 tháng kể từ chuyến gần nhất. Nếu yêu cầu đặt xe không dẫn đến chuyến đi, HTH xóa yêu cầu sau 6 tháng. Chứng từ kế toán được lưu theo thời hạn pháp luật quy định.',
         ],
       },
       {
@@ -75,11 +75,11 @@ const C: Record<Locale, { title: string; description: string; h1: string; lead: 
         list: [
           'Biết HTH đang lưu dữ liệu nào về Quý khách và dùng vào việc gì.',
           'Yêu cầu chỉnh sửa thông tin chưa đúng.',
-          'Rút lại sự đồng ý bất cứ lúc nào. Việc rút lại không ảnh hưởng đến những gì đã thực hiện trước đó.',
-          'Yêu cầu xóa dữ liệu. HTH xóa trong vòng 72 giờ, trừ phần pháp luật buộc phải lưu.',
+          'Quý khách có thể rút lại sự đồng ý bất cứ lúc nào. Việc này không ảnh hưởng đến hoạt động xử lý dữ liệu đã thực hiện trước đó.',
+          'Quý khách có quyền yêu cầu xóa dữ liệu. HTH sẽ xóa trong vòng 72 giờ, trừ những thông tin pháp luật yêu cầu lưu giữ.',
           'Khiếu nại với HTH hoặc cơ quan nhà nước có thẩm quyền nếu cho rằng dữ liệu bị xử lý sai.',
         ],
-        p: [`Để thực hiện các quyền trên, Quý khách gửi email tới ${site.email} hoặc gọi ${site.phone.display}, kèm số điện thoại đã dùng khi đặt xe để chúng tôi tìm đúng yêu cầu.`],
+        p: [`Để thực hiện các quyền này, Quý khách vui lòng gửi email đến ${site.email} hoặc gọi ${site.phone.display}. Xin cung cấp số điện thoại đã dùng khi đặt xe để HTH tra cứu đúng yêu cầu.`],
       },
       {
         h: '7. Bảo vệ dữ liệu',
@@ -89,7 +89,7 @@ const C: Record<Locale, { title: string; description: string; h1: string; lead: 
       },
       {
         h: '8. Thay đổi chính sách',
-        p: ['Khi chính sách thay đổi, HTH cập nhật trang này và ghi ngày có hiệu lực mới ở đầu trang.'],
+        p: ['Mỗi khi sửa đổi chính sách, HTH sẽ đăng nội dung mới tại đây và cập nhật ngày có hiệu lực ở đầu trang.'],
       },
     ],
   },

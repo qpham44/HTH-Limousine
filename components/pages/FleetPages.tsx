@@ -25,24 +25,42 @@ import RateTable from '@/components/rates/RateTable';
 import FleetShowroom, { type ShowroomCar } from '@/components/fleet/FleetShowroom';
 import styles from '@/app/(vi)/doi-xe/fleet.module.css';
 
+/** Search descriptions written per car. The price comes from data/fleet.ts. */
+const viMetaDescription: Record<string, (price: string) => string> = {
+  'bmw-520i': (price) =>
+    `Đặt BMW 5 Series có tài xế cho tối đa 3 khách tại TP.HCM. Giá đưa đón sân bay từ ${price} đồng mỗi chiều.`,
+  'kia-carnival': (price) =>
+    `Kia Carnival phù hợp cho gia đình hoặc nhóm công tác đến 6 người. Giá đưa đón sân bay tại TP.HCM từ ${price} đồng mỗi chiều.`,
+  'ford-transit-dcar-limousine': (price) =>
+    `Thuê Ford Transit D’Car cho nhóm 9–11 khách tại TP.HCM. Giá đưa đón sân bay từ ${price} đồng mỗi chiều.`,
+  'ford-transit-16-cho': (price) =>
+    `Đặt Ford Transit 16 chỗ đưa đón nhân viên hoặc khách đoàn tại TP.HCM. Giá đón hoặc tiễn sân bay từ ${price} đồng.`,
+  'hyundai-solati-dcar-limousine': (price) =>
+    `Đặt Hyundai Solati D’Car có tài xế cho nhóm 9–12 khách tại TP.HCM. Giá đón hoặc tiễn sân bay từ ${price} đồng.`,
+  'thaco-29-cho': () =>
+    `Đặt Thaco 29 chỗ đưa đón khách dự hội nghị, tiệc cưới hoặc đi tham quan từ TP.HCM. Nhận báo giá theo số ngày và quãng đường.`,
+  'hyundai-universe-45-cho': (price) =>
+    `Thuê Hyundai Universe 45 chỗ có tài xế cho khách đoàn tại TP.HCM. Giá thuê cả ngày trong nội thành từ ${price} đồng.`,
+};
+
 const copyFor = {
   vi: {
-    indexTitle: 'Dòng xe: limousine D’Car, MPV, xe 29 và 45 chỗ',
+    indexTitle: 'Các dòng xe cho thuê từ 4 đến 45 chỗ',
     indexDescription:
-      'Các dòng xe của HTH Limousine: BMW 5 Series, Kia Carnival, limousine D’Car trên nền Ford Transit và Hyundai Solati, Ford Transit 16 chỗ, xe khách Thaco 29 chỗ và Universe 45 chỗ.',
-    indexH1: 'Bảy dòng xe, chọn theo số khách và hành lý',
+      'So sánh số ghế và khoang hành lý của BMW 5 Series, Kia Carnival, limousine D’Car và các dòng xe dành cho khách đoàn.',
+    indexH1: 'Chọn xe theo số người và hành lý',
     indexLead:
       'Số ghế hiếm khi là yếu tố quyết định. Hành lý mới là điều dễ khiến một chuyến đón sân bay gặp trục trặc, vì vậy mỗi dòng xe dưới đây đều ghi rõ sức chứa hành lý.',
     ctaTitle: 'Chưa chắc nên chọn xe nào?',
     ctaBody:
-      'Quý khách cho biết số khách, số vali và lịch trình. Điều phối viên sẽ đề xuất dòng xe phù hợp và báo giá trọn gói, kể cả khi xe hợp nhất lại là chiếc rẻ hơn.',
+      'Bạn cho biết số khách, số vali và lịch trình. Điều phối viên sẽ đề xuất dòng xe phù hợp và báo giá trọn gói, kể cả khi xe hợp nhất lại là chiếc rẻ hơn.',
     seats: 'Số chỗ',
     luggage: 'Hành lý',
     ratesFor: (name: string) => `Giá trọn gói cho ${name}`,
-    ratesLead: 'Đã gồm xe, tài xế, nhiên liệu, phí cầu đường và bảo hiểm hành khách; giá được chốt trước khi khởi hành.',
+    ratesLead: 'HTH xác nhận giá trước giờ đi. Giá đã bao gồm xe, tài xế, nhiên liệu, phí cầu đường và bảo hiểm hành khách.',
     ratesCaption: (name: string) => `Đơn vị: đồng. Giá tham chiếu cho ${name}.`,
     ratesNote:
-      'Với tuyến ngoài bảng, Quý khách có thể dùng công cụ tính giá ở trang chủ hoặc gọi hotline để nhận báo giá theo lịch trình thực tế.',
+      'Nếu đi tuyến khác, bạn có thể xem giá dự kiến trên trang chủ hoặc gọi HTH để nhận báo giá theo lịch trình.',
     selectorLabel: 'Chọn dòng xe',
     from: 'Giá từ',
     price: 'Giá',
@@ -55,12 +73,12 @@ const copyFor = {
     filmAlt: (name: string) => `${name} chạy vào khung hình và dừng lại`,
     noRates: 'Báo giá theo lịch trình',
     noRatesLead: (name: string) =>
-      `${name} chủ yếu phục vụ tuyến cố định và hợp đồng tháng, nên giá phụ thuộc vào số chuyến và khung giờ. Quý khách gửi tuyến, chúng tôi sẽ khảo sát rồi báo giá.`,
+      `Với tuyến đưa đón cố định, doanh nghiệp vui lòng gửi giờ đón trả và số chuyến dự kiến mỗi tháng. HTH sẽ khảo sát tuyến trước khi báo giá.`,
     bookThis: 'Đặt dòng xe này',
     suits: (name: string) => `${name} thường được đặt cho`,
     otherVehicles: 'Các dòng xe khác',
     quoteLead: (name: string) =>
-      `Giá ${name} tính theo lịch trình, số ngày và quãng đường. Quý khách gửi hành trình, điều phối viên báo một giá trọn gói trước khi xe lăn bánh.`,
+      `Giá thuê ${name} phụ thuộc vào quãng đường và số ngày thuê. HTH sẽ gửi báo giá trọn chuyến sau khi nhận lịch trình của đoàn.`,
     metaDescriptionQuote: (name: string, seats: string) =>
       `Thuê ${name} có tài xế tại TP.HCM. ${seats}. Báo giá trọn gói theo lịch trình.`,
     metaDescription: (name: string, seats: string, _luggage: string, price: string, label: string) =>
@@ -234,7 +252,9 @@ export function vehicleMetadata(slug: string, locale: Locale): Metadata {
 
   return {
     title: c.metaTitle(name),
-    description: vehicle.from
+    description: locale === 'vi' && viMetaDescription[slug]
+      ? viMetaDescription[slug](vehicle.from ? formatVnd(vehicle.from.amount, locale) : '')
+      : vehicle.from
       ? c.metaDescription(name, seats, luggage, formatVnd(vehicle.from.amount, locale),
           locale === 'en' ? vehicle.from.labelEn : vehicle.from.label)
       : c.metaDescriptionQuote(name, seats),

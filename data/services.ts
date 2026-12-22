@@ -60,28 +60,28 @@ export const services: Service[] = [
     h1: 'Đưa đón sân bay Tân Sơn Nhất',
     title: 'Đưa đón sân bay Tân Sơn Nhất',
     description:
-      'Xe đưa đón sân bay Tân Sơn Nhất có tài xế, giá cố định theo tuyến. Tài xế theo dõi giờ hạ cánh và đón tại cửa ra kèm bảng tên. Đặt xe nhanh qua Zalo.',
+      'Đặt xe đón hoặc tiễn tại sân bay Tân Sơn Nhất. HTH báo giá theo tuyến và theo dõi giờ hạ cánh để sắp xếp xe đón bạn.',
     eyebrow: 'Dịch vụ',
     lead:
-      'Giá cố định theo tuyến, tài xế đón tận cửa ra với bảng tên, và luôn có người trực máy khi chuyến bay thay đổi giờ.',
+      'Khi bạn ra khỏi ga đến, tài xế sẽ chờ tại điểm hẹn với bảng tên. Nếu chuyến bay đổi giờ, HTH sẽ điều chỉnh giờ đón theo giờ hạ cánh thực tế.',
     image: '/img/solati-cabin-airport.webp',
     imageAlt: 'Khoang khách Solati D’Car nhìn ra sân đỗ máy bay lúc hoàng hôn',
     steps: [
       {
         title: 'Gửi số hiệu chuyến bay và điểm đến',
-        body: 'Điền biểu mẫu hoặc nhắn Zalo. Số hiệu chuyến bay là thông tin quan trọng nhất để chúng tôi canh đúng giờ đón.',
+        body: 'Gửi số hiệu chuyến bay và địa chỉ cần đến qua Zalo hoặc biểu mẫu đặt xe để HTH theo dõi giờ hạ cánh.',
       },
       {
         title: 'Nhận báo giá và xác nhận xe',
-        body: 'Điều phối viên gọi lại, thống nhất dòng xe và giá trọn gói trước ngày bay.',
+        body: 'Trước ngày bay, HTH sẽ gọi cho bạn để xác nhận dòng xe và giá trọn gói.',
       },
       {
         title: 'Tài xế liên hệ trước giờ hạ cánh',
-        body: 'Quý khách nhận được tên, số điện thoại và biển số xe qua tin nhắn, nên không phải tìm kiếm khi vừa ra khỏi cửa.',
+        body: 'HTH sẽ nhắn cho bạn tên và số điện thoại của tài xế cùng biển số xe để bạn dễ nhận xe khi đến sân bay.',
       },
       {
         title: 'Đón tại cửa ra ga đến',
-        body: 'Tài xế cầm sẵn bảng tên và hỗ trợ mang hành lý ra xe. Nếu muốn đổi điểm hẹn trong sân bay, Quý khách chỉ cần nhắn trước.',
+        body: 'Tài xế cầm bảng tên đón bạn tại cửa ra và hỗ trợ mang hành lý.',
       },
     ],
     included: [
@@ -93,24 +93,24 @@ export const services: Service[] = [
     ],
     rateFilter: (row) => row.route.includes('Tân Sơn Nhất'),
     rateNote:
-      'Giá tuyến sân bay tính cho một chiều. Với điểm đến ngoài trung tâm, Quý khách có thể dùng công cụ tính giá ở trang chủ hoặc gọi hotline.',
+      'Bảng giá áp dụng cho một chiều. Nếu bạn đi xa hơn khu vực trung tâm, hãy tra giá dự kiến trên trang chủ hoặc gọi HTH để được báo giá.',
     vehicles: ['kia-carnival', 'ford-transit-dcar-limousine', 'hyundai-solati-dcar-limousine', 'bmw-520i'],
     faq: [
       {
         q: 'Nếu chuyến bay hạ cánh trễ thì sao?',
-        a: 'Chúng tôi theo dõi số hiệu chuyến bay nên tài xế sẽ chờ theo giờ hạ cánh thực tế, không theo giờ in trên vé. Quý khách không cần gọi báo lại.',
+        a: 'Bạn không cần gọi lại khi chuyến bay đổi giờ. HTH theo dõi chuyến bay và sắp xếp tài xế đón theo giờ hạ cánh thực tế.',
       },
       {
         q: 'Tài xế đón ở đâu trong sân bay?',
-        a: 'Tài xế đón tại cửa ra ga đến, cầm bảng tên của khách. Nếu muốn gặp ở vị trí khác như bãi đỗ xe, ga đi hoặc phòng chờ của hãng bay, Quý khách vui lòng báo trước cho điều phối viên.',
+        a: 'Tài xế cầm bảng tên tại cửa ra ga đến. Bạn có thể gọi trực tiếp cho tài xế theo số HTH đã gửi.',
       },
       {
         q: 'Đoàn đông, nhiều hành lý nên chọn xe nào?',
-        a: 'Khi đặt xe, Quý khách cho biết cả số người lẫn số vali. Điều phối viên sẽ chọn xe phù hợp, hoặc bố trí hai xe nếu một xe không đủ chỗ cho hành lý.',
+        a: 'Khi đặt xe, hãy cho HTH biết số hành khách và số vali, đặc biệt nếu bạn mang theo hành lý cồng kềnh.',
       },
       {
         q: 'Nên đặt xe trước bao lâu?',
-        a: 'Đặt càng sớm càng chắc chắn có xe, nhất là vào cuối tuần và dịp lễ. Chúng tôi vẫn nhận chuyến gấp nếu còn xe trống; khi đó Quý khách nên gọi hotline thay vì điền biểu mẫu để được xử lý nhanh hơn.',
+        a: 'Bạn nên đặt sớm nếu bay vào cuối tuần hoặc dịp lễ. Nếu cần xe ngay, hãy gọi 0903 760 187 để HTH kiểm tra xe còn trống.',
       },
     ],
     en: {
@@ -173,32 +173,32 @@ export const services: Service[] = [
 
   {
     slug: 'thue-xe-theo-gio',
-    nav: 'Thuê theo giờ',
+    nav: 'Thuê xe theo giờ',
     h1: 'Thuê xe theo giờ có tài xế',
     title: 'Thuê xe theo giờ có tài xế tại TP.HCM',
     description:
-      'Thuê xe có tài xế theo giờ tại TP.HCM, gói từ bốn giờ. Xe phục vụ theo lịch của Quý khách: gặp đối tác, khảo sát công trình, đón khách, dự tiệc. Giá trọn gói.',
+      'Thuê xe theo giờ tại TP.HCM từ 4 giờ. Một tài xế đưa đón bạn tại các điểm hẹn trong suốt thời gian thuê.',
     eyebrow: 'Dịch vụ',
     lead:
-      'Gói tối thiểu bốn giờ. Xe và tài xế đi theo lịch trình của Quý khách trong thành phố; việc tìm chỗ đỗ và chờ đợi đã có chúng tôi lo.',
+      'Nếu bạn có nhiều cuộc hẹn trong một buổi, tài xế sẽ đưa bạn đến từng nơi và chờ gần đó. Thời gian thuê tối thiểu là 4 giờ.',
     image: '/img/bmw.webp',
     imageAlt: 'BMW 5 Series của HTH chờ khách trước sảnh khách sạn',
     steps: [
       {
         title: 'Gửi lịch trình trong ngày',
-        body: 'Giờ bắt đầu, các điểm cần ghé và giờ dự kiến kết thúc. Không cần chính xác đến từng phút.',
+        body: 'Cho HTH biết giờ đón, những nơi bạn cần ghé và giờ kết thúc dự kiến.',
       },
       {
-        title: 'Chốt xe và giá',
-        body: 'Điều phối viên đề xuất dòng xe theo số khách, sau đó chốt giá trọn gói cho khung giờ đã chọn.',
+        title: 'Chọn xe và xác nhận giá',
+        body: 'Dựa vào số người và lịch trình, HTH sẽ gợi ý dòng xe và báo giá cho thời gian bạn cần thuê.',
       },
       {
-        title: 'Một tài xế suốt buổi',
-        body: 'Cùng một tài xế từ đầu đến cuối. Xe chờ ở vị trí thuận tiện gần nhất và quay lại ngay khi Quý khách gọi.',
+        title: 'Tài xế chờ gần điểm hẹn',
+        body: 'Một tài xế sẽ đưa đón bạn suốt buổi. Khi bạn vào họp, tài xế tìm chỗ đỗ gần đó để tiện quay lại đón.',
       },
       {
-        title: 'Phát sinh thêm giờ, trao đổi tại chỗ',
-        body: 'Cuộc họp kéo dài hay cần ghé thêm một điểm, Quý khách chỉ cần báo tài xế mà không phải gọi lại tổng đài.',
+        title: 'Khi bạn cần thêm thời gian',
+        body: 'Nếu cuộc họp kéo dài hoặc bạn muốn ghé thêm một nơi, hãy báo trực tiếp cho tài xế.',
       },
     ],
     included: [
@@ -209,20 +209,20 @@ export const services: Service[] = [
     ],
     rateFilter: (row) => row.route.includes('Nội thành'),
     rateNote:
-      'Giá áp dụng cho nội thành. Nếu lịch trình trong ngày ra khỏi thành phố, Quý khách xem giá theo tuyến hoặc gọi hotline.',
+      'Giá theo giờ áp dụng trong nội thành. Nếu bạn cần đi xa hơn, hãy xem bảng giá theo tuyến hoặc gọi HTH.',
     vehicles: ['bmw-520i', 'kia-carnival', 'ford-transit-dcar-limousine', 'hyundai-solati-dcar-limousine'],
     faq: [
       {
         q: 'Gói thuê ngắn nhất là bao lâu?',
-        a: 'Bốn giờ. Với nhu cầu dưới bốn giờ, đặt theo tuyến một chiều thường hợp lý hơn, và điều phối viên sẽ tư vấn phương án tiết kiệm hơn.',
+        a: 'Thời gian thuê tối thiểu là 4 giờ. Nếu chỉ cần đi một chặng ngắn, bạn có thể nhờ HTH so sánh giá thuê theo giờ với giá một chiều.',
       },
       {
         q: 'Xe chờ ở đâu giữa các điểm?',
-        a: 'Tài xế tìm chỗ đỗ hợp lệ gần nhất và quay lại khi Quý khách gọi. Ở khu vực cấm dừng đỗ, tài xế sẽ hẹn trước một điểm đón cụ thể.',
+        a: 'Tài xế sẽ đỗ xe ở vị trí được phép gần nhất và quay lại đón khi bạn gọi.',
       },
       {
         q: 'Gói theo giờ có đi ra ngoại thành được không?',
-        a: 'Được, nhưng khi đó tính theo tuyến hoặc theo ngày thường hợp lý hơn. Quý khách cho biết lịch trình cụ thể, chúng tôi sẽ báo phương án có lợi hơn cho Quý khách.',
+        a: 'Có. HTH sẽ xem lịch trình và báo giá theo tuyến hoặc theo ngày.',
       },
     ],
     en: {
@@ -280,32 +280,32 @@ export const services: Service[] = [
 
   {
     slug: 'thue-xe-theo-ngay',
-    nav: 'Thuê theo ngày',
+    nav: 'Thuê xe theo ngày',
     h1: 'Thuê xe theo ngày có tài xế',
     title: 'Thuê xe theo ngày có tài xế tại TP.HCM',
     description:
-      'Thuê xe có tài xế trọn ngày tại TP.HCM hoặc đi các tỉnh miền Nam. Một tài xế đi cùng suốt chuyến, giá trọn gói chốt trước khi khởi hành.',
+      'Đặt xe có tài xế cho một ngày làm việc tại TP.HCM hoặc một chuyến đi tỉnh. HTH báo giá theo lịch trình của bạn.',
     eyebrow: 'Dịch vụ',
     lead:
-      'Trọn ngày trong thành phố hoặc một chặng đi tỉnh. Một tài xế đi cùng suốt chuyến, không đổi người giữa chừng.',
+      'Bạn có thể dành cả ngày gặp đối tác ở nhiều nơi trong thành phố hoặc đi tỉnh và về trong ngày. HTH sẽ sắp xếp xe theo giờ hẹn của bạn.',
     image: '/img/solati-cabin.webp',
     imageAlt: 'Khoang khách Hyundai Solati D’Car với ghế da ngả sâu',
     steps: [
       {
-        title: 'Mô tả hành trình',
-        body: 'Điểm xuất phát, các nơi cần ghé, giờ khởi hành và giờ dự kiến quay về.',
+        title: 'Gửi lịch dự kiến',
+        body: 'Cho HTH biết nơi đón, các điểm cần ghé, giờ đi và giờ về dự kiến.',
       },
       {
         title: 'Chọn xe theo số khách và hành lý',
-        body: 'Lượng hành lý quyết định việc chọn xe nhiều hơn số ghế. Quý khách cho biết số vali để tránh phải đổi xe vào phút chót.',
+        body: 'Nếu mỗi người mang theo một vali lớn, hãy báo trước để HTH chọn xe có khoang hành lý đủ rộng.',
       },
       {
-        title: 'Chốt giá trọn gói',
-        body: 'Một mức giá cho cả ngày, đã gồm xe, tài xế, nhiên liệu và phí cầu đường.',
+        title: 'Xác nhận giá thuê cả ngày',
+        body: 'Giá thuê cả ngày đã bao gồm xe, tài xế, nhiên liệu và phí cầu đường theo lịch trình đã thống nhất.',
       },
       {
         title: 'Khởi hành',
-        body: 'Tài xế nắm trước lịch trình, lộ trình và các điểm dừng. Nếu cần thay đổi giữa chừng, Quý khách gọi điều phối viên.',
+        body: 'Tài xế nhận lịch trình và thông tin các điểm đón trước khi khởi hành.',
       },
     ],
     included: [
@@ -315,20 +315,20 @@ export const services: Service[] = [
       'Bảo hiểm hành khách',
     ],
     rateFilter: (row) => row.duration === '1 ngày' || row.duration.includes('Trọn ngày'),
-    rateNote: 'Lịch trình từ hai ngày trở lên có giá riêng. Quý khách xem bảng giá đầy đủ hoặc gọi hotline.',
+    rateNote: 'HTH có bảng giá riêng cho chuyến đi từ hai ngày. Bạn có thể tra bảng giá hoặc gọi để được tư vấn.',
     vehicles: ['kia-carnival', 'hyundai-solati-dcar-limousine', 'ford-transit-dcar-limousine', 'ford-transit-16-cho'],
     faq: [
       {
         q: 'Một ngày được tính bao nhiêu giờ?',
-        a: 'Thông thường từ 8 đến 10 giờ với lịch trình nội thành. Lịch đi tỉnh tính theo tuyến chứ không tính theo giờ, vì thời gian di chuyển đã nằm trong giá tuyến.',
+        a: 'Trong nội thành, một ngày thuê xe thường kéo dài 8–10 giờ. Với chuyến đi tỉnh, HTH tính giá theo tuyến, đã bao gồm thời gian di chuyển.',
       },
       {
         q: 'Có đổi tài xế giữa hành trình không?',
-        a: 'Không. Một tài xế đi cùng suốt chuyến. Với lịch trình nhiều ngày liên tục, nếu quy định về thời gian lái xe buộc phải bố trí khác, chúng tôi sẽ báo trước.',
+        a: 'Thông thường, một tài xế sẽ đi cùng bạn suốt chuyến. Với hành trình dài ngày, HTH sẽ báo trước nếu cần đổi tài xế để bảo đảm thời gian lái xe theo quy định.',
       },
       {
         q: 'Có thể ghé thêm điểm giữa đường không?',
-        a: 'Được. Quý khách báo tài xế hoặc gọi điều phối viên; nếu phát sinh đáng kể so với lịch ban đầu, chúng tôi sẽ thông báo trước khi tính thêm phí.',
+        a: 'Có. Bạn có thể báo trực tiếp cho tài xế hoặc gọi điều phối viên để điều chỉnh lịch.',
       },
     ],
     en: {
@@ -373,32 +373,32 @@ export const services: Service[] = [
 
   {
     slug: 'thue-xe-doanh-nghiep',
-    nav: 'Doanh nghiệp',
+    nav: 'Xe cho doanh nghiệp',
     h1: 'Đưa đón nhân viên và khách doanh nghiệp',
     title: 'Đưa đón nhân viên và khách doanh nghiệp',
     description:
-      'Xe đưa đón nhân viên, tuyến nhà máy và xe cho ban giám đốc tại TP.HCM và các tỉnh lân cận. Hợp đồng theo tháng, một đầu mối điều phối, có bảng kê chuyến.',
+      'Thuê xe đưa đón nhân viên theo ca, đón khách và phục vụ các tuyến nhà máy. HTH khảo sát lộ trình và báo giá theo tháng.',
     eyebrow: 'Dịch vụ',
     lead:
-      'Tuyến đưa đón nhân viên, tuyến nhà máy, xe cho ban giám đốc và khách của doanh nghiệp. Hợp đồng theo tháng, có một người phụ trách cố định.',
+      'HTH nhận hợp đồng tháng đưa đón nhân viên theo ca tại nhà máy, phục vụ ban giám đốc và đón khách công tác. Mỗi doanh nghiệp có một điều phối viên phụ trách.',
     image: '/img/transit16.webp',
     imageAlt: 'Ford Transit 16 chỗ của HTH đỗ chờ đón nhân viên',
     steps: [
       {
         title: 'Gửi tuyến và khung giờ',
-        body: 'Điểm đón, điểm trả, số người mỗi chuyến và các ngày chạy trong tuần.',
+        body: 'Doanh nghiệp gửi các điểm đón trả, số người mỗi chuyến và giờ vào ca, tan ca.',
       },
       {
-        title: 'Khảo sát và chốt phương án',
-        body: 'Chúng tôi chạy thử tuyến để nắm thời gian thực tế vào giờ cao điểm, sau đó mới báo giá.',
+        title: 'Khảo sát tuyến đưa đón',
+        body: 'HTH chạy thử để tính thời gian di chuyển và đề xuất thứ tự đón phù hợp với giờ làm việc.',
       },
       {
         title: 'Ký hợp đồng theo tháng',
-        body: 'Giá cố định hằng tháng, kèm bảng kê chuyến để đối chiếu cuối kỳ.',
+        body: 'Hai bên thống nhất mức phí hằng tháng và cách đối soát dựa trên bảng kê chuyến xe.',
       },
       {
-        title: 'Một đầu mối điều phối',
-        body: 'Một số điện thoại cho mọi thay đổi: đổi giờ, thêm chuyến hay điều xe thay thế khi có sự cố.',
+        title: 'Liên hệ điều phối viên phụ trách',
+        body: 'Khi cần đổi giờ đón, thêm điểm dừng hoặc điều chỉnh số xe, doanh nghiệp chỉ cần gọi cho điều phối viên phụ trách.',
       },
     ],
     included: [
@@ -409,24 +409,24 @@ export const services: Service[] = [
     ],
     rateFilter: null,
     rateNote:
-      'Hợp đồng tháng và tuyến cố định được báo giá riêng theo số chuyến, quãng đường và khung giờ. Quý khách gửi tuyến, chúng tôi khảo sát rồi báo giá.',
+      'Với tuyến cố định hoặc hợp đồng tháng, HTH sẽ khảo sát đường đi và báo giá dựa trên quãng đường, số chuyến và khung giờ đưa đón.',
     vehicles: ['ford-transit-16-cho', 'hyundai-universe-45-cho', 'bmw-520i', 'kia-carnival'],
     faq: [
       {
         q: 'Thời hạn hợp đồng ngắn nhất là bao lâu?',
-        a: 'Chúng tôi ký theo tháng. Với sự kiện hoặc đợt cao điểm ngắn hạn, chúng tôi báo giá theo từng đợt mà không cần hợp đồng dài hạn.',
+        a: 'HTH ký hợp đồng theo tháng. Nếu chỉ cần xe trong thời gian diễn ra sự kiện hoặc mùa cao điểm, doanh nghiệp có thể nhận báo giá riêng cho từng đợt.',
       },
       {
         q: 'Nếu xe hỏng giữa tuyến thì sao?',
-        a: 'Điều phối viên cho xe khác tới thay và báo ngay cho người phụ trách phía doanh nghiệp. Vì vậy HTH luôn giữ sẵn xe dự phòng.',
+        a: 'HTH sẽ điều xe dự phòng đến thay và thông báo ngay cho người phụ trách của doanh nghiệp.',
       },
       {
         q: 'HTH có phục vụ tuyến nhà máy ngoài TP.HCM không?',
-        a: 'Có. Bình Dương, Đồng Nai và Long An là những tuyến chúng tôi chạy thường xuyên.',
+        a: 'Có. HTH thường xuyên đưa đón nhân viên tại Bình Dương, Đồng Nai và Long An.',
       },
       {
         q: 'HTH có xuất hóa đơn cho doanh nghiệp không?',
-        a: 'Có. Quý khách gửi thông tin xuất hóa đơn khi ký hợp đồng, bộ phận kế toán sẽ xuất theo từng kỳ.',
+        a: 'Có. Doanh nghiệp cung cấp thông tin xuất hóa đơn khi ký hợp đồng. Kế toán HTH sẽ xuất hóa đơn theo từng kỳ.',
       },
     ],
     en: {
@@ -476,32 +476,32 @@ export const services: Service[] = [
 
   {
     slug: 'tour-du-lich',
-    nav: 'Tour và đi tỉnh',
-    h1: 'Thuê xe đi tỉnh và tour du lịch',
+    nav: 'Thuê xe du lịch, đi tỉnh',
+    h1: 'Thuê xe du lịch và đi tỉnh',
     title: 'Thuê xe đi tỉnh và tour du lịch có tài xế',
     description:
-      'Thuê xe có tài xế từ TP.HCM đi Vũng Tàu, Phan Thiết, Đà Lạt, Nha Trang, miền Tây. Lộ trình xếp theo giờ nhận phòng, giá trọn gói theo tuyến.',
+      'Thuê xe từ TP.HCM đi biển, lên Đà Lạt hoặc tham quan miền Tây. HTH tư vấn giờ đón, điểm nghỉ và báo giá trọn chuyến.',
     eyebrow: 'Dịch vụ',
     lead:
-      'Vũng Tàu, Hồ Tràm, Phan Thiết, Đà Lạt, Nha Trang, miền Tây, và những chuyến dài ra Đà Nẵng, Huế, Hà Nội. Lộ trình xếp theo giờ nhận phòng và sức của đoàn trên từng chặng.',
+      'Bạn đã đặt phòng ở Hồ Tràm, Phan Thiết hay Đà Lạt? HTH sẽ dựa vào giờ nhận phòng để gợi ý giờ khởi hành. Với chuyến đi xa đến Đà Nẵng, Huế hoặc Hà Nội, chúng tôi cùng bạn chia từng chặng để cả đoàn có thời gian nghỉ.',
     image: '/img/solati-cabin-sunset.webp',
     imageAlt: 'Khoang khách D’Car nhìn ra hoàng hôn trên đường đi tỉnh',
     steps: [
       {
         title: 'Cho biết điểm đến và số ngày',
-        body: 'Kèm tên khách sạn nếu đã đặt, vì giờ nhận phòng quyết định giờ khởi hành hợp lý.',
+        body: 'Nếu đã đặt phòng, bạn hãy gửi tên khách sạn và giờ nhận phòng để HTH tính giờ đón.',
       },
       {
-        title: 'Chúng tôi đề xuất lộ trình',
-        body: 'Bao gồm điểm dừng nghỉ và nơi ăn trưa dọc đường, dựa trên những chặng chúng tôi chạy thường xuyên.',
+        title: 'Chọn điểm dừng dọc đường',
+        body: 'Dựa trên các tuyến thường chạy, HTH sẽ gợi ý nơi nghỉ chân và ăn trưa thuận đường.',
       },
       {
-        title: 'Chốt xe và giá trọn tuyến',
-        body: 'Một mức giá cho cả hành trình, không tính lại theo giờ khi quay về.',
+        title: 'Xác nhận xe và giá thuê',
+        body: 'Giá áp dụng cho cả hành trình đã thống nhất, bao gồm cả chiều về nếu bạn đặt khứ hồi.',
       },
       {
         title: 'Một tài xế suốt chuyến',
-        body: 'Tài xế quen đường, biết chỗ đỗ xe ở các điểm tham quan và những giờ nên tránh cửa ngõ thành phố.',
+        body: 'Tài xế quen đường sẽ chọn chỗ đỗ gần điểm tham quan và tư vấn giờ về để tránh ùn tắc ở cửa ngõ thành phố.',
       },
     ],
     included: [
@@ -512,20 +512,20 @@ export const services: Service[] = [
     ],
     rateFilter: (row) => !row.route.includes('Nội thành') && !row.route.includes('Tân Sơn Nhất'),
     rateNote:
-      'Với tuyến ngoài bảng hoặc lịch trình dài ngày, Quý khách vui lòng gọi hotline. Chúng tôi lên lộ trình rồi báo một mức giá trọn gói.',
+      'Nếu bạn đi nhiều ngày hoặc chưa thấy điểm đến trong bảng giá, hãy gọi HTH để cùng lên lịch và nhận báo giá trọn chuyến.',
     vehicles: ['hyundai-solati-dcar-limousine', 'ford-transit-dcar-limousine', 'kia-carnival', 'hyundai-universe-45-cho'],
     faq: [
       {
         q: 'Giá đã gồm chi phí ăn nghỉ của tài xế chưa?',
-        a: 'Với lịch trình từ hai ngày, chi phí ăn nghỉ của tài xế được ghi rõ trong báo giá gửi Quý khách, không phát sinh vào ngày đi.',
+        a: 'Với chuyến đi từ hai ngày, HTH ghi rõ chi phí ăn nghỉ của tài xế trong báo giá để bạn biết trước khi đặt xe.',
       },
       {
         q: 'HTH có hỗ trợ lên lộ trình không?',
-        a: 'Có. Quý khách cho biết điểm đến và số ngày, chúng tôi sẽ đề xuất lộ trình dựa trên các chặng chạy thường xuyên, gồm cả điểm dừng nghỉ.',
+        a: 'Có. Bạn chỉ cần cho biết nơi muốn đến và số ngày dự kiến. HTH sẽ gợi ý thứ tự các điểm tham quan và nơi nghỉ dọc đường.',
       },
       {
         q: 'Đi Đà Lạt hoặc Nha Trang nên chọn xe nào?',
-        a: 'Trên chặng dài, khoang xe cao và ghế ngả sâu khác hẳn một chiếc xe thường. D’Car Solati hoặc Transit là xe khách hay chọn cho những tuyến này.',
+        a: 'Nhiều gia đình chọn Solati D’Car hoặc Transit D’Car vì khoang khách cao và ghế có thể ngả sâu để nghỉ trên đường.',
       },
     ],
     en: {

@@ -362,7 +362,7 @@ export function itinerary(p: MapPoint): Day[] {
     return [{
       day: 1,
       steps: [
-        { at: s, kind: 'pickup', text: { vi: 'Đón tại địa chỉ của Quý khách', en: 'Collected from your address' } },
+        { at: s, kind: 'pickup', text: { vi: 'Đón tại địa chỉ của bạn', en: 'Collected from your address' } },
         { at: round5(s + f.minutes), kind: 'arrive', text: { vi: `Đến ${name.vi}`, en: `Arrive at ${name.en}` } },
       ],
     }];

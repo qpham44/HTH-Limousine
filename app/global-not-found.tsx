@@ -7,7 +7,7 @@ import NotFound from '@/components/site/NotFound';
    document. Vietnamese, since that is the site's default language. */
 
 export const metadata: Metadata = {
-  title: 'Không tìm thấy trang · HTH Limousine',
+  title: 'Không tìm thấy trang | HTH Limousine',
   robots: { index: false, follow: true },
 };
 

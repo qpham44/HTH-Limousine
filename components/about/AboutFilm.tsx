@@ -67,15 +67,15 @@ const FRAMES: Frame[] = [
 const COPY = {
   vi: {
     eyebrow: 'Về HTH Limousine',
-    h1: 'Mười lăm năm bền bỉ phía sau mỗi chuyến đi',
+    h1: '15 năm đưa đón khách từ TP.HCM',
     beats: [
-      'Năm 2011, HTH bắt đầu ở Sài Gòn với vài chiếc xe và một số điện thoại.',
-      'Chúng tôi là đơn vị đầu tiên đưa dòng D’Car Limousine về Việt Nam, và nay khai thác D’Car trên hai nền xe Solati và Transit.',
-      'Hơn 6.000 chuyến xe đã chạy, đội xe từ 4 đến 47 chỗ, điều phối viên trực suốt ngày đêm.',
-      'Phần lớn tài xế đã gắn bó với HTH nhiều năm. Khách quen hay gọi đích danh người lái của mình.',
+      'Năm 2011, chúng tôi bắt đầu với vài chiếc xe ở Sài Gòn. Khách đặt xe qua một số điện thoại duy nhất.',
+      'Năm 2013, HTH tiên phong đưa D’Car Limousine vào phục vụ hành khách tại Việt Nam. Hiện khách có thể chọn Ford Transit D’Car hoặc Hyundai Solati D’Car.',
+      'HTH đã phục vụ hơn 6.000 chuyến xe. Đội điều phối trực 24/7 để sắp xếp xe cho khách đi riêng, gia đình và các đoàn đông người.',
+      'Phần lớn tài xế đã gắn bó với HTH nhiều năm. Khi đặt chuyến mới, khách quen thường hỏi xem tài xế từng đưa đón mình có thể đi cùng chuyến này không.',
     ],
-    film: 'Khách hàng đã đi xe HTH',
-    fleet: 'Xem đội xe',
+    film: 'Những chuyến đi cùng khách hàng',
+    fleet: 'Xem các dòng xe',
     clients: 'Khách hàng tiêu biểu',
     video: 'Video giới thiệu: xe Solati D’Car của HTH trước các công trình ở Hà Nội và TP.HCM',
     play: 'Phát video',

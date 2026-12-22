@@ -6,11 +6,11 @@ import SiteShell, { cormorant, montserrat } from '@/components/site/SiteShell';
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: 'HTH Limousine · Thuê xe limousine có tài xế tại TP.HCM',
-    template: '%s · HTH Limousine',
+    default: 'Thuê xe có tài xế tại TP.HCM | HTH Limousine',
+    template: '%s | HTH Limousine',
   },
   description:
-    'Thuê xe limousine D’Car và xe 4–45 chỗ có tài xế tại TP.HCM. Đưa đón sân bay, thuê theo giờ, theo ngày, hợp đồng doanh nghiệp và tour đi tỉnh.',
+    'HTH cho thuê xe từ 4 đến 45 chỗ tại TP.HCM, gồm cả dòng limousine D’Car. Đặt xe đưa đón sân bay, đi tỉnh, thuê theo giờ, theo ngày hoặc theo hợp đồng.',
   alternates: {
     canonical: '/',
     languages: { 'vi-VN': '/', 'en-US': '/en', 'x-default': '/' },
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     alternateLocale: 'en_US',
     siteName: site.name,
     url: site.url,
-    title: 'HTH Limousine · Thuê xe limousine có tài xế tại TP.HCM',
+    title: 'Thuê xe có tài xế tại TP.HCM | HTH Limousine',
     description:
       'Đơn vị đầu tiên đưa D’Car Limousine về Việt Nam. Đưa đón sân bay, thuê theo giờ và theo ngày, hợp đồng doanh nghiệp, tour đi tỉnh.',
     images: [{ url: '/img/hero-fleet-depot.webp', width: 1376, height: 662, alt: 'Các dòng xe của HTH Limousine' }],

@@ -35,18 +35,18 @@ type Stop = {
 const STOPS: Stop[] = [
   {
     year: '2011',
-    title: { vi: 'Khởi đầu ở Sài Gòn', en: 'A start in Saigon' },
+    title: { vi: 'Những chuyến xe đầu tiên', en: 'A start in Saigon' },
     body: {
-      vi: 'HTH ra đời với những chiếc xe khách Hyundai Universe đầu tiên, đưa đón đoàn du lịch và sự kiện.',
+      vi: 'HTH bắt đầu đưa đón các đoàn du lịch và khách dự sự kiện tại TP.HCM bằng xe Hyundai Universe.',
       en: 'HTH begins with its first Hyundai Universe coaches, carrying tour groups and events.',
     },
     img: { src: '/img/timeline/2011.webp', w: 1200, h: 670, alt: { vi: 'Hàng xe khách Hyundai Universe mang logo HTH', en: 'A line of HTH Hyundai Universe coaches' } },
   },
   {
     year: '2012',
-    title: { vi: 'Đoàn ngoại giao Vương quốc Anh', en: 'A UK Government delegation' },
+    title: { vi: 'Đón đoàn ngoại giao Anh', en: 'A UK Government delegation' },
     body: {
-      vi: 'HTH đưa đón đoàn khách ngoại giao của Chính phủ Vương quốc Anh.',
+      vi: 'HTH phụ trách đưa đón đoàn ngoại giao của Chính phủ Anh.',
       en: 'HTH carries a diplomatic delegation from the Government of the United Kingdom.',
     },
     img: { src: '/img/timeline/2012.webp', w: 650, h: 488, alt: { vi: 'Đoàn khách ngoại giao Chính phủ Vương quốc Anh lên xe khách HTH', en: 'A UK Government delegation boarding an HTH coach' } },
@@ -55,7 +55,7 @@ const STOPS: Stop[] = [
     year: '2013',
     title: { vi: 'Lô D’Car Limousine đầu tiên', en: 'The first D’Car limousines' },
     body: {
-      vi: 'Tháng 3, hãng D’Car bàn giao cho HTH một Mercedes Sprinter và hai Ford Transit với nội thất như hạng thương gia. Cuối năm, Asian Trails Vietnam trao kỷ niệm chương ghi nhận dịch vụ của HTH.',
+      vi: 'Tháng 3, HTH nhận một chiếc Mercedes Sprinter và hai chiếc Ford Transit do D’Car nâng cấp. Cuối năm, Asian Trails Vietnam trao kỷ niệm chương ghi nhận chất lượng dịch vụ của HTH.',
       en: 'In March, D’Car hands HTH a Mercedes Sprinter and two Ford Transits with business-class interiors. By the year’s end, Asian Trails Vietnam honours HTH’s service with an award.',
     },
     img: { src: '/img/dcar-handover-2013.webp', w: 1376, h: 768, alt: { vi: 'Lễ bàn giao xe D’Car cho HTH tại nhà máy D’Car, Dĩ An', en: 'D’Car handing vehicles to HTH at its Di An factory' } },
@@ -63,18 +63,18 @@ const STOPS: Stop[] = [
   },
   {
     year: '2014',
-    title: { vi: 'Hồ Tràm và Greg Norman', en: 'Ho Tram and Greg Norman' },
+    title: { vi: 'Đưa đón khách chơi golf tại Hồ Tràm', en: 'Ho Tram and Greg Norman' },
     body: {
-      vi: 'Ra mắt dịch vụ HTH Limousine 7 chỗ và D’Car 10 chỗ. Huyền thoại golf Greg Norman đi xe HTH tại sân The Bluffs Hồ Tràm.',
+      vi: 'HTH bắt đầu phục vụ khách bằng limousine 7 chỗ và D’Car 10 chỗ. Trong dịp đến sân The Bluffs Hồ Tràm, Greg Norman đã sử dụng xe của HTH.',
       en: 'The HTH Limousine seven-seater and the ten-seat D’Car go into service. Golf legend Greg Norman rides with HTH at The Bluffs, Ho Tram.',
     },
     img: { src: '/img/timeline/2014.webp', w: 1200, h: 670, alt: { vi: 'Xe HTH Limousine trên đường ven biển ở The Bluffs Hồ Tràm', en: 'An HTH Limousine on the coast road at The Bluffs, Ho Tram' } },
   },
   {
     year: '2015',
-    title: { vi: 'Khoang D’Car 10 chỗ mới', en: 'A new ten-seat D’Car cabin' },
+    title: { vi: 'Thiết kế mới cho khoang khách D’Car', en: 'A new ten-seat D’Car cabin' },
     body: {
-      vi: 'Ghế da trần chỉ, bàn gỗ giữa hai hàng ghế, màn hình và loa riêng cho khoang khách.',
+      vi: 'Phiên bản 10 chỗ có ghế da chần chỉ, bàn gỗ giữa hai hàng ghế cùng hệ thống màn hình và loa riêng.',
       en: 'Quilted leather seats, a wood table between the rows, and the cabin’s own screen and speakers.',
     },
     img: { src: '/img/timeline/2015.webp', w: 1200, h: 819, alt: { vi: 'Khoang khách HTH D’Car Limousine 10 chỗ với ghế da đỏ kem', en: 'The HTH D’Car ten-seater cabin in red and cream leather' } },
@@ -83,7 +83,7 @@ const STOPS: Stop[] = [
     year: '2016',
     title: { vi: 'Đội Ford Transit D’Car', en: 'The Ford Transit D’Car fleet' },
     body: {
-      vi: 'Những chiếc Ford Transit D’Car mang logo HTH Limousine thành hình ảnh quen thuộc ở sân bay và các khách sạn.',
+      vi: 'HTH sử dụng Ford Transit D’Car để đón khách tại sân bay và các khách sạn.',
       en: 'Ford Transit D’Cars in HTH Limousine livery become a familiar sight at the airport and the hotels.',
     },
     img: { src: '/img/timeline/2016.webp', w: 1200, h: 572, alt: { vi: 'Hai xe Ford Transit D’Car của HTH Limousine', en: 'Two HTH Limousine Ford Transit D’Cars' } },
@@ -91,18 +91,18 @@ const STOPS: Stop[] = [
   {
     year: '2017 – 2025',
     short: '2017–25',
-    title: { vi: 'Đội xe đủ mọi cỡ đoàn', en: 'A car for every size of group' },
+    title: { vi: 'Thêm lựa chọn cho gia đình và khách đoàn', en: 'A car for every size of group' },
     body: {
-      vi: 'Thêm BMW 5 Series, Kia Carnival, Hyundai Solati D’Car và xe 16 chỗ: từ 4 đến 45 khách, một đầu mối điều phối.',
+      vi: 'HTH bổ sung BMW 5 Series, Kia Carnival, Hyundai Solati D’Car và xe 16 chỗ. Khách cần đặt nhiều loại xe có thể làm việc với cùng một điều phối viên.',
       en: 'BMW 5 Series, Kia Carnival, Hyundai Solati D’Car and sixteen-seaters join: four to forty-five guests, one dispatch desk.',
     },
     img: { src: '/img/timeline/2017.webp', w: 1365, h: 768, alt: { vi: 'Xe khách Thaco Town mang logo HTH', en: 'An HTH Thaco Town coach' } },
   },
   {
     year: '2026',
-    title: { vi: '15 năm, khắp Việt Nam', en: 'Fifteen years, the length of Vietnam' },
+    title: { vi: '15 năm hoạt động', en: 'Fifteen years, the length of Vietnam' },
     body: {
-      vi: 'Hơn 6.000 chuyến xe, hơn 40 xe, và những hành trình từ Sài Gòn ra tận Hà Nội, Sa Pa.',
+      vi: 'Với hơn 40 xe, HTH đã phục vụ hơn 6.000 chuyến, trong đó có những hành trình từ TP.HCM đến Hà Nội và Sa Pa.',
       en: 'More than 6,000 trips, more than 40 vehicles, and journeys from Saigon as far as Hanoi and Sapa.',
     },
     img: { src: '/img/hero-day-11.webp', w: 2560, h: 1430, alt: { vi: 'Đội xe HTH Limousine trước nhà xưởng', en: 'The HTH Limousine fleet outside the depot' } },
@@ -111,12 +111,12 @@ const STOPS: Stop[] = [
 
 const COPY = {
   vi: {
-    title: 'Hành trình từ 2011 đến hiện tại',
-    lede: 'Theo chân chúng tôi qua từng dấu ấn phát triển của HTH Limousine suốt hơn một thập kỷ.',
+    title: 'Những cột mốc của HTH',
+    lede: 'Từ những chuyến đón đoàn đầu tiên ở Sài Gòn, HTH từng bước mở rộng đội xe và các tuyến phục vụ.',
     hint: 'Cuộn để bắt đầu',
-    outroTitle: 'Con đường vẫn còn dài phía trước',
-    outroBody: 'Mỗi vệt sáng trên bản đồ là một điểm đến HTH phục vụ từ Sài Gòn. Chặng tiếp theo bắt đầu từ chuyến xe của Quý khách.',
-    cta: 'Đặt chuyến tiếp theo',
+    outroTitle: 'Từ TP.HCM, bạn muốn đi đâu?',
+    outroBody: 'Chọn điểm đến trên bản đồ để xem lộ trình từ TP.HCM.',
+    cta: 'Đặt xe cho chuyến đi của bạn',
     rail: 'Các mốc năm',
     year: 'Năm',
     loading: 'Đang tải bản đồ…',

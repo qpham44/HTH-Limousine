@@ -19,30 +19,30 @@ import styles from '@/app/(vi)/home.module.css';
 const C = {
   vi: {
     // Two lines on a wide screen; non-breaking spaces keep "Thuê xe",
-    // "Xe Du lịch" and "4–45 chỗ" together when a phone wraps them.
-    h1: ['Dịch vụ Thuê xe Limousine', '& Xe Du lịch từ 4–45 chỗ'],
+    // "xe du lịch" and "4 đến 45 chỗ" together when a phone wraps them.
+    h1: ['Thuê xe limousine và xe du lịch', 'từ 4 đến 45 chỗ tại TP.HCM'],
     meta: [
       { value: 15, suffix: '+', label: 'Năm kinh nghiệm' },
-      { value: 6000, suffix: '+', label: 'Số hành trình' },
-      { value: 40, suffix: '+', label: 'Đội ngũ xe' },
+      { value: 6000, suffix: '+', label: 'Chuyến xe đã phục vụ' },
+      { value: 40, suffix: '+', label: 'Xe đang hoạt động' },
     ],
-    fleetH2: 'Dòng xe',
-    dcarH2: 'Đơn vị đầu tiên đưa D’Car Limousine vào khai thác tại Việt Nam',
+    fleetH2: 'Các dòng xe',
+    dcarH2: 'HTH đưa D’Car Limousine vào phục vụ hành khách tại Việt Nam từ năm 2013',
     dcarSource: 'VnExpress, 8/3/2013',
     dcarBody: [
-      'Tháng 3/2013, HTH hợp tác với hãng D’Car để lần đầu đưa dòng D’Car Limousine 10 chỗ vào chở khách tại Việt Nam: xe nâng cấp từ Ford Transit và Mercedes Sprinter 16 chỗ, giá thuê vừa túi tiền người Việt. Sau hơn 15 năm hoạt động và hơn 6.000 chuyến xe an toàn, mỗi chiếc xe của HTH vẫn được bố trí như một khoang hạng thương gia: đủ yên tĩnh để nghỉ, đủ rộng để làm việc.',
-      'Khách của HTH có tập đoàn đa quốc gia, tổ chức quốc tế và nghệ sĩ nước ngoài: AmCham Vietnam, Unilever, Uber, Logitem, Asian Trails, và đoàn của DJ Hardwell khi biểu diễn tại Việt Nam. Nhờ xe đời mới, tài xế gắn bó lâu năm và lịch chạy đúng hẹn, HTH nhiều năm được Asian Trails cùng một số hãng lữ hành bình chọn là “Nhà cung cấp tiêu biểu của năm” (Supplier of the Year).',
+      'Tháng 3/2013, HTH cùng D’Car cải tạo khoang khách của Ford Transit và Mercedes Sprinter. Từ xe 16 chỗ, hai dòng xe này được bố trí lại với 10 chỗ ngồi, dành thêm không gian cho từng hành khách. Đó là những chiếc D’Car Limousine đầu tiên HTH đưa vào phục vụ tại Việt Nam.',
+      'HTH từng đưa đón khách của Unilever, Uber, Logitem, Asian Trails và đoàn của DJ Hardwell trong chuyến lưu diễn tại Việt Nam. Asian Trails cùng một số hãng lữ hành đã nhiều lần bình chọn HTH là “Nhà cung cấp tiêu biểu của năm”.',
     ],
-    partnersLabel: 'Đối tác và khách hàng của HTH',
+    partnersLabel: 'Khách hàng và đối tác',
     photoAlt: 'Đội ngũ HTH nhận bàn giao xe D’Car Limousine tại showroom D’Car',
     photoCaption: 'HTH nhận bàn giao xe D’Car Limousine.',
-    ratesH2: 'Tuyến phổ biến, giá trọn gói',
+    ratesH2: 'Giá thuê xe trên các tuyến thường đi',
     ratesLead:
-      'Giá đã gồm xe, tài xế, nhiên liệu, phí cầu đường và bảo hiểm hành khách. Với tuyến ngoài bảng hoặc lịch trình nhiều ngày, Quý khách vui lòng liên hệ để nhận báo giá riêng.',
+      'Giá thuê đã bao gồm xe, tài xế, nhiên liệu, phí cầu đường và bảo hiểm hành khách. Nếu bạn đi nhiều ngày hoặc chưa thấy tuyến cần tìm, HTH sẽ báo giá theo lịch trình.',
     ratesCaption: 'Đơn vị: đồng. Sáu tuyến được hỏi nhiều nhất.',
     ratesNote:
-      'Cột BMW 5 Series tính theo mức 3.500.000₫ cho tám giờ, đã gồm tài xế. Lịch trình từ hai ngày trở lên không hợp với sedan bốn chỗ, nên chúng tôi báo giá riêng.',
-    ratesAll: 'Xem bảng giá đầy đủ →',
+      'Giá thuê BMW 5 Series trong 8 giờ là 3.500.000 đồng, đã bao gồm tài xế. Với chuyến đi từ hai ngày, vui lòng liên hệ HTH để nhận báo giá.',
+    ratesAll: 'Tra giá các tuyến khác →',
     contactH2: 'Liên hệ',
     officeName: 'Millennium, Bến Vân Đồn',
   },
@@ -118,9 +118,9 @@ export default function HomePage({ locale = 'vi' }: { locale?: Locale }) {
             ? 'The HTH Limousine fleet outside the depot in the afternoon: BMW 5 Series, Kia Carnival, Ford Transit, Hyundai Solati D’Car and a 45-seat Hyundai Universe coach'
             : 'Đội xe HTH Limousine xếp hàng trước xưởng vào buổi chiều: BMW 5 Series, Kia Carnival, Ford Transit, Hyundai Solati D’Car và xe khách Hyundai Universe 45 chỗ'
         }
-        clockLabel={en ? 'Dispatch on duty 24/7' : 'Điều phối viên trực 24/7'}
+        clockLabel={en ? 'Dispatch on duty 24/7' : 'Hỗ trợ đặt xe 24/7'}
         cueHref="#dat-xe"
-        actionLabel={en ? 'Book and get a quote' : 'Đặt xe và nhận báo giá'}
+        actionLabel={en ? 'Book and get a quote' : 'Nhận báo giá chuyến đi'}
         after={<BookingModule locale={locale} variant="overlay" />}
       >
         <div className={`wrap ${styles.heroCopy}`}>

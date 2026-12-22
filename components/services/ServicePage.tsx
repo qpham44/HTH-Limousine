@@ -25,15 +25,15 @@ import RateTable from '@/components/rates/RateTable';
 
 const headings = {
   vi: {
-    steps: 'Bốn bước đặt xe',
+    steps: 'Cách đặt xe',
     included: 'Giá đã bao gồm những gì',
-    includedLead: 'Một mức giá cho cả chuyến đi. Nếu có khoản nào nằm ngoài, điều phối viên sẽ thông báo trước khi Quý khách xác nhận, không để phát sinh lúc thanh toán.',
+    includedLead: 'HTH báo giá cho cả chuyến. Nếu có chi phí ngoài gói, HTH sẽ thông báo trước khi bạn xác nhận đặt xe.',
     vehicles: 'Dòng xe thường được chọn cho dịch vụ này',
     rates: 'Giá trọn gói',
     ratesNone: 'Báo giá theo lộ trình thực tế',
     ratesLead: 'Đã gồm xe, tài xế, nhiên liệu, phí cầu đường và bảo hiểm hành khách.',
     faq: 'Câu hỏi thường gặp trước khi đặt xe',
-    faqLead: (phone: string) => `Nếu còn điều gì chưa rõ, Quý khách vui lòng gọi ${phone}. Người trực máy sẽ giải đáp ngay, không cần chuyển máy.`,
+    faqLead: (phone: string) => `Gọi ${phone} để trao đổi trực tiếp với điều phối viên HTH.`,
     others: 'Các dịch vụ khác của HTH',
     unit: 'Đơn vị: đồng.',
   },

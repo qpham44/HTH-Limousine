@@ -15,19 +15,19 @@ import styles from '@/app/(vi)/cam-nang/journal.module.css';
 
 const copyFor = {
   vi: {
-    indexTitle: 'Cẩm nang đi đường',
+    indexTitle: 'Kinh nghiệm thuê xe và đi tỉnh',
     indexDescription:
-      'Hướng dẫn chọn xe theo số vali, so sánh xe 16 chỗ với D’Car cho đoàn đông, và thời gian di chuyển thực tế từ sân bay Tân Sơn Nhất về các quận.',
-    indexH1: 'Giải đáp những câu hỏi khách hàng thường gặp',
+      'Kinh nghiệm chọn xe theo số khách và hành lý, sắp xếp giờ đón ở sân bay và lên lịch đi tỉnh cùng gia đình.',
+    indexH1: 'Kinh nghiệm thuê xe và lên lịch chuyến đi',
     indexLead:
-      'Chúng tôi tổng hợp thành bài viết để Quý khách tham khảo trước khi đặt xe. Mọi con số trong đây đều do HTH đo đạc thực tế, không phải ước tính.',
+      'HTH tổng hợp những câu hỏi khách thường đặt ra trước khi thuê xe và chia sẻ kinh nghiệm từ các chuyến đi thực tế.',
     ctaTitle: 'Vẫn chưa chắc chọn xe nào?',
-    ctaBody: 'Quý khách cho biết số khách, số vali và lịch trình; điều phối viên sẽ đề xuất dòng xe phù hợp và báo giá trọn gói.',
+    ctaBody: 'Cho HTH biết số khách, số vali và các điểm cần đến để được tư vấn chọn xe.',
     readTime: (m: number) => `${m} phút đọc`,
     next: 'Đọc tiếp',
     seeAlso: 'Xem thêm',
-    footNote: 'Nếu câu hỏi của Quý khách chưa có ở đây, vui lòng gọi',
-    footNoteEnd: '. Điều phối viên sẽ giải đáp ngay.',
+    footNote: 'Bạn cần tư vấn cho chuyến đi của mình? Gọi HTH theo số',
+    footNoteEnd: '.',
   },
   en: {
     indexTitle: 'Guides',

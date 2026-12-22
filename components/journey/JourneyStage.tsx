@@ -72,7 +72,7 @@ const C = {
     start: 'Điểm xuất phát',
     originTitle: 'Khởi hành từ Sài Gòn — Hành trình trọn vẹn theo nhịp riêng của bạn',
     originBody:
-      'Xe đón tận nơi tại tư gia, khách sạn hoặc sân bay Tân Sơn Nhất. Mọi cung đường và điểm dừng chân đều được linh hoạt điều chỉnh theo nhu cầu thực tế của Quý khách suốt chuyến đi.',
+      'Xe đón tận nơi tại tư gia, khách sạn hoặc sân bay Tân Sơn Nhất. Mọi cung đường và điểm dừng chân đều được linh hoạt điều chỉnh theo nhu cầu thực tế của bạn suốt chuyến đi.',
     legend: 'Chú giải bản đồ',
     legendRegions: 'Màu theo vùng (chạm để lọc)',
     legendOrigin: 'Điểm xuất phát',
@@ -96,7 +96,7 @@ const C = {
     onTheWay: 'Ghé trên đường',
     showOnMap: 'Xem trên bản đồ',
     day: (n: number) => `Ngày ${n}`,
-    planNote: 'Lịch gợi ý, giờ giấc đổi theo ý Quý khách. Tài xế đi cùng suốt chuyến.',
+    planNote: 'Lịch gợi ý, giờ giấc đổi theo ý bạn. Tài xế đi cùng suốt chuyến.',
     howMany: 'Đi mấy người?',
     people: 'khách',
     fewer: 'Bớt một người',

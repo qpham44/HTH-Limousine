@@ -56,31 +56,31 @@ export const routes: Route[] = [
     slug: 'sai-gon-di-vung-tau',
     nav: 'Sài Gòn – Vũng Tàu',
     h1: 'Thuê xe Sài Gòn đi Vũng Tàu',
-    title: 'Thuê xe Sài Gòn đi Vũng Tàu có tài xế',
+    title: 'Thuê xe từ TP.HCM đi Vũng Tàu có tài xế',
     description:
-      'Thuê xe có tài xế từ TP.HCM đi Vũng Tàu: 125 km, khoảng 2 giờ 15 phút. Giá trọn gói một chiều, trong ngày hoặc 2 ngày 1 đêm cho xe 4 đến 45 chỗ.',
-    lead: 'Tuyến đường HTH phục vụ nhiều nhất. Quãng đường 125 km qua cao tốc Long Thành; nếu khởi hành sáng sớm, chỉ hơn hai tiếng là tới biển.',
+      'Từ TP.HCM đến Vũng Tàu khoảng 125 km, đi xe mất khoảng 2 giờ 15 phút. So sánh giá thuê một chiều, về trong ngày và 2 ngày 1 đêm.',
+    lead: 'Từ TP.HCM đến Vũng Tàu khoảng 125 km qua cao tốc Long Thành. Nếu đi sớm và đường thông thoáng, bạn có thể đến biển sau hơn hai giờ.',
     km: 125,
     minutes: 135,
     image: '/img/solati.webp',
     imageAlt: 'Hai xe Hyundai Solati D’Car Limousine của HTH chờ khách trước sảnh khách sạn',
     body: [
-      'Lộ trình gần như cố định: cao tốc TP.HCM – Long Thành – Dầu Giây, rẽ vào quốc lộ 51, qua Bà Rịa rồi xuống Vũng Tàu. Vì hầu như không có lựa chọn đường khác, thời gian di chuyển phụ thuộc chủ yếu vào giờ Quý khách rời thành phố.',
-      'Khung giờ cần lưu ý là chiều thứ Sáu và sáng thứ Bảy, khi quốc lộ 51 đoạn qua Bà Rịa thường ùn tắc. Khách đi nghỉ cuối tuần thường chọn khởi hành trước 6 giờ sáng hoặc sau 20 giờ để tránh đoạn này.',
-      'Chặng đường đủ ngắn để đi về trong ngày nhưng cũng đủ dài để chiếc ghế ngồi trở nên quan trọng. Đoàn từ sáu khách trở lên phần lớn chọn D’Car; nhóm nhỏ hơn thường đi Carnival cho gọn nhẹ.',
+      'Từ TP.HCM, xe đi theo cao tốc TP.HCM – Long Thành – Dầu Giây, rẽ vào Quốc lộ 51 rồi qua Bà Rịa để đến Vũng Tàu. Giờ xuất phát ảnh hưởng khá nhiều đến thời gian di chuyển.',
+      'Chiều thứ Sáu và sáng thứ Bảy, đoạn qua Bà Rịa thường đông xe. Nếu lịch cho phép, bạn nên rời thành phố trước 6 giờ sáng hoặc sau 20 giờ.',
+      'Nhóm nhỏ đi về trong ngày có thể chọn Kia Carnival. Nếu đi từ 6 người và muốn có thêm chỗ để đồ, bạn nên cân nhắc limousine D’Car.',
     ],
     notes: [
       {
         title: 'Có thể đi về trong ngày',
-        body: 'Khởi hành lúc 6 giờ, tới biển trước 9 giờ và về đến thành phố khoảng 19 giờ. Đây là lịch trình phần lớn khách lựa chọn cho tuyến này.',
+        body: 'Nếu khởi hành lúc 6 giờ, bạn thường có thể đến biển trước 9 giờ và về tới TP.HCM khoảng 19 giờ.',
       },
       {
         title: 'Trạm dừng trên cao tốc',
-        body: 'Khoảng giữa chặng có một trạm dừng nghỉ thuận tiện. Tài xế sẽ ghé nếu Quý khách cần, còn không thì đi thẳng.',
+        body: 'Giữa đường có trạm nghỉ. Bạn có thể báo tài xế ghé vào hoặc đi thẳng đến Vũng Tàu.',
       },
       {
         title: 'Đón nhiều điểm trong thành phố',
-        body: 'Đón khách ở hai, ba địa chỉ trước khi lên cao tốc là việc thường xuyên. Quý khách báo trước để chúng tôi sắp xếp thứ tự đón hợp lý.',
+        body: 'Nếu cần đón ở hai hoặc ba địa chỉ, hãy gửi trước từng địa chỉ để HTH sắp xếp thứ tự đón.',
       },
     ],
     rateFilter: (row) => row.route.includes('Vũng Tàu'),
@@ -88,19 +88,19 @@ export const routes: Route[] = [
     faq: [
       {
         q: 'Sài Gòn đi Vũng Tàu bao nhiêu km và mất bao lâu?',
-        a: '125 km tính từ trung tâm Quận 1. Ngoài giờ cao điểm, thời gian di chuyển khoảng 2 giờ 15 phút; chiều thứ Sáu và sáng thứ Bảy có thể lâu hơn 30 đến 45 phút do ùn tắc trên quốc lộ 51.',
+        a: 'Từ trung tâm Quận 1 đến Vũng Tàu khoảng 125 km. Khi đường thoáng, xe đi khoảng 2 giờ 15 phút. Chiều thứ Sáu và sáng thứ Bảy, bạn nên dự phòng thêm 30–45 phút cho đoạn Quốc lộ 51.',
       },
       {
         q: 'Giá đã gồm phí cao tốc chưa?',
-        a: 'Đã bao gồm. Giá trọn gói gồm xe, tài xế, nhiên liệu, phí cầu đường và bảo hiểm hành khách.',
+        a: 'Có. Giá thuê đã gồm phí cao tốc và các phí cầu đường khác, cùng với xe, tài xế, nhiên liệu và bảo hiểm hành khách.',
       },
       {
         q: 'Giá đi trong ngày và 2 ngày 1 đêm khác nhau thế nào?',
-        a: 'Gói trong ngày tính trọn một ngày. Gói hai ngày một đêm cao hơn vì xe và tài xế lưu lại cùng đoàn. Mức giá cụ thể có trong bảng bên dưới.',
+        a: 'Gói trong ngày bao gồm lượt đi và về trong cùng ngày. Gói 2 ngày 1 đêm có giá cao hơn vì xe và tài xế ở lại Vũng Tàu để phục vụ đoàn hôm sau.',
       },
       {
         q: 'Xe có chờ tại Vũng Tàu trong lúc đoàn tham quan không?',
-        a: 'Có, gói trong ngày đã bao gồm thời gian chờ. Tài xế đỗ xe gần nơi Quý khách nghỉ và quay lại ngay khi được gọi.',
+        a: 'Có. Gói trong ngày đã tính cả thời gian chờ. Khi cần đi tiếp, bạn gọi tài xế quay lại điểm hẹn.',
       },
     ],
     related: ['sai-gon-di-ho-tram', 'sai-gon-di-phan-thiet'],
@@ -144,31 +144,31 @@ export const routes: Route[] = [
     slug: 'sai-gon-di-ho-tram',
     nav: 'Sài Gòn – Hồ Tràm',
     h1: 'Thuê xe Sài Gòn đi Hồ Tràm',
-    title: 'Thuê xe Sài Gòn đi Hồ Tràm có tài xế',
+    title: 'Thuê xe từ TP.HCM đi Hồ Tràm có tài xế',
     description:
-      'Thuê xe có tài xế TP.HCM đi Hồ Tràm: 130 km, khoảng 2 giờ 30 phút. Giá trọn gói cho resort Hồ Tràm và sân golf The Bluffs, xe 4 đến 45 chỗ.',
-    lead: 'Xa hơn Vũng Tàu khoảng mười lăm phút nhưng yên tĩnh hơn hẳn. Đây là tuyến quen thuộc của khách nghỉ dưỡng và các golfer đến sân The Bluffs.',
+      'Đặt xe từ TP.HCM đến các khu nghỉ dưỡng Hồ Tràm và sân golf The Bluffs. Quãng đường khoảng 130 km, thời gian đi khoảng 2 giờ 30 phút.',
+    lead: 'Đi Hồ Tràm thường lâu hơn đi Vũng Tàu khoảng 15 phút. HTH đón khách đến các khu nghỉ dưỡng ven biển và sân golf The Bluffs.',
     km: 130,
     minutes: 150,
     image: '/img/transit-dcar-golf.webp',
     imageAlt: 'Bốn bộ gậy golf xếp trong cốp sau xe Ford Transit D’Car của HTH',
     body: [
-      'Lộ trình trùng với hướng đi Vũng Tàu đến Bà Rịa, sau đó rẽ sang đường ven biển qua Long Hải tới Hồ Tràm. Đoạn cuối chạy sát biển, đường rộng và thưa xe.',
-      'Khách chơi golf thường đặt giờ đón rất sớm để kịp giờ tee-off, tức là rời thành phố khoảng 4 giờ sáng. Tài xế của HTH đã quen với lịch trình này nên Quý khách không cần dặn dò nhiều.',
-      'Túi gậy golf là lý do chính khiến khách chọn Transit D’Car cho tuyến này: cốp sau đủ sâu để xếp đứng bốn bộ gậy mà không phải gập ghế.',
+      'Xe đi theo hướng Vũng Tàu đến Bà Rịa, sau đó rẽ về Long Hải và men theo đường ven biển tới Hồ Tràm.',
+      'Với những lượt phát bóng đầu ngày tại The Bluffs, nhiều nhóm cần rời TP.HCM từ khoảng 4 giờ sáng. HTH sẽ tính giờ đón theo địa chỉ của từng nhóm.',
+      'Cốp Ford Transit D’Car đủ sâu để xếp đứng bốn bộ gậy golf mà vẫn giữ nguyên các hàng ghế.',
     ],
     notes: [
       {
-        title: 'Giờ tee-off',
-        body: 'Quý khách chỉ cần cho biết giờ tee-off; chúng tôi sẽ tính ngược ra giờ khởi hành, có trừ hao thời gian qua cửa ngõ thành phố.',
+        title: 'Mấy giờ cần rời TP.HCM?',
+        body: 'Cho HTH biết giờ phát bóng để chúng tôi tính giờ đón, kể cả thời gian dự phòng khi ra khỏi thành phố.',
       },
       {
         title: 'Chỗ để gậy golf',
-        body: 'Cốp sau Transit D’Car xếp vừa bốn bộ gậy. Nếu nhiều hơn, Quý khách báo trước để chúng tôi đổi xe hoặc bố trí thêm xe.',
+        body: 'Nếu mang hơn bốn bộ gậy, bạn hãy báo trước để HTH xem có cần đổi xe hoặc bố trí thêm xe không.',
       },
       {
-        title: 'Các resort cách xa nhau',
-        body: 'Các khu nghỉ dưỡng dọc Hồ Tràm cách nhau vài cây số. Quý khách vui lòng cho biết tên resort cụ thể để tài xế đưa đến tận nơi.',
+        title: 'Địa chỉ khu nghỉ dưỡng',
+        body: 'Các khu nghỉ dưỡng ở Hồ Tràm có thể cách nhau vài kilômét. Hãy gửi đúng tên nơi bạn đặt phòng để tài xế đưa bạn đến tận sảnh.',
       },
     ],
     rateFilter: (row) => row.route.includes('Hồ Tràm'),
@@ -176,15 +176,15 @@ export const routes: Route[] = [
     faq: [
       {
         q: 'Sài Gòn đi Hồ Tràm mất bao lâu?',
-        a: 'Quãng đường 130 km, mất khoảng 2 giờ 30 phút ngoài giờ cao điểm. Nếu khởi hành từ 4 đến 5 giờ sáng, đường gần như vắng xe.',
+        a: 'Từ TP.HCM đến Hồ Tràm khoảng 130 km. Ngoài giờ cao điểm, xe đi khoảng 2 giờ 30 phút. Đường thường vắng hơn nếu bạn đi lúc 4–5 giờ sáng.',
       },
       {
         q: 'Xe chở được mấy bộ gậy golf?',
-        a: 'Cốp sau Transit D’Car xếp đứng vừa bốn bộ mà không phải gập ghế. Với đoàn mang nhiều gậy hơn, chúng tôi sẽ bố trí xe lớn hơn hoặc thêm xe.',
+        a: 'Transit D’Car có thể chở bốn bộ gậy trong cốp mà vẫn đủ ghế cho khách. Nếu nhóm mang nhiều hơn, HTH sẽ sắp xếp xe lớn hơn hoặc thêm xe.',
       },
       {
         q: 'Có đón tại sân bay Tân Sơn Nhất đi thẳng Hồ Tràm không?',
-        a: 'Có. Quý khách gửi số hiệu chuyến bay, tài xế sẽ đón tại cửa ra và đi thẳng tới Hồ Tràm mà không cần ghé thành phố.',
+        a: 'Có. Bạn gửi số hiệu chuyến bay để tài xế đón tại ga đến và đưa bạn đi thẳng Hồ Tràm.',
       },
     ],
     related: ['sai-gon-di-vung-tau', 'sai-gon-di-phan-thiet'],
@@ -224,31 +224,31 @@ export const routes: Route[] = [
     slug: 'sai-gon-di-da-lat',
     nav: 'Sài Gòn – Đà Lạt',
     h1: 'Thuê xe Sài Gòn đi Đà Lạt',
-    title: 'Thuê xe Sài Gòn đi Đà Lạt có tài xế',
+    title: 'Thuê xe từ TP.HCM đi Đà Lạt có tài xế',
     description:
-      'Thuê xe có tài xế TP.HCM đi Đà Lạt: 305 km, khoảng 7 giờ chạy. Giá trọn gói một chiều, 2 ngày 1 đêm và 3 ngày 2 đêm cho xe 4 đến 45 chỗ.',
-    lead: 'Bảy tiếng trên đường, trong đó có đoạn đèo Bảo Lộc. Trên chặng dài này, chiếc ghế Quý khách ngồi sẽ quyết định Quý khách đến nơi thoải mái hay mệt mỏi.',
+      'Từ TP.HCM đi Đà Lạt khoảng 305 km, mất khoảng 7 giờ kể cả hai lần nghỉ. Tra giá thuê một chiều, 2 ngày 1 đêm hoặc 3 ngày 2 đêm.',
+    lead: 'Chuyến đi mất khoảng 7 giờ, qua đèo Bảo Lộc. Nếu đi cùng ông bà hoặc trẻ nhỏ, bạn nên tính thêm thời gian nghỉ dọc đường.',
     km: 305,
     minutes: 420,
     image: '/img/solati-cabin.webp',
     imageAlt: 'Khoang khách Hyundai Solati D’Car với ghế da ngả sâu',
     body: [
-      'Lộ trình đi qua Dầu Giây, Bảo Lộc rồi lên đèo. Đèo Bảo Lộc là đoạn chậm nhất và cũng dễ khiến khách say xe nếu ngồi ghế cứng hoặc hàng ghế cuối.',
-      'Bảy tiếng là thời gian thực tế, đã tính hai lần dừng nghỉ. Đi liền một mạch sẽ nhanh hơn, nhưng chưa có khách nào chọn cách đó đến lần thứ hai.',
-      'Vì chặng đường dài, phần lớn khách chọn D’Car: ghế ngả sâu và trần cao thấy rõ khác biệt từ tiếng thứ tư trở đi. Sedan bốn chỗ vẫn đi được, nhưng ít khách chọn cho lịch trình đi về trong hai ngày.',
+      'Từ TP.HCM, xe qua Dầu Giây rồi lên đèo Bảo Lộc. Đây là đoạn nhiều khúc cua, xe thường đi chậm hơn các chặng còn lại.',
+      'Hành trình thường mất khoảng 7 giờ, đã tính hai lần nghỉ. Nếu đi cùng trẻ nhỏ, bạn có thể thống nhất thêm điểm dừng với tài xế.',
+      'Nhiều gia đình chọn D’Car cho hành trình dài vì ghế có thể ngả sâu và trần xe cao. Nếu muốn đi sedan, bạn nên kiểm tra trước chỗ để hành lý cho cả lượt về.',
     ],
     notes: [
       {
         title: 'Đèo Bảo Lộc',
-        body: 'Tài xế tuyến này đã quen đường đèo. Khách dễ say xe nên ngồi hàng ghế trước và báo tài xế để giảm tốc ở những khúc cua.',
+        body: 'Nếu dễ say xe, bạn có thể đề nghị ngồi gần phía trước và báo tài xế khi cần đi chậm hơn.',
       },
       {
         title: 'Hai điểm dừng',
-        body: 'Thông thường xe dừng ở Dầu Giây và trước khi lên đèo. Nếu muốn ghé thêm điểm nào, Quý khách báo trước để chúng tôi đưa vào lịch trình.',
+        body: 'Xe thường dừng ở Dầu Giây và trước khi lên đèo Bảo Lộc. Hãy báo trước nếu bạn muốn ghé thêm điểm khác.',
       },
       {
         title: 'Lịch nhiều ngày',
-        body: 'Với lịch trình từ hai ngày trở lên, chi phí ăn nghỉ của tài xế được ghi rõ trong báo giá gửi Quý khách.',
+        body: 'Với chuyến đi từ hai ngày, HTH ghi riêng chi phí ăn nghỉ của tài xế trong báo giá.',
       },
     ],
     rateFilter: (row) => row.route.includes('Đà Lạt'),
@@ -256,19 +256,19 @@ export const routes: Route[] = [
     faq: [
       {
         q: 'Sài Gòn đi Đà Lạt bao nhiêu km, mất mấy tiếng?',
-        a: 'Quãng đường 305 km, mất khoảng 7 giờ kể cả hai lần dừng nghỉ. Đèo Bảo Lộc là đoạn đi chậm nhất.',
+        a: 'Từ TP.HCM đến Đà Lạt khoảng 305 km. Bạn nên dành khoảng 7 giờ cho hành trình, gồm cả hai lần dừng nghỉ.',
       },
       {
         q: 'Chặng này nên chọn xe nào?',
-        a: 'D’Car Solati hoặc Transit là lựa chọn quen thuộc của khách đi Đà Lạt: ghế ngả sâu, trần cao, có thể đứng thẳng trong khoang. Từ tiếng thứ tư trở đi, khác biệt thấy rất rõ.',
+        a: 'Solati D’Car và Transit D’Car đều có trần cao và ghế ngả sâu. Để chọn giữa hai dòng xe, bạn nên cân nhắc thêm số vali cả đoàn mang theo.',
       },
       {
         q: 'Có thể đi đêm không?',
-        a: 'Có. Nhiều đoàn khởi hành khoảng 22 giờ để sáng sớm có mặt tại Đà Lạt. Tài xế của chúng tôi chạy tuyến đêm này thường xuyên.',
+        a: 'Có. Nếu muốn đến Đà Lạt vào sáng sớm, bạn có thể đặt xe khởi hành khoảng 22 giờ hôm trước.',
       },
       {
         q: 'Nếu muốn xe ở lại Đà Lạt vài ngày thì tính thế nào?',
-        a: 'Quý khách chọn gói 2 ngày 1 đêm hoặc 3 ngày 2 đêm; xe và tài xế lưu lại cùng đoàn và phục vụ di chuyển trong thành phố. Mức giá có trong bảng bên dưới.',
+        a: 'Bạn có thể chọn gói 2 ngày 1 đêm hoặc 3 ngày 2 đêm. Trong thời gian đó, tài xế ở lại để đưa đoàn đi các điểm trong thành phố.',
       },
     ],
     related: ['sai-gon-di-phan-thiet', 'sai-gon-di-vung-tau'],
@@ -309,31 +309,31 @@ export const routes: Route[] = [
     slug: 'sai-gon-di-phan-thiet',
     nav: 'Sài Gòn – Phan Thiết',
     h1: 'Thuê xe Sài Gòn đi Phan Thiết, Mũi Né',
-    title: 'Thuê xe Sài Gòn đi Phan Thiết, Mũi Né',
+    title: 'Thuê xe từ TP.HCM đi Phan Thiết, Mũi Né',
     description:
-      'Thuê xe có tài xế TP.HCM đi Phan Thiết và Mũi Né: 205 km, khoảng 4 giờ. Giá trọn gói trong ngày và 2 ngày 1 đêm cho xe 4 đến 45 chỗ.',
-    lead: 'Khoảng bốn tiếng qua cao tốc Dầu Giây – Phan Thiết, ngắn hơn đáng kể so với Đà Lạt và gần như không có đường đèo.',
+      'Xem giá thuê xe đi Phan Thiết và Mũi Né trong ngày hoặc 2 ngày 1 đêm. Từ TP.HCM đến Phan Thiết khoảng 205 km, mất khoảng 4 giờ.',
+    lead: 'Đi theo cao tốc Dầu Giây – Phan Thiết, bạn sẽ đến nơi sau khoảng 4 giờ. Tuyến này ít đoạn đèo.',
     km: 205,
     minutes: 240,
     image: '/img/solati-cabin-sunset.webp',
     imageAlt: 'Khoang khách D’Car nhìn ra hoàng hôn trên đường đi tỉnh',
     body: [
-      'Tuyến cao tốc đã rút ngắn chặng này còn khoảng bốn tiếng, nên nay có thể đi Phan Thiết và về trong ngày, điều mà vài năm trước chưa thực sự hợp lý.',
-      'Mũi Né cách trung tâm Phan Thiết khoảng hai mươi phút chạy dọc biển. Nếu khách sạn ở Mũi Né, Quý khách nên cộng thêm khoảng thời gian này vào giờ đến.',
-      'Sau một ngày tham quan đồi cát, xe thường bám bụi nhiều hơn bình thường. Việc vệ sinh xe đã có chúng tôi lo, Quý khách không cần bận tâm.',
+      'Đi cao tốc Dầu Giây – Phan Thiết mất khoảng 4 giờ mỗi chiều. Nếu muốn về trong ngày, bạn nên đi sớm để có thêm thời gian ở biển.',
+      'Nếu đặt phòng tại Mũi Né, bạn cần đi thêm khoảng 20 phút dọc đường ven biển từ trung tâm Phan Thiết.',
+      'Sau chuyến tham quan đồi cát, HTH sẽ lo việc vệ sinh xe.',
     ],
     notes: [
       {
         title: 'Phan Thiết hay Mũi Né',
-        body: 'Hai nơi cách nhau khoảng hai mươi phút. Quý khách vui lòng cho biết địa chỉ khách sạn để chúng tôi tính đúng giờ đến.',
+        body: 'Bạn hãy gửi tên khách sạn khi đặt xe. Từ trung tâm Phan Thiết đến Mũi Né còn khoảng 20 phút đi ô tô.',
       },
       {
         title: 'Đi về trong ngày',
-        body: 'Với bốn tiếng mỗi chiều, đi về trong ngày là khả thi dù khá dài. Đoàn có trẻ nhỏ thường chọn nghỉ lại một đêm.',
+        body: 'Đi về trong ngày mất khoảng 8 giờ ngồi xe. Nếu đi cùng trẻ nhỏ, gia đình có thể nghỉ lại một đêm để lịch trình thong thả hơn.',
       },
       {
         title: 'Đón thẳng từ sân bay',
-        body: 'Nhiều khách hạ cánh tại Tân Sơn Nhất rồi đi thẳng Phan Thiết. Quý khách chỉ cần gửi số hiệu chuyến bay.',
+        body: 'Bạn có thể đi thẳng từ sân bay Tân Sơn Nhất đến Phan Thiết. Hãy gửi số hiệu chuyến bay để HTH sắp xếp giờ đón.',
       },
     ],
     rateFilter: (row) => row.route.includes('Phan Thiết'),
@@ -341,15 +341,15 @@ export const routes: Route[] = [
     faq: [
       {
         q: 'Sài Gòn đi Phan Thiết mất bao lâu?',
-        a: 'Quãng đường 205 km, mất khoảng 4 giờ qua cao tốc Dầu Giây – Phan Thiết. Nếu đi tiếp ra Mũi Né, cộng thêm khoảng 20 phút.',
+        a: 'Quãng đường đến Phan Thiết khoảng 205 km, đi cao tốc mất khoảng 4 giờ. Đến Mũi Né mất thêm khoảng 20 phút.',
       },
       {
         q: 'Có đi về trong ngày được không?',
-        a: 'Được. Với bốn tiếng mỗi chiều, đó sẽ là một ngày khá dài, nhưng nhiều đoàn vẫn chọn phương án này.',
+        a: 'Được. Bạn nên tính khoảng 4 giờ mỗi chiều trước khi sắp xếp thời gian ăn trưa và tham quan.',
       },
       {
         q: 'Đoàn 16 người nên chọn xe nào?',
-        a: 'Ford Transit 16 chỗ nếu ưu tiên gọn nhẹ và tiết kiệm; hai xe D’Car nếu muốn khoang rộng và ghế ngả. Điều phối viên sẽ báo giá cả hai phương án để Quý khách so sánh.',
+        a: 'Nếu muốn cả đoàn đi chung với chi phí thấp hơn, bạn có thể cân nhắc Ford Transit 16 chỗ. Nếu cần thêm chỗ để đồ và ghế ngả, hãy hỏi giá hai xe D’Car để so sánh.',
       },
     ],
     related: ['sai-gon-di-da-lat', 'sai-gon-di-ho-tram'],
@@ -386,31 +386,31 @@ export const routes: Route[] = [
     slug: 'sai-gon-di-can-tho',
     nav: 'Sài Gòn – Cần Thơ',
     h1: 'Thuê xe Sài Gòn đi Cần Thơ, miền Tây',
-    title: 'Thuê xe Sài Gòn đi Cần Thơ, miền Tây',
+    title: 'Thuê xe từ TP.HCM đi Cần Thơ, miền Tây',
     description:
-      'Thuê xe có tài xế TP.HCM đi Cần Thơ và miền Tây: 170 km, khoảng 3 giờ 15 phút. Giá trọn gói trong ngày và 2 ngày 1 đêm cho xe 4 đến 45 chỗ.',
-    lead: 'Khoảng ba tiếng mười lăm phút qua cao tốc Trung Lương và cầu Mỹ Thuận, điểm khởi đầu của hầu hết lịch trình miền Tây.',
+      'Đi Cần Thơ từ TP.HCM mất khoảng 3 giờ 15 phút cho chặng 170 km. Xem giá đi về trong ngày và lịch trình 2 ngày 1 đêm.',
+    lead: 'Qua cao tốc Trung Lương và cầu Mỹ Thuận, xe đến Cần Thơ sau khoảng 3 giờ 15 phút. Từ đây, bạn có thể đi tiếp đến các tỉnh miền Tây.',
     km: 170,
     minutes: 195,
     image: '/img/carnival.webp',
     imageAlt: 'Kia Carnival của HTH Limousine chụp nghiêng trước lúc hoàng hôn',
     body: [
-      'Xe chạy cao tốc tới Trung Lương, sau đó theo quốc lộ 1 qua Cái Bè, Vĩnh Long và cầu Cần Thơ. Mặt đường tốt, chặng đi khá nhẹ nhàng.',
-      'Phần lớn khách không dừng lại ở Cần Thơ mà xem đây là chặng đầu của một lịch trình dài hơn: xuống Sóc Trăng, Cà Mau hoặc vòng qua Bến Tre, Trà Vinh. Nếu Quý khách gửi trước toàn bộ lịch trình, chúng tôi sẽ báo giá trọn tuyến thay vì tính từng chặng.',
-      'Chợ nổi Cái Răng họp từ rất sớm, nên khách muốn kịp chợ thường rời Sài Gòn từ khuya hôm trước hoặc nghỉ lại Cần Thơ một đêm.',
+      'Một lộ trình từ TP.HCM đi Cần Thơ là theo cao tốc đến Trung Lương, sau đó đi Quốc lộ 1 qua Cái Bè, Vĩnh Long và cầu Cần Thơ.',
+      'Nếu sau Cần Thơ bạn còn đi Sóc Trăng, Cà Mau hoặc muốn ghé Bến Tre, Trà Vinh, hãy gửi cả lịch trình để HTH báo giá cho toàn chuyến.',
+      'Chợ nổi Cái Răng họp từ sáng sớm. Bạn có thể đến Cần Thơ từ chiều hôm trước, nghỉ một đêm rồi ra bến vào sáng hôm sau.',
     ],
     notes: [
       {
         title: 'Chợ nổi họp sớm',
-        body: 'Để kịp chợ nổi Cái Răng, nghỉ lại Cần Thơ một đêm sẽ hợp lý hơn đi về trong ngày.',
+        body: 'Muốn kịp buổi chợ sớm mà không phải đi xe từ khuya, bạn nên nghỉ đêm ở Cần Thơ.',
       },
       {
         title: 'Đi tiếp xuống miền Tây',
-        body: 'Cần Thơ thường chỉ là chặng đầu. Quý khách gửi cả lịch trình để nhận một mức giá trọn tuyến.',
+        body: 'Bạn dự định ghé thêm tỉnh nào sau Cần Thơ? Hãy gửi danh sách điểm đến để HTH báo giá trọn chuyến.',
       },
       {
         title: 'Đi phà',
-        body: 'Một số điểm ở miền Tây vẫn phải qua phà. Nếu lịch trình có đoạn này, chúng tôi sẽ ghi rõ trong báo giá.',
+        body: 'Nếu phải qua phà, HTH sẽ ghi rõ chặng qua phà trong báo giá.',
       },
     ],
     rateFilter: (row) => row.route.includes('Cần Thơ') || row.route.includes('Mỹ Tho'),
@@ -418,15 +418,15 @@ export const routes: Route[] = [
     faq: [
       {
         q: 'Sài Gòn đi Cần Thơ bao nhiêu km?',
-        a: 'Quãng đường 170 km, mất khoảng 3 giờ 15 phút qua cao tốc Trung Lương và cầu Cần Thơ.',
+        a: 'Từ TP.HCM đến Cần Thơ khoảng 170 km, thường đi mất 3 giờ 15 phút.',
       },
       {
-        q: 'Đi nhiều tỉnh miền Tây trong một chuyến thì báo giá thế nào?',
-        a: 'Quý khách gửi toàn bộ lịch trình, chúng tôi sẽ báo một mức giá cho cả tuyến thay vì cộng dồn từng chặng; cách tính này thường tiết kiệm hơn.',
+        q: 'HTH tính giá thế nào nếu đoàn ghé nhiều tỉnh miền Tây?',
+        a: 'HTH báo một mức giá cho toàn bộ hành trình. Bạn chỉ cần gửi các điểm muốn ghé và số ngày dự kiến.',
       },
       {
         q: 'Giá đã gồm phí phà chưa?',
-        a: 'Nếu lịch trình có đoạn qua phà, chúng tôi sẽ ghi rõ trong báo giá gửi Quý khách trước chuyến đi.',
+        a: 'HTH sẽ ghi rõ các chặng qua phà trong báo giá gửi bạn trước ngày đi.',
       },
     ],
     related: ['sai-gon-di-vung-tau', 'sai-gon-di-phan-thiet'],

@@ -26,15 +26,15 @@ import styles from '@/app/(vi)/tuyen-duong/routes.module.css';
 
 const copyFor = {
   vi: {
-    indexTitle: 'Tuyến đường: giá và thời gian di chuyển',
+    indexTitle: 'Đi tỉnh từ TP.HCM | Thời gian di chuyển và giá thuê xe HTH',
     indexDescription:
-      'Các tuyến HTH chạy thường xuyên từ TP.HCM: Vũng Tàu, Hồ Tràm, Đà Lạt, Phan Thiết và Cần Thơ. Quãng đường, thời gian di chuyển thực tế và giá trọn gói.',
-    indexH1: 'Các tuyến HTH phục vụ thường xuyên',
+      'Xem đường đi, thời gian dự kiến và giá thuê xe từ TP.HCM đến Vũng Tàu, Hồ Tràm, Đà Lạt, Phan Thiết và Cần Thơ.',
+    indexH1: 'Các tuyến thường đi từ TP.HCM',
     indexLead:
-      'Quãng đường và thời gian dưới đây do chính HTH đo đạc từ các chuyến xe thực tế, không phải ước tính từ bản đồ. Với tuyến ngoài danh sách, chúng tôi vẫn phục vụ và báo giá qua điện thoại.',
-    indexCtaTitle: 'Không tìm thấy tuyến Quý khách cần?',
+      'HTH tổng hợp quãng đường và thời gian di chuyển từ những chuyến xe đã thực hiện. Nếu bạn đi tuyến khác, hãy gọi để nhận báo giá.',
+    indexCtaTitle: 'Không tìm thấy tuyến bạn cần?',
     indexCtaBody:
-      'HTH chạy khắp miền Nam, và ra tận miền Trung, miền Bắc khi Quý khách cần. Quý khách gửi điểm đi, điểm đến và ngày khởi hành, chúng tôi sẽ báo giá trọn gói.',
+      'HTH nhận chuyến từ TP.HCM đi các tỉnh miền Nam, miền Trung và miền Bắc.',
     oneWay: (km: number) => `${km} km một chiều`,
     vehicleCount: (n: number) => `${n} dòng xe`,
     theDrive: 'Thực tế cung đường',
@@ -42,13 +42,13 @@ const copyFor = {
     ratesFor: (nav: string) => `Giá trọn gói tuyến ${nav}`,
     ratesLead: 'Đã gồm xe, tài xế, nhiên liệu, phí cầu đường và bảo hiểm hành khách.',
     ratesNote:
-      'Nếu lịch trình có thêm điểm ghé hoặc dài hơn bảng trên, Quý khách vui lòng gọi hotline để nhận báo giá theo đúng lộ trình.',
+      'Nếu bạn muốn ghé thêm nơi khác hoặc ở lại lâu hơn, hãy gọi HTH để nhận báo giá theo lịch mới.',
     unit: 'Đơn vị: đồng.',
     vehicles: 'Dòng xe thường được chọn cho tuyến này',
     faq: (nav: string) => `Câu hỏi thường gặp về tuyến ${nav}`,
-    faqLead: (phone: string) => `Nếu chưa tìm thấy câu trả lời, Quý khách vui lòng gọi ${phone}. Người trực máy nắm rõ tuyến này.`,
-    ctaBody: 'Quý khách gửi ngày đi, số khách và số vali. Điều phối viên sẽ xác nhận xe và chốt giá trước khi khởi hành.',
-    related: 'Khách đi tuyến này cũng quan tâm',
+    faqLead: (phone: string) => `Bạn cần hỏi thêm về tuyến này? Gọi ${phone} để trao đổi trực tiếp với điều phối viên.`,
+    ctaBody: 'Gửi ngày đi, số khách và số vali để HTH kiểm tra xe còn trống và xác nhận giá trước chuyến đi.',
+    related: 'Xem thêm các tuyến khác',
     serviceType: 'Thuê xe có tài xế theo tuyến',
   },
   en: {
@@ -84,7 +84,7 @@ const copyFor = {
 export function routesIndexMetadata(locale: Locale): Metadata {
   const c = copyFor[locale];
   return {
-    title: c.indexTitle,
+    title: locale === 'vi' ? { absolute: c.indexTitle } : c.indexTitle,
     description: c.indexDescription,
     alternates: { canonical: paths.routes(locale), languages: alternates('/tuyen-duong') },
     openGraph: pageOpenGraph({

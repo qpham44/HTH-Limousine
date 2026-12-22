@@ -47,48 +47,48 @@ export interface Article {
 export const articles: Article[] = [
   {
     slug: 'doan-16-khach-nen-di-xe-gi',
-    title: 'Đoàn 16 khách: một xe 16 chỗ hay hai xe D’Car?',
+    title: 'Đoàn 16 người nên thuê một xe hay chia thành hai xe D’Car?',
     metaTitle: 'Đoàn 16 khách nên đi xe 16 chỗ hay D’Car?',
     description:
-      'So sánh xe 16 chỗ và hai xe D’Car cho đoàn 16 khách: chỗ ngồi, hành lý, chi phí và trải nghiệm trên chặng dài. Kinh nghiệm điều phối thực tế của HTH.',
+      'So sánh chi phí, số ghế và chỗ để vali khi thuê một xe Transit hoặc hai xe D’Car cho đoàn 16 người.',
     category: 'Chọn xe',
     minutes: 4,
     lead:
-      'Cùng một số lượng khách nhưng có hai cách bố trí hoàn toàn khác nhau. Sự khác biệt không lộ ra lúc lên xe mà ở tiếng thứ ba trên đường.',
+      'Một đoàn 16 người đi họp trong ngày và một đoàn đi nghỉ mang theo 16 vali cần hai cách bố trí xe khác nhau.',
     image: '/img/transit16.webp',
     imageAlt: 'Ford Transit 16 chỗ của HTH Limousine đỗ bên đường',
     sections: [
       {
         paragraphs: [
-          'Đây là câu hỏi chúng tôi nhận được nhiều nhất từ các đoàn công ty và nhóm bạn đi nghỉ. Trên lý thuyết, một chiếc 16 chỗ chở đủ 16 người với chi phí thấp hơn hẳn. Trên thực tế, câu trả lời phụ thuộc vào độ dài chặng đường và lượng hành lý mỗi người mang theo.',
+          'Cùng là đoàn 16 người, nhóm đi hội nghị buổi sáng thường chỉ mang túi xách, còn nhóm đi Đà Lạt ba ngày có thể mang theo 16 vali. Trước khi so sánh giá một xe Transit với hai xe D’Car, hãy kiểm tra số ghế dành cho hành khách và chỗ để đồ.',
         ],
       },
       {
         heading: 'Một xe 16 chỗ',
         paragraphs: [
-          'Ford Transit 16 chỗ đủ ghế cho 16 người, khoang sau chứa khoảng mười vali cỡ vừa. Nếu đoàn đi trong ngày, hành lý gọn nhẹ và chặng đường dưới hai tiếng, đây là phương án hợp lý: một xe, một tài xế, một điểm hẹn.',
-          'Vấn đề phát sinh khi mỗi người mang một vali lớn. Mười sáu vali lớn không thể xếp vừa khoang sau, và chất vali lên hàng ghế trống sẽ nhanh chóng biến một chuyến đi thoải mái thành ba tiếng ngồi chật chội.',
+          'Nếu đường đi dưới 2 giờ và mọi người chỉ mang túi nhỏ, đi chung một xe giúp cả đoàn tập trung ở cùng điểm hẹn. Khoang sau Ford Transit 16 chỗ chứa khoảng 10 vali cỡ vừa. Khi đặt xe, cần xác nhận số ghế thực tế dành cho khách, kể cả khi đoàn vừa đủ 16 người.',
+          'Nếu mỗi người mang một vali lớn, khoang sau sẽ không đủ chỗ cho cả 16 chiếc. Lúc này, hãy tính thêm phương án chở hành lý khi so sánh chi phí.',
         ],
       },
       {
         heading: 'Hai xe D’Car',
         paragraphs: [
-          'Hai chiếc D’Car, dù là Solati hay Transit, cho tổng cộng 18 đến 24 chỗ, nghĩa là đoàn 16 người ngồi rộng rãi mà vẫn còn ghế trống. Mỗi xe có khoang hành lý riêng, cộng lại dư sức chứa 16 vali lớn.',
-          'Đổi lại là hai tài xế, hai xe và chi phí cao hơn. Với chặng ngắn, khoản chênh lệch này khó xứng đáng. Nhưng với chặng Đà Lạt bảy tiếng hay Phan Thiết bốn tiếng, ghế ngả sâu và trần cao là điều khách còn nhớ khi xuống xe.',
+          'Chia đều đoàn thành hai nhóm, mỗi xe D’Car sẽ chở 8 khách. Mỗi xe có khoang hành lý riêng. Bạn nên gửi số lượng và kích thước vali để HTH kiểm tra cách xếp đồ trên từng xe.',
+          'Hai xe cần hai tài xế nên chi phí sẽ cao hơn. Với hành trình 4 giờ đến Phan Thiết hoặc 7 giờ lên Đà Lạt, khoản chênh lệch này đổi lại chỗ ngồi rộng hơn và ghế có thể ngả để nghỉ.',
         ],
       },
       {
         heading: 'Cách chúng tôi tư vấn',
         list: [
-          'Chặng dưới hai tiếng, hành lý gọn nhẹ: một xe 16 chỗ.',
-          'Chặng dưới hai tiếng, mỗi người một vali lớn: một xe 16 chỗ và một xe nhỏ chở hành lý, hoặc hai xe D’Car.',
-          'Chặng trên bốn tiếng: hầu như luôn là hai xe D’Car.',
-          'Đoàn có khách VIP cần ngồi riêng: bố trí hai xe, trong đó một chiếc D’Car dành cho nhóm nhỏ.',
+          'Đi dưới 2 giờ, ít đồ, hãy hỏi HTH xem một xe có đủ ghế cho cả đoàn không.',
+          'Nếu có 16 vali lớn, hãy so sánh chi phí thuê thêm xe chở đồ với phương án đi hai xe D’Car.',
+          'Với chặng dài trên 4 giờ, bạn nên cân nhắc hai xe D’Car.',
+          'Nếu một nhóm cần không gian riêng, HTH có thể bố trí một xe D’Car cho nhóm đó và một xe cho những người còn lại.',
         ],
       },
       {
         paragraphs: [
-          'Khi liên hệ đặt xe, Quý khách vui lòng cho biết cùng lúc số khách và số vali. Số vali mới là yếu tố quyết định, và cũng là con số khách hay quên báo.',
+          'Khi hỏi giá, hãy gửi số người, số vali lớn và số túi xách. Nếu còn phân vân, bạn có thể đề nghị HTH báo giá cả hai phương án cho cùng một lịch trình.',
         ],
       },
     ],
@@ -141,20 +141,20 @@ export const articles: Article[] = [
 
   {
     slug: 'tan-son-nhat-ve-trung-tam-mat-bao-lau',
-    title: 'Từ Tân Sơn Nhất về trung tâm thực sự mất bao lâu?',
+    title: 'Từ Tân Sơn Nhất về trung tâm TP.HCM mất bao lâu?',
     metaTitle: 'Tân Sơn Nhất về trung tâm mất bao lâu?',
     description:
-      'Quãng đường và thời gian di chuyển thực tế từ sân bay Tân Sơn Nhất về Quận 1, Quận 2, Quận 7, Bình Thạnh và Thủ Đức, kèm các khung giờ nên tránh.',
+      'Ước tính thời gian từ sân bay Tân Sơn Nhất về từng khu vực ở TP.HCM và chọn giờ bay phù hợp nếu có cuộc họp buổi sáng.',
     category: 'Sân bay',
     minutes: 3,
     lead:
-      'Từ sân bay về Quận 1 chỉ tám cây số. Con số ấy chính xác nhưng ít giá trị, bởi điều thực sự quyết định là Quý khách hạ cánh lúc mấy giờ.',
+      'Từ sân bay đến Quận 1 chỉ khoảng 8 km. Nếu có hẹn ngay sau chuyến bay, bạn còn cần tính thời gian lấy hành lý và chờ xe ra khỏi sân bay.',
     image: '/img/solati-cabin-airport.webp',
     imageAlt: 'Khoang khách Solati D’Car nhìn ra sân đỗ máy bay lúc hoàng hôn',
     sections: [
       {
         paragraphs: [
-          'Dưới đây là quãng đường và thời gian di chuyển chúng tôi dùng để xếp lịch, được đo từ chính các chuyến xe đã chạy thay vì lấy từ bản đồ. Tất cả đều tính ngoài giờ cao điểm.',
+          'Khi tính giờ đến nơi, hãy tách thời gian xuống máy bay, nhận hành lý và ra điểm hẹn khỏi thời gian ngồi xe. Các mốc dưới đây chỉ tính từ lúc xe rời sân bay.',
         ],
       },
       {
@@ -170,15 +170,15 @@ export const articles: Article[] = [
       {
         heading: 'Khung giờ khiến mọi con số thay đổi',
         paragraphs: [
-          'Buổi chiều, khoảng từ 16 đến 19 giờ, đường Trường Sơn ra khỏi sân bay và các trục đường về trung tâm đều đông xe. Cùng chặng 8 km ấy có thể mất gần gấp đôi thời gian.',
-          'Ngược lại, vào sáng sớm và sau 21 giờ, đường thông thoáng và thời gian thực tế thường còn nhanh hơn các con số trên.',
+          'Từ 16 đến 19 giờ, đường Trường Sơn và các tuyến vào trung tâm thường đông xe. Có hôm, đi 8 km từ sân bay đến Quận 1 mất gần gấp đôi thời gian thường lệ.',
+          'Sáng sớm hoặc sau 21 giờ, đường thường thoáng hơn. Dù vậy, bạn vẫn nên dành thời gian cho việc lấy hành lý và tìm điểm đón.',
         ],
       },
       {
-        heading: 'Nếu Quý khách có cuộc họp lúc 9 giờ sáng',
+        heading: 'Hạ cánh buổi sáng có kịp họp lúc 9 giờ?',
         paragraphs: [
-          'Hạ cánh trước 7 giờ thì hoàn toàn kịp. Hạ cánh trong khoảng 7 đến 8 giờ vẫn kịp nhưng không còn thời gian dự phòng. Nếu hạ cánh sau 8 giờ, chúng tôi sẽ thẳng thắn khuyên Quý khách dời lịch họp.',
-          'Đó cũng là lý do chúng tôi hỏi số hiệu chuyến bay thay vì giờ đón. Tài xế canh theo giờ hạ cánh thực tế, nên khi chuyến bay trễ, lịch đón tự điều chỉnh theo mà Quý khách không cần gọi báo.',
+          'Nếu có cuộc họp lúc 9 giờ, bạn nên chọn chuyến hạ cánh trước 7 giờ. Từ 7 đến 8 giờ, thời gian dự phòng sẽ ít hơn, nhất là khi có hành lý ký gửi. Sau 8 giờ, bạn nên cân nhắc lùi giờ họp.',
+          'Khi có số hiệu chuyến bay, HTH có thể theo dõi giờ hạ cánh và điều chỉnh giờ đón để bạn đỡ phải chờ xe.',
         ],
       },
     ],
@@ -227,20 +227,20 @@ export const articles: Article[] = [
 
   {
     slug: 'chon-xe-theo-so-vali',
-    title: 'Chọn xe theo số vali, không phải theo số ghế',
+    title: 'Chọn xe thế nào để đủ chỗ cho cả người và hành lý?',
     metaTitle: 'Chọn xe theo số vali, không phải số ghế',
     description:
-      'Sức chứa hành lý thực tế của từng dòng xe HTH: BMW 5 Series, Kia Carnival, D’Car Transit, D’Car Solati, Transit 16 chỗ và Universe 45 chỗ.',
+      'Xem từng dòng xe HTH chở được bao nhiêu vali và cách chọn xe khi mang theo túi gậy golf hoặc xe đẩy trẻ em.',
     category: 'Chọn xe',
     minutes: 3,
     lead:
-      'Hầu hết các trường hợp phải đổi xe vào phút chót đều có chung một nguyên nhân: đủ ghế nhưng thiếu chỗ để hành lý.',
+      'Một chiếc xe có thể đủ ghế cho cả nhà nhưng vẫn thiếu chỗ cho vali. Hãy kiểm tra khoang hành lý trước khi đặt xe, nhất là khi có cả xe đẩy hoặc túi gậy golf.',
     image: '/img/solati-luggage.webp',
     imageAlt: 'Khoang hành lý phía sau Solati D’Car xếp năm vali nhôm và hai túi xách',
     sections: [
       {
         paragraphs: [
-          'Khi đặt xe, hầu hết khách hàng chỉ báo số người, rất ít người nhắc đến số vali. Thế nhưng bốn khách đi công tác ba ngày và bốn khách ra sân bay với hành lý ký gửi là hai bài toán khác nhau, dù cùng cần bốn ghế.',
+          'Khi một gia đình gọi đặt xe cho 6 người, câu tiếp theo HTH thường hỏi là “Cả nhà mang theo mấy vali lớn?”. Nếu mỗi người kéo theo một chiếc, xe đủ ghế vẫn có thể thiếu chỗ để đồ.',
         ],
       },
       {
@@ -257,14 +257,14 @@ export const articles: Article[] = [
       {
         heading: 'Một số trường hợp thường gặp',
         paragraphs: [
-          'Bốn người ra sân bay với bốn vali lớn: Carnival vừa đủ, sedan thì không. Đây là nhầm lẫn phổ biến nhất.',
-          'Đoàn chơi golf: túi gậy cần chiều sâu hơn là diện tích. Cốp sau Transit D’Car xếp đứng được bốn bộ mà không phải gập ghế.',
-          'Đoàn đi nhiều ngày: nên cộng thêm khoảng một phần ba so với ước tính ban đầu, vì hiếm ai mang ít hành lý hơn dự tính cho một chuyến ba ngày.',
+          'Bốn người đi sân bay với 4 vali lớn có thể chọn Kia Carnival. Nếu còn mang theo đồ cồng kềnh, hãy báo trước cho HTH.',
+          'Với nhóm chơi golf, chiều sâu của cốp rất quan trọng. Bạn nên báo riêng số bộ gậy, kể cả khi mỗi người chỉ mang thêm một túi nhỏ.',
+          'Đi dài ngày, bạn nên chừa một ít chỗ cho đồ mua thêm trên đường về.',
         ],
       },
       {
         paragraphs: [
-          'Muốn chọn đúng xe, Quý khách cho biết cùng lúc số khách và số vali. Nếu các con số không phù hợp với dòng xe Quý khách định đặt, điều phối viên sẽ báo ngay, kể cả khi phương án phù hợp hơn là một chiếc xe rẻ hơn.',
+          'Khi hỏi giá, hãy gửi số người, số vali lớn, số túi nhỏ và những món đồ cần xếp riêng. HTH sẽ đối chiếu với khoang hành lý của từng xe.',
         ],
       },
     ],
@@ -312,43 +312,43 @@ export const articles: Article[] = [
   },
   {
     slug: 'di-vung-tau-trong-ngay-lich-trinh-mau',
-    title: 'Đi Vũng Tàu trong ngày: lịch trình mẫu từ 6 giờ sáng',
+    title: 'Một ngày ở Vũng Tàu, đi từ 6 giờ sáng và về lúc 7 giờ tối',
     metaTitle: 'Đi Vũng Tàu trong ngày bằng xe riêng: lịch trình mẫu',
     description:
-      'Lịch trình đi Vũng Tàu và về trong ngày bằng xe có tài xế: giờ khởi hành, giờ về, chọn xe theo số người và giá trọn gói đã gồm những gì.',
+      'Gợi ý giờ đón, điểm tham quan, giờ về và giá thuê xe cho một ngày đi Vũng Tàu từ TP.HCM.',
     category: 'Tuyến đường',
     minutes: 4,
     published: '2026-12-17',
     lead:
-      'Rời thành phố lúc 6 giờ sáng thì tới biển trước 9 giờ, và khoảng 7 giờ tối đã về lại thành phố. Một ngày như vậy vẫn đủ cho bãi biển, bữa trưa và một vòng Núi Nhỏ, miễn là giờ đi và giờ về được chốt từ trước.',
+      'Nếu đi sớm, bạn có thể tắm biển buổi sáng, ăn trưa rồi ghé Núi Nhỏ trước khi về TP.HCM. Lịch gợi ý dưới đây có cả giờ nghỉ cho gia đình.',
     image: '/img/carnival-hotel.webp',
     imageAlt: 'Kia Carnival đỗ trước lối vào khách sạn',
     sections: [
       {
         paragraphs: [
-          'Quãng đường Sài Gòn – Vũng Tàu dài 125 km tính từ trung tâm Quận 1. Ngoài giờ cao điểm, xe chạy khoảng 2 giờ 15 phút. Đây là tuyến HTH chạy nhiều nhất, và khung giờ dưới đây cũng là lịch mà phần lớn khách đi tuyến này lựa chọn.',
+          'Với quãng đường khoảng 125 km mỗi chiều, bạn có thể đi Vũng Tàu và về TP.HCM trong ngày. Lịch dưới đây dành cho gia đình muốn có một buổi sáng ở biển và về nhà trước bữa tối muộn.',
         ],
       },
       {
         heading: 'Lịch trình mẫu',
         list: [
-          '6 giờ: xe đón tại nhà hoặc khách sạn. Nếu đoàn ở hai, ba địa chỉ, tài xế đón lần lượt rồi mới ra cao tốc.',
-          'Khoảng 8 giờ 30: tới Vũng Tàu. Buổi sáng trời còn mát, hợp để tắm biển Bãi Sau hoặc leo lên Núi Nhỏ.',
-          '11 giờ 30: ăn trưa. Bánh khọt là món riêng của Vũng Tàu, đáng để dành cho nó một bữa.',
-          '13 giờ 30 đến 16 giờ: nghỉ trưa, dạo Bãi Trước, ghé Bạch Dinh hoặc ngọn hải đăng.',
-          '16 giờ 30: lên xe về, khoảng 19 giờ tới thành phố.',
+          '6 giờ sáng, xe đón tại nhà hoặc khách sạn. Nếu cần đón thêm người, hãy thống nhất thứ tự các điểm hẹn từ tối hôm trước.',
+          'Khoảng 8 giờ 30, cả nhà đến Vũng Tàu. Buổi sáng có thể dành cho tắm biển hoặc đi dạo gần bờ.',
+          '11 giờ 30, nghỉ ăn trưa. Nếu muốn thử món địa phương, cả nhà có thể ghé một quán bánh khọt.',
+          'Từ 13 giờ 30 đến 16 giờ, bạn có thể nghỉ trưa, đi dạo ven biển hoặc ghé Núi Nhỏ.',
+          '16 giờ 30, xe đón đoàn về TP.HCM. Nếu đường thuận lợi, bạn sẽ về đến trung tâm khoảng 19 giờ.',
         ],
       },
       {
         paragraphs: [
-          'Gói trong ngày đã gồm thời gian chờ. Tài xế đỗ xe gần nơi Quý khách nghỉ và quay lại ngay khi được gọi, nên đoàn muốn ở bãi biển lâu hơn hay bỏ bớt một điểm thì chỉ cần báo tài xế.',
+          'Gói thuê trong ngày đã bao gồm thời gian tài xế chờ khi bạn ăn trưa hoặc tham quan. Hãy hẹn trước nơi đón để cả đoàn dễ tập trung.',
         ],
       },
       {
         heading: 'Giờ về khó tính hơn giờ đi',
         paragraphs: [
-          'Đi từ sáng sớm thì đường thường thưa. Chiều về mới khó đoán, nhất là chiều Chủ nhật và ngày cuối của kỳ nghỉ lễ, khi xe từ biển cùng lúc đổ về thành phố. Nếu sáng hôm sau Quý khách có việc sớm, nên rời Vũng Tàu trước 16 giờ.',
-          'Đường đi cũng đang thay đổi. Cao tốc Biên Hòa – Vũng Tàu đã thông tuyến chính từ tháng 5/2026, còn quy định cho từng loại xe vẫn đang được điều chỉnh. Tài xế sẽ chọn đường theo loại xe của đoàn và tình hình hôm đó.',
+          'Đường thường thoáng hơn vào sáng sớm. Chiều về, nhất là cuối tuần, bạn nên dự phòng thêm thời gian nếu có hẹn ở TP.HCM.',
+          'Tài xế sẽ chọn lộ trình phù hợp với loại xe của đoàn, quy định lưu thông và tình hình giao thông trong ngày.',
         ],
       },
       {
@@ -364,8 +364,8 @@ export const articles: Article[] = [
         heading: 'Giá trọn gói gồm những gì',
         paragraphs: [
           'Theo bảng giá tháng 12/2026, gói đi về Vũng Tàu trong ngày là 3.800.000 đồng với Kia Carnival, 4.000.000 đồng với Ford Transit D’Car, 4.600.000 đồng với Solati D’Car, 4.900.000 đồng với BMW 5 Series và 5.600.000 đồng với xe 45 chỗ.',
-          'Giá tính cho cả xe, không tính theo đầu người, và đã gồm tài xế, nhiên liệu, phí cầu đường và bảo hiểm hành khách. Nếu muốn ở lại một đêm, Quý khách chọn gói 2 ngày 1 đêm; xe và tài xế lưu lại cùng đoàn.',
-          'Khi đặt xe, Quý khách cho biết số người, số vali, các địa chỉ đón và giờ muốn rời Vũng Tàu.',
+          'Mức giá trên tính cho cả xe. Bạn có thể chia tổng tiền thuê cho số người đi cùng để dự trù chi phí mỗi người.',
+          'Khi đặt xe, hãy cho HTH biết số người, các địa chỉ cần đón và giờ bạn muốn về đến TP.HCM.',
         ],
       },
     ],
@@ -431,59 +431,59 @@ export const articles: Article[] = [
   },
   {
     slug: 'di-da-lat-cung-ong-ba-va-tre-nho',
-    title: 'Đi Đà Lạt cùng ông bà và trẻ nhỏ: bảy tiếng đường sao cho nhẹ',
+    title: 'Đi Đà Lạt cùng ông bà và trẻ nhỏ nên khởi hành lúc nào?',
     metaTitle: 'Đi Đà Lạt cùng người lớn tuổi và trẻ nhỏ bằng xe riêng',
     description:
-      'Kinh nghiệm đi Sài Gòn – Đà Lạt bằng xe riêng khi có người lớn tuổi và trẻ nhỏ: giờ khởi hành, chỗ ngồi qua đèo Bảo Lộc, điểm dừng nghỉ và đồ cần mang.',
+      'Cách chọn giờ đi, điểm nghỉ và dòng xe cho gia đình có ông bà và trẻ nhỏ trên chặng TP.HCM – Đà Lạt.',
     category: 'Tuyến đường',
     minutes: 5,
     published: '2026-12-17',
     lead:
-      'Quãng đường 305 km, khoảng bảy tiếng kể cả hai lần dừng nghỉ. Người khỏe đi một mạch còn thấy mệt; nhà có ông bà và con nhỏ thì nên tính trước giờ đi, chỗ ngồi và chỗ dừng.',
+      'Chặng đường 305 km thường mất khoảng 7 giờ, kể cả hai lần nghỉ. Gia đình có thể chọn đi ban ngày hoặc nghỉ một đêm ở Bảo Lộc nếu muốn chia nhỏ hành trình.',
     image: '/img/solati-cabin.webp',
     imageAlt: 'Khoang khách Hyundai Solati D’Car với ghế da ngả sâu',
     sections: [
       {
         heading: 'Đi ban ngày, khởi hành sớm',
         paragraphs: [
-          'Nhiều đoàn đi đêm, khởi hành khoảng 22 giờ để sáng sớm có mặt ở Đà Lạt. Cách này hợp với người trẻ, ngủ được trên xe. Với ông bà và trẻ nhỏ, chúng tôi khuyên đi ban ngày: rời thành phố khoảng 6 giờ sáng thì đầu giờ chiều tới nơi, kịp nhận phòng và nghỉ ngơi trước khi trời trở lạnh.',
+          'Nếu rời TP.HCM lúc 6 giờ sáng, cả nhà thường đến Đà Lạt vào đầu giờ chiều, vừa tiện nhận phòng và nghỉ ngơi. Chuyến 22 giờ phù hợp hơn với người dễ ngủ trên xe và đã có chỗ nghỉ khi đến nơi lúc sáng sớm.',
         ],
       },
       {
         heading: 'Chỗ ngồi khi qua đèo Bảo Lộc',
         paragraphs: [
-          'Đèo Bảo Lộc là đoạn chậm nhất của tuyến, cũng là đoạn dễ say xe nhất. Người hay say nên ngồi hàng ghế đầu, nhìn thẳng ra đường phía trước và đừng xem điện thoại khi xe đang vào cua. Hàng ghế cuối lắc nhiều nhất, nên để cho người không say xe hoặc để đồ.',
-          'Quý khách cứ báo tài xế chạy chậm lại ở các khúc cua. Tài xế tuyến này đã quen đường đèo và quen cả việc khách nhờ như thế.',
+          'Đến đèo Bảo Lộc, xe bắt đầu đi chậm qua nhiều khúc cua. Đây cũng là lúc gia đình nên tính đến một lần nghỉ trước khi lên đèo.',
+          'Nếu thấy khó chịu, bạn cứ báo tài xế đi chậm lại hoặc tìm nơi thuận tiện để dừng nghỉ.',
           'Nếu trong nhà có người hay say xe, nên hỏi bác sĩ hoặc dược sĩ về thuốc chống say trước chuyến đi, vì có loại phải uống trước khi lên xe một khoảng thời gian mới có tác dụng.',
         ],
       },
       {
         heading: 'Dừng nghỉ theo sức của người lớn tuổi',
         paragraphs: [
-          'Lịch thường lệ có hai điểm dừng: ở Dầu Giây và trước khi lên đèo. Với người lớn tuổi, hai lần có thể chưa đủ. Quý khách báo khi đặt xe để chúng tôi đưa thêm điểm dừng vào lịch, mỗi lần đủ để đi vệ sinh và đứng dậy đi lại cho đỡ mỏi chân. Dừng nhiều hơn thì chuyến đi dài hơn bảy tiếng một chút, đổi lại cả nhà đến nơi còn sức.',
-          'Gia đình ba thế hệ không muốn ngồi xe cả ngày có thể đề nghị chia đôi chặng, nghỉ một đêm ở Bảo Lộc rồi sáng hôm sau đi tiếp. Lịch nhiều ngày được báo giá riêng, trong đó ghi rõ chi phí ăn nghỉ của tài xế.',
+          'Hai điểm nghỉ thường lệ là Dầu Giây và khu vực trước đèo Bảo Lộc. Nếu em bé cần ăn đúng giờ, hãy trao đổi với tài xế từ lúc lên xe.',
+          'Nếu ông bà không muốn ngồi xe suốt 7 giờ, gia đình có thể nghỉ đêm ở Bảo Lộc rồi đi tiếp vào sáng hôm sau. HTH báo giá riêng cho lịch trình này và ghi rõ chi phí ăn nghỉ của tài xế.',
         ],
       },
       {
         heading: 'Chọn xe',
         paragraphs: [
-          'Trên chặng bảy tiếng, D’Car là xe khách đi Đà Lạt chọn nhiều nhất: ghế ngả sâu, trần cao, đứng thẳng người được trong khoang. Với người lớn tuổi, lên xuống dễ và đứng dậy duỗi lưng được giữa đường cũng quan trọng như chiếc ghế.',
-          'Solati D’Car chở 9 đến 12 khách, khoang hành lý riêng phía sau chứa 5 vali lớn. Nhà sáu người trở xuống có thể đi Kia Carnival, xe có cửa trượt điện và hai ghế rời ở hàng thứ hai, nhưng cốp chỉ chứa 4 vali lớn.',
+          'Khi chọn xe cho ba thế hệ, hãy xem ông bà có thể ngả lưng thoải mái không và trong xe còn đủ chỗ cho đồ của bé không.',
+          'Solati D’Car có khoang riêng để được 5 vali lớn và túi xách. Nếu mang theo xe đẩy, bạn nên gửi thêm kích thước khi gấp gọn.',
         ],
       },
       {
         heading: 'Đồ nên để trong khoang khách',
         list: [
-          'Thuốc uống hằng ngày của ông bà, để trong túi xách tay chứ đừng xếp vào vali.',
-          'Áo ấm cho cả nhà. Đà Lạt ở độ cao khoảng 1.500 m, lạnh hơn Sài Gòn rõ rệt, nhất là về đêm.',
+          'Để thuốc dùng hằng ngày của ông bà trong túi xách dễ lấy.',
+          'Để sẵn áo ấm trong xe để cả nhà có thể mặc ngay khi đến Đà Lạt.',
           'Đồ ăn nhẹ, nước uống, túi nôn và khăn ướt cho trẻ.',
-          'Ghế ngồi ô tô của bé, nếu gia đình đang dùng. Quý khách báo trước khi đặt xe để chúng tôi xếp chỗ phù hợp.',
+          'Ghế ngồi ô tô của bé, nếu gia đình đang dùng. Bạn nên báo trước khi đặt xe để HTH xếp chỗ phù hợp.',
         ],
       },
       {
         heading: 'Giá',
         paragraphs: [
-          'Theo bảng giá tháng 12/2026, một chiều Sài Gòn – Đà Lạt là 5.500.000 đồng với Kia Carnival, 6.000.000 đồng với Ford Transit D’Car và 6.800.000 đồng với Solati D’Car. Giá tính cho cả xe, đã gồm tài xế, nhiên liệu, phí cầu đường và bảo hiểm hành khách. Nếu muốn xe ở lại đưa cả nhà đi trong Đà Lạt, Quý khách chọn gói 2 ngày 1 đêm hoặc 3 ngày 2 đêm.',
+          'Theo bảng giá tháng 12/2026, một chiều Sài Gòn – Đà Lạt là 5.500.000 đồng với Kia Carnival, 6.000.000 đồng với Ford Transit D’Car và 6.800.000 đồng với Solati D’Car. Giá tính cho cả xe, đã gồm tài xế, nhiên liệu, phí cầu đường và bảo hiểm hành khách. Nếu muốn xe ở lại đưa cả nhà đi trong Đà Lạt, bạn chọn gói 2 ngày 1 đêm hoặc 3 ngày 2 đêm.',
         ],
       },
     ],
@@ -549,28 +549,28 @@ export const articles: Article[] = [
   {
     slug: 'sai-gon-da-lat-xe-rieng-hay-xe-giuong-nam',
     title: 'Sài Gòn – Đà Lạt: thuê xe riêng hay đi xe giường nằm?',
-    metaTitle: 'Sài Gòn đi Đà Lạt: thuê xe riêng hay xe giường nằm?',
+    metaTitle: 'Từ TP.HCM đi Đà Lạt: thuê xe riêng hay xe giường nằm?',
     description:
-      'So sánh thuê xe riêng có tài xế với xe giường nằm tuyến Sài Gòn – Đà Lạt: giá cho cả nhóm, giờ đi, điểm đón, hành lý, và khi nào đi xe khách hợp lý hơn.',
+      'So sánh tổng tiền vé giường nằm với giá thuê xe riêng đi Đà Lạt cho nhóm 2, 6 hoặc 10 người.',
     category: 'Tuyến đường',
     minutes: 4,
     published: '2026-12-17',
     lead:
-      'Với một hai người, xe giường nằm rẻ hơn thuê xe riêng nhiều lần. Từ năm, sáu người trở lên, khoảng cách về tiền thu hẹp lại, còn khác biệt về giờ giấc và sự tiện lợi thì vẫn còn nguyên.',
+      'Khi đi một mình, bạn chỉ cần so giá vé với ngân sách của mình. Với cả gia đình, hãy cộng tiền vé từng người và chi phí đi lại ở hai đầu rồi so với giá thuê nguyên xe.',
     image: '/img/solati-cabin-sunset.webp',
     imageAlt: 'Khoang khách D’Car nhìn ra hoàng hôn trên đường đi tỉnh',
     sections: [
       {
         heading: 'Xe giường nằm',
         paragraphs: [
-          'Tuyến Sài Gòn – Đà Lạt có nhiều nhà xe chạy, phần lớn là chuyến đêm, mất khoảng 6 đến 8 tiếng. Theo giá các nhà xe công bố cuối năm 2026, vé dao động từ khoảng 260.000 đồng cho giường thường đến khoảng 850.000 đồng cho loại phòng riêng có nhà vệ sinh trên xe. Dịp lễ, Tết giá thường thay đổi.',
-          'Quý khách đi theo giờ chạy của nhà xe, lên xe ở văn phòng hoặc điểm đón của nhà xe. Nhiều nhà xe có xe trung chuyển, nhưng vẫn theo lịch chung của cả chuyến.',
+          'Xe giường nằm từ TP.HCM đi Đà Lạt thường mất 6–8 giờ. Theo giá công bố cuối năm 2026, một vé giường thường khoảng 260.000 đồng. Loại phòng riêng có nhà vệ sinh trên xe có thể lên đến 850.000 đồng. Bạn nên kiểm tra lại giá nếu đi dịp lễ, Tết.',
+          'Trước khi đặt vé, hãy xem giờ khởi hành, nơi lên xe và điểm trả khách. Nếu nhà xe có xe trung chuyển, bạn nên hỏi trước địa chỉ của mình có nằm trong khu vực đón trả hay không.',
         ],
       },
       {
         heading: 'Xe riêng',
         paragraphs: [
-          'Xe riêng đón ở cửa nhà và trả ở cửa khách sạn. Giờ đi do Quý khách chọn, muốn dừng ở đâu thì dừng, và trên xe chỉ có người và hành lý của đoàn mình. Chặng đường mất khoảng 7 tiếng, đã tính hai lần nghỉ.',
+          'Thuê xe riêng, gia đình tự chọn giờ đi, lên xe tại nhà và xuống tại khách sạn. Nếu muốn nghỉ ở Bảo Lộc hoặc ghé ăn trưa dọc đường, bạn có thể đưa các điểm này vào lịch từ đầu.',
           'Giá tính cho cả xe. Theo bảng giá tháng 12/2026, một chiều Sài Gòn – Đà Lạt là 5.500.000 đồng với Kia Carnival (6 khách), 6.000.000 đồng với Ford Transit D’Car (9 đến 11 khách) và 6.800.000 đồng với Solati D’Car (9 đến 12 khách).',
         ],
       },
@@ -584,7 +584,7 @@ export const articles: Article[] = [
       },
       {
         paragraphs: [
-          'Các con số trên chưa tính tiền taxi từ nhà ra bến và từ bến về khách sạn. Đi xe riêng thì không có hai khoản này.',
+          'Để so sánh chi phí cho cùng một chuyến đi, hãy cộng cả tiền taxi đến điểm lên xe và từ bến về khách sạn nếu nhà xe không có dịch vụ trung chuyển phù hợp.',
         ],
       },
       {
@@ -593,12 +593,12 @@ export const articles: Article[] = [
           'Đi cùng người lớn tuổi hoặc trẻ nhỏ, cần dừng nghỉ theo sức của cả nhà.',
           'Muốn đi ban ngày và ghé vài điểm trên đường.',
           'Mang nhiều hành lý, xe đẩy em bé hoặc đồ cồng kềnh.',
-          'Cần xe ở lại Đà Lạt để đi lại trong những ngày lưu trú. Khi đó Quý khách chọn gói 2 ngày 1 đêm hoặc 3 ngày 2 đêm.',
+          'Cần xe ở lại Đà Lạt để đi lại trong những ngày lưu trú. Khi đó bạn chọn gói 2 ngày 1 đêm hoặc 3 ngày 2 đêm.',
         ],
       },
       {
         paragraphs: [
-          'Nếu chỉ đi một hai người, hành lý gọn và ngủ được trên xe, xe giường nằm là lựa chọn hợp lý.',
+          'Đi một hoặc hai người, ít hành lý và thuận giờ xe chạy, bạn thường tiết kiệm hơn khi mua vé giường nằm. Nếu cả gia đình đi cùng, hãy so tổng tiền vé với giá thuê xe đón tận nhà.',
         ],
       },
     ],
@@ -661,23 +661,23 @@ export const articles: Article[] = [
   },
   {
     slug: 'the-bluffs-ho-tram-tinh-gio-don-theo-gio-tee-off',
-    title: 'Đánh golf ở The Bluffs Hồ Tràm: tính giờ đón theo giờ tee-off',
+    title: 'Từ TP.HCM đi The Bluffs Hồ Tràm, mấy giờ nên khởi hành?',
     metaTitle: 'The Bluffs Hồ Tràm: mấy giờ xe đón để kịp tee-off?',
     description:
-      'Cách tính giờ xe đón từ Sài Gòn để kịp tee-off ở sân golf The Bluffs Hồ Tràm: 130 km, khoảng 2 giờ 30 phút, và xe nào xếp vừa bốn bộ gậy.',
+      'Tính giờ rời TP.HCM theo giờ phát bóng tại The Bluffs Hồ Tràm và chọn xe đủ chỗ cho cả nhóm cùng túi gậy.',
     category: 'Golf',
     minutes: 3,
     published: '2026-12-17',
     lead:
-      'Quý khách chỉ cần báo giờ tee-off. Từ giờ đó, chúng tôi tính ngược ra giờ xe đến đón, và với phần lớn các nhóm, giờ rời thành phố rơi vào khoảng 4 giờ sáng.',
+      'Nếu giờ phát bóng là 6 giờ 30, bạn nên rời trung tâm TP.HCM từ khoảng 3 giờ sáng. Cách tính này dành sẵn một giờ tại sân để làm thủ tục và khởi động.',
     image: '/img/transit-dcar-golf.webp',
     imageAlt: 'Bốn bộ gậy golf xếp trong cốp sau xe Ford Transit D’Car của HTH',
     sections: [
       {
         heading: 'Cách tính',
         paragraphs: [
-          'The Bluffs là sân 18 lỗ do Greg Norman thiết kế, nằm trên đồi cát sát biển Hồ Tràm. Từ trung tâm Quận 1 tới đây khoảng 130 km. Ngoài giờ cao điểm, xe chạy khoảng 2 giờ 30 phút; khởi hành từ 4 đến 5 giờ sáng thì đường gần như vắng xe.',
-          'Tới sân, golfer còn cần thời gian làm thủ tục, thay giày, khởi động và ra sân tập, nên tới nơi trước giờ tee-off chừng một tiếng là vừa.',
+          'Sân golf The Bluffs có 18 lỗ, do Greg Norman thiết kế trên những đồi cát ven biển Hồ Tràm. Từ trung tâm Quận 1 đến sân khoảng 130 km, thường mất 2 giờ 30 phút khi đường thoáng.',
+          'Hãy tính lùi 3 giờ 30 phút từ giờ phát bóng. Trong đó, bạn dành khoảng 2 giờ 30 phút cho quãng đường từ TP.HCM và một giờ để làm thủ tục, thay giày và khởi động tại sân.',
         ],
         list: [
           'Tee-off 6 giờ 30: tới sân khoảng 5 giờ 30, xe đón khoảng 3 giờ.',
@@ -687,20 +687,20 @@ export const articles: Article[] = [
       },
       {
         paragraphs: [
-          'Các mốc trên tính từ trung tâm. Nếu đón ở Thủ Đức, Quận 7 hoặc nhiều địa chỉ khác nhau, điều phối viên sẽ chốt giờ cụ thể khi nhận đặt xe.',
+          'Các giờ đón trên tính từ trung tâm Quận 1. Nếu nhóm ở nhiều địa chỉ, hãy báo trước từng điểm đón để HTH tính thêm thời gian di chuyển.',
         ],
       },
       {
         heading: 'Bốn bộ gậy, một chiếc Transit D’Car',
         paragraphs: [
-          'Ford Transit D’Car là xe các nhóm golf chọn nhiều nhất cho tuyến này: cốp sau đủ sâu để xếp đứng bốn bộ gậy mà không phải gập ghế, khoang khách chở 9 đến 11 người. Nhóm mang hơn bốn bộ gậy thì báo trước để chúng tôi đổi xe lớn hơn hoặc thêm xe.',
-          'Nhóm nhỏ muốn đi BMW 5 Series nên báo số túi gậy khi đặt xe để điều phối viên xem cốp có xếp vừa không.',
+          'Cốp Ford Transit D’Car có thể xếp đứng bốn bộ gậy mà không cần gập ghế. Nếu cả nhóm mang thêm vali, hãy gửi số lượng để HTH kiểm tra chỗ trống còn lại.',
+          'Nếu muốn đi BMW 5 Series, bạn nên báo số túi gậy và kích thước túi để HTH kiểm tra cốp xe trước.',
         ],
       },
       {
         heading: 'Đi thẳng từ sân bay',
         paragraphs: [
-          'Khách bay vào Tân Sơn Nhất có thể đi thẳng tới Hồ Tràm mà không ghé thành phố. Quý khách gửi số hiệu chuyến bay, tài xế đón ở cửa ra. Các resort dọc Hồ Tràm cách nhau vài cây số, nên Quý khách cho biết tên resort để tài xế đưa đến tận nơi.',
+          'Bạn có thể đặt xe đi thẳng từ Tân Sơn Nhất đến The Bluffs. Khi gửi số hiệu chuyến bay, nhớ cho HTH biết giờ phát bóng và số bộ gậy cần chở.',
         ],
       },
       {
@@ -764,35 +764,35 @@ export const articles: Article[] = [
   },
   {
     slug: 'gia-dinh-6-nguoi-carnival-hay-solati',
-    title: 'Gia đình sáu người: Kia Carnival hay Solati D’Car?',
+    title: 'Gia đình 6 người nên chọn Kia Carnival hay Solati D’Car?',
     metaTitle: 'Gia đình 6 người nên thuê Kia Carnival hay Solati D’Car?',
     description:
-      'Gia đình sáu người nên thuê Kia Carnival hay Hyundai Solati D’Car: số chỗ, số vali, độ dài chặng đường và chênh lệch giá ra sân bay, đi Vũng Tàu, Đà Lạt.',
+      'So sánh chỗ ngồi, sức chứa vali và giá thuê Carnival với Solati cho gia đình 6 người đi sân bay, Vũng Tàu hoặc Đà Lạt.',
     category: 'Chọn xe',
     minutes: 3,
     published: '2026-12-17',
     lead:
-      'Sáu người ngồi vừa một chiếc Kia Carnival. Có nên đi Carnival hay không thì tùy vào hai điều: nhà mình mang bao nhiêu vali, và sẽ ngồi trên xe bao lâu.',
+      'Sáu người có thể đi chung một chiếc Carnival. Nhưng nếu mỗi người mang một vali lớn, gia đình cần tính lại chỗ để hành lý trước khi đặt xe.',
     image: '/img/carnival.webp',
     imageAlt: 'Kia Carnival của HTH Limousine chụp nghiêng trước lúc hoàng hôn',
     sections: [
       {
         heading: 'Kia Carnival',
         paragraphs: [
-          'Carnival chở 6 khách và 4 vali lớn. Xe có cửa trượt điện, hàng ghế thứ hai là hai ghế rời. Đi trong thành phố, ra sân bay hoặc những chặng hai, ba tiếng như Vũng Tàu, Hồ Tràm, Carnival gọn và rẻ hơn.',
-          'Giới hạn của Carnival nằm ở cốp: nếu cả sáu người đều mang vali lớn thì xe không chứa hết.',
+          'Kia Carnival chở được 6 khách và có chỗ cho khoảng 4 vali lớn. Nếu cả nhà dùng chung vài vali, đây là lựa chọn gọn gàng cho chuyến ra sân bay.',
+          'Nếu mỗi người có một vali lớn, tổng cộng 6 chiếc sẽ vượt sức chứa của cốp Carnival.',
         ],
       },
       {
         heading: 'Solati D’Car',
         paragraphs: [
-          'Solati D’Car chở 9 đến 12 khách, khoang hành lý riêng phía sau chứa 5 vali lớn cùng túi xách. Ghế da ngả sâu, giữa các hàng ghế có bàn gỗ, trần đủ cao để đứng thẳng người.',
-          'Sáu người đi chiếc xe chín chỗ trở lên thì ai cũng rộng chỗ, còn ghế trống để túi xách tay. Nếu nhà mang sáu vali lớn, năm chiếc xếp vào khoang sau, chiếc còn lại đặt ở hàng ghế trống.',
+          'Solati D’Car có từ 9 đến 12 chỗ cho khách, khoang sau để được khoảng 5 vali lớn cùng túi xách. Nếu có chiếc thứ sáu, hãy nhờ HTH kiểm tra kích thước trước khi chọn xe.',
+          'Với gia đình 6 người, lợi thế của Solati là có thể chọn chỗ ngồi thoải mái hơn. Điều này đáng cân nhắc nếu ông bà muốn ngả lưng nghỉ trên đường đi Đà Lạt.',
         ],
       },
       {
         heading: 'Chênh lệch giá',
-        paragraphs: ['Theo bảng giá tháng 12/2026, giá tính cho cả xe:'],
+        paragraphs: ['Bảng giá tháng 12/2026 dưới đây tính cho cả xe. Bạn có thể so sánh khoản chênh lệch trên đúng tuyến gia đình dự định đi.'],
         list: [
           'Sân bay Tân Sơn Nhất về trung tâm, một chiều: Carnival 1.200.000 đồng, Solati D’Car 1.800.000 đồng.',
           'Vũng Tàu đi về trong ngày: Carnival 3.800.000 đồng, Solati D’Car 4.600.000 đồng.',
@@ -809,13 +809,13 @@ export const articles: Article[] = [
         list: [
           'Đi trong thành phố hoặc ra sân bay, không quá 4 vali lớn: Carnival.',
           'Vũng Tàu, Hồ Tràm, hành lý gọn: Carnival.',
-          'Năm, sáu vali lớn, hoặc mang theo xe đẩy em bé: Solati D’Car.',
-          'Đà Lạt, Phan Thiết hay chặng nào từ bốn tiếng trở lên: Solati D’Car hoặc Transit D’Car. Trên chặng Đà Lạt, Solati đắt hơn Carnival 1.300.000 đồng cho cả xe, tức khoảng 217.000 đồng mỗi người.',
+          'Với 5 vali lớn hoặc xe đẩy em bé, bạn nên hỏi về Solati. Nếu có 6 vali, hãy xác nhận trước cách xếp đồ với HTH.',
+          'Đi Đà Lạt, giá Solati cao hơn Carnival 1.300.000 đồng cho cả xe. Chia đều cho 6 người, mỗi người trả thêm khoảng 217.000 đồng để có thêm không gian ngồi suốt chặng đường.',
         ],
       },
       {
         paragraphs: [
-          'Khi gọi đặt xe, Quý khách báo cùng lúc số người và số vali lớn để điều phối viên chọn đúng xe ngay từ đầu.',
+          'Khi gọi đặt xe, hãy nói rõ cả nhà đi 6 người, mang bao nhiêu vali lớn và có xe đẩy hay không. HTH sẽ kiểm tra chỗ để đồ trước khi xác nhận xe.',
         ],
       },
     ],

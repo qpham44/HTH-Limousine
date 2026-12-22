@@ -6,7 +6,7 @@ const C = {
   vi: {
     eyebrow: 'Lỗi 404',
     title: 'Không tìm thấy trang này',
-    body: 'Đường dẫn có thể đã thay đổi khi website được làm mới. Quý khách có thể quay về trang chủ, xem các dòng xe, hoặc gọi hotline để được hỗ trợ ngay.',
+    body: 'Trang bạn tìm có thể đã đổi địa chỉ. Bạn có thể về trang chủ, xem các dòng xe hoặc gọi 0903 760 187 để được hỗ trợ.',
     home: 'Về trang chủ',
     fleet: 'Xem dòng xe',
   },

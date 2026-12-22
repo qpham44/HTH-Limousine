@@ -35,21 +35,21 @@ const C = {
     servicesLead:
       'Chuyến nào cũng theo một quy trình: thống nhất lịch trình, chọn xe hợp với số khách và hành lý, chốt giá trước khi khởi hành.',
     servicesCtaTitle: 'Nhu cầu nằm ngoài năm nhóm trên?',
-    servicesCtaBody: 'Xe cưới, đoàn phim, lịch lưu diễn hay đón đoàn ngoại giao. Quý khách mô tả nhu cầu, chúng tôi sắp xếp xe và tài xế.',
-    servicesMore: 'Xem chi tiết →',
+    servicesCtaBody: 'Xe cưới, đoàn phim, lịch lưu diễn hay đón đoàn ngoại giao. Bạn mô tả nhu cầu, chúng tôi sắp xếp xe và tài xế.',
+    servicesMore: 'Xem thông tin xe →',
 
     ratesTitle: 'Bảng giá thuê xe có tài xế tại TP.HCM',
     ratesDescription:
-      'Bảng giá trọn gói thuê xe có tài xế của HTH Limousine: đưa đón sân bay, nội thành nửa ngày và trọn ngày, các tuyến đi tỉnh. Xe 4 đến 45 chỗ.',
-    ratesH1: 'Giá trọn gói, chốt trước khi khởi hành',
+      'Tra giá thuê xe có tài xế theo tuyến, thời gian thuê và dòng xe. Liên hệ HTH để nhận báo giá cho lịch trình riêng.',
+    ratesH1: 'Biết trước giá thuê cho cả chuyến',
     ratesLead:
-      'Một mức giá cho cả chuyến, đã gồm xe, tài xế, nhiên liệu và phí cầu đường. Khi kết thúc chuyến đi, không có khoản nào ngoài giá đã chốt.',
-    ratesCaption: 'Đơn vị: đồng. Giá một chiều hoặc trọn gói theo thời lượng ghi ở mỗi dòng.',
+      'Giá trong bảng áp dụng cho cả xe, đã bao gồm tài xế, nhiên liệu và phí cầu đường. Nếu đi đúng lịch trình đã xác nhận, bạn chỉ thanh toán số tiền đã thống nhất.',
+    ratesCaption: 'Giá tính bằng đồng Việt Nam cho một chiều hoặc theo thời lượng ghi ở từng dòng.',
     ratesNote:
-      'Với tuyến hoặc lịch trình không có trong bảng, Quý khách có thể dùng công cụ tính giá ở trang chủ để xem mức tạm tính, hoặc gọi hotline để nhận báo giá chính xác.',
+      'Bạn chưa thấy tuyến cần tìm? Gửi lịch trình để HTH báo giá riêng.',
     includedH2: 'Giá đã bao gồm những gì',
     includedLead:
-      'Khoản nào nằm ngoài danh sách này, điều phối viên báo trước để Quý khách cân nhắc rồi mới xác nhận.',
+      'HTH sẽ báo trước nếu có chi phí ngoài các khoản dưới đây.',
     included: [
       'Xe đúng dòng đã xác nhận',
       'Tài xế riêng',
@@ -59,25 +59,25 @@ const C = {
       'Vệ sinh và kiểm tra xe trước mỗi chuyến',
     ],
     byRoute: 'Chi tiết từng tuyến đường',
-    byRouteLead: 'Mỗi tuyến có trang riêng với quãng đường, thời gian di chuyển thực tế và những lưu ý cần biết trước chuyến đi.',
+    byRouteLead: 'Chọn tuyến để xem quãng đường, thời gian di chuyển và các điểm dừng.',
     ratesFaqH2: 'Câu hỏi về giá',
-    ratesFaqLead: (phone: string) => `Nếu còn điều gì chưa rõ, Quý khách vui lòng gọi ${phone}.`,
+    ratesFaqLead: (phone: string) => `Cần giải thích thêm về giá thuê? Gọi HTH theo số ${phone}.`,
     ratesFaq: [
       {
         q: 'Giá trong bảng đã là giá cuối cùng chưa?',
-        a: 'Đây là giá trọn gói cho đúng tuyến và đúng thời lượng ghi trong bảng. Nếu lịch trình thay đổi, chẳng hạn thêm điểm ghé, kéo dài thời gian hay đổi lộ trình, điều phối viên sẽ báo lại mức giá cụ thể trước khi Quý khách xác nhận.',
+        a: 'Giá áp dụng cho tuyến và thời lượng ghi trong bảng. Nếu bạn muốn ghé thêm điểm, đổi đường đi hoặc kéo dài thời gian thuê, HTH sẽ báo giá mới để bạn xác nhận trước.',
       },
       {
         q: 'Tại sao BMW 5 Series không có giá cho lịch nhiều ngày?',
-        a: 'Với hành trình từ hai ngày trở lên, sedan bốn chỗ ít khi phù hợp: ngồi lâu thì chật, cốp không đủ chỗ cho hành lý nhiều ngày. Chúng tôi báo giá riêng thay vì đưa ra một con số dễ gây hiểu nhầm.',
+        a: 'Với chuyến đi từ hai ngày, HTH cần biết số người và lượng hành lý để tư vấn xem cốp xe BMW có đủ rộng cho cả đoàn hay không. HTH sẽ báo giá theo lịch trình cụ thể.',
       },
       {
         q: 'Giá có thay đổi theo mùa không?',
-        a: 'Cuối tuần cao điểm và dịp lễ có mức giá khác. Khi báo giá, điều phối viên nêu rõ giá cho đúng ngày Quý khách đi, nên không có khoản phát sinh lúc thanh toán.',
+        a: 'Giá có thể thay đổi vào dịp lễ và những cuối tuần cao điểm. HTH sẽ báo giá theo ngày bạn chọn trước khi bạn xác nhận đặt xe.',
       },
       {
-        q: 'Hợp đồng xe theo tháng cho doanh nghiệp được tính thế nào?',
-        a: 'Hợp đồng tháng có bảng giá riêng theo số chuyến, quãng đường và khung giờ. Quý khách gửi tuyến, chúng tôi sẽ khảo sát rồi báo giá.',
+        q: 'HTH tính giá thuê xe theo tháng như thế nào?',
+        a: 'Giá phụ thuộc vào số chuyến, quãng đường và giờ đưa đón. Sau khi nhận lịch dự kiến, HTH sẽ khảo sát tuyến và gửi báo giá cho doanh nghiệp.',
       },
     ],
 
@@ -116,13 +116,13 @@ const C = {
       'Xe của các đơn vị trong ngành phần lớn giống nhau. Chỗ khác nhau là cách xử lý khi lịch trình không như dự tính: chuyến bay trễ bốn tiếng, đoàn cần thêm một xe lúc chín giờ tối, hay tài xế phải chờ thêm hai tiếng ở nơi không có chỗ đỗ.',
       'HTH là đơn vị đầu tiên đưa D’Car Limousine về Việt Nam, và đó là lý do nhiều khách hàng tìm đến lần đầu. Còn lý do họ quay lại thì đơn giản hơn: gọi là có người nghe máy, và xe đến đúng hẹn.',
     ],
-    clientsCtaTitle: 'Đoàn của Quý khách cần bao nhiêu xe?',
-    clientsCtaBody: 'Sự kiện, hội nghị, lịch lưu diễn hay đón đoàn nhiều ngày. Quý khách gửi lịch trình, phần điều phối đã có chúng tôi lo.',
+    clientsCtaTitle: 'Đoàn của bạn cần bao nhiêu xe?',
+    clientsCtaBody: 'Sự kiện, hội nghị, lịch lưu diễn hay đón đoàn nhiều ngày. Bạn gửi lịch trình, phần điều phối đã có chúng tôi lo.',
 
-    aboutTitle: 'Về HTH Limousine',
+    aboutTitle: 'Câu chuyện của HTH Limousine từ năm 2011',
     aboutDescription:
-      'HTH hoạt động tại TP.HCM từ năm 2011 và là đơn vị đầu tiên đưa D’Car Limousine về Việt Nam. Hơn 6.000 chuyến xe, đội xe từ 4 đến 47 chỗ, điều phối trực 24/7.',
-    aboutH1: 'Mười lăm năm bền bỉ phía sau mỗi chuyến đi',
+      'HTH bắt đầu đưa đón khách tại TP.HCM năm 2011 và đưa D’Car Limousine vào phục vụ từ năm 2013. Tìm hiểu về đội xe và những người phụ trách từng chuyến đi.',
+    aboutH1: '15 năm đưa đón khách từ TP.HCM',
     aboutLead: (year: number) =>
       `HTH bắt đầu ở Sài Gòn năm ${year} với vài chiếc xe và một số điện thoại. Đến nay, chúng tôi đã chạy hơn 6.000 chuyến, có đội xe từ 4 đến 47 chỗ và điều phối viên trực suốt ngày đêm.`,
     dcarH2: 'Chiếc D’Car đầu tiên ở Việt Nam là của HTH',
@@ -143,46 +143,46 @@ const C = {
       },
       {
         title: 'Linh hoạt khi lịch trình thay đổi',
-        body: 'Chuyến bay trễ giờ, thêm điểm dừng hay đổi lộ trình giữa chừng. Một người phụ trách theo chuyến từ lúc báo giá đến khi trả khách, nên Quý khách không phải kể lại với người thứ hai.',
+        body: 'Chuyến bay trễ giờ, thêm điểm dừng hay đổi lộ trình giữa chừng. Một người phụ trách theo chuyến từ lúc báo giá đến khi trả khách, nên bạn không phải kể lại với người thứ hai.',
       },
     ],
     processEyebrow: 'Quy trình',
     processH2: 'Một chuyến xe được thực hiện ra sao',
     process: [
-      { title: 'Quý khách gửi lịch trình', body: 'Qua biểu mẫu, Zalo hoặc điện thoại: điểm đón, điểm đến, ngày giờ và số khách.' },
-      { title: 'Chúng tôi báo giá', body: 'Một mức giá trọn gói cho đúng lịch trình, kèm đề xuất dòng xe nếu Quý khách chưa chọn.' },
-      { title: 'Xác nhận xe', body: 'Quý khách nhận thông tin xe và tài xế trước ngày đi, không phải chờ đến sát giờ.' },
-      { title: 'Khởi hành', body: 'Tài xế nắm đầy đủ lịch trình. Nếu có phát sinh dọc đường, Quý khách gọi điều phối viên, số máy luôn có người trực 24/7.' },
+      { title: 'Bạn gửi lịch trình', body: 'Qua biểu mẫu, Zalo hoặc điện thoại: điểm đón, điểm đến, ngày giờ và số khách.' },
+      { title: 'Chúng tôi báo giá', body: 'Một mức giá trọn gói cho đúng lịch trình, kèm đề xuất dòng xe nếu bạn chưa chọn.' },
+      { title: 'Xác nhận xe', body: 'Bạn nhận thông tin xe và tài xế trước ngày đi, không phải chờ đến sát giờ.' },
+      { title: 'Khởi hành', body: 'Tài xế nắm đầy đủ lịch trình. Nếu có phát sinh dọc đường, bạn gọi điều phối viên, số máy luôn có người trực 24/7.' },
     ],
-    seeFleet: 'Xem đội xe →',
+    seeFleet: 'Xem các dòng xe →',
 
-    contactTitle: 'Liên hệ HTH Limousine',
+    contactTitle: 'Liên hệ đặt xe và nhận báo giá',
     contactDescription:
-      'Hotline 0903 760 187 trực 24/7, Zalo, WhatsApp và email sales4@hth.com.vn. Văn phòng tại tòa nhà Millennium, 132 Bến Vân Đồn, TP. Hồ Chí Minh.',
-    contactH1: 'Liên hệ HTH Limousine',
-    urgent: 'Hotline · 24/7',
-    sendRequest: 'Gửi yêu cầu và nhận báo giá →',
+      'Gọi 0903 760 187 bất cứ lúc nào hoặc gửi lịch trình qua Zalo, WhatsApp hay email sales4@hth.com.vn. Văn phòng HTH tại tòa nhà Millennium, 132 Bến Vân Đồn, TP.HCM.',
+    contactH1: 'Liên hệ đặt xe',
+    urgent: 'Điện thoại hỗ trợ 24/7',
+    sendRequest: 'Gửi lịch trình để nhận báo giá →',
     officeName: 'Millennium, Bến Vân Đồn',
 
-    bookingTitle: 'Đặt xe và nhận báo giá',
+    bookingTitle: 'Đặt xe có tài xế và nhận báo giá',
     bookingDescription:
-      'Gửi điểm đón, điểm đến và giờ khởi hành để nhận báo giá trọn gói từ HTH Limousine. Xem lộ trình và giá tạm tính ngay trên trang, hoặc gọi 0903 760 187.',
-    bookingH1: 'Gửi lịch trình, nhận báo giá trọn gói',
+      'Gửi lịch trình để HTH tư vấn dòng xe và báo giá. Bạn có thể xem trước quãng đường và chi phí dự kiến ngay trên bản đồ.',
+    bookingH1: 'Nhận báo giá theo lịch trình của bạn',
     bookingLead:
-      'Nhập điểm đón và điểm đến, có thể là tên khu vực, khách sạn hay địa chỉ cụ thể, để xem quãng đường, thời gian di chuyển và giá tạm tính ngay trên trang. Giá chính thức do điều phối viên xác nhận.',
+      'Bạn có thể nhập tên khu vực, khách sạn hoặc địa chỉ cụ thể. Bản đồ sẽ hiển thị quãng đường, thời gian đi và giá dự kiến. HTH sẽ liên hệ để xác nhận giá chính thức.',
     urgentLabel: 'Cần xe gấp',
-    urgentBody: 'Trực 24/7. Gọi điện nhanh hơn điền biểu mẫu, và người nghe máy biết ngay xe nào còn trống.',
+    urgentBody: 'Nếu cần xe gấp, hãy gọi 0903 760 187. Điều phối viên trực 24/7.',
     afterEyebrow: 'Sau khi gửi',
     afterH2: 'Các bước tiếp theo',
-    afterLead: 'Quý khách không cần theo dõi thêm bước nào. Chúng tôi chủ động liên hệ, Quý khách chỉ việc xác nhận.',
+    afterLead: 'Sau khi nhận yêu cầu, HTH sẽ liên hệ để bạn kiểm tra lịch trình và xác nhận giá thuê.',
     after: [
       'Điều phối viên gọi lại để xác nhận xe và chốt giá',
-      'Quý khách nhận thông tin tài xế và biển số xe trước ngày đi',
+      'Trước ngày đi, HTH gửi bạn biển số xe và thông tin tài xế.',
       'Tài xế liên hệ trước giờ đón',
-      'Mọi phát sinh dọc đường, Quý khách gọi thẳng điều phối viên, không qua tổng đài',
+      'Trong chuyến đi, bạn có thể gọi trực tiếp cho điều phối viên nếu cần hỗ trợ.',
     ],
-    whichServiceH2: 'Chưa rõ nên chọn gói nào?',
-    whichServiceLead: 'Mỗi trang dịch vụ trình bày rõ gói đó bao gồm những gì và mức giá ra sao. Quý khách cũng có thể gửi lịch trình để chúng tôi đề xuất.',
+    whichServiceH2: 'Bạn cần tư vấn chọn dịch vụ?',
+    whichServiceLead: 'Chọn từng dịch vụ để xem giá thuê và các khoản đã bao gồm. Bạn cũng có thể gửi lịch trình để HTH tư vấn.',
   },
 
   en: {
@@ -318,7 +318,7 @@ const C = {
     contactDescription:
       'Hotline 0903 760 187 staffed 24/7, plus Zalo, WhatsApp and sales4@hth.com.vn. Office at Millennium tower, 132 Ben Van Don, Ho Chi Minh City.',
     contactH1: 'Contact HTH Limousine',
-    urgent: 'Hotline · 24/7',
+    urgent: 'Điện thoại hỗ trợ 24/7',
     sendRequest: 'Send a request and get a quote →',
     officeName: 'Millennium, Ben Van Don',
 
@@ -536,7 +536,7 @@ export function ClientsPage({ locale = 'vi' }: { locale?: Locale }) {
 
 export function aboutMetadata(locale: Locale): Metadata {
   return {
-    title: C[locale].aboutTitle,
+    title: locale === 'vi' ? { absolute: C[locale].aboutTitle } : C[locale].aboutTitle,
     description: C[locale].aboutDescription,
     alternates: { canonical: paths.about(locale), languages: alternates('/ve-chung-toi') },
     openGraph: pageOpenGraph({

@@ -22,7 +22,7 @@ export const sevenCopy = {
     label: 'Xe 7 chỗ',
     category: 'SUV & MPV · 7 chỗ',
     seats: '6 khách',
-    luggage: 'Tùy mẫu xe. Quý khách báo số vali khi đặt để điều phối chọn xe phù hợp',
+    luggage: 'Tùy mẫu xe. Bạn báo số vali khi đặt để điều phối chọn xe phù hợp',
     modelLabel: 'Chọn mẫu xe 7 chỗ',
     alt: (name: string) => `${name} nhìn ngang, nền phong cảnh Việt Nam`,
   },

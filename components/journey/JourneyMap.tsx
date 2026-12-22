@@ -11,7 +11,7 @@ const C = {
   vi: {
     title: 'Những chuyến đi khám phá Việt Nam',
     credit:
-      'Đường đi lấy từ OpenStreetMap qua OSRM; quãng đường tính từ Quận 1. Thời gian là của HTH với những tuyến đã chạy thực tế, các tuyến còn lại ước tính theo tốc độ xe thường gặp. Giá là ước tính, điều phối viên xác nhận khi đặt xe. Bản đồ: ' + (withMapbox ? '© Mapbox © OpenStreetMap contributors; địa hình 3D Mapbox Terrain.' : '© OpenStreetMap contributors qua OpenFreeMap/OpenMapTiles; ảnh vệ tinh toàn cảnh NASA Blue Marble; địa hình 3D Mapzen/AWS Terrain Tiles.'),
+      'Lộ trình sử dụng dữ liệu OpenStreetMap qua OSRM. Quãng đường và thời gian di chuyển chỉ mang tính tham khảo. Bản đồ: ' + (withMapbox ? '© Mapbox © OpenStreetMap contributors; địa hình 3D Mapbox Terrain.' : '© OpenStreetMap contributors qua OpenFreeMap/OpenMapTiles; ảnh vệ tinh toàn cảnh NASA Blue Marble; địa hình 3D Mapzen/AWS Terrain Tiles.'),
     photos: 'Nguồn ảnh (Wikimedia Commons, giấy phép mở)',
   },
   en: {
