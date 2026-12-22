@@ -41,6 +41,9 @@ export interface ShowroomPhoto {
 }
 
 const VIDEO_DIR = '/video/fleet/v1';
+/** Films replaced since v1. They are cached for a year, so a new cut needs a new folder. */
+const REPLACED: Record<string, string> = { transit16: '/video/fleet/v2' };
+const filmBase = (key: string, shape: string) => `${REPLACED[key] ?? VIDEO_DIR}/${key}-${shape}`;
 
 /**
  * The fleet showroom: one cream card, one short film per car. The car drives in,
@@ -124,8 +127,8 @@ export default function FleetShowroom({
   const models = car.models ?? [];
   const model = models.length ? models[Math.min(modelAt, models.length - 1)] : null;
   const shape = tall ? 'tall' : 'wide';
-  const src = `${VIDEO_DIR}/${car.key}-${shape}.mp4`;
-  const poster = `${VIDEO_DIR}/${car.key}-${shape}.webp`;
+  const src = `${filmBase(car.key, shape)}.mp4`;
+  const poster = `${filmBase(car.key, shape)}.webp`;
 
   // A different car always opens on its film.
   useEffect(() => {
@@ -152,7 +155,7 @@ export default function FleetShowroom({
         const l = document.createElement('link');
         l.rel = 'prefetch';
         l.as = 'video';
-        l.href = `${VIDEO_DIR}/${c.key}-${shape}.mp4`;
+        l.href = `${filmBase(c.key, shape)}.mp4`;
         document.head.appendChild(l);
         return l;
       });
