@@ -1,7 +1,7 @@
 .wrap { overflow-x: auto; border: 1px solid var(--rule); background: var(--ground); }
 
 .table { width: 100%; border-collapse: collapse; }
-.table.wide { min-width: 760px; }
+.table.wide { min-width: 980px; }
 .table.narrow { min-width: 380px; }
 
 .table th,
@@ -36,6 +36,16 @@
 
 .amount { font-size: 16.5px; font-variant-numeric: tabular-nums; }
 .onRequest { font-size: 15.5px; color: var(--ink-3); }
+
+/* Seven vehicle columns have to fit the page width on a laptop. */
+.table.wide th,
+.table.wide td { padding-inline: 9px; }
+.table.wide th:first-child { padding-left: 18px; }
+.table.wide th:last-child,
+.table.wide td:last-child { padding-right: 18px; }
+.table.wide thead th { letter-spacing: 0.06em; }
+.table.wide .amount { font-size: 15.5px; }
+.table.wide th.route { min-width: 13rem; }
 
 .note {
   margin-top: 16px;

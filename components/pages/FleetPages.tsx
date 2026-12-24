@@ -37,8 +37,8 @@ const viMetaDescription: Record<string, (price: string) => string> = {
     `Đặt Ford Transit 16 chỗ đưa đón nhân viên hoặc khách đoàn tại TP.HCM. Giá đón hoặc tiễn sân bay từ ${price} đồng.`,
   'hyundai-solati-dcar-limousine': (price) =>
     `Đặt Hyundai Solati D’Car có tài xế cho nhóm 9–12 khách tại TP.HCM. Giá đón hoặc tiễn sân bay từ ${price} đồng.`,
-  'thaco-29-cho': () =>
-    `Đặt Thaco 29 chỗ đưa đón khách dự hội nghị, tiệc cưới hoặc đi tham quan từ TP.HCM. Nhận báo giá theo số ngày và quãng đường.`,
+  'thaco-29-cho': (price) =>
+    `Đặt Thaco 29 chỗ đưa đón khách dự hội nghị, tiệc cưới hoặc đi tham quan từ TP.HCM. Giá thuê cả ngày trong nội thành từ ${price} đồng.`,
   'hyundai-universe-45-cho': (price) =>
     `Thuê Hyundai Universe 45 chỗ có tài xế cho khách đoàn tại TP.HCM. Giá thuê cả ngày trong nội thành từ ${price} đồng.`,
 };
@@ -123,7 +123,7 @@ const copyFor = {
     metaDescriptionQuote: (name: string, seats: string) =>
       `Chauffeured ${name} hire in Ho Chi Minh City. ${seats}. One all-in quote for your schedule.`,
     metaDescription: (name: string, seats: string, _luggage: string, price: string, label: string) =>
-      `Chauffeured ${name} hire in Ho Chi Minh City. ${seats}. All-in from ${price}₫ for an ${label.toLowerCase()}.`,
+      `Chauffeured ${name} hire in Ho Chi Minh City. ${seats}. All-in from ${price}₫ (${label.toLowerCase()}).`,
     metaTitle: (name: string) => `Chauffeured ${name} hire`,
   },
 } as const;

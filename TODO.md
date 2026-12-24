@@ -72,13 +72,14 @@ The steps below are kept for reference.
 
 ## Pricing
 
-- [x] Published table = the 17/08/2026 market survey, BMW column ×1.4 from the
-      3.500.000₫ / 8h anchor, rounded to 100.000₫.
-- [x] BMW shows **Liên hệ** beyond one day, where a four-seat sedan would otherwise
-      price above the twelve-seat limousine.
-- [x] Estimator refitted to that table: within ±7% of the published figure for every
-      vehicle at the airport, Vũng Tàu and Đà Lạt anchors, so the quote and
-      `/bang-gia` never contradict each other.
+- [x] Published table = HTH's 2027 price list (excl. VAT), supplied 24 Dec 2026, now with
+      a 29-seat column and BMW prices on every row.
+- [ ] Two airport cells in that file had an extra zero (Carnival 11.000.000, Transit
+      D’Car 12.000.000). Published as 1.100.000 and 1.200.000; HTH to confirm.
+- [ ] Ford Transit 16-seat has no column in the list and keeps 1.600.000₫, now more than
+      the 29-seat coach (1.500.000₫) for the same airport run. HTH to set a price.
+- [x] Estimator reads the table: a listed trip shows the listed price ±8%, anything else
+      is interpolated from the airport, Vũng Tàu and Đà Lạt one-way prices.
 - [ ] Per HTH: no VAT line and no surcharge policy on the site. Both stay in the quote.
 
 ## Maps

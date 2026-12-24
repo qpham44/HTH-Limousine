@@ -751,7 +751,7 @@ export default function JourneyStage({
     const placeName = f.place ? (en ? f.place.en : f.place.vi) : displayName;
     const options = vehiclesFor(group);
     const primary = options[0];
-    const primaryPrice = primary ? priceFor(f.km, primary, roundTrip) : null;
+    const primaryPrice = primary ? priceFor(f, primary, roundTrip) : null;
 
     return (
       <div className={styles.card} key={j.id} style={{ ['--rc' as string]: REGION_COLOR[j.region] }}>
@@ -907,7 +907,7 @@ export default function JourneyStage({
 
               {options.length ? options.map((o, i) => {
                 const v = fleetByKey[o.key];
-                const price = priceFor(f.km, o, roundTrip);
+                const price = priceFor(f, o, roundTrip);
                 return (
                   <div key={o.key} className={styles.vehicle} data-primary={i === 0}>
                     <div className={styles.vehicleMedia}>

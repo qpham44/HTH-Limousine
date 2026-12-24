@@ -4,7 +4,7 @@ import drivesData from '@/data/journey/drives.json';
 import landmarksData from '@/data/journey/landmarks.json';
 import peaksData from '@/data/journey/peaks.json';
 import { mainPlate, project, kmPerUnit } from '@/lib/atlas/projection';
-import { fare, legFor, places, typicalMinutes, type Place, type VehicleKey } from '@/lib/quote';
+import { fare, legFor, listedFare, places, typicalMinutes, type Place, type VehicleKey } from '@/lib/quote';
 
 /**
  * Geometry, figures and trip planning for the journey map. Pure functions.
@@ -245,8 +245,9 @@ export function vehiclesFor(n: number): VehicleOption[] {
   return [];
 }
 
-export function priceFor(km: number, option: VehicleOption, roundTrip: boolean) {
-  const f = fare(km, option.key, roundTrip);
+export function priceFor({ km, place }: Figures, option: VehicleOption, roundTrip: boolean) {
+  const listed = start && place ? listedFare(start, place, option.key, roundTrip) : null;
+  const f = listed ?? fare(km, option.key, roundTrip);
   return { low: f.low * option.count, high: f.high * option.count };
 }
 

@@ -41,7 +41,7 @@ const C = {
       'Giá thuê đã bao gồm xe, tài xế, nhiên liệu, phí cầu đường và bảo hiểm hành khách. Nếu bạn đi nhiều ngày hoặc chưa thấy tuyến cần tìm, HTH sẽ báo giá theo lịch trình.',
     ratesCaption: 'Đơn vị: đồng. Sáu tuyến được hỏi nhiều nhất.',
     ratesNote:
-      'Giá thuê BMW 5 Series trong 8 giờ là 3.500.000 đồng, đã bao gồm tài xế. Với chuyến đi từ hai ngày, vui lòng liên hệ HTH để nhận báo giá.',
+      'BMW 5 Series chở tối đa 3 khách và 2 vali lớn. Nếu đoàn đông hơn hoặc nhiều hành lý, bạn nên xem Kia Carnival hoặc các dòng D’Car.',
     ratesAll: 'Tra giá các tuyến khác →',
     contactH2: 'Liên hệ',
     officeName: 'Millennium, Bến Vân Đồn',
@@ -68,7 +68,7 @@ const C = {
       'Covering the car, chauffeur, fuel, tolls and passenger insurance. For a route outside the table or a longer itinerary, call for a separate quote.',
     ratesCaption: 'In Vietnamese dong. The six routes people ask about most.',
     ratesNote:
-      'The BMW 5 Series column is built from HTH’s own figure of 3,500,000₫ for eight hours including the chauffeur. On trips of two days or more a four-seat sedan is the wrong car, so we quote those separately.',
+      'The BMW 5 Series takes up to three passengers and two large cases. For a bigger group or more luggage, look at the Kia Carnival or the D’Car limousines.',
     ratesAll: 'See the full rate table →',
     contactH2: 'Contact',
     officeName: 'Millennium, Ben Van Don',

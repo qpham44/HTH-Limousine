@@ -10,6 +10,7 @@ import {
   formatDuration,
   formatVnd,
   legFor,
+  listedFare,
   matchPlace,
   typicalMinutes,
   type Place,
@@ -335,7 +336,7 @@ export default function BookingModule({
     const useLive = live !== null && !table.measured;
     const km = useLive ? live!.km : table.km;
     const minutes = useLive ? live!.minutes : table.minutes;
-    const band = fare(km, vehicle, roundTrip, days);
+    const band = listedFare(from, to, vehicle, roundTrip, days) ?? fare(km, vehicle, roundTrip, days);
     return { km, minutes, band, measured: table.measured, live: useLive, approx, sameArea: false };
   }, [from, to, sameArea, route, vehicle, roundTrip, days]);
 

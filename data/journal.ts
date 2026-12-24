@@ -363,7 +363,7 @@ export const articles: Article[] = [
       {
         heading: 'Giá trọn gói gồm những gì',
         paragraphs: [
-          'Theo bảng giá tháng 12/2026, gói đi về Vũng Tàu trong ngày là 3.800.000 đồng với Kia Carnival, 4.000.000 đồng với Ford Transit D’Car, 4.600.000 đồng với Solati D’Car, 4.900.000 đồng với BMW 5 Series và 5.600.000 đồng với xe 45 chỗ.',
+          'Theo bảng giá 2027, gói đi về Vũng Tàu trong ngày là 3.200.000 đồng với Kia Carnival, 3.000.000 đồng với Ford Transit D’Car, 3.500.000 đồng với Solati D’Car hoặc BMW 5 Series, 4.200.000 đồng với xe 29 chỗ và 5.500.000 đồng với xe 45 chỗ.',
           'Mức giá trên tính cho cả xe. Bạn có thể chia tổng tiền thuê cho số người đi cùng để dự trù chi phí mỗi người.',
           'Khi đặt xe, hãy cho HTH biết số người, các địa chỉ cần đón và giờ bạn muốn về đến TP.HCM.',
         ],
@@ -421,7 +421,7 @@ export const articles: Article[] = [
         {
           heading: 'What the price covers',
           paragraphs: [
-            'On our December 2026 rates, a Vung Tau day trip costs 3,800,000 dong in a Kia Carnival, 4,000,000 in a Ford Transit D’Car, 4,600,000 in a Solati D’Car, 4,900,000 in a BMW 5 Series and 5,600,000 in the 45-seat coach.',
+            'On our 2027 rates, a Vung Tau day trip costs 3,200,000 dong in a Kia Carnival, 3,000,000 in a Ford Transit D’Car, 3,500,000 in a Solati D’Car or BMW 5 Series, 4,200,000 in the 29-seat coach and 5,500,000 in the 45-seat coach.',
             'That is the price for the whole car, not per person, and it includes the driver, fuel, tolls and passenger insurance. If you would rather stay the night, the two-day rate keeps the car and driver with you.',
             'When you book, tell us how many people, how many cases, every pickup address and what time you want to leave Vung Tau.',
           ],
@@ -483,7 +483,7 @@ export const articles: Article[] = [
       {
         heading: 'Giá',
         paragraphs: [
-          'Theo bảng giá tháng 12/2026, một chiều Sài Gòn – Đà Lạt là 5.500.000 đồng với Kia Carnival, 6.000.000 đồng với Ford Transit D’Car và 6.800.000 đồng với Solati D’Car. Giá tính cho cả xe, đã gồm tài xế, nhiên liệu, phí cầu đường và bảo hiểm hành khách. Nếu muốn xe ở lại đưa cả nhà đi trong Đà Lạt, bạn chọn gói 2 ngày 1 đêm hoặc 3 ngày 2 đêm.',
+          'Theo bảng giá 2027, một chiều Sài Gòn – Đà Lạt là 5.500.000 đồng với Kia Carnival, 6.000.000 đồng với Ford Transit D’Car và 6.800.000 đồng với Solati D’Car. Giá tính cho cả xe, đã gồm tài xế, nhiên liệu, phí cầu đường và bảo hiểm hành khách. Nếu muốn xe ở lại đưa cả nhà đi trong Đà Lạt, bạn chọn gói 2 ngày 1 đêm hoặc 3 ngày 2 đêm.',
         ],
       },
     ],
@@ -540,7 +540,7 @@ export const articles: Article[] = [
         {
           heading: 'Price',
           paragraphs: [
-            'On our December 2026 rates, one way from Saigon to Da Lat costs 5,500,000 dong in a Kia Carnival, 6,000,000 in a Ford Transit D’Car and 6,800,000 in a Solati D’Car. That is for the whole car and includes the driver, fuel, tolls and passenger insurance. If you want the car to stay and drive the family around Da Lat, choose the two-day or three-day rate.',
+            'On our 2027 rates, one way from Saigon to Da Lat costs 5,500,000 dong in a Kia Carnival, 6,000,000 in a Ford Transit D’Car and 6,800,000 in a Solati D’Car. That is for the whole car and includes the driver, fuel, tolls and passenger insurance. If you want the car to stay and drive the family around Da Lat, choose the two-day or three-day rate.',
           ],
         },
       ],
@@ -571,7 +571,7 @@ export const articles: Article[] = [
         heading: 'Xe riêng',
         paragraphs: [
           'Thuê xe riêng, gia đình tự chọn giờ đi, lên xe tại nhà và xuống tại khách sạn. Nếu muốn nghỉ ở Bảo Lộc hoặc ghé ăn trưa dọc đường, bạn có thể đưa các điểm này vào lịch từ đầu.',
-          'Giá tính cho cả xe. Theo bảng giá tháng 12/2026, một chiều Sài Gòn – Đà Lạt là 5.500.000 đồng với Kia Carnival (6 khách), 6.000.000 đồng với Ford Transit D’Car (9 đến 11 khách) và 6.800.000 đồng với Solati D’Car (9 đến 12 khách).',
+          'Giá tính cho cả xe. Theo bảng giá 2027, một chiều Sài Gòn – Đà Lạt là 5.500.000 đồng với Kia Carnival (6 khách), 6.000.000 đồng với Ford Transit D’Car (9 đến 11 khách) và 6.800.000 đồng với Solati D’Car (9 đến 12 khách).',
         ],
       },
       {
@@ -626,7 +626,7 @@ export const articles: Article[] = [
           heading: 'A private car',
           paragraphs: [
             'A private car collects you at your door and drops you at your hotel. You choose when to leave and where to stop, and the only people and bags on board are your own. The drive takes about 7 hours with two rest stops.',
-            'The price is per car. On our December 2026 rates, one way to Da Lat costs 5,500,000 dong in a Kia Carnival (6 passengers), 6,000,000 in a Ford Transit D’Car (9 to 11) and 6,800,000 in a Solati D’Car (9 to 12).',
+            'The price is per car. On our 2027 rates, one way to Da Lat costs 5,500,000 dong in a Kia Carnival (6 passengers), 6,000,000 in a Ford Transit D’Car (9 to 11) and 6,800,000 in a Solati D’Car (9 to 12).',
           ],
         },
         {
@@ -706,7 +706,7 @@ export const articles: Article[] = [
       {
         heading: 'Giá',
         paragraphs: [
-          'Theo bảng giá tháng 12/2026, gói một ngày Sài Gòn – sân The Bluffs là 3.800.000 đồng với Ford Transit D’Car hoặc Kia Carnival, 4.400.000 đồng với Solati D’Car và 5.000.000 đồng với BMW 5 Series. Giá tính cho cả xe, đã gồm tài xế, nhiên liệu, phí cầu đường và bảo hiểm hành khách.',
+          'Theo bảng giá 2027, gói một ngày Sài Gòn – sân The Bluffs là 3.200.000 đồng với Ford Transit D’Car, 3.500.000 đồng với Solati D’Car và 3.800.000 đồng với Kia Carnival hoặc BMW 5 Series. Giá tính cho cả xe, đã gồm tài xế, nhiên liệu, phí cầu đường và bảo hiểm hành khách.',
         ],
       },
     ],
@@ -756,7 +756,7 @@ export const articles: Article[] = [
         {
           heading: 'Price',
           paragraphs: [
-            'On our December 2026 rates, a day trip from Saigon to The Bluffs costs 3,800,000 dong in a Ford Transit D’Car or Kia Carnival, 4,400,000 in a Solati D’Car and 5,000,000 in a BMW 5 Series. That is for the whole car and includes the driver, fuel, tolls and passenger insurance.',
+            'On our 2027 rates, a day trip from Saigon to The Bluffs costs 3,200,000 dong in a Ford Transit D’Car, 3,500,000 in a Solati D’Car and 3,800,000 in a Kia Carnival or BMW 5 Series. That is for the whole car and includes the driver, fuel, tolls and passenger insurance.',
           ],
         },
       ],
@@ -792,16 +792,16 @@ export const articles: Article[] = [
       },
       {
         heading: 'Chênh lệch giá',
-        paragraphs: ['Bảng giá tháng 12/2026 dưới đây tính cho cả xe. Bạn có thể so sánh khoản chênh lệch trên đúng tuyến gia đình dự định đi.'],
+        paragraphs: ['Bảng giá 2027 dưới đây tính cho cả xe. Bạn có thể so sánh khoản chênh lệch trên đúng tuyến gia đình dự định đi.'],
         list: [
-          'Sân bay Tân Sơn Nhất về trung tâm, một chiều: Carnival 1.200.000 đồng, Solati D’Car 1.800.000 đồng.',
-          'Vũng Tàu đi về trong ngày: Carnival 3.800.000 đồng, Solati D’Car 4.600.000 đồng.',
+          'Sân bay Tân Sơn Nhất về trung tâm, một chiều: Carnival 1.100.000 đồng, Solati D’Car 1.300.000 đồng.',
+          'Vũng Tàu đi về trong ngày: Carnival 3.200.000 đồng, Solati D’Car 3.500.000 đồng.',
           'Đà Lạt một chiều: Carnival 5.500.000 đồng, Solati D’Car 6.800.000 đồng.',
         ],
       },
       {
         paragraphs: [
-          'Ford Transit D’Car (9 đến 11 khách) có giá nằm giữa hai xe trên ở cả ba chặng này: 1.600.000 đồng ra sân bay, 4.000.000 đồng đi Vũng Tàu trong ngày và 6.000.000 đồng đi Đà Lạt.',
+          'Ford Transit D’Car (9 đến 11 khách) có giá 1.200.000 đồng ra sân bay và 6.000.000 đồng đi Đà Lạt, đều nằm giữa hai xe trên. Riêng Vũng Tàu trong ngày là 3.000.000 đồng, thấp hơn cả Carnival.',
         ],
       },
       {
@@ -835,7 +835,7 @@ export const articles: Article[] = [
         {
           heading: 'Kia Carnival',
           paragraphs: [
-            'The Carnival takes 6 passengers and 4 large cases. It has power sliding doors and two captain seats in the second row. Around the city, to the airport, or on a two or three hour run like Vung Tau or Ho Tram, it is the neater and cheaper choice.',
+            'The Carnival takes 6 passengers and 4 large cases. It has power sliding doors and two captain seats in the second row. Around the city, to the airport, or on a two or three hour run like Vung Tau or Ho Tram, it is the neater choice, and usually costs less than the Solati.',
             'The limit is the boot. If all six of you bring a large case, they will not fit.',
           ],
         },
@@ -848,16 +848,16 @@ export const articles: Article[] = [
         },
         {
           heading: 'The price difference',
-          paragraphs: ['On our December 2026 rates, per car:'],
+          paragraphs: ['On our 2027 rates, per car:'],
           list: [
-            'Tan Son Nhat Airport to the city centre, one way: Carnival 1,200,000 dong, Solati D’Car 1,800,000.',
-            'Vung Tau day trip: Carnival 3,800,000 dong, Solati D’Car 4,600,000.',
+            'Tan Son Nhat Airport to the city centre, one way: Carnival 1,100,000 dong, Solati D’Car 1,300,000.',
+            'Vung Tau day trip: Carnival 3,200,000 dong, Solati D’Car 3,500,000.',
             'Da Lat one way: Carnival 5,500,000 dong, Solati D’Car 6,800,000.',
           ],
         },
         {
           paragraphs: [
-            'The Ford Transit D’Car (9 to 11 passengers) sits between the two on all three trips: 1,600,000 dong to the airport, 4,000,000 for a Vung Tau day trip and 6,000,000 to Da Lat.',
+            'The Ford Transit D’Car (9 to 11 passengers) costs 1,200,000 dong to the airport and 6,000,000 to Da Lat, between the other two. A Vung Tau day trip is 3,000,000, less than the Carnival.',
           ],
         },
         {

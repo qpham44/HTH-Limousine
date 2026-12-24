@@ -1,10 +1,11 @@
 /**
  * Quote engine — ported from the approved prototype, with the placeholder
- * tariff replaced by rates fitted to HTH's confirmed reference table
- * (market survey 17/08/2026; BMW column rescaled to the 3.500.000₫ / 8h anchor).
+ * tariff replaced by HTH's published price list (data/rates.ts, 2027).
  *
  * The estimate is deliberately a range. A coordinator confirms the real price.
  */
+
+import { rateRows, type RateColumn } from '@/data/rates';
 
 export type VehicleKey =
   | 'auto'
@@ -131,41 +132,52 @@ const legs: Record<string, [km: number, minutes: number]> = {
 /* -------------------------------------------------------------------------- */
 
 interface Tariff {
-  /** Marginal rate per chargeable kilometre. */
-  km: number;
-  /** Floor: the published airport-transfer price, which also covers short city work. */
-  min: number;
+  /** [chargeable km, one-way price], ascending. Below the first point its price is the floor. */
+  points: readonly (readonly [number, number])[];
+  /** Marginal rate per chargeable kilometre past the last point. */
+  beyond: number;
 }
 
 /**
- * Fitted to two anchors in the published table — Vũng Tàu one way (125 km) and
- * Đà Lạt one way (305 km) — with a fixed 800.000₫ dispatch base. Every vehicle
- * lands within 7% of its published figure at both anchors, so the estimator and
- * /bang-gia never contradict each other.
- *
- * transit16 has no column in the survey; it sits between the Carnival and the
- * Transit D’Car, which is where HTH prices it.
+ * One-way prices run in straight lines between three figures in the published
+ * table: the airport transfer (the floor, covering short city work), Vũng Tàu
+ * one way and Đà Lạt one way. The estimator therefore matches /bang-gia at all
+ * three. Past Đà Lạt it carries on at the average rate per kilometre so far.
  */
-const DISPATCH_BASE = 800_000;
+const rowPrice = (route: string, duration: string, column: RateColumn): number =>
+  rateRows.find((r) => r.route.includes(route) && r.duration.startsWith(duration))!.prices[column]!;
 
-const rates: Record<VehicleKey, Tariff> = {
-  auto:        { km: 24_100, min: 1_400_000 },
-  bmw:         { km: 34_600, min: 2_100_000 },
-  carnival:    { km: 24_100, min: 1_200_000 },
-  transit16:   { km: 23_000, min: 1_600_000 },
-  transitdcar: { km: 24_100, min: 1_600_000 },
-  solati:      { km: 28_400, min: 1_800_000 },
-  bus45:       { km: 41_200, min: 2_000_000 },
-};
-
-/** Round trip costs less than two one-ways: the car is already there. */
-const ROUND_TRIP = 1.75;
+function tariffFor(column: RateColumn): Tariff {
+  const airport = rowPrice('Tân Sơn Nhất', '1 chiều', column);
+  const vungTau = rowPrice('Vũng Tàu', '1 chiều', column);
+  const daLat = rowPrice('Đà Lạt', '1 chiều', column);
+  const far = chargeableKm(305);
+  return {
+    points: [[0, airport], [chargeableKm(125), vungTau], [far, daLat]],
+    beyond: (daLat - airport) / far,
+  };
+}
 
 /**
  * The first 25 km sit inside the base. Beyond that the rate tapers, because on
  * a long run the driver's day costs more than the extra fuel does.
  */
 const TAPER = { freeKm: 25, nearKm: 50, midKm: 200, mid: 0.8, far: 0.62 } as const;
+
+const rates: Record<VehicleKey, Tariff> = {
+  auto: tariffFor('carnival'),
+  bmw: tariffFor('bmw'),
+  carnival: tariffFor('carnival'),
+  // The 16-seat Transit has no column in the 2027 list; it keeps its earlier
+  // tariff (1.600.000₫ floor, 800.000₫ base, 23.000₫/km) until HTH sets one.
+  transit16: { points: [[800_000 / 23_000, 1_600_000]], beyond: 23_000 },
+  transitdcar: tariffFor('transitdcar'),
+  solati: tariffFor('solati'),
+  bus45: tariffFor('bus45'),
+};
+
+/** Round trip costs less than two one-ways: the car is already there. */
+const ROUND_TRIP = 1.75;
 
 /** Published as a band, never a single number. */
 const BAND = 0.08;
@@ -256,15 +268,54 @@ export function typicalMinutes(km: number): number {
 
 /** `days` counts the pickup and return days both: a 2–4 December trip is 3. */
 export function fare(km: number, vehicle: VehicleKey, roundTrip: boolean, days = 1) {
-  const rate = rates[vehicle] ?? rates.auto;
-
-  let total = DISPATCH_BASE + chargeableKm(km) * rate.km;
-  total = Math.max(total, rate.min);
+  let total = oneWay(chargeableKm(km), rates[vehicle] ?? rates.auto);
   if (roundTrip) total *= ROUND_TRIP;
   total *= Math.max(1, Math.round(days));
+  return band(total);
+}
 
+function oneWay(km: number, { points, beyond }: Tariff): number {
+  let [x0, y0] = points[0];
+  for (const [x, y] of points) {
+    if (km <= x) return x === x0 ? y : y0 + ((km - x0) / (x - x0)) * (y - y0);
+    [x0, y0] = [x, y];
+  }
+  return y0 + (km - x0) * beyond;
+}
+
+function band(total: number) {
   const to50k = (n: number) => Math.round(n / 50_000) * 50_000;
   return { low: to50k(total * (1 - BAND)), high: to50k(total * (1 + BAND)) };
+}
+
+/** Places in the published table, by the name the table uses. */
+const listed: Record<string, string> = {
+  cuchi: 'Củ Chi', thudaumot: 'Bình Dương', bienhoa: 'Biên Hòa', cangio: 'Cần Giờ',
+  mytho: 'Mỹ Tho', bentre: 'Bến Tre', tayninh: 'Tây Ninh', vungtau: 'Vũng Tàu',
+  hotram: 'Hồ Tràm', cantho: 'Cần Thơ', phanthiet: 'Phan Thiết', muine: 'Mũi Né',
+  dalat: 'Đà Lạt', nhatrang: 'Nha Trang',
+};
+
+/** Areas the table calls "TP.HCM". */
+const city = new Set([
+  'q1', 'tsn', 'q2', 'q3', 'q4', 'q5', 'q6', 'q7', 'q8', 'q10', 'q11', 'q12', 'thuthiem', 'binhthanh',
+  'phunhuan', 'tanbinh', 'tanphu', 'govap', 'binhtan', 'thuduc', 'nhabe', 'binhchanh', 'hocmon',
+]);
+
+/**
+ * The band around the published price when the trip is a row in the table (same
+ * route, one way or return, same number of days), otherwise null. A listed trip
+ * must never be estimated at something other than its listed price.
+ */
+export function listedFare(from: Place, to: Place, vehicle: VehicleKey, roundTrip: boolean, days = 1) {
+  if (vehicle === 'transit16') return null;
+  const name = city.has(from.id) ? listed[to.id] : city.has(to.id) ? listed[from.id] : undefined;
+  if (!name) return null;
+  const duration = !roundTrip ? '1 chiều' : days <= 1 ? '1 ngày' : `${days} ngày ${days - 1} đêm`;
+  // The exact route, not a stop on it such as "Hồ Tràm, sân golf The Bluffs".
+  const row = rateRows.find((r) => r.duration === duration && r.route.includes(name) && !r.route.includes('golf'));
+  const price = row?.prices[vehicle === 'auto' ? 'carnival' : vehicle];
+  return price ? band(price) : null;
 }
 
 export function formatVnd(value: number, locale: 'vi' | 'en' = 'vi'): string {

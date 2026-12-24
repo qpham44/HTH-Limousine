@@ -68,8 +68,8 @@ const C = {
         a: 'Giá áp dụng cho tuyến và thời lượng ghi trong bảng. Nếu bạn muốn ghé thêm điểm, đổi đường đi hoặc kéo dài thời gian thuê, HTH sẽ báo giá mới để bạn xác nhận trước.',
       },
       {
-        q: 'Tại sao BMW 5 Series không có giá cho lịch nhiều ngày?',
-        a: 'Với chuyến đi từ hai ngày, HTH cần biết số người và lượng hành lý để tư vấn xem cốp xe BMW có đủ rộng cho cả đoàn hay không. HTH sẽ báo giá theo lịch trình cụ thể.',
+        q: 'Đi nhiều ngày thì nên chọn BMW 5 Series hay Kia Carnival?',
+        a: 'BMW 5 Series hợp với nhóm tối đa 3 khách và 2 vali lớn. Đi đông hơn hoặc mang nhiều hành lý, bạn nên chọn Kia Carnival: 6 khách, 4 vali lớn, và giá bằng BMW ở hầu hết các gói nhiều ngày.',
       },
       {
         q: 'Giá có thay đổi theo mùa không?',
@@ -226,8 +226,8 @@ const C = {
         a: 'It is the all-in price for exactly the route and duration shown. If the plan changes, adding a stop, running longer, taking a different road, the coordinator gives you the revised figure before you confirm.',
       },
       {
-        q: 'Why is there no multi-day price for the BMW 5 Series?',
-        a: 'On trips of two days or more a four-seat sedan is rarely the right car, because both luggage and space run short. We quote those individually rather than publish a figure that misleads.',
+        q: 'For a trip of several days, BMW 5 Series or Kia Carnival?',
+        a: 'The BMW suits up to three passengers with two large cases. For more people or more luggage, take the Kia Carnival: six passengers, four large cases, and the same price as the BMW on most multi-day packages.',
       },
       {
         q: 'Do prices change with the season?',
