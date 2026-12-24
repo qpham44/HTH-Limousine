@@ -77,8 +77,8 @@ export function JournalIndexPage({ locale = 'vi' }: { locale?: Locale }) {
         eyebrow={copy.eyebrow.journal}
         title={c.indexH1}
         lead={c.indexLead}
-        image="/img/transit-dcar-cabin.webp"
-        imageAlt="Khoang khách Ford Transit D’Car nhìn từ cửa trượt"
+        image="/img/photos/v1/pages/cam-nang.webp"
+        imageAlt="Hai ghế da màu kem trong khoang xe limousine, ngoài cửa sổ là phố"
         actions={false}
         locale={locale}
       />

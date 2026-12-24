@@ -1,228 +1,442 @@
 {
- "hyundai-solati-dcar-limousine": [
-  {
-   "src": "/img/fleet/solati-pair-hotel.webp",
-   "alt": "Hai xe Solati D’Car của HTH trước sảnh khách sạn",
-   "altEn": "Two HTH Solati D’Car vans at a hotel entrance",
-   "width": 850,
-   "height": 941
-  },
-  {
-   "src": "/img/fleet/solati-showroom.webp",
-   "alt": "Hai xe Solati D’Car trong showroom",
-   "altEn": "Two Solati D’Car vans in the showroom",
-   "width": 1664,
-   "height": 928
-  },
-  {
-   "src": "/img/fleet/solati-cabin-dusk.webp",
-   "alt": "Khoang khách Solati D’Car lúc hoàng hôn",
-   "altEn": "The Solati D’Car cabin at dusk",
-   "width": 1664,
-   "height": 928
-  },
-  {
-   "src": "/img/fleet/solati-cabin-runway.webp",
-   "alt": "Khoang khách Solati D’Car nhìn ra đường băng",
-   "altEn": "The Solati D’Car cabin looking out to the runway",
-   "width": 1664,
-   "height": 928
-  },
-  {
-   "src": "/img/fleet/solati-cabin-door.webp",
-   "alt": "Khoang khách Solati D’Car nhìn từ cửa trượt",
-   "altEn": "The Solati D’Car cabin from the sliding door",
-   "width": 1664,
-   "height": 928
-  },
-  {
-   "src": "/img/fleet/solati-cabin-stars.webp",
-   "alt": "Trần đèn sao trong khoang Solati D’Car",
-   "altEn": "The star-light ceiling in the Solati D’Car",
-   "width": 1536,
-   "height": 1024
-  },
-  {
-   "src": "/img/fleet/solati-cabin-ceiling.webp",
-   "alt": "Hàng ghế da và trần đèn LED trong Solati D’Car",
-   "altEn": "Leather seats under the LED ceiling of the Solati D’Car",
-   "width": 1448,
-   "height": 1086
-  },
-  {
-   "src": "/img/fleet/solati-flowers.webp",
-   "alt": "Hoa tươi đặt sẵn trên ghế Solati D’Car",
-   "altEn": "Fresh flowers waiting on a Solati D’Car seat",
-   "width": 1122,
-   "height": 1402
-  },
-  {
-   "src": "/img/fleet/solati-luggage-hold.webp",
-   "alt": "Khoang hành lý Solati D’Car xếp vali nhôm và túi xách",
-   "altEn": "The Solati D’Car luggage hold with aluminium cases and bags",
-   "width": 1760,
-   "height": 894
-  }
- ],
- "ford-transit-dcar-limousine": [
-  {
-   "src": "/img/fleet/transit-dcar-street.webp",
-   "alt": "Ford Transit D’Car màu đen của HTH đỗ bên đường",
-   "altEn": "HTH’s black Ford Transit D’Car parked on the street",
-   "width": 1448,
-   "height": 1086
-  },
-  {
-   "src": "/img/fleet/transit-dcar-cabin-door.webp",
-   "alt": "Khoang khách Ford Transit D’Car nhìn từ cửa trượt",
-   "altEn": "The Ford Transit D’Car cabin from the sliding door",
-   "width": 1664,
-   "height": 928
-  },
-  {
-   "src": "/img/fleet/transit-dcar-aisle.webp",
-   "alt": "Lối đi sàn gỗ giữa hai hàng ghế Ford Transit D’Car",
-   "altEn": "The wood-floored aisle of the Ford Transit D’Car",
-   "width": 1536,
-   "height": 1024
-  },
-  {
-   "src": "/img/fleet/transit-dcar-golf-bags.webp",
-   "alt": "Bốn bộ gậy golf trong cốp sau Ford Transit D’Car",
-   "altEn": "Four golf bags in the Ford Transit D’Car rear hold",
-   "width": 1672,
-   "height": 941
-  }
- ],
  "bmw-520i": [
   {
-   "src": "/img/fleet/bmw-front.webp",
-   "alt": "BMW 5 Series màu xanh đậm nhìn chéo từ phía trước",
-   "altEn": "The dark blue BMW 5 Series from the front three-quarter",
-   "width": 1173,
-   "height": 896
+   "src": "/img/photos/v1/bmw/hero.webp",
+   "alt": "BMW 5 Series màu xanh đậm đỗ bên bờ sông Sài Gòn",
+   "altEn": "The dark blue BMW 5 Series by the Saigon River",
+   "width": 1672,
+   "height": 941
   },
   {
-   "src": "/img/fleet/bmw-side.webp",
-   "alt": "BMW 5 Series nhìn ngang trước một biệt thự",
-   "altEn": "The BMW 5 Series in profile outside a villa",
-   "width": 1264,
-   "height": 843
+   "src": "/img/photos/v1/bmw/02-1600.webp",
+   "alt": "BMW 5 Series nhìn ngang dưới giàn hoa giấy",
+   "altEn": "The BMW 5 Series in profile under bougainvillea",
+   "width": 1672,
+   "height": 941
   },
   {
-   "src": "/img/fleet/bmw-front-street.webp",
-   "alt": "BMW 5 Series nhìn thẳng từ phía trước trên đường",
-   "altEn": "The BMW 5 Series head-on in the street",
-   "width": 1264,
-   "height": 842
+   "src": "/img/photos/v1/bmw/03-1600.webp",
+   "alt": "BMW 5 Series đỗ dọc bờ biển",
+   "altEn": "The BMW 5 Series parked along the seafront",
+   "width": 1672,
+   "height": 941
   },
   {
-   "src": "/img/fleet/bmw-rear.webp",
-   "alt": "BMW 5 Series nhìn từ phía sau",
-   "altEn": "The BMW 5 Series from behind",
-   "width": 896,
-   "height": 1195
+   "src": "/img/photos/v1/bmw/04-1600.webp",
+   "alt": "BMW 5 Series nhìn từ phía sau trên phố sau cơn mưa",
+   "altEn": "The BMW 5 Series from behind on a street after rain",
+   "width": 1672,
+   "height": 941
   },
   {
-   "src": "/img/fleet/bmw-rear-seats.webp",
+   "src": "/img/photos/v1/bmw/06-1600.webp",
+   "alt": "BMW màu đen chờ khách ở Thủ Thiêm",
+   "altEn": "A black BMW waiting in Thu Thiem",
+   "width": 1672,
+   "height": 941
+  },
+  {
+   "src": "/img/photos/v1/bmw/07-1600.webp",
+   "alt": "BMW màu đen chạy qua trung tâm Sài Gòn lúc chập tối",
+   "altEn": "A black BMW driving through central Saigon at dusk",
+   "width": 1672,
+   "height": 941
+  },
+  {
+   "src": "/img/photos/v1/bmw/08-1600.webp",
    "alt": "Hàng ghế sau bọc da đen của BMW 5 Series",
    "altEn": "The black leather rear seats of the BMW 5 Series",
    "width": 1535,
    "height": 1024
   },
   {
-   "src": "/img/fleet/bmw-cockpit-hth.webp",
-   "alt": "Bảng điều khiển BMW 5 Series với logo HTH trên màn hình",
-   "altEn": "BMW 5 Series dashboard with the HTH logo on screen",
-   "width": 1448,
-   "height": 1086
-  }
- ],
- "kia-carnival": [
-  {
-   "src": "/img/fleet/carnival-front.webp",
-   "alt": "Kia Carnival màu đen đỗ dưới hàng cọ",
-   "altEn": "The black Kia Carnival parked under palm trees",
-   "width": 1207,
-   "height": 880
-  },
-  {
-   "src": "/img/fleet/carnival-lobby.webp",
-   "alt": "Kia Carnival đỗ trước sảnh tòa nhà",
-   "altEn": "The Kia Carnival outside a building lobby",
-   "width": 1446,
-   "height": 1087
-  },
-  {
-   "src": "/img/fleet/carnival-recline.webp",
-   "alt": "Hành khách ngả ghế thương gia hàng hai Kia Carnival",
-   "altEn": "A passenger reclined in the Kia Carnival’s second-row captain seat",
-   "width": 712,
-   "height": 400
-  },
-  {
-   "src": "/img/fleet/carnival-dash.webp",
-   "alt": "Bảng điều khiển Kia Carnival với logo HTH trên màn hình",
-   "altEn": "Kia Carnival dashboard with the HTH logo on screen",
+   "src": "/img/photos/v1/bmw/09-1600.webp",
+   "alt": "Bệ tì tay hạ xuống ở hàng ghế sau BMW, trên đặt cặp tài liệu",
+   "altEn": "The rear armrest of the BMW folded down, a document case on it",
    "width": 1672,
    "height": 941
   },
   {
-   "src": "/img/fleet/carnival-airbags.webp",
-   "alt": "Túi khí bao quanh ba hàng ghế Kia Carnival",
-   "altEn": "Airbags around all three rows of the Kia Carnival",
-   "width": 800,
-   "height": 600
+   "src": "/img/photos/v1/bmw/10-1600.webp",
+   "alt": "Bảng điều khiển BMW 5 Series với logo HTH trên màn hình",
+   "altEn": "The BMW 5 Series dashboard with the HTH logo on screen",
+   "width": 1447,
+   "height": 1087
+  }
+ ],
+ "kia-carnival": [
+  {
+   "src": "/img/photos/v1/carnival/hero.webp",
+   "alt": "Kia Carnival màu đen đỗ cạnh bờ biển",
+   "altEn": "The black Kia Carnival parked by the sea",
+   "width": 1672,
+   "height": 941
+  },
+  {
+   "src": "/img/photos/v1/carnival/02-1600.webp",
+   "alt": "Kia Carnival mở cửa trượt, hai vali chờ sẵn bên hông xe",
+   "altEn": "The Kia Carnival with its sliding door open and two suitcases beside it",
+   "width": 1672,
+   "height": 941
+  },
+  {
+   "src": "/img/photos/v1/carnival/03-1600.webp",
+   "alt": "Kia Carnival nhìn thẳng từ phía trước ở Thủ Thiêm",
+   "altEn": "The Kia Carnival head-on in Thu Thiem",
+   "width": 1536,
+   "height": 1024
+  },
+  {
+   "src": "/img/photos/v1/carnival/04-1600.webp",
+   "alt": "Kia Carnival chạy qua cầu Ba Son lúc hoàng hôn",
+   "altEn": "The Kia Carnival crossing Ba Son Bridge at sunset",
+   "width": 1672,
+   "height": 941
+  },
+  {
+   "src": "/img/photos/v1/carnival/05-1600.webp",
+   "alt": "Kia Carnival chạy ngang vườn mai vàng dịp Tết",
+   "altEn": "The Kia Carnival passing yellow apricot blossom at Tet",
+   "width": 1672,
+   "height": 941
+  },
+  {
+   "src": "/img/photos/v1/carnival/06-1600.webp",
+   "alt": "Kia Carnival trên đường đèo rừng thông Đà Lạt trong sương",
+   "altEn": "The Kia Carnival on a misty pine-forest road in Da Lat",
+   "width": 1672,
+   "height": 941
+  },
+  {
+   "src": "/img/photos/v1/carnival/08-1600.webp",
+   "alt": "Kia Carnival trên con đường ven kênh ở miền Tây",
+   "altEn": "The Kia Carnival on a canal-side road in the Mekong Delta",
+   "width": 1672,
+   "height": 941
+  },
+  {
+   "src": "/img/photos/v1/carnival/09-1600.webp",
+   "alt": "Hai ghế thương gia màu da bò trong khoang khách bảy chỗ",
+   "altEn": "Two tan captain chairs in the seven-seat cabin",
+   "width": 1672,
+   "height": 941
+  },
+  {
+   "src": "/img/photos/v1/carnival/10-1600.webp",
+   "alt": "Hành khách ngả ghế thương gia hàng hai Kia Carnival",
+   "altEn": "A passenger reclined in the Kia Carnival’s second-row captain seat",
+   "width": 1310,
+   "height": 736
+  }
+ ],
+ "ford-transit-dcar-limousine": [
+  {
+   "src": "/img/photos/v1/transitdcar/hero.webp",
+   "alt": "Ford Transit D’Car mở cửa trượt, thấy ghế da bên trong",
+   "altEn": "The Ford Transit D’Car with its sliding door open on the leather seats",
+   "width": 1672,
+   "height": 941
+  },
+  {
+   "src": "/img/photos/v1/transitdcar/02-1600.webp",
+   "alt": "Ford Transit D’Car mở cửa đón khách ở sân bay, vali để cạnh xe",
+   "altEn": "The Ford Transit D’Car at the airport, door open, suitcases beside it",
+   "width": 1672,
+   "height": 941
+  },
+  {
+   "src": "/img/photos/v1/transitdcar/03-1600.webp",
+   "alt": "Ford Transit D’Car cạnh đồi chè trong sương",
+   "altEn": "The Ford Transit D’Car beside a tea hill in the mist",
+   "width": 1672,
+   "height": 941
+  },
+  {
+   "src": "/img/photos/v1/transitdcar/04-1600.webp",
+   "alt": "Ford Transit D’Car dừng ở điểm ngắm cảnh trên đèo",
+   "altEn": "The Ford Transit D’Car at a viewpoint on a mountain pass",
+   "width": 1672,
+   "height": 941
+  },
+  {
+   "src": "/img/photos/v1/transitdcar/06-1600.webp",
+   "alt": "Khoang khách Ford Transit D’Car nhìn dọc lối đi",
+   "altEn": "The Ford Transit D’Car cabin along the aisle",
+   "width": 1535,
+   "height": 1024
+  },
+  {
+   "src": "/img/photos/v1/transitdcar/07-1600.webp",
+   "alt": "Ghế da đen có bệ tì tay trong Ford Transit D’Car",
+   "altEn": "A black leather armchair in the Ford Transit D’Car",
+   "width": 1536,
+   "height": 1024
+  },
+  {
+   "src": "/img/photos/v1/transitdcar/08-1600.webp",
+   "alt": "Khoang khách Ford Transit D’Car nhìn từ cửa trượt",
+   "altEn": "The Ford Transit D’Car cabin from the sliding door",
+   "width": 1672,
+   "height": 941
+  },
+  {
+   "src": "/img/photos/v1/transitdcar/10-1600.webp",
+   "alt": "Ba túi gậy golf đứng trong cốp sau Ford Transit D’Car",
+   "altEn": "Three golf bags standing in the Ford Transit D’Car hold",
+   "width": 1672,
+   "height": 941
+  },
+  {
+   "src": "/img/photos/v1/transitdcar/11-1600.webp",
+   "alt": "Khoang khách Ford Transit D’Car lúc hoàng hôn",
+   "altEn": "The Ford Transit D’Car cabin at sunset",
+   "width": 1535,
+   "height": 1024
+  }
+ ],
+ "ford-transit-16-cho": [
+  {
+   "src": "/img/photos/v1/transit16/hero.webp",
+   "alt": "Ford Transit 16 chỗ màu bạc chạy ngang ruộng bậc thang",
+   "altEn": "The silver 16-seat Ford Transit passing green rice terraces",
+   "width": 1672,
+   "height": 941
+  },
+  {
+   "src": "/img/photos/v1/transit16/02-1600.webp",
+   "alt": "Ford Transit 16 chỗ giữa đồng lúa và hàng thốt nốt An Giang",
+   "altEn": "The 16-seat Ford Transit among rice fields and palms in An Giang",
+   "width": 1672,
+   "height": 941
+  },
+  {
+   "src": "/img/photos/v1/transit16/03-1600.webp",
+   "alt": "Nhân viên lên xe Ford Transit 16 chỗ sau giờ làm ở Bình Dương",
+   "altEn": "Staff boarding the 16-seat Ford Transit after work in Binh Duong",
+   "width": 1672,
+   "height": 941
+  },
+  {
+   "src": "/img/photos/v1/transit16/04-1600.webp",
+   "alt": "Ford Transit màu đen có rèm cửa, đỗ cạnh bờ biển",
+   "altEn": "The black Ford Transit with window curtains, parked by the sea",
+   "width": 1672,
+   "height": 941
+  },
+  {
+   "src": "/img/photos/v1/transit16/05-1600.webp",
+   "alt": "Ford Transit màu đen dưới bóng cây bên tường vàng",
+   "altEn": "The black Ford Transit in dappled shade by a yellow wall",
+   "width": 1672,
+   "height": 941
+  }
+ ],
+ "hyundai-solati-dcar-limousine": [
+  {
+   "src": "/img/photos/v1/solati/hero.webp",
+   "alt": "Hyundai Solati D’Car bên hồ lúc hoàng hôn",
+   "altEn": "The Hyundai Solati D’Car by a lake at sunset",
+   "width": 1672,
+   "height": 941
+  },
+  {
+   "src": "/img/photos/v1/solati/02-1600.webp",
+   "alt": "Hyundai Solati D’Car ở làn đón khách sân bay",
+   "altEn": "The Hyundai Solati D’Car in the airport pick-up lane",
+   "width": 1672,
+   "height": 941
+  },
+  {
+   "src": "/img/photos/v1/solati/03-1600.webp",
+   "alt": "Tài xế đứng cạnh Hyundai Solati D’Car trên đèo ven biển",
+   "altEn": "The driver beside the Hyundai Solati D’Car on a coastal pass",
+   "width": 1672,
+   "height": 941
+  },
+  {
+   "src": "/img/photos/v1/solati/04-1600.webp",
+   "alt": "Hyundai Solati D’Car trước khách sạn buổi tối",
+   "altEn": "The Hyundai Solati D’Car outside a hotel in the evening",
+   "width": 1672,
+   "height": 941
+  },
+  {
+   "src": "/img/photos/v1/solati/05-1600.webp",
+   "alt": "Hyundai Solati D’Car đỗ cạnh bờ biển",
+   "altEn": "The Hyundai Solati D’Car parked by the sea",
+   "width": 1672,
+   "height": 941
+  },
+  {
+   "src": "/img/photos/v1/solati/06-1600.webp",
+   "alt": "Hyundai Solati D’Car trên đường qua đồi cát đỏ",
+   "altEn": "The Hyundai Solati D’Car on a road past red sand dunes",
+   "width": 1672,
+   "height": 941
+  },
+  {
+   "src": "/img/photos/v1/solati/08-1600.webp",
+   "alt": "Hyundai Solati D’Car ở bến phà miền Tây",
+   "altEn": "The Hyundai Solati D’Car at a Mekong Delta ferry landing",
+   "width": 1672,
+   "height": 941
+  },
+  {
+   "src": "/img/photos/v1/solati/10-1600.webp",
+   "alt": "Hyundai Solati trên con đường cổ thụ ở Sài Gòn",
+   "altEn": "A Hyundai Solati on a street of old trees in Saigon",
+   "width": 1672,
+   "height": 941
+  },
+  {
+   "src": "/img/photos/v1/solati/14-1600.webp",
+   "alt": "Hyundai Solati chạy ven hồ Dầu Tiếng lúc bình minh",
+   "altEn": "A Hyundai Solati beside Dau Tieng Lake at sunrise",
+   "width": 1672,
+   "height": 941
+  },
+  {
+   "src": "/img/photos/v1/solati/16-1600.webp",
+   "alt": "Ghế da màu cam có bệ tì tay gỗ trong Solati D’Car",
+   "altEn": "Tan leather armchairs with wood trim in the Solati D’Car",
+   "width": 1536,
+   "height": 1024
+  },
+  {
+   "src": "/img/photos/v1/solati/19-1600.webp",
+   "alt": "Trần đèn hoa văn trong khoang Solati D’Car",
+   "altEn": "The patterned light ceiling of the Solati D’Car",
+   "width": 1536,
+   "height": 1024
+  },
+  {
+   "src": "/img/photos/v1/solati/22-1600.webp",
+   "alt": "Khoang khách Solati D’Car, rèm mở",
+   "altEn": "The Solati D’Car cabin, curtains open",
+   "width": 1086,
+   "height": 1448
+  },
+  {
+   "src": "/img/photos/v1/solati/25-1600.webp",
+   "alt": "Khoang hành lý Solati D’Car xếp vali nhôm và túi xách",
+   "altEn": "The Solati D’Car luggage hold with aluminium cases and bags",
+   "width": 1760,
+   "height": 894
+  }
+ ],
+ "thaco-29-cho": [
+  {
+   "src": "/img/photos/v1/bus29/hero.webp",
+   "alt": "Xe Thaco 29 chỗ của HTH trong khu nghỉ dưỡng ven biển",
+   "altEn": "The HTH Thaco 29-seat coach at a seaside resort",
+   "width": 1672,
+   "height": 941
+  },
+  {
+   "src": "/img/photos/v1/bus29/02-1600.webp",
+   "alt": "Xe Thaco 29 chỗ đón đoàn trước khách sạn trên phố",
+   "altEn": "The Thaco 29-seat coach collecting a group outside a city hotel",
+   "width": 1672,
+   "height": 941
+  },
+  {
+   "src": "/img/photos/v1/bus29/03-1600.webp",
+   "alt": "Xe Thaco 29 chỗ trong bãi đỗ sân bay",
+   "altEn": "The Thaco 29-seat coach in an airport car park",
+   "width": 1672,
+   "height": 941
+  },
+  {
+   "src": "/img/photos/v1/bus29/04-1600.webp",
+   "alt": "Xe Thaco 29 chỗ đỗ cạnh bãi biển",
+   "altEn": "The Thaco 29-seat coach parked by the beach",
+   "width": 1672,
+   "height": 941
+  },
+  {
+   "src": "/img/photos/v1/bus29/05-1600.webp",
+   "alt": "Các hàng ghế trong xe Thaco 29 chỗ",
+   "altEn": "Rows of seats in the Thaco 29-seat coach",
+   "width": 1672,
+   "height": 941
+  },
+  {
+   "src": "/img/photos/v1/bus29/06-1600.webp",
+   "alt": "Cặp ghế nỉ đỏ và kem trong xe Thaco 29 chỗ",
+   "altEn": "A pair of red and cream seats in the Thaco 29-seat coach",
+   "width": 1536,
+   "height": 1024
+  },
+  {
+   "src": "/img/photos/v1/bus29/07-1600.webp",
+   "alt": "Ghế cạnh cửa sổ xe Thaco 29 chỗ, ngoài là đồng lúa",
+   "altEn": "A window seat in the Thaco 29-seat coach, rice fields outside",
+   "width": 1536,
+   "height": 1024
   }
  ],
  "hyundai-universe-45-cho": [
   {
-   "src": "/img/fleet/universe-dealership.webp",
-   "alt": "Xe khách Hyundai Universe 45 chỗ của HTH trước đại lý Hyundai",
-   "altEn": "An HTH Hyundai Universe 45-seat coach at a Hyundai dealership",
-   "width": 1446,
-   "height": 1087
-  },
-  {
-   "src": "/img/fleet/universe-terminal.webp",
-   "alt": "Đội xe Universe của HTH xếp hàng trước nhà ga",
-   "altEn": "A row of HTH Universe coaches outside a terminal",
-   "width": 1671,
+   "src": "/img/photos/v1/bus45/hero.webp",
+   "alt": "Xe Hyundai Universe 45 chỗ của HTH trên đường ven biển",
+   "altEn": "The HTH Hyundai Universe 45-seat coach on a coast road",
+   "width": 1672,
    "height": 941
   },
   {
-   "src": "/img/fleet/universe-lineup.webp",
-   "alt": "Năm xe khách HTH xếp hàng trên phố",
-   "altEn": "Five HTH coaches lined up in the city",
+   "src": "/img/photos/v1/bus45/02-1600.webp",
+   "alt": "Xe Hyundai Universe 45 chỗ dưới hàng dừa",
+   "altEn": "The Hyundai Universe 45-seat coach under coconut palms",
+   "width": 1672,
+   "height": 941
+  },
+  {
+   "src": "/img/photos/v1/bus45/03-1600.webp",
+   "alt": "Xe Hyundai Universe 45 chỗ đỗ bên đại lộ",
+   "altEn": "The Hyundai Universe 45-seat coach parked on a boulevard",
+   "width": 1672,
+   "height": 941
+  },
+  {
+   "src": "/img/photos/v1/bus45/04-1600.webp",
+   "alt": "Xe Hyundai Universe 45 chỗ trong khu công nghiệp",
+   "altEn": "The Hyundai Universe 45-seat coach in an industrial park",
+   "width": 1672,
+   "height": 941
+  },
+  {
+   "src": "/img/photos/v1/bus45/05-1600.webp",
+   "alt": "Tài xế kiểm tra lốp xe Hyundai Universe 45 chỗ trước chuyến đi",
+   "altEn": "The driver checking a tyre on the Hyundai Universe before a trip",
+   "width": 1672,
+   "height": 941
+  },
+  {
+   "src": "/img/photos/v1/bus45/06-1600.webp",
+   "alt": "Xe Hyundai Universe 45 chỗ dưới chân núi Bà Đen",
+   "altEn": "The Hyundai Universe 45-seat coach below Ba Den Mountain",
+   "width": 1672,
+   "height": 941
+  },
+  {
+   "src": "/img/photos/v1/bus45/07-1600.webp",
+   "alt": "Dàn xe Hyundai Universe của HTH trong bãi đỗ",
+   "altEn": "A line of HTH Hyundai Universe coaches in the yard",
    "width": 1448,
    "height": 1086
   },
   {
-   "src": "/img/fleet/universe-roadside.webp",
-   "alt": "Hai xe khách Universe của HTH trên đường hàng cây",
-   "altEn": "Two HTH Universe coaches on a tree-lined road",
-   "width": 1450,
-   "height": 1085
+   "src": "/img/photos/v1/bus45/11-1600.webp",
+   "alt": "Cặp ghế da đỏ và kem trong xe Hyundai Universe",
+   "altEn": "A pair of red and cream leather seats in the Hyundai Universe",
+   "width": 1536,
+   "height": 1024
   },
   {
-   "src": "/img/fleet/universe-front.webp",
-   "alt": "Xe khách Universe của HTH nhìn từ phía trước",
-   "altEn": "An HTH Universe coach from the front",
-   "width": 1087,
-   "height": 1447
-  },
-  {
-   "src": "/img/fleet/universe-cabin-day.webp",
-   "alt": "Khoang khách Universe với ghế da hai tông màu và rèm cửa",
-   "altEn": "The Universe cabin: two-tone leather seats and curtains",
-   "width": 1664,
-   "height": 928
-  },
-  {
-   "src": "/img/fleet/universe-cabin-evening.webp",
-   "alt": "Khoang khách Universe buổi tối dưới đèn trần ấm",
-   "altEn": "The Universe cabin at night under warm ceiling light",
-   "width": 1681,
+   "src": "/img/photos/v1/bus45/14-1600.webp",
+   "alt": "Khoang khách Hyundai Universe buổi tối",
+   "altEn": "The Hyundai Universe cabin at night",
+   "width": 1683,
    "height": 935
   }
  ]

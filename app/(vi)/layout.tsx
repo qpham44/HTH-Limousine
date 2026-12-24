@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     title: 'Thuê xe có tài xế tại TP.HCM | HTH Limousine',
     description:
       'Đơn vị đầu tiên đưa D’Car Limousine về Việt Nam. Đưa đón sân bay, thuê theo giờ và theo ngày, hợp đồng doanh nghiệp, tour đi tỉnh.',
-    images: [{ url: '/img/hero-fleet-depot.webp', width: 1376, height: 662, alt: 'Các dòng xe của HTH Limousine' }],
+    images: [{ url: '/img/photos/v1/share.webp', width: 1200, height: 630, alt: 'Hai xe Hyundai Solati của HTH Limousine tại TP.HCM' }],
   },
   twitter: { card: 'summary_large_image' },
   robots: { index: indexable, follow: indexable },

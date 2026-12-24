@@ -55,8 +55,8 @@ export const articles: Article[] = [
     minutes: 4,
     lead:
       'Một đoàn 16 người đi họp trong ngày và một đoàn đi nghỉ mang theo 16 vali cần hai cách bố trí xe khác nhau.',
-    image: '/img/transit16.webp',
-    imageAlt: 'Ford Transit 16 chỗ của HTH Limousine đỗ bên đường',
+    image: '/img/photos/v1/pages/bai-doan-16-khach.webp',
+    imageAlt: 'Hai xe Hyundai Solati của HTH đỗ trước trung tâm hội nghị',
     sections: [
       {
         paragraphs: [
@@ -149,8 +149,8 @@ export const articles: Article[] = [
     minutes: 3,
     lead:
       'Từ sân bay đến Quận 1 chỉ khoảng 8 km. Nếu có hẹn ngay sau chuyến bay, bạn còn cần tính thời gian lấy hành lý và chờ xe ra khỏi sân bay.',
-    image: '/img/solati-cabin-airport.webp',
-    imageAlt: 'Khoang khách Solati D’Car nhìn ra sân đỗ máy bay lúc hoàng hôn',
+    image: '/img/photos/v1/pages/bai-tan-son-nhat.webp',
+    imageAlt: 'Ford Transit D’Car của HTH mở cửa đón khách ở sân bay, vali để cạnh xe',
     sections: [
       {
         paragraphs: [
@@ -235,8 +235,8 @@ export const articles: Article[] = [
     minutes: 3,
     lead:
       'Một chiếc xe có thể đủ ghế cho cả nhà nhưng vẫn thiếu chỗ cho vali. Hãy kiểm tra khoang hành lý trước khi đặt xe, nhất là khi có cả xe đẩy hoặc túi gậy golf.',
-    image: '/img/solati-luggage.webp',
-    imageAlt: 'Khoang hành lý phía sau Solati D’Car xếp năm vali nhôm và hai túi xách',
+    image: '/img/photos/v1/pages/bai-so-vali.webp',
+    imageAlt: 'Kia Carnival mở cửa trượt, hai vali chờ sẵn bên hông xe',
     sections: [
       {
         paragraphs: [
@@ -321,8 +321,8 @@ export const articles: Article[] = [
     published: '2026-12-17',
     lead:
       'Nếu đi sớm, bạn có thể tắm biển buổi sáng, ăn trưa rồi ghé Núi Nhỏ trước khi về TP.HCM. Lịch gợi ý dưới đây có cả giờ nghỉ cho gia đình.',
-    image: '/img/carnival-hotel.webp',
-    imageAlt: 'Kia Carnival đỗ trước lối vào khách sạn',
+    image: '/img/photos/v1/pages/bai-vung-tau.webp',
+    imageAlt: 'Hyundai Solati D’Car của HTH trên đường ven biển Vũng Tàu',
     sections: [
       {
         paragraphs: [
@@ -440,8 +440,8 @@ export const articles: Article[] = [
     published: '2026-12-17',
     lead:
       'Chặng đường 305 km thường mất khoảng 7 giờ, kể cả hai lần nghỉ. Gia đình có thể chọn đi ban ngày hoặc nghỉ một đêm ở Bảo Lộc nếu muốn chia nhỏ hành trình.',
-    image: '/img/solati-cabin.webp',
-    imageAlt: 'Khoang khách Hyundai Solati D’Car với ghế da ngả sâu',
+    image: '/img/photos/v1/pages/bai-da-lat-gia-dinh.webp',
+    imageAlt: 'Kia Carnival trên đường đèo rừng thông Đà Lạt trong sương sớm',
     sections: [
       {
         heading: 'Đi ban ngày, khởi hành sớm',
@@ -557,8 +557,8 @@ export const articles: Article[] = [
     published: '2026-12-17',
     lead:
       'Khi đi một mình, bạn chỉ cần so giá vé với ngân sách của mình. Với cả gia đình, hãy cộng tiền vé từng người và chi phí đi lại ở hai đầu rồi so với giá thuê nguyên xe.',
-    image: '/img/solati-cabin-sunset.webp',
-    imageAlt: 'Khoang khách D’Car nhìn ra hoàng hôn trên đường đi tỉnh',
+    image: '/img/photos/v1/pages/bai-da-lat-giuong-nam.webp',
+    imageAlt: 'Ford Transit D’Car của HTH cạnh đồi chè trong sương',
     sections: [
       {
         heading: 'Xe giường nằm',
@@ -670,8 +670,8 @@ export const articles: Article[] = [
     published: '2026-12-17',
     lead:
       'Nếu giờ phát bóng là 6 giờ 30, bạn nên rời trung tâm TP.HCM từ khoảng 3 giờ sáng. Cách tính này dành sẵn một giờ tại sân để làm thủ tục và khởi động.',
-    image: '/img/transit-dcar-golf.webp',
-    imageAlt: 'Bốn bộ gậy golf xếp trong cốp sau xe Ford Transit D’Car của HTH',
+    image: '/img/photos/v1/pages/bai-ho-tram-golf.webp',
+    imageAlt: 'Khách kéo túi gậy golf tới xe Hyundai Solati của HTH buổi sớm',
     sections: [
       {
         heading: 'Cách tính',
@@ -773,8 +773,8 @@ export const articles: Article[] = [
     published: '2026-12-17',
     lead:
       'Sáu người có thể đi chung một chiếc Carnival. Nhưng nếu mỗi người mang một vali lớn, gia đình cần tính lại chỗ để hành lý trước khi đặt xe.',
-    image: '/img/carnival.webp',
-    imageAlt: 'Kia Carnival của HTH Limousine chụp nghiêng trước lúc hoàng hôn',
+    image: '/img/photos/v1/pages/bai-gia-dinh-6-nguoi.webp',
+    imageAlt: 'Hai ghế thương gia hàng hai và hàng ghế cuối trong khoang xe bảy chỗ',
     sections: [
       {
         heading: 'Kia Carnival',

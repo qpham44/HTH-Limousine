@@ -54,13 +54,9 @@ const baseFleet: Vehicle[] = [
       'Trên đường đi Đà Lạt, bạn có thể ngả ghế da để nghỉ hoặc dùng bàn gỗ giữa hai hàng ghế. Vali được xếp ở khoang riêng phía sau, để lối đi trong xe thông thoáng.',
     introEn:
       'Deep-reclining leather seats, a wood table between the rows, and a separate luggage hold at the back. It handles a city morning and a Saigon–Đà Lạt run equally well.',
-    hero: '/img/solati.webp',
-    heroAlt: 'Hai xe Hyundai Solati D’Car Limousine của HTH đỗ trước sảnh khách sạn',
-    gallery: [
-      { src: '/img/solati-cabin.webp', alt: 'Khoang khách Solati D’Car với ghế da ngả sâu', altEn: 'Solati D’Car cabin with reclining leather seats' },
-      { src: '/img/solati-luggage.webp', alt: 'Khoang hành lý phía sau Solati D’Car xếp năm vali lớn', altEn: 'Solati D’Car rear hold loaded with five large cases' },
-      { src: '/img/solati-cabin-airport.webp', alt: 'Nội thất Solati D’Car nhìn ra đường băng lúc hoàng hôn', altEn: 'Solati D’Car cabin looking out onto the apron at dusk' },
-    ],
+    hero: '/img/photos/v1/solati/hero.webp',
+    heroAlt: 'Hyundai Solati D’Car bên hồ lúc hoàng hôn',
+    gallery: [],
     from: { label: 'Đón/tiễn sân bay', labelEn: 'Airport transfer', amount: 1_300_000 },
     rateColumn: 'solati',
     services: ['dua-don-san-bay-tan-son-nhat', 'thue-xe-theo-ngay', 'tour-du-lich'],
@@ -82,13 +78,9 @@ const baseFleet: Vehicle[] = [
       'Từ những chuyến đón đoàn ở sân bay đến buổi đi chơi golf lúc sáng sớm, Ford Transit D’Car có đủ không gian để khách ngả ghế nghỉ trong khi hành lý được xếp riêng ở phía sau.',
     introEn:
       'The D’Car conversion on a Ford Transit: a wide cabin, and business-class seats the moment the sliding door opens. A familiar choice for foreign delegations and early tee times.',
-    hero: '/img/transit-dcar.webp',
-    heroAlt: 'Ford Transit D’Car Limousine của HTH mở cửa trượt, lộ ghế da khoang khách',
-    gallery: [
-      { src: '/img/transit-dcar-cabin.webp', alt: 'Khoang khách Ford Transit D’Car nhìn từ cửa trượt', altEn: 'Ford Transit D’Car cabin seen from the sliding door' },
-      { src: '/img/transit-dcar-golf.webp', alt: 'Bốn bộ gậy golf xếp trong cốp sau Ford Transit D’Car', altEn: 'Four golf bags loaded into the Ford Transit D’Car rear hold' },
-      { src: '/img/transit-dcar-cabin2.webp', alt: 'Lối đi giữa hai hàng ghế trong khoang Ford Transit D’Car', altEn: 'The aisle between seat rows in the Ford Transit D’Car' },
-    ],
+    hero: '/img/photos/v1/transitdcar/hero.webp',
+    heroAlt: 'Ford Transit D’Car mở cửa trượt, thấy ghế da bên trong',
+    gallery: [],
     from: { label: 'Đón/tiễn sân bay', labelEn: 'Airport transfer', amount: 1_200_000 },
     rateColumn: 'transitdcar',
     services: ['dua-don-san-bay-tan-son-nhat', 'thue-xe-theo-gio', 'tour-du-lich'],
@@ -110,12 +102,9 @@ const baseFleet: Vehicle[] = [
       'BMW 5 Series phù hợp khi cần đón đối tác tại khách sạn hoặc đưa khách đến cuộc họp. Khoang xe riêng tư để khách nghỉ ngơi hay xem lại tài liệu trên đường.',
     introEn:
       'Meeting a partner under a hotel portico, taking the board to a meeting, following a diplomatic party. The chauffeur knows when to speak and when not to.',
-    hero: '/img/bmw.webp',
-    heroAlt: 'BMW 5 Series của HTH Limousine đỗ trước sảnh khách sạn buổi tối',
-    gallery: [
-      { src: '/img/bmw-cockpit.webp', alt: 'Bảng điều khiển BMW 5 Series với logo HTH trên màn hình', altEn: 'BMW 5 Series dashboard with the HTH logo on screen' },
-      { src: '/img/bmw-rear.webp', alt: 'BMW 5 Series nhìn từ phía sau tại lối vào khách sạn', altEn: 'BMW 5 Series from the rear at a hotel entrance' },
-    ],
+    hero: '/img/photos/v1/bmw/hero.webp',
+    heroAlt: 'BMW 5 Series màu xanh đậm đỗ bên bờ sông Sài Gòn',
+    gallery: [],
     from: { label: 'Đón/tiễn sân bay', labelEn: 'Airport transfer', amount: 1_500_000 },
     rateColumn: 'bmw',
     services: ['dua-don-san-bay-tan-son-nhat', 'thue-xe-theo-gio', 'thue-xe-doanh-nghiep'],
@@ -137,12 +126,9 @@ const baseFleet: Vehicle[] = [
       'Với gia đình hoặc nhóm công tác 4–5 người, Kia Carnival còn khá nhiều chỗ để hành lý. Cửa trượt điện giúp khách lên xuống dễ dàng khi xe đỗ sát lề hoặc cạnh xe khác.',
     introEn:
       'Room for a family or a working group of four or five, with the boot still free. The power sliding doors make boarding easy in tight downtown kerbside spots.',
-    hero: '/img/carnival.webp',
-    heroAlt: 'Kia Carnival của HTH Limousine chụp nghiêng trước lúc hoàng hôn',
-    gallery: [
-      { src: '/img/carnival-hotel.webp', alt: 'Kia Carnival đỗ trước lối vào khách sạn', altEn: 'Kia Carnival at a hotel entrance' },
-      { src: '/img/carnival-cockpit.webp', alt: 'Bảng điều khiển Kia Carnival với logo HTH trên màn hình', altEn: 'Kia Carnival dashboard with the HTH logo on screen' },
-    ],
+    hero: '/img/photos/v1/carnival/hero.webp',
+    heroAlt: 'Kia Carnival màu đen đỗ cạnh bờ biển',
+    gallery: [],
     from: { label: 'Đón/tiễn sân bay', labelEn: 'Airport transfer', amount: 1_100_000 },
     rateColumn: 'carnival',
     services: ['dua-don-san-bay-tan-son-nhat', 'thue-xe-theo-gio', 'thue-xe-theo-ngay'],
@@ -164,8 +150,8 @@ const baseFleet: Vehicle[] = [
       'HTH thường bố trí Ford Transit 16 chỗ cho các tuyến đưa đón nhân viên theo ca. Đây cũng là lựa chọn cho nhóm bạn đi chơi cuối tuần muốn ngồi chung một xe.',
     introEn:
       'Morning staff routes, factory shuttles, weekend tour groups. Nothing showy about it. A clean car that turns up on time, day after day.',
-    hero: '/img/transit16.webp',
-    heroAlt: 'Ford Transit 16 chỗ của HTH Limousine đỗ bên đường tại Diamond Island',
+    hero: '/img/photos/v1/transit16/hero.webp',
+    heroAlt: 'Ford Transit 16 chỗ màu bạc chạy ngang ruộng bậc thang',
     gallery: [],
     from: { label: 'Đón/tiễn sân bay', labelEn: 'Airport transfer', amount: 1_600_000 },
     services: ['thue-xe-doanh-nghiep', 'tour-du-lich', 'thue-xe-theo-ngay'],
@@ -187,12 +173,9 @@ const baseFleet: Vehicle[] = [
       'Hyundai Universe có ghế ngả với tựa chân, khoang hành lý dưới sàn và micro cho hướng dẫn viên. Nếu đoàn cần nhiều xe, một điều phối viên của HTH sẽ phụ trách chung.',
     introEn:
       'Reclining seats with footrests, an under-floor hold, and a PA system for the guide. A movement of several hundred guests still runs through one coordinator.',
-    hero: '/img/universe.webp',
-    heroAlt: 'Xe khách Hyundai Universe 45 chỗ của HTH Limousine dưới trời nắng',
-    gallery: [
-      { src: '/img/universe-fleet.webp', alt: 'Đội xe Hyundai Universe của HTH xếp hàng trước nhà ga', altEn: 'A row of HTH Hyundai Universe coaches outside a terminal' },
-      { src: '/img/universe-cabin.webp', alt: 'Khoang khách xe Universe 45 chỗ nhìn dọc lối đi', altEn: 'The cabin of the 45-seat Universe, looking down the aisle' },
-    ],
+    hero: '/img/photos/v1/bus45/hero.webp',
+    heroAlt: 'Xe Hyundai Universe 45 chỗ của HTH trên đường ven biển',
+    gallery: [],
     from: { label: 'Nội thành trọn ngày', labelEn: 'City, full day', amount: 3_200_000 },
     rateColumn: 'bus45',
     services: ['thue-xe-doanh-nghiep', 'tour-du-lich'],
@@ -214,8 +197,8 @@ const baseFleet: Vehicle[] = [
       'Thaco 29 chỗ phù hợp để đưa khách đi dự tiệc cưới, hội nghị hoặc tham quan trong ngày. Mỗi ô cửa có rèm che nắng. Vali được xếp trong khoang dưới sàn xe.',
     introEn:
       'A company group heading to a conference, wedding guests, a short sightseeing trip. Cases go in the hold under the floor, and every window has its own curtain.',
-    hero: '/img/thaco29.webp',
-    heroAlt: 'Xe khách Thaco 29 chỗ của HTH Limousine nhìn ngang',
+    hero: '/img/photos/v1/bus29/hero.webp',
+    heroAlt: 'Xe Thaco 29 chỗ của HTH trong khu nghỉ dưỡng ven biển',
     gallery: [],
     from: { label: 'Nội thành trọn ngày', labelEn: 'City, full day', amount: 2_800_000 },
     rateColumn: 'bus29',
@@ -230,7 +213,7 @@ export function priceText(v: Vehicle, locale: 'vi' | 'en' = 'vi'): string {
 }
 
 /**
- * Photography comes from the folders HTH maintains (see scripts/fleet-photos.py):
+ * Photography comes from the folders HTH maintains (see scripts/site-photos.py):
  * the first photo is the hero, every other photo goes in the gallery, so a
  * picture added to a folder can never be left off the site.
  */

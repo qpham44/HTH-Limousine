@@ -64,8 +64,8 @@ export const services: Service[] = [
     eyebrow: 'Dịch vụ',
     lead:
       'Khi bạn ra khỏi ga đến, tài xế sẽ chờ tại điểm hẹn với bảng tên. Nếu chuyến bay đổi giờ, HTH sẽ điều chỉnh giờ đón theo giờ hạ cánh thực tế.',
-    image: '/img/solati-cabin-airport.webp',
-    imageAlt: 'Khoang khách Solati D’Car nhìn ra sân đỗ máy bay lúc hoàng hôn',
+    image: '/img/photos/v1/pages/san-bay.webp',
+    imageAlt: 'Hyundai Solati D’Car của HTH ở làn đón khách sân bay',
     steps: [
       {
         title: 'Gửi số hiệu chuyến bay và điểm đến',
@@ -181,8 +181,8 @@ export const services: Service[] = [
     eyebrow: 'Dịch vụ',
     lead:
       'Nếu bạn có nhiều cuộc hẹn trong một buổi, tài xế sẽ đưa bạn đến từng nơi và chờ gần đó. Thời gian thuê tối thiểu là 4 giờ.',
-    image: '/img/bmw.webp',
-    imageAlt: 'BMW 5 Series của HTH chờ khách trước sảnh khách sạn',
+    image: '/img/photos/v1/pages/theo-gio.webp',
+    imageAlt: 'BMW 5 Series màu đen chờ khách ở Thủ Thiêm',
     steps: [
       {
         title: 'Gửi lịch trình trong ngày',
@@ -288,8 +288,8 @@ export const services: Service[] = [
     eyebrow: 'Dịch vụ',
     lead:
       'Bạn có thể dành cả ngày gặp đối tác ở nhiều nơi trong thành phố hoặc đi tỉnh và về trong ngày. HTH sẽ sắp xếp xe theo giờ hẹn của bạn.',
-    image: '/img/solati-cabin.webp',
-    imageAlt: 'Khoang khách Hyundai Solati D’Car với ghế da ngả sâu',
+    image: '/img/photos/v1/pages/theo-ngay.webp',
+    imageAlt: 'Tài xế HTH đứng cạnh Hyundai Solati D’Car trên đèo ven biển',
     steps: [
       {
         title: 'Gửi lịch dự kiến',
@@ -381,8 +381,8 @@ export const services: Service[] = [
     eyebrow: 'Dịch vụ',
     lead:
       'HTH nhận hợp đồng tháng đưa đón nhân viên theo ca tại nhà máy, phục vụ ban giám đốc và đón khách công tác. Mỗi doanh nghiệp có một điều phối viên phụ trách.',
-    image: '/img/transit16.webp',
-    imageAlt: 'Ford Transit 16 chỗ của HTH đỗ chờ đón nhân viên',
+    image: '/img/photos/v1/pages/doanh-nghiep.webp',
+    imageAlt: 'Nhân viên lên xe Ford Transit 16 chỗ của HTH sau giờ làm ở Bình Dương',
     steps: [
       {
         title: 'Gửi tuyến và khung giờ',
@@ -484,8 +484,8 @@ export const services: Service[] = [
     eyebrow: 'Dịch vụ',
     lead:
       'Bạn đã đặt phòng ở Hồ Tràm, Phan Thiết hay Đà Lạt? HTH sẽ dựa vào giờ nhận phòng để gợi ý giờ khởi hành. Với chuyến đi xa đến Đà Nẵng, Huế hoặc Hà Nội, chúng tôi cùng bạn chia từng chặng để cả đoàn có thời gian nghỉ.',
-    image: '/img/solati-cabin-sunset.webp',
-    imageAlt: 'Khoang khách D’Car nhìn ra hoàng hôn trên đường đi tỉnh',
+    image: '/img/photos/v1/pages/du-lich.webp',
+    imageAlt: 'Ford Transit 16 chỗ của HTH chạy ngang đồng lúa và hàng thốt nốt An Giang',
     steps: [
       {
         title: 'Cho biết điểm đến và số ngày',

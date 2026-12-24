@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     title: 'HTH Limousine · Chauffeured cars in Ho Chi Minh City',
     description:
       'The first company to bring the D’Car limousine to Vietnam. Airport transfers, hourly and daily hire, corporate contracts and intercity trips.',
-    images: [{ url: '/img/hero-fleet-depot.webp', width: 1376, height: 662, alt: 'The HTH Limousine fleet' }],
+    images: [{ url: '/img/photos/v1/share.webp', width: 1200, height: 630, alt: 'Two HTH Limousine Hyundai Solatis in Ho Chi Minh City' }],
   },
   twitter: { card: 'summary_large_image' },
   robots: { index: indexable, follow: indexable },

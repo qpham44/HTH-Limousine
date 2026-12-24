@@ -42,7 +42,11 @@ export interface ShowroomPhoto {
 
 const VIDEO_DIR = '/video/fleet/v1';
 /** Films replaced since v1. They are cached for a year, so a new cut needs a new folder. */
-const REPLACED: Record<string, string> = { transit16: '/video/fleet/v3' };
+const REPLACED: Record<string, string> = {
+  transit16: '/video/fleet/v3',
+  bus29: '/video/fleet/v4',
+  bus45: '/video/fleet/v4',
+};
 const filmBase = (key: string, shape: string) => `${REPLACED[key] ?? VIDEO_DIR}/${key}-${shape}`;
 
 /**

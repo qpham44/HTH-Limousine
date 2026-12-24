@@ -375,8 +375,8 @@ export function RatesPage({ locale = 'vi' }: { locale?: Locale }) {
         eyebrow={copy.eyebrow.rates}
         title={c.ratesH1}
         lead={c.ratesLead}
-        image="/img/bmw.webp"
-        imageAlt="BMW 5 Series của HTH Limousine đỗ trước sảnh khách sạn buổi tối"
+        image="/img/photos/v1/pages/bang-gia.webp"
+        imageAlt="BMW màu đen chạy qua trung tâm Sài Gòn lúc chập tối"
         locale={locale}
       />
 
@@ -466,8 +466,8 @@ export function ClientsPage({ locale = 'vi' }: { locale?: Locale }) {
         eyebrow={copy.eyebrow.clients}
         title={c.clientsH1}
         lead={c.clientsLead}
-        image="/img/dcar-showroom.webp"
-        imageAlt="Hai xe D’Car Limousine của HTH trong xưởng"
+        image="/img/photos/v1/pages/bai-doan-16-khach.webp"
+        imageAlt="Hai xe Hyundai Solati của HTH đỗ trước trung tâm hội nghị"
         locale={locale}
       />
 

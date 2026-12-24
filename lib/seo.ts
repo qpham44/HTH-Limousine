@@ -33,10 +33,10 @@ export function pageOpenGraph(opts: {
       ? [{ url: image.url, alt: image.alt }]
       : [
           {
-            url: '/img/hero-fleet-depot.webp',
-            width: 1376,
-            height: 662,
-            alt: locale === 'en' ? 'The HTH Limousine fleet' : 'Đội xe HTH Limousine',
+            url: '/img/photos/v1/share.webp',
+            width: 1200,
+            height: 630,
+            alt: locale === 'en' ? 'Two HTH Limousine Hyundai Solatis in Ho Chi Minh City' : 'Hai xe Hyundai Solati của HTH Limousine tại TP.HCM',
           },
         ],
   };

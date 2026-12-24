@@ -110,8 +110,8 @@ export function RoutesIndexPage({ locale = 'vi' }: { locale?: Locale }) {
         eyebrow={copy.eyebrow.routes}
         title={c.indexH1}
         lead={c.indexLead}
-        image="/img/universe-fleet.webp"
-        imageAlt="Đội xe khách Hyundai Universe của HTH xếp hàng chờ đón đoàn"
+        image="/img/photos/v1/pages/tuyen-duong.webp"
+        imageAlt="Hyundai Solati của HTH chạy ven hồ Dầu Tiếng lúc bình minh"
         locale={locale}
       />
 
