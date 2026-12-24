@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import type { ReactNode } from 'react';
 import { articles, articleBySlug } from '@/data/journal';
 import { fleetBySlug } from '@/data/fleet';
 import { routeBySlug } from '@/data/routes';
@@ -12,6 +13,14 @@ import { pageOpenGraph } from '@/lib/seo';
 import JsonLd, { breadcrumbLd } from '@/components/site/JsonLd';
 import { Breadcrumbs, CtaBand, PageHero, pageStyles } from '@/components/site/PageParts';
 import styles from '@/app/(vi)/cam-nang/journal.module.css';
+
+/** Turns [text](/path) in guide copy into links. */
+function rich(text: string): ReactNode {
+  return text.split(/(\[[^\]]+\]\([^)]+\))/).map((part, i) => {
+    const link = /^\[([^\]]+)\]\(([^)]+)\)$/.exec(part);
+    return link ? <Link key={i} href={link[2]} className="tlink">{link[1]}</Link> : part;
+  });
+}
 
 const copyFor = {
   vi: {
@@ -86,7 +95,7 @@ export function JournalIndexPage({ locale = 'vi' }: { locale?: Locale }) {
       <section className="section--tight">
         <div className="wrap">
           <div className={styles.list}>
-            {articles.map((base) => {
+            {articles.filter((a) => locale === 'vi' || a.en).map((base) => {
               const article = localised(base, locale);
               return (
                 <article key={base.slug} className={`${styles.item} reveal`}>
@@ -105,7 +114,7 @@ export function JournalIndexPage({ locale = 'vi' }: { locale?: Locale }) {
                   <h2 className={styles.itemTitle}>
                     <Link href={paths.article(locale, article.slug)}>{article.title}</Link>
                   </h2>
-                  <p className={styles.itemLead}>{article.lead}</p>
+                  <p className={styles.itemLead}>{base.en ? article.lead : article.description}</p>
                 </article>
               );
             })}
@@ -126,7 +135,7 @@ export function JournalIndexPage({ locale = 'vi' }: { locale?: Locale }) {
 
 export function articleMetadata(slug: string, locale: Locale): Metadata {
   const base = articleBySlug[slug];
-  if (!base) return {};
+  if (!base || (locale === 'en' && !base.en)) return {};
   const article = localised(base, locale);
   return {
     title: article.metaTitle,
@@ -150,7 +159,7 @@ export function articleMetadata(slug: string, locale: Locale): Metadata {
 
 export function ArticlePage({ slug, locale = 'vi' }: { slug: string; locale?: Locale }) {
   const base = articleBySlug[slug];
-  if (!base) notFound();
+  if (!base || (locale === 'en' && !base.en)) notFound();
 
   const article = localised(base, locale);
   const copy = t(locale);
@@ -161,7 +170,9 @@ export function ArticlePage({ slug, locale = 'vi' }: { slug: string; locale?: Lo
     { name: article.title, href: paths.article(locale, article.slug) },
   ];
 
-  const related = base.related.map((s) => articleBySlug[s]).filter(Boolean);
+  const related = base.related
+    .map((s) => articleBySlug[s])
+    .filter((a) => a && (locale === 'vi' || a.en));
   const seeAlso = [
     ...(base.routes ?? [])
       .map((s) => routeBySlug[s])
@@ -219,14 +230,51 @@ export function ArticlePage({ slug, locale = 'vi' }: { slug: string; locale?: Lo
             <div className={styles.body}>
               {article.sections.map((section, index) => (
                 <section key={section.heading ?? `s${index}`} className={styles.section}>
-                  {section.heading ? <h2 className={styles.sectionHeading}>{section.heading}</h2> : null}
+                  {section.heading && section.level === 3 ? (
+                    <h3 className={styles.subHeading}>{section.heading}</h3>
+                  ) : section.heading ? (
+                    <h2 className={styles.sectionHeading}>{section.heading}</h2>
+                  ) : null}
+                  {section.image ? (
+                    <div className={styles.figure}>
+                      <Image
+                        src={section.image.src}
+                        alt={section.image.alt}
+                        width={1600}
+                        height={900}
+                        sizes="(max-width: 680px) 100vw, 640px"
+                      />
+                    </div>
+                  ) : null}
                   {section.paragraphs?.map((paragraph) => (
-                    <p key={paragraph.slice(0, 24)}>{paragraph}</p>
+                    <p key={paragraph.slice(0, 24)}>{rich(paragraph)}</p>
                   ))}
+                  {section.table ? (
+                    <div className={styles.tableWrap}>
+                      <table className={styles.table}>
+                        <thead>
+                          <tr>{section.table.head.map((cell) => <th key={cell} scope="col">{cell}</th>)}</tr>
+                        </thead>
+                        <tbody>
+                          {section.table.rows.map((row) => (
+                            <tr key={row[0]}>
+                              {row.map((cell, i) =>
+                                i === 0 ? (
+                                  <th key={i} scope="row">{rich(cell)}</th>
+                                ) : (
+                                  <td key={i} data-label={section.table?.head[i]}>{rich(cell)}</td>
+                                ),
+                              )}
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  ) : null}
                   {section.list ? (
                     <ul>
                       {section.list.map((item) => (
-                        <li key={item}>{item}</li>
+                        <li key={item}>{rich(item)}</li>
                       ))}
                     </ul>
                   ) : null}
@@ -293,7 +341,7 @@ export function ArticlePage({ slug, locale = 'vi' }: { slug: string; locale?: Lo
                     </div>
                     <span className="label">{o.category}</span>
                     <h3 className={pageStyles.cardName}>{o.title}</h3>
-                    <p className={pageStyles.cardMeta}>{o.lead}</p>
+                    <p className={pageStyles.cardMeta}>{other.en ? o.lead : o.description}</p>
                   </Link>
                 );
               })}

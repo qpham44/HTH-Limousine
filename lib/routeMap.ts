@@ -13,7 +13,8 @@ import type { Locale } from '@/lib/i18n';
  */
 export interface PagePair {
   vi: string;
-  en: string;
+  /** Missing when the page exists in Vietnamese only. */
+  en?: string;
 }
 
 export const pagePairs: PagePair[] = [
@@ -29,16 +30,16 @@ export const pagePairs: PagePair[] = [
   ...services.map((s) => ({ vi: `/${s.slug}`, en: `/en/${s.en.slug}` })),
   ...fleet.map((v) => ({ vi: `/doi-xe/${v.slug}`, en: `/en/fleet/${v.slug}` })),
   ...routes.map((r) => ({ vi: `/tuyen-duong/${r.slug}`, en: `/en/routes/${r.en.slug}` })),
-  ...articles.map((a) => ({ vi: `/cam-nang/${a.slug}`, en: `/en/guides/${a.en.slug}` })),
+  ...articles.map((a) => ({ vi: `/cam-nang/${a.slug}`, en: a.en ? `/en/guides/${a.en.slug}` : undefined })),
 ];
 
-const viToEn = new Map(pagePairs.map((p) => [p.vi, p.en]));
-const enToVi = new Map(pagePairs.map((p) => [p.en, p.vi]));
+const viToEn = new Map(pagePairs.flatMap((p) => (p.en ? [[p.vi, p.en] as const] : [])));
+const enToVi = new Map(pagePairs.flatMap((p) => (p.en ? [[p.en, p.vi] as const] : [])));
 
 /** The same page in the other language, or that language's home page. */
 export function counterpart(pathname: string, from: Locale): string {
   const clean = pathname.length > 1 ? pathname.replace(/\/$/, '') : pathname;
-  if (from === 'vi') return viToEn.get(clean) ?? '/en';
+  if (from === 'vi') return viToEn.get(clean) ?? (clean.startsWith('/cam-nang/') ? '/en/guides' : '/en');
   return enToVi.get(clean) ?? '/';
 }
 

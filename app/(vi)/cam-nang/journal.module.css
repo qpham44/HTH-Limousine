@@ -53,3 +53,30 @@
   padding-top: 26px;
   border-top: 1px solid var(--rule);
 }
+
+.subHeading { font-size: 1.0625rem; line-height: 1.5; }
+
+.figure { aspect-ratio: 16 / 9; overflow: hidden; background: var(--ground-alt); margin-block: 4px 6px; }
+.figure img { width: 100%; height: 100%; object-fit: cover; }
+
+.table { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 1.6; }
+.table th, .table td {
+  padding: 13px 14px 13px 0;
+  border-bottom: 1px solid var(--rule);
+  text-align: left;
+  vertical-align: top;
+  color: var(--ink-2);
+}
+.table thead th { font-size: 13.5px; font-weight: 600; color: var(--ink-3); }
+.table tbody th { font-weight: 600; color: var(--ink); }
+.table tr > :last-child { padding-right: 0; }
+
+/* On a phone each row becomes a short block, so nothing scrolls sideways. */
+@media (max-width: 600px) {
+  .table, .table tbody, .table tr, .table tbody th, .table td { display: block; }
+  .table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .table tr { padding-block: 14px; border-bottom: 1px solid var(--rule); }
+  .table tbody th, .table td { padding: 0; border: 0; }
+  .table td { margin-top: 6px; }
+  .table td::before { content: attr(data-label) ': '; color: var(--ink-3); }
+}

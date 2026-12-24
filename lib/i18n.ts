@@ -484,7 +484,7 @@ export function t(locale: Locale): Dictionary {
  * Merge an entry's English block over its Vietnamese fields, so a page can read
  * one shape regardless of language. Vietnamese entries pass straight through.
  */
-export function localised<T extends { en: Partial<T> }>(item: T, locale: Locale): T {
+export function localised<T extends { en?: Partial<T> }>(item: T, locale: Locale): T {
   return locale === 'en' ? ({ ...item, ...item.en } as T) : item;
 }
 

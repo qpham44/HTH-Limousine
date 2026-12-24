@@ -17,8 +17,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   };
 
   return pagePairs.flatMap((pair) =>
-    (['vi', 'en'] as const).map((locale) => {
-      const path = pair[locale];
+    [pair.vi, pair.en].filter((path) => path !== undefined).map((path) => {
       return {
         url: `${site.url}${path === '/' ? '' : path}`,
         lastModified: now,
@@ -27,7 +26,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
         alternates: {
           languages: {
             'vi-VN': `${site.url}${pair.vi === '/' ? '' : pair.vi}`,
-            'en-US': `${site.url}${pair.en}`,
+            ...(pair.en ? { 'en-US': `${site.url}${pair.en}` } : {}),
             'x-default': `${site.url}${pair.vi === '/' ? '' : pair.vi}`,
           },
         },

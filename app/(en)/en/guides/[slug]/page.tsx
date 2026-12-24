@@ -2,10 +2,12 @@ import { ArticlePage, articleMetadata } from '@/components/pages/JournalPages';
 import { articles } from '@/data/journal';
 
 /** English slugs map back to the Vietnamese entry the data is keyed on. */
-const byEnglishSlug = Object.fromEntries(articles.map((a) => [a.en.slug, a.slug]));
+const byEnglishSlug = Object.fromEntries(
+  articles.flatMap((a) => (a.en ? [[a.en.slug, a.slug]] : [])),
+);
 
 export function generateStaticParams() {
-  return articles.map((article) => ({ slug: article.en.slug }));
+  return Object.keys(byEnglishSlug).map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {

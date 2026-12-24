@@ -5,9 +5,16 @@
  * has not confirmed.
  */
 
+import { guidesDec2026 } from './journalDec2026';
+
 export interface Section {
   heading?: string;
+  /** 3 puts the heading under the previous one, as in a list of questions. */
+  level?: 3;
+  image?: { src: string; alt: string };
+  /** May contain [text](/path) links, as may list items and table cells. */
   paragraphs?: string[];
+  table?: { head: string[]; rows: string[][] };
   list?: string[];
 }
 
@@ -40,11 +47,12 @@ export interface Article {
   routes?: string[];
   /** Vehicle pages (data/fleet.ts slugs) the guide points readers to. */
   vehicles?: string[];
-  /** Written for an English reader, not translated. */
-  en: ArticleCopy;
+  /** Written for an English reader, not translated. Left out when the guide is Vietnamese only. */
+  en?: ArticleCopy;
 }
 
 export const articles: Article[] = [
+  ...guidesDec2026,
   {
     slug: 'doan-16-khach-nen-di-xe-gi',
     title: 'Đoàn 16 người nên thuê một xe hay chia thành hai xe D’Car?',
