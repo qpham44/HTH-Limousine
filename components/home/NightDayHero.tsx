@@ -1,9 +1,10 @@
 'use client';
 
 import { useEffect, useRef, type ReactNode } from 'react';
-import Image from 'next/image';
+import { getImageProps } from 'next/image';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import PhoneArrival, { PHONE } from '@/components/home/PhoneArrival';
 import styles from '@/app/(vi)/home.module.css';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -15,6 +16,9 @@ gsap.registerPlugin(ScrollTrigger);
  * (`after`). As the visitor scrolls, the copy steps aside and the panel rises
  * over the photograph. Because the panel lives inside the section, the stage
  * stays behind it until the panel has scrolled past.
+ *
+ * Phones get another picture: their frame is too narrow for the fleet row, so
+ * a van drives in and opens its door with the scroll (PhoneArrival.tsx).
  */
 
 /** Horizontal focus of the cover crop. A phone frame is a narrow slice, so it keeps the vans and the coach. */
@@ -61,6 +65,7 @@ export default function NightDayHero({
   cueHref,
   actionLabel,
   label,
+  phoneIntro,
 }: {
   children: ReactNode;
   /** The booking panel, which rises over the photograph. */
@@ -72,7 +77,10 @@ export default function NightDayHero({
    *  should not have to guess that scrolling books a car. */
   actionLabel: string;
   label: string;
+  /** The two short lines a phone shows before the van has arrived. */
+  phoneIntro: { line: string; hint: string; alt: string };
 }) {
+  const { props: wide } = getImageProps({ src: '/img/hero-day-11.webp', alt: imageAlt, fill: true, sizes: '100vw', loading: 'eager', fetchPriority: 'high' });
   const heroRef = useRef<HTMLElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const mediaRef = useRef<HTMLDivElement>(null);
@@ -91,7 +99,8 @@ export default function NightDayHero({
     const alignRo = new ResizeObserver(align);
     alignRo.observe(stage);
 
-    const ctx = gsap.context(() => {
+    const mm = gsap.matchMedia(hero);
+    mm.add(`not all and ${PHONE}`, () => {
       const tl = gsap.timeline({
         defaults: { ease: 'none' },
         scrollTrigger: {
@@ -110,7 +119,9 @@ export default function NightDayHero({
         // The clock and button leave as the booking panel starts to rise under them.
         .to(footRef.current, { autoAlpha: 0, duration: 0.1 }, 0.04)
         .to(dimRef.current, { opacity: 0.35, duration: 0.5 }, 0.5);
+    });
 
+    const ctx = gsap.context(() => {
       const panel = document.querySelector<HTMLElement>('[data-hero-panel]');
       if (panel) {
         gsap.from(panel, {
@@ -124,6 +135,7 @@ export default function NightDayHero({
 
     return () => {
       alignRo.disconnect();
+      mm.revert();
       ctx.revert();
     };
   }, []);
@@ -132,15 +144,15 @@ export default function NightDayHero({
     <section ref={heroRef} className={styles.hero} aria-label={label}>
       <div ref={stageRef} className={styles.stage}>
         <div ref={mediaRef} className={styles.stageMedia}>
-          <Image
-            src="/img/hero-day-11.webp"
-            alt={imageAlt}
-            fill
-            priority
-            sizes="100vw"
-            className={styles.stageImg}
-          />
+          {/* A phone takes the empty image, so it never downloads the fleet photograph. */}
+          <link rel="preload" as="image" imageSrcSet={wide.srcSet} imageSizes="100vw" media={`not all and ${PHONE}`} />
+          <picture>
+            <source media={PHONE} srcSet="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img {...wide} alt={imageAlt} className={styles.stageImg} />
+          </picture>
         </div>
+        <PhoneArrival stageRef={stageRef} intro={phoneIntro} />
         <div className={styles.stageScrim} />
         <div ref={dimRef} className={styles.stageDim} />
 
@@ -157,7 +169,8 @@ export default function NightDayHero({
           </div>
         </div>
       </div>
-
+      {/* Phones only: the scroll the arrival film plays over. */}
+      <div className={styles.phoneRun} data-phone-run />
 
       {/* No line reveal on the panel's title: the panel itself makes the entrance. */}
       <div className={styles.book} data-no-split>

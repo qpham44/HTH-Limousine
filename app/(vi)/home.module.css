@@ -173,6 +173,116 @@
   .stageGl { transition: none; }
 }
 
+/* Phones: the arrival film (PhoneArrival.tsx). The film is a full-width 4:3
+   strip whose van stands just above the button; the plate behind it is the
+   same picture with 1800px of sky above and 720px of paving below, at 1080px
+   wide, so both are placed in vw. */
+.phoneScene, .phoneIntro, .phoneRun { display: none; }
+@media (max-width: 600px) {
+  .stage { --foot: calc(56px + env(safe-area-inset-bottom) + 20px + 48px); --film: calc(var(--foot) + 14px - 9vw); }
+  .stageMedia { display: none; }
+  .phoneScene { display: block; position: absolute; inset: 0; }
+  .phonePlate { position: absolute; left: 0; bottom: calc(var(--film) - 66.667vw); width: 100vw; max-width: none; height: 308.333vw; }
+  .phoneFilm {
+    position: absolute;
+    left: 0;
+    bottom: var(--film);
+    width: 100vw;
+    height: 75vw;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 5%, #000 88%, transparent 100%);
+    mask-image: linear-gradient(180deg, transparent 0, #000 5%, #000 88%, transparent 100%);
+  }
+  .stageScrim {
+    background:
+      linear-gradient(180deg, rgba(10, 7, 8, 0.5) 0%, rgba(10, 7, 8, 0.28) 34%, rgba(10, 7, 8, 0) 56%),
+      linear-gradient(0deg, rgba(10, 7, 8, 0.5) 0%, rgba(10, 7, 8, 0) 22%);
+  }
+  /* Film, then a pause on the open door with the headline. */
+  .phoneRun { display: block; height: 170svh; }
+
+  .stageCopy { padding-top: calc(var(--hdr) + clamp(10px, 2.6svh, 40px)); }
+  .heroCopy { gap: clamp(12px, 2.4svh, 24px); }
+  .heroTitle { font-size: clamp(1.5rem, min(8.2vw, 4.2svh), 2.2rem); }
+  .heroLine { display: block; }
+  .heroFacts { width: 100%; }
+  .heroFacts .heroStats { width: 100%; grid-template-columns: 0.8fr 1.3fr 1fr; }
+  .heroFacts .heroStat { gap: 6px; padding: 0 0 0 12px; }
+  .heroFacts .heroStat:first-child { padding-left: 0; }
+  .heroFacts .heroStat dd { font-size: clamp(1.6rem, min(8.6vw, 4.8svh), 2.25rem); }
+  .heroFacts .heroStat dt { padding-right: 8px; letter-spacing: 0.03em; color: #fff; text-wrap: balance; }
+  .stageFootRow .clock { display: none; }
+  /* The sky deepens as the copy arrives, so it reads over the lit buildings. */
+  .phoneScene::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(10, 7, 8, 0.5) 0%, rgba(10, 7, 8, 0.5) 42%, rgba(10, 7, 8, 0) 58%);
+    opacity: 0;
+    transition: opacity 0.5s ease;
+  }
+  .stage[data-told='in'] .phoneScene::after { opacity: 1; }
+
+  .phoneIntro {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    position: absolute;
+    inset: calc(var(--hdr) + clamp(16px, 4svh, 48px)) var(--gutter) auto;
+    z-index: 2;
+    margin: 0;
+    font-size: 1.375rem;
+    font-weight: 500;
+    line-height: 1.35;
+    color: #fff;
+    white-space: pre-line;
+    text-shadow: 0 1px 12px rgba(0, 0, 0, 0.35);
+    transition: opacity 0.3s ease;
+  }
+  .phoneHint { font-size: 15px; font-weight: 400; color: rgba(255, 255, 255, 0.86); }
+  .stage[data-told='in'] .phoneIntro { opacity: 0; }
+
+  /* Waiting copy is parked above the stage, which clips it, so the figures
+     only start counting (CountUp) once they fly in. */
+  @media (scripting: enabled) {
+    .stage:not([data-told]) .heroText,
+    .stage:not([data-told]) .heroFacts { transform: translateY(-200vh); }
+  }
+  .stage[data-told='in'] .heroText { animation: tellIn 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  .stage[data-told='in'] .heroFacts { animation: tellIn 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) 0.28s both; }
+  .stage[data-told='out'] .heroText,
+  .stage[data-told='out'] .heroFacts { animation: tellOut 0.25s ease-in both; }
+}
+/* The usual iPhone in Safari, about 660px between the bars. */
+@media (max-width: 600px) and (max-height: 720px) {
+  .stageCopy { padding-top: calc(var(--hdr) + 12px); }
+  .heroTitle { font-size: 1.4375rem; line-height: 1.2; }
+  .heroFacts .heroStat dt { font-size: 11px; line-height: 1.3; min-height: 0; }
+}
+/* Low screens: small phones, and the browsers inside Facebook and TikTok.
+   The copy tightens so that it still ends above the van. */
+@media (max-width: 600px) and (max-height: 640px) {
+  .stageCopy { padding-top: calc(var(--hdr) + 4px); }
+  .heroCopy { gap: 10px; }
+  .heroTitle { font-size: 1.25rem; line-height: 1.2; }
+  .heroFacts .heroStat { gap: 3px; }
+  .heroFacts .heroStat dd { font-size: 1.5rem; }
+  .heroFacts .heroStat dt { font-size: 10.5px; line-height: 1.25; letter-spacing: 0; min-height: 0; }
+  .phoneIntro { inset-block-start: calc(var(--hdr) + 6px); gap: 4px; font-size: 1.125rem; }
+  .phoneHint { font-size: 14px; }
+}
+/* Too low for headline, figures and van together (the first iPhone SE): the figures give way. */
+@media (max-width: 600px) and (max-height: 500px) {
+  .heroFacts { display: none; }
+  .heroTitle { font-size: 1.0625rem; }
+  .phoneIntro { font-size: 1rem; }
+}
+@keyframes tellIn { from { opacity: 0; transform: translateY(44px); } to { opacity: 1; transform: none; } }
+@keyframes tellOut { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateY(24px); } }
+@media (max-width: 600px) and (prefers-reduced-motion: reduce) {
+  .phoneRun, .phoneIntro { display: none; }
+  .stage .heroText, .stage .heroFacts { animation: none !important; transform: none !important; }
+}
+
 /* Fleet --------------------------------------------------------------------- */
 
 /* The same six-film showroom as /doi-xe, at the same width. */

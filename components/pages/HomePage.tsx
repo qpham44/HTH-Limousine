@@ -121,6 +121,11 @@ export default function HomePage({ locale = 'vi' }: { locale?: Locale }) {
         clockLabel={en ? 'Dispatch on duty 24/7' : 'Hỗ trợ đặt xe 24/7'}
         cueHref="#dat-xe"
         actionLabel={en ? 'Book and get a quote' : 'Nhận báo giá chuyến đi'}
+        phoneIntro={
+          en
+            ? { line: 'HTH Limousine\nCars with a driver in Saigon', hint: 'Scroll to open the door', alt: 'A black Hyundai Solati D’Car limousine arrives at a hotel and opens its side door' }
+            : { line: 'HTH Limousine\nThuê xe có tài xế tại TP.HCM', hint: 'Kéo xuống để mở cửa xe', alt: 'Xe Hyundai Solati D’Car Limousine màu đen vào sảnh khách sạn và mở cửa hông' }
+        }
         after={<BookingModule locale={locale} variant="overlay" />}
       >
         <div className={`wrap ${styles.heroCopy}`}>
