@@ -27,6 +27,12 @@
   to { opacity: 0; visibility: hidden; }
 }
 
+/* Phones: gone on its own, without waiting for the scripts (Splash.tsx). */
+@media (max-width: 600px) {
+  .splash { animation-delay: 0.9s; animation-duration: 0.5s; }
+  .mark { animation-duration: 0.5s; animation-delay: 0s; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .mark { animation-duration: 0.3s; }
 }

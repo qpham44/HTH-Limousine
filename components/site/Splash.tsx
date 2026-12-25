@@ -12,6 +12,10 @@ import styles from './Splash.module.css';
  *
  * It leaves once the page has loaded and the mark has been seen for a moment.
  * If scripts never run, a CSS animation takes it away after a few seconds.
+ *
+ * On phones the stylesheet alone fades it, a moment after the first paint: a
+ * slow phone needs several seconds to start the scripts, and the first screen
+ * is readable without them.
  */
 const MIN_MS = 1100;
 const MAX_MS = 3500;
@@ -21,6 +25,10 @@ export default function Splash() {
   const [phase, setPhase] = useState<'on' | 'leaving' | 'gone'>('on');
 
   useEffect(() => {
+    if (window.matchMedia('(max-width: 600px)').matches) {
+      const done = window.setTimeout(() => setPhase('gone'), MAX_MS);
+      return () => window.clearTimeout(done);
+    }
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const start = performance.now();
     const min = reduced ? 300 : MIN_MS;
