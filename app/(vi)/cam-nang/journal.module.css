@@ -39,7 +39,11 @@
 .section { display: flex; flex-direction: column; gap: 14px; }
 .sectionHeading { font-size: clamp(1.15rem, 1.8vw, 1.35rem); line-height: 1.45; }
 .body p { font-size: 1.0625rem; line-height: 1.85; color: var(--ink-2); }
-.body ul { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--rule); }
+.body ul,
+.body ol { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--rule); }
+.body ol { counter-reset: step; }
+.body ol li { counter-increment: step; }
+.body ol li::before { content: counter(step) '. '; font-weight: 600; color: var(--ink); }
 .body li {
   padding: 13px 0;
   border-bottom: 1px solid var(--rule);
@@ -80,3 +84,13 @@
   .table td { margin-top: 6px; }
   .table td::before { content: attr(data-label) ': '; color: var(--ink-3); }
 }
+
+/* Links inside a sentence keep the size and case of the text around them. */
+.inlineLink {
+  color: var(--gold-ink);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+.inlineLink:hover { color: var(--gold-deep); }

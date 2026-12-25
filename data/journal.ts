@@ -6,6 +6,7 @@
  */
 
 import { guidesDec2026 } from './journalDec2026';
+import { guidesDec2026b } from './journalDec2026b';
 
 export interface Section {
   heading?: string;
@@ -16,6 +17,8 @@ export interface Section {
   paragraphs?: string[];
   table?: { head: string[]; rows: string[][] };
   list?: string[];
+  /** Numbers the list, for steps the text refers to by number. */
+  ordered?: boolean;
 }
 
 export interface ArticleCopy {
@@ -52,6 +55,7 @@ export interface Article {
 }
 
 export const articles: Article[] = [
+  ...guidesDec2026b,
   ...guidesDec2026,
   {
     slug: 'doan-16-khach-nen-di-xe-gi',

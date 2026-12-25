@@ -18,7 +18,7 @@ import styles from '@/app/(vi)/cam-nang/journal.module.css';
 function rich(text: string): ReactNode {
   return text.split(/(\[[^\]]+\]\([^)]+\))/).map((part, i) => {
     const link = /^\[([^\]]+)\]\(([^)]+)\)$/.exec(part);
-    return link ? <Link key={i} href={link[2]} className="tlink">{link[1]}</Link> : part;
+    return link ? <Link key={i} href={link[2]} className={styles.inlineLink}>{link[1]}</Link> : part;
   });
 }
 
@@ -219,7 +219,7 @@ export function ArticlePage({ slug, locale = 'vi' }: { slug: string; locale?: Lo
                 {article.category} · {c.readTime(base.minutes)}
               </div>
               <h1>{article.title}</h1>
-              <p className={styles.articleLead}>{article.lead}</p>
+              <p className={styles.articleLead}>{rich(article.lead)}</p>
             </header>
           </div>
 
@@ -229,7 +229,9 @@ export function ArticlePage({ slug, locale = 'vi' }: { slug: string; locale?: Lo
 
           <div className={styles.article}>
             <div className={styles.body}>
-              {article.sections.map((section, index) => (
+              {article.sections.map((section, index) => {
+                const List = section.ordered ? 'ol' : 'ul';
+                return (
                 <section key={section.heading ?? `s${index}`} className={styles.section}>
                   {section.heading && section.level === 3 ? (
                     <h3 className={styles.subHeading}>{section.heading}</h3>
@@ -247,8 +249,8 @@ export function ArticlePage({ slug, locale = 'vi' }: { slug: string; locale?: Lo
                       />
                     </div>
                   ) : null}
-                  {section.paragraphs?.map((paragraph) => (
-                    <p key={paragraph.slice(0, 24)}>{rich(paragraph)}</p>
+                  {section.paragraphs?.map((paragraph, i) => (
+                    <p key={i}>{rich(paragraph)}</p>
                   ))}
                   {section.table ? (
                     <div className={styles.tableWrap}>
@@ -257,8 +259,8 @@ export function ArticlePage({ slug, locale = 'vi' }: { slug: string; locale?: Lo
                           <tr>{section.table.head.map((cell) => <th key={cell} scope="col">{cell}</th>)}</tr>
                         </thead>
                         <tbody>
-                          {section.table.rows.map((row) => (
-                            <tr key={row[0]}>
+                          {section.table.rows.map((row, r) => (
+                            <tr key={r}>
                               {row.map((cell, i) =>
                                 i === 0 ? (
                                   <th key={i} scope="row">{rich(cell)}</th>
@@ -273,14 +275,15 @@ export function ArticlePage({ slug, locale = 'vi' }: { slug: string; locale?: Lo
                     </div>
                   ) : null}
                   {section.list ? (
-                    <ul>
+                    <List>
                       {section.list.map((item) => (
                         <li key={item}>{rich(item)}</li>
                       ))}
-                    </ul>
+                    </List>
                   ) : null}
                 </section>
-              ))}
+                );
+              })}
             </div>
 
             {seeAlso.length > 0 ? (
