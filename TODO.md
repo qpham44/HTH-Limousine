@@ -76,10 +76,11 @@ The steps below are kept for reference.
       a 29-seat column and BMW prices on every row.
 - [ ] Two airport cells in that file had an extra zero (Carnival 11.000.000, Transit
       D’Car 12.000.000). Published as 1.100.000 and 1.200.000; HTH to confirm.
-- [ ] Ford Transit 16-seat has no column in the list and keeps 1.600.000₫, now more than
-      the 29-seat coach (1.500.000₫) for the same airport run. HTH to set a price.
-- [x] Estimator reads the table: a listed trip shows the listed price ±8%, anything else
-      is interpolated from the airport, Vũng Tàu and Đà Lạt one-way prices.
+- [ ] Ford Transit 16-seat has no column in the list, so it reads "Liên hệ báo giá"
+      everywhere until HTH sets a price.
+- [x] Estimator reads the table: a listed trip shows the listed price ±8%, an unlisted
+      place sits between its listed neighbours, and each day past the longest listed
+      package adds one full city day. City trips use the half-day or full-day rate.
 - [ ] Per HTH: no VAT line and no surcharge policy on the site. Both stay in the quote.
 
 ## Maps

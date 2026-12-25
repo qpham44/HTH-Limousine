@@ -206,7 +206,7 @@ export default function Timeline({ locale = 'vi' }: { locale?: Locale }) {
     };
     // Start loading a screen and a half before the section arrives.
     const io = new IntersectionObserver(
-      ([e]) => { if (e.isIntersecting) { io.disconnect(); start(); } },
+      (es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); start(); } },
       { rootMargin: '150% 0px' },
     );
     io.observe(el);

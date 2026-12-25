@@ -124,6 +124,9 @@ interface Dictionary {
     approxNote: string;
     quoteNoteSuffix: (vehicle: string, roundTrip: boolean, days: number) => string;
     quoteNoteEmpty: string;
+    /** Shown instead of a figure when HTH has no published price for the vehicle. */
+    quoteOnRequest: string;
+    quoteOnRequestNote: (vehicle: string) => string;
     sentTitle: string;
     sentTitleFallback: string;
     sentDelivered: string;
@@ -261,10 +264,12 @@ const vi: Dictionary = {
     statusUnknownPlace: 'Chưa tìm thấy địa chỉ trên bản đồ',
     statusRegion: 'Đón tại TP.HCM, đưa khách đi các tỉnh',
     sameAreaShort: 'Nội khu',
-    sameAreaNote: 'Chuyến ngắn trong cùng khu vực áp dụng mức giá tối thiểu.',
+    sameAreaNote: 'Chuyến ngắn trong cùng khu vực áp dụng giá nội thành.',
     approxNote: 'Đây là vị trí do bản đồ gợi ý. HTH sẽ kiểm tra lại địa chỉ với bạn.',
     quoteNoteSuffix: (vehicle, roundTrip, days) =>
-      `${vehicle}, ${roundTrip ? 'khứ hồi' : 'một chiều'}${days > 1 ? `, ${days} ngày` : ''}. Đã gồm xe, tài xế, nhiên liệu và phí cầu đường; giá chính thức do điều phối viên xác nhận trước giờ khởi hành.`,
+      `${vehicle}, ${!roundTrip ? 'một chiều' : days > 1 ? `khứ hồi, ${days} ngày` : 'khứ hồi trong ngày'}. Đã gồm xe, tài xế, nhiên liệu và phí cầu đường. ${days > 1 ? 'Chi phí ăn nghỉ của tài xế được ghi riêng trong báo giá. ' : ''}Điều phối viên sẽ xác nhận giá chính thức trước giờ khởi hành.`,
+    quoteOnRequest: 'Liên hệ báo giá',
+    quoteOnRequestNote: (vehicle) => `Bạn cứ gửi yêu cầu, HTH sẽ gọi lại báo giá ${vehicle} theo lịch trình.`,
     quoteNoteEmpty:
       'Bạn vẫn có thể gửi yêu cầu nếu không tìm thấy địa chỉ trên bản đồ. HTH sẽ gọi điện hoặc nhắn Zalo để báo giá.',
     sentTitle: 'HTH đã nhận được yêu cầu của bạn',
@@ -422,10 +427,12 @@ const en: Dictionary = {
     statusUnknownPlace: 'Place not found yet',
     statusRegion: 'Ho Chi Minh City and the south',
     sameAreaShort: 'Local',
-    sameAreaNote: 'Short trips within one area are charged at the minimum fare.',
+    sameAreaNote: 'Trips within one area use the city rate.',
     approxNote: 'The address was located automatically; a coordinator will check it.',
     quoteNoteSuffix: (vehicle, roundTrip, days) =>
-      `${vehicle}, ${roundTrip ? 'return' : 'one way'}${days > 1 ? `, ${days} days` : ''}. Covers the car, the chauffeur, fuel and tolls. A coordinator confirms the final price before the car sets off.`,
+      `${vehicle}, ${!roundTrip ? 'one way' : days > 1 ? `return, ${days} days` : 'same-day return'}. Covers the car, the chauffeur, fuel and tolls. ${days > 1 ? 'The chauffeur’s meals and lodging are listed separately in the quote. ' : ''}A coordinator confirms the final price before the car sets off.`,
+    quoteOnRequest: 'Price on request',
+    quoteOnRequestNote: (vehicle) => `Send the request and we will call back with a price for the ${vehicle}.`,
     quoteNoteEmpty:
       'If the map cannot find a place, send the request anyway and we will quote by phone or Zalo.',
     sentTitle: 'Request received',

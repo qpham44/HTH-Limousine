@@ -119,7 +119,8 @@ export default function FleetShowroom({
     const el = stageRef.current;
     if (!el) return;
     const io = new IntersectionObserver(
-      ([entry]) => {
+      (entries) => {
+        const entry = entries[entries.length - 1];
         if (entry.isIntersecting) {
           setSeen(true);
           io.disconnect();

@@ -280,6 +280,9 @@
 /* The site darkens map tiles for its dark pages; this sheet is light. */
 .mapBox :global(.leaflet-container) { background: #F0EBE0; }
 .mapBox :global(.leaflet-bar a) { background: #FFFDF8 !important; color: var(--ink) !important; }
+.mapBox :global(.leaflet-tile-pane) { filter: saturate(0.55) brightness(1.03); }
+.mapBox :global(.leaflet-control-attribution) { background: rgba(255, 253, 248, 0.86) !important; }
+.mapBox :global(.hth-tag) { background: rgba(255, 253, 248, 0.94); border-radius: 6px; }
 @media (max-width: 1060px) {
   .mapBox { aspect-ratio: 16 / 9; max-height: 300px; }
 }

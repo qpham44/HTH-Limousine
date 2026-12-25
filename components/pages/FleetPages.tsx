@@ -33,8 +33,8 @@ const viMetaDescription: Record<string, (price: string) => string> = {
     `Kia Carnival phù hợp cho gia đình hoặc nhóm công tác đến 6 người. Giá đưa đón sân bay tại TP.HCM từ ${price} đồng mỗi chiều.`,
   'ford-transit-dcar-limousine': (price) =>
     `Thuê Ford Transit D’Car cho nhóm 9–11 khách tại TP.HCM. Giá đưa đón sân bay từ ${price} đồng mỗi chiều.`,
-  'ford-transit-16-cho': (price) =>
-    `Đặt Ford Transit 16 chỗ đưa đón nhân viên hoặc khách đoàn tại TP.HCM. Giá đón hoặc tiễn sân bay từ ${price} đồng.`,
+  'ford-transit-16-cho': () =>
+    `Đặt Ford Transit 16 chỗ đưa đón nhân viên hoặc khách đoàn tại TP.HCM. Nhận báo giá theo số ngày và quãng đường.`,
   'hyundai-solati-dcar-limousine': (price) =>
     `Đặt Hyundai Solati D’Car có tài xế cho nhóm 9–12 khách tại TP.HCM. Giá đón hoặc tiễn sân bay từ ${price} đồng.`,
   'thaco-29-cho': (price) =>

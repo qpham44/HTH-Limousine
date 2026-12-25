@@ -660,11 +660,12 @@ export function createModels(
   const van = buildVan();
   const car: Item & { on: boolean; heading: number } = {
     obj: van, at: [0, 0], minZoom: 0, radiusKm: Infinity, rot: 0, on: false, heading: 0,
-    // Readable at every zoom: ~150 px long far out, ~130 px close in (the trip camera), never smaller than life.
+    // ~92 px long for the trip camera (zoom 12 and closer), shrinking to 36 px as the map zooms
+    // out so the van never grows over the country. Never smaller than life.
     scale: (z) => {
       const lat = car.at[1] * RAD;
       const mpp = (40075016.686 * Math.cos(lat)) / (512 * 2 ** z);
-      const px = z <= 10 ? 150 : z >= 15 ? 130 : 150 - ((z - 10) / 5) * 20;
+      const px = 36 + 56 * Math.min(1, Math.max(0, (z - 6) / 6));
       return Math.max(1, (px * mpp) / VAN_LENGTH);
     },
   };

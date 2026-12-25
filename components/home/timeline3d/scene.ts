@@ -1089,8 +1089,8 @@ export async function mountTimelineScene(dom: TimelineDom, opts: { locale: 'vi' 
       if (dirty) { apply(cur, true); composer.render(); dirty = false; }
       raf = requestAnimationFrame(tick);
     };
-    const io = new IntersectionObserver(([e]) => {
-      visible = e.isIntersecting;
+    const io = new IntersectionObserver((es) => {
+      visible = es[es.length - 1].isIntersecting;
       if (visible && !raf) { last = performance.now(); dirty = true; raf = requestAnimationFrame(tick); }
     }, { rootMargin: '200px 0px' });
     io.observe(section);

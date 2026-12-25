@@ -4,7 +4,7 @@ import drivesData from '@/data/journey/drives.json';
 import landmarksData from '@/data/journey/landmarks.json';
 import peaksData from '@/data/journey/peaks.json';
 import { mainPlate, project, kmPerUnit } from '@/lib/atlas/projection';
-import { fare, legFor, listedFare, places, typicalMinutes, type Place, type VehicleKey } from '@/lib/quote';
+import { legFor, places, quote, typicalMinutes, type Place, type NamedVehicle } from '@/lib/quote';
 
 /**
  * Geometry, figures and trip planning for the journey map. Pure functions.
@@ -208,7 +208,7 @@ export const farthest = journeys.reduce((a, b) => (figures[b.id].km > figures[a.
 /* -------------------------------------------------------------------------- */
 
 export interface VehicleOption {
-  key: Exclude<VehicleKey, 'auto'>;
+  key: NamedVehicle;
   count: number;
   /** Why this one, in a line. */
   why: Text;
@@ -236,6 +236,12 @@ export function vehiclesFor(n: number): VehicleOption[] {
   if (n <= 16) {
     return [{ key: 'transit16', count: 1, why: { vi: '16 chỗ, khoảng 10 vali cỡ vừa', en: 'Sixteen seats, around ten medium cases' } }];
   }
+  if (n <= 28) {
+    return [
+      { key: 'bus29', count: 1, why: { vi: 'Rèm che từng ô cửa, khoang hành lý dưới sàn', en: 'A curtain at every window, under-floor hold' } },
+      { key: 'bus45', count: 1, why: { vi: 'Ghế ngả có tựa chân, rộng chỗ hơn cho đoàn', en: 'Reclining seats with footrests, more room for the group' } },
+    ];
+  }
   if (n <= 45) {
     return [{ key: 'bus45', count: 1, why: { vi: 'Ghế ngả, khoang hành lý dưới sàn, micro cho hướng dẫn viên', en: 'Reclining seats, under-floor hold, a PA for the guide' } }];
   }
@@ -245,10 +251,15 @@ export function vehiclesFor(n: number): VehicleOption[] {
   return [];
 }
 
-export function priceFor({ km, place }: Figures, option: VehicleOption, roundTrip: boolean) {
-  const listed = start && place ? listedFare(start, place, option.key, roundTrip) : null;
-  const f = listed ?? fare(km, option.key, roundTrip);
-  return { low: f.low * option.count, high: f.high * option.count };
+/**
+ * The estimate for a card on the map: one way, or a return lasting as long as
+ * the card suggests staying. Null when the vehicle has no published price.
+ */
+export function priceFor({ km, place }: Figures, option: VehicleOption, roundTrip: boolean, nights: number) {
+  const band = start && place
+    ? quote({ from: start, to: place, km, vehicle: option.key, roundTrip, days: nights + 1 })
+    : null;
+  return band && { low: band.low * option.count, high: band.high * option.count };
 }
 
 export const groupPresets: { n: number; label: Text }[] = [

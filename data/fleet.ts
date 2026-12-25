@@ -1,4 +1,4 @@
-import { formatVnd, type VehicleKey } from '@/lib/quote';
+import { formatVnd, type NamedVehicle } from '@/lib/quote';
 import type { RateColumn } from '@/data/rates';
 import fleetPhotos from '@/data/fleetPhotos.json';
 
@@ -11,7 +11,7 @@ import fleetPhotos from '@/data/fleetPhotos.json';
 export interface Vehicle {
   slug: string;
   /** bus29 has no tariff in the quote tool yet, so it is not offered in the booking form. */
-  key: Exclude<VehicleKey, 'auto'> | 'bus29';
+  key: NamedVehicle;
   name: string;
   nameEn: string;
   category: string;
@@ -153,7 +153,6 @@ const baseFleet: Vehicle[] = [
     hero: '/img/photos/v1/transit16/hero.webp',
     heroAlt: 'Ford Transit 16 chỗ màu bạc chạy ngang ruộng bậc thang',
     gallery: [],
-    from: { label: 'Đón/tiễn sân bay', labelEn: 'Airport transfer', amount: 1_600_000 },
     services: ['thue-xe-doanh-nghiep', 'tour-du-lich', 'thue-xe-theo-ngay'],
   },
   {
@@ -246,8 +245,3 @@ export const fleet: Vehicle[] = baseFleet
 
 export const fleetBySlug = Object.fromEntries(fleet.map((v) => [v.slug, v]));
 export const fleetByKey = Object.fromEntries(fleet.map((v) => [v.key, v]));
-
-/** Cars the booking form can quote: every class with a tariff in lib/quote. */
-export const bookableFleet = fleet.filter(
-  (v): v is Vehicle & { key: Exclude<VehicleKey, 'auto'> } => v.key !== 'bus29',
-);

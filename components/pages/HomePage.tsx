@@ -38,7 +38,7 @@ const C = {
     photoCaption: 'HTH nhận bàn giao xe D’Car Limousine.',
     ratesH2: 'Giá thuê xe trên các tuyến thường đi',
     ratesLead:
-      'Giá thuê đã bao gồm xe, tài xế, nhiên liệu, phí cầu đường và bảo hiểm hành khách. Nếu bạn đi nhiều ngày hoặc chưa thấy tuyến cần tìm, HTH sẽ báo giá theo lịch trình.',
+      'Giá thuê đã bao gồm xe, tài xế, nhiên liệu, phí cầu đường và bảo hiểm hành khách. Giá các tuyến khác và gói nhiều ngày nằm trong bảng đầy đủ.',
     ratesCaption: 'Đơn vị: đồng. Sáu tuyến được hỏi nhiều nhất.',
     ratesNote:
       'BMW 5 Series chở tối đa 3 khách và 2 vali lớn. Nếu đoàn đông hơn hoặc nhiều hành lý, bạn nên xem Kia Carnival hoặc các dòng D’Car.',
@@ -65,7 +65,7 @@ const C = {
     photoCaption: 'HTH taking delivery of D’Car limousines.',
     ratesH2: 'Popular routes, one all-in price',
     ratesLead:
-      'Covering the car, chauffeur, fuel, tolls and passenger insurance. For a route outside the table or a longer itinerary, call for a separate quote.',
+      'Covering the car, chauffeur, fuel, tolls and passenger insurance. Other routes and multi-day packages are in the full table.',
     ratesCaption: 'In Vietnamese dong. The six routes people ask about most.',
     ratesNote:
       'The BMW 5 Series takes up to three passengers and two large cases. For a bigger group or more luggage, look at the Kia Carnival or the D’Car limousines.',

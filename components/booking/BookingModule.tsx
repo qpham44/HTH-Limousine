@@ -6,17 +6,17 @@ import TimePicker from './TimePicker';
 import PlaceInput from './PlaceInput';
 import dynamic from 'next/dynamic';
 import {
-  fare,
   formatDuration,
   formatVnd,
   legFor,
-  listedFare,
   matchPlace,
+  quote,
   typicalMinutes,
+  vehicleForGroup,
   type Place,
   type VehicleKey,
 } from '@/lib/quote';
-import { bookableFleet, fleet } from '@/data/fleet';
+import { fleet } from '@/data/fleet';
 import { site } from '@/lib/site';
 import Link from 'next/link';
 import { paths, t, type Locale } from '@/lib/i18n';
@@ -210,6 +210,9 @@ export default function BookingModule({
   const [pickup, setPickup] = useState('');
   const [dropoff, setDropoff] = useState('');
   const [vehicle, setVehicle] = useState<VehicleKey>('auto');
+  const [pax, setPax] = useState('2');
+  // Trip length suggested by the journey map, until the customer picks dates.
+  const [planned, setPlanned] = useState<{ to: string; days: number } | null>(null);
   // Most requests are there-and-back, so the form starts on a round trip.
   const [roundTrip, setRoundTrip] = useState(true);
   const [date, setDate] = useState('');
@@ -233,30 +236,31 @@ export default function BookingModule({
   /* A destination chosen elsewhere (the journey map, or ?to= on the booking
      page) arrives as the drop-off. The customer still checks and sends it. */
   useEffect(() => {
-    const vehicleKeys = ['bmw', 'carnival', 'transit16', 'transitdcar', 'solati', 'bus45'];
+    const vehicleKeys = ['bmw', 'carnival', 'transit16', 'transitdcar', 'solati', 'bus29', 'bus45'];
     const applyExtras = (pax?: number, vehicle?: string, round?: boolean) => {
       if (vehicle && vehicleKeys.includes(vehicle)) setVehicle(vehicle as VehicleKey);
       if (typeof round === 'boolean') setRoundTrip(round);
       if (pax && pax > 0) {
-        // The passenger field is uncontrolled; set it once the form is rendered.
-        window.requestAnimationFrame(() => {
-          const input = formRef.current?.querySelector<HTMLInputElement>('input[name="pax"]');
-          if (input) input.value = String(Math.min(Math.round(pax), 47));
-        });
+        setPax(String(Math.min(Math.round(pax), 47)));
       }
     };
+    const planDays = (place: string, count?: number) =>
+      setPlanned(count && count > 1 && count <= 30 ? { to: place, days: Math.round(count) } : null);
     const params = new URLSearchParams(window.location.search);
     const to = params.get('to');
     if (to) {
       setDropoff(to.slice(0, 120));
-      applyExtras(Number(params.get('pax')) || undefined, params.get('xe') ?? undefined);
+      const trip = params.get('chuyen');
+      applyExtras(Number(params.get('pax')) || undefined, params.get('xe') ?? undefined, trip ? trip === 'khu-hoi' : undefined);
+      planDays(to.slice(0, 120), Number(params.get('ngay')));
     }
     const onPrefill = (e: Event) => {
-      const detail = (e as CustomEvent<{ dropoff?: string; pax?: number; vehicle?: string; roundTrip?: boolean }>).detail;
+      const detail = (e as CustomEvent<{ dropoff?: string; pax?: number; vehicle?: string; roundTrip?: boolean; days?: number }>).detail;
       if (detail?.dropoff) {
         setSent(null);
         setDropoff(detail.dropoff.slice(0, 120));
         applyExtras(detail.pax, detail.vehicle, detail.roundTrip);
+        planDays(detail.dropoff.slice(0, 120), detail.days);
       }
     };
     window.addEventListener('hth:prefill', onPrefill);
@@ -314,21 +318,24 @@ export default function BookingModule({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [from, to, sameArea]);
 
-  /* A round trip over several days is priced per day: 2 to 4 December is 3. */
+  /* Pickup and return days both count: 2 to 4 December is 3. */
   const days = useMemo(() => {
-    if (!roundTrip || !date || !returnDate) return 1;
+    if (!roundTrip) return 1;
+    if (!date || !returnDate) return planned && planned.to === dropoff ? planned.days : 1;
     const [y1, m1, d1] = date.split('-').map(Number);
     const [y2, m2, d2] = returnDate.split('-').map(Number);
     const span = Math.round((Date.UTC(y2, m2 - 1, d2) - Date.UTC(y1, m1 - 1, d1)) / 86_400_000);
     return Math.max(1, span + 1);
-  }, [roundTrip, date, returnDate]);
+  }, [roundTrip, date, returnDate, planned, dropoff]);
+
+  const priced = vehicle === 'auto' ? vehicleForGroup(Number(pax) || 1) : vehicle;
 
   /* Distance, drive time and the indicative band. */
   const estimate = useMemo(() => {
     if (!from || !to) return null;
     const approx = Boolean(from.approx || to.approx);
     if (sameArea) {
-      return { km: null, minutes: null, band: fare(0, vehicle, roundTrip, days), measured: false, live: false, approx, sameArea: true };
+      return { km: null, minutes: null, band: quote({ from, to, km: 0, vehicle: priced, roundTrip, days, service }), measured: false, live: false, approx, sameArea: true };
     }
     const live = route?.key === `${from.id}|${to.id}` ? route : null;
     const table = legFor(from, to);
@@ -336,9 +343,9 @@ export default function BookingModule({
     const useLive = live !== null && !table.measured;
     const km = useLive ? live!.km : table.km;
     const minutes = useLive ? live!.minutes : table.minutes;
-    const band = listedFare(from, to, vehicle, roundTrip, days) ?? fare(km, vehicle, roundTrip, days);
+    const band = quote({ from, to, km, vehicle: priced, roundTrip, days, service });
     return { km, minutes, band, measured: table.measured, live: useLive, approx, sameArea: false };
-  }, [from, to, sameArea, route, vehicle, roundTrip, days]);
+  }, [from, to, sameArea, route, priced, roundTrip, days, service]);
 
   useEffect(() => {
     if (!estimate || !from || !to) return;
@@ -366,13 +373,12 @@ export default function BookingModule({
 
   const vehicleName = useCallback(
     (key: VehicleKey) => {
-      const fallback = en ? 'a car we recommend' : 'xe do HTH đề xuất';
-      if (key === 'auto') return fallback;
-      const found = fleet.find((v) => v.key === key);
-      if (!found) return fallback;
-      return en ? found.nameEn : found.name;
+      const found = fleet.find((v) => v.key === (key === 'auto' ? priced : key));
+      const name = found ? (en ? found.nameEn : found.name) : '';
+      if (key !== 'auto') return name;
+      return en ? `${name} (our suggestion)` : `${name} (HTH đề xuất)`;
     },
-    [en],
+    [en, priced],
   );
 
   const onSubmit = useCallback(
@@ -422,7 +428,13 @@ export default function BookingModule({
       const back = roundTrip && returnDate ? formatDmy(returnDate) : '';
       const pax = get('pax');
       const estimateText = estimate
-        ? `${estimate.km !== null ? `${estimate.km} km · ` : ''}${formatVnd(estimate.band.low, locale)} – ${formatVnd(estimate.band.high, locale)}₫`
+        ? [
+            estimate.km !== null ? `${estimate.km} km` : '',
+            days > 1 ? `${days} ${en ? 'days' : 'ngày'}` : '',
+            estimate.band
+              ? `${formatVnd(estimate.band.low, locale)} – ${formatVnd(estimate.band.high, locale)}₫`
+              : copy.quoteOnRequest,
+          ].filter(Boolean).join(' · ')
         : '';
 
       const summary = `${serviceLabel} · ${leg} · ${when} · ${pax} ${en ? 'pax' : 'khách'} · ${trip.toLowerCase()}${back ? ` (${en ? 'back' : 'về'} ${back})` : ''}`;
@@ -486,7 +498,7 @@ export default function BookingModule({
       setSending(false);
       setSent({ summary, message, delivered });
     },
-    [sending, service, roundTrip, date, time, returnDate, vehicle, estimate, vehicleName, copy, en, locale, from, to],
+    [sending, service, roundTrip, date, time, returnDate, vehicle, estimate, days, vehicleName, copy, en, locale, from, to],
   );
 
   const waHref = sent ? `${site.phone.whatsapp}?text=${encodeURIComponent(sent.message)}` : site.phone.whatsapp;
@@ -495,8 +507,8 @@ export default function BookingModule({
     : `mailto:${site.email}`;
 
   const listId = `hth-places-${locale}`;
-  const low = useTween(estimate ? estimate.band.low : null);
-  const high = useTween(estimate ? estimate.band.high : null);
+  const low = useTween(estimate?.band ? estimate.band.low : null);
+  const high = useTween(estimate?.band ? estimate.band.high : null);
 
   return (
     <div className={`${styles.module} ${variant === 'overlay' ? styles.overlay : ''}`} id="dat-xe">
@@ -546,6 +558,7 @@ export default function BookingModule({
                   setTime('');
                   setReturnDate('');
                   setRoundTrip(true);
+                  setPax('2');
                 }}
               >
                 {copy.newRequest}
@@ -666,7 +679,7 @@ export default function BookingModule({
                       onChange={(e) => setVehicle(e.target.value as VehicleKey)}
                     >
                       <option value="auto">{copy.vehicleAuto}</option>
-                      {bookableFleet.map((v) => (
+                      {fleet.map((v) => (
                         <option key={v.key} value={v.key}>
                           {en ? v.nameEn : v.name}
                         </option>
@@ -675,7 +688,7 @@ export default function BookingModule({
                   </label>
                   <label className={`${styles.field} ${styles.c2}`}>
                     <span className="label">{copy.passengers}</span>
-                    <input name="pax" type="number" inputMode="numeric" min={1} max={47} defaultValue={2} required />
+                    <input name="pax" type="number" inputMode="numeric" min={1} max={47} value={pax} onChange={(e) => setPax(e.target.value)} required />
                   </label>
                 </div>
 
@@ -766,11 +779,13 @@ export default function BookingModule({
             <div className={styles.quoteValue}>
               {low !== null && high !== null
                 ? `${formatVnd(low, locale)} – ${formatVnd(high, locale)}₫`
-                : '—'}
+                : estimate && !estimate.band
+                  ? copy.quoteOnRequest
+                  : '—'}
             </div>
             <p className={styles.quoteNote}>
               {estimate
-                ? `${copy.quoteNoteSuffix(vehicleName(vehicle), roundTrip, days)}${
+                ? `${estimate.band ? copy.quoteNoteSuffix(vehicleName(vehicle), roundTrip, days) : copy.quoteOnRequestNote(vehicleName(priced))}${
                     estimate.sameArea ? ` ${copy.sameAreaNote}` : estimate.approx ? ` ${copy.approxNote}` : ''
                   }`
                 : copy.quoteNoteEmpty}

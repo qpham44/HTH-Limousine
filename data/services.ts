@@ -315,7 +315,7 @@ export const services: Service[] = [
       'Bảo hiểm hành khách',
     ],
     rateFilter: (row) => row.duration === '1 ngày' || row.duration.includes('Trọn ngày'),
-    rateNote: 'HTH có bảng giá riêng cho chuyến đi từ hai ngày. Bạn có thể tra bảng giá hoặc gọi để được tư vấn.',
+    rateNote: 'Giá các gói từ hai ngày nằm trong trang Bảng giá. Bạn cũng có thể gọi HTH để được tư vấn.',
     vehicles: ['kia-carnival', 'hyundai-solati-dcar-limousine', 'ford-transit-dcar-limousine', 'ford-transit-16-cho'],
     faq: [
       {
@@ -353,7 +353,7 @@ export const services: Service[] = [
         'Bottled water and cold towels',
         'Passenger insurance',
       ],
-      rateNote: 'Trips of two days or more are priced separately. See the full rate table or call the hotline.',
+      rateNote: 'Packages of two days or more are on the Rates page, or call the hotline.',
       faq: [
         {
           q: 'How long is a day?',
@@ -512,7 +512,7 @@ export const services: Service[] = [
     ],
     rateFilter: (row) => !row.route.includes('Nội thành') && !row.route.includes('Tân Sơn Nhất'),
     rateNote:
-      'Nếu bạn đi nhiều ngày hoặc chưa thấy điểm đến trong bảng giá, hãy gọi HTH để cùng lên lịch và nhận báo giá trọn chuyến.',
+      'Nếu bạn đi dài ngày hơn hoặc chưa thấy điểm đến trong bảng giá, hãy gọi HTH để cùng lên lịch và nhận báo giá trọn chuyến.',
     vehicles: ['hyundai-solati-dcar-limousine', 'ford-transit-dcar-limousine', 'kia-carnival', 'hyundai-universe-45-cho'],
     faq: [
       {

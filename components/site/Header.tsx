@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -37,6 +37,7 @@ function PhoneIcon() {
 export default function Header({ locale = 'vi', groups = [] }: { locale?: Locale; groups?: MenuGroup[] }) {
   const [open, setOpen] = useState(false);
   const [compact, setCompact] = useState(false);
+  const topRef = useRef<HTMLSpanElement | null>(null);
   const copy = t(locale);
   const pathname = usePathname() ?? '/';
 
@@ -58,7 +59,11 @@ export default function Header({ locale = 'vi', groups = [] }: { locale?: Locale
     const onScroll = () => setCompact(window.scrollY > 64);
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
+    // The marker over the first 64px of the page also reports positions the browser
+    // sets without a scroll event reaching us (restored tabs, layout changes above).
+    const io = new IntersectionObserver(onScroll);
+    if (topRef.current) io.observe(topRef.current);
+    return () => { window.removeEventListener('scroll', onScroll); io.disconnect(); };
   }, []);
 
   useEffect(() => {
@@ -77,6 +82,7 @@ export default function Header({ locale = 'vi', groups = [] }: { locale?: Locale
 
   return (
     <>
+    <span ref={topRef} aria-hidden="true" style={{ position: 'absolute', top: 0, left: 0, width: 1, height: 64, pointerEvents: 'none' }} />
     <header className={`${styles.header} ${compact && !open ? styles.compact : ''} ${overHero ? styles.overHero : ''}`}>
       <div className={styles.top}>
         <div className={styles.left}>

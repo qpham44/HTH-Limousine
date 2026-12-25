@@ -106,7 +106,8 @@ const C = {
     recommended: 'Đề xuất',
     alt: 'Hoặc',
     perPerson: 'mỗi người',
-    multiDay: 'Chuyến nhiều ngày có thể giữ xe và tài xế theo lịch trình; điều phối viên báo giá trọn gói.',
+    onRequest: 'Liên hệ báo giá',
+    multiDay: (stay: string) => `Giá khứ hồi tính cho ${stay}, xe và tài xế ở lại theo lịch trình. Chi phí ăn nghỉ của tài xế được ghi riêng trong báo giá.`,
     tooMany: 'Đoàn trên 90 khách: điều phối viên sắp xếp nhiều xe và báo giá riêng.',
     book: (name: string) => `Đặt xe đi ${name}`,
     route: 'Hướng dẫn tuyến →',
@@ -170,7 +171,8 @@ const C = {
     recommended: 'Recommended',
     alt: 'Or',
     perPerson: 'per person',
-    multiDay: 'On multi-day trips the car and chauffeur can stay with you; the coordinator quotes it as one package.',
+    onRequest: 'Price on request',
+    multiDay: (stay: string) => `The return price covers ${stay}, with the car and chauffeur staying with you. The chauffeur’s meals and lodging are listed separately in the quote.`,
     tooMany: 'Over 90 people: the coordinator arranges several vehicles and quotes separately.',
     book: (name: string) => `Book a car to ${name}`,
     route: 'Route guide →',
@@ -370,7 +372,8 @@ export default function JourneyStage({
     if (!node) return;
     if (!('IntersectionObserver' in window)) { setRevealed(true); setOnScreen(true); return; }
     const io = new IntersectionObserver(
-      ([entry]) => {
+      (entries) => {
+        const entry = entries[entries.length - 1]; // the newest state; older ones queue up while the page is busy
         setOnScreen(entry.isIntersecting);
         if (entry.isIntersecting && entry.intersectionRatio > 0.25) setRevealed(true);
       },
@@ -673,15 +676,16 @@ export default function JourneyStage({
 
   /* -------------------------------------------------------------- booking */
 
-  const book = (placeName: string, id: string, vehicle?: string) => {
+  const book = (placeName: string, id: string, vehicle?: string, nights = 0) => {
+    const days = roundTrip ? nights + 1 : 1;
     track('destination_book_clicked', { destination: id, passengers: group, vehicle });
     const form = document.getElementById('dat-xe');
     if (!form) {
-      const q = new URLSearchParams({ to: placeName, pax: String(group), ...(vehicle ? { xe: vehicle } : {}) });
+      const q = new URLSearchParams({ to: placeName, pax: String(group), ...(vehicle ? { xe: vehicle } : {}), chuyen: roundTrip ? 'khu-hoi' : 'mot-chieu', ngay: String(days) });
       window.location.href = `${paths.booking(locale)}?${q}`;
       return;
     }
-    window.dispatchEvent(new CustomEvent('hth:prefill', { detail: { dropoff: placeName, vehicle, pax: group, roundTrip } }));
+    window.dispatchEvent(new CustomEvent('hth:prefill', { detail: { dropoff: placeName, vehicle, pax: group, roundTrip, days } }));
     form.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
     window.setTimeout(() => {
       form.querySelector<HTMLInputElement>('input[name="pickup"]')?.focus({ preventScroll: true });
@@ -751,7 +755,7 @@ export default function JourneyStage({
     const placeName = f.place ? (en ? f.place.en : f.place.vi) : displayName;
     const options = vehiclesFor(group);
     const primary = options[0];
-    const primaryPrice = primary ? priceFor(f, primary, roundTrip) : null;
+    const primaryPrice = primary ? priceFor(f, primary, roundTrip, x.nights) : null;
 
     return (
       <div className={styles.card} key={j.id} style={{ ['--rc' as string]: REGION_COLOR[j.region] }}>
@@ -907,7 +911,7 @@ export default function JourneyStage({
 
               {options.length ? options.map((o, i) => {
                 const v = fleetByKey[o.key];
-                const price = priceFor(f, o, roundTrip);
+                const price = priceFor(f, o, roundTrip, x.nights);
                 return (
                   <div key={o.key} className={styles.vehicle} data-primary={i === 0}>
                     <div className={styles.vehicleMedia}>
@@ -918,14 +922,18 @@ export default function JourneyStage({
                       <h4>{o.count > 1 ? `${o.count} × ` : ''}{en ? v.nameEn : v.name}</h4>
                       <p>{t(o.why)}</p>
                       <div className={styles.vehiclePrice}>
-                        <strong className="u-num">{formatVnd(price.low, locale)} – {formatVnd(price.high, locale)}₫</strong>
-                        <span className="u-num">≈ {formatVnd(Math.round(price.low / group / 1000) * 1000, locale)}₫ {c.perPerson}</span>
+                        {price ? (
+                          <>
+                            <strong className="u-num">{formatVnd(price.low, locale)} – {formatVnd(price.high, locale)}₫</strong>
+                            <span className="u-num">≈ {formatVnd(Math.round(price.low / group / 1000) * 1000, locale)}₫ {c.perPerson}</span>
+                          </>
+                        ) : <strong>{c.onRequest}</strong>}
                       </div>
                     </div>
                   </div>
                 );
               }) : <p className={styles.note}>{c.tooMany}</p>}
-              {x.nights > 0 ? <p className={styles.planNote}>{c.multiDay}</p> : null}
+              {x.nights > 0 && roundTrip ? <p className={styles.planNote}>{c.multiDay(daysLabel(x.nights, locale))}</p> : null}
             </div>
           ) : null}
 
@@ -937,13 +945,13 @@ export default function JourneyStage({
         </div>
 
         <div className={styles.cta}>
-          <button type="button" className="btn btn--gold" onClick={() => book(placeName, j.id, primary?.key)}>
+          <button type="button" className="btn btn--gold" onClick={() => book(placeName, j.id, primary?.key, x.nights)}>
             {c.book(displayName)}
           </button>
-          {primary && primaryPrice ? (
+          {primary ? (
             <span className={styles.ctaMeta}>
               {group} {c.people} · {en ? fleetByKey[primary.key].nameEn : fleetByKey[primary.key].name}
-              {primary.count > 1 ? ` ×${primary.count}` : ''} · {c.from} {formatVnd(primaryPrice.low, locale)}₫
+              {primary.count > 1 ? ` ×${primary.count}` : ''} · {primaryPrice ? `${(roundTrip ? c.roundTrip : c.oneWay).toLowerCase()} ${c.from} ${formatVnd(primaryPrice.low, locale)}₫` : c.onRequest}
             </span>
           ) : null}
         </div>

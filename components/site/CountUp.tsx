@@ -53,7 +53,8 @@ export default function CountUp({
     };
 
     const io = new IntersectionObserver(
-      ([entry]) => {
+      (entries) => {
+        const entry = entries[entries.length - 1];
         if (!entry.isIntersecting || done.current) return;
         done.current = true;
         io.disconnect();

@@ -106,32 +106,43 @@ function withEmissive<T extends { type: string; paint?: Record<string, unknown> 
   if (!add) return layer;
   return { ...layer, paint: { ...(layer.paint ?? {}), ...Object.fromEntries(add.map((k) => [k, 1])) } };
 }
-const WORKER = '/vendor/maplibre-gl-worker.mjs?v=6.19.0';
 const TOUR_MS = 12000;
 /** 3D terrain switches on from this zoom, or as soon as a place is chosen. */
 const TERRAIN_ZOOM = 8.6;
 const EXAGGERATION = 1.8;
 /** Every HTH drive is drawn in one gold; the region shows in its dot and chip. */
 const ROUTE_GOLD = '#B8862B';
-/** A light running along each drive from Saigon; `head` is its position on the line (0 to 1). */
-function cometGradient(head: number): ExpressionSpecification {
-  const TAIL = 0.22;
-  const NOSE = 0.015;
-  const colour = (at: number) => {
-    const d = head - at;
-    if (d < -NOSE || d > TAIL) return 'rgba(255, 240, 200, 0)';
-    if (d < 0) return `rgba(255, 251, 234, ${(1 + d / NOSE).toFixed(3)})`;
-    return `rgba(255, 214, 120, ${((1 - d / TAIL) * 0.95).toFixed(3)})`;
-  };
-  const stops = [0, head - TAIL, head - TAIL / 2, head - 0.02, head, head + NOSE, 1]
-    .filter((at) => at >= 0 && at <= 1)
-    .sort((a, b) => a - b)
-    .filter((at, i, all) => i === 0 || at - all[i - 1] > 1e-4);
-  return ['interpolate', ['linear'], ['line-progress'], ...stops.flatMap((at) => [at, colour(at)])] as ExpressionSpecification;
+/**
+ * The lights that run out from Saigon along each drive, `head` being how far they
+ * have got (0 to 1): a few discs per road, fading behind the first.
+ *
+ * They are circles, not a gradient on the road itself, for speed: roads are
+ * draped over the relief, and Mapbox redraws every draped tile (some 200 extra
+ * draw calls) whenever a line changes. Circles sit on top and leave the tiles alone.
+ */
+const COMET_TAIL = 5;
+function cometPoints(drives: Record<string, Measured>, head: number, region: Region): GeoJSON.FeatureCollection {
+  const features: GeoJSON.Feature[] = [];
+  for (const p of points) {
+    const m = drives[p.j.id];
+    if (!m || (region !== 'all' && p.j.region !== region)) continue;
+    for (let i = 0; i < COMET_TAIL; i++) {
+      const at = head - i * 0.022;
+      if (at <= 0 || at > 1) continue;
+      features.push({
+        type: 'Feature',
+        properties: { k: 1 - i / COMET_TAIL },
+        geometry: { type: 'Point', coordinates: along(m, m.total * at) },
+      });
+    }
+  }
+  return { type: 'FeatureCollection', features };
 }
-/** One run from Saigon takes this long; the lights then rest before the next. */
+/** One run from Saigon takes this long, with a short rest before the next. */
 const COMET_RUN_MS = 3000;
 const COMET_CYCLE_MS = 4200;
+/** Runs each time the map comes into view. After them the map stops drawing altogether. */
+const COMET_RUNS = 2;
 
 /** Names shown on the quiet overview, before the street map loads. */
 const PLACES: { vi: string; en: string; at: LngLat; kind: 'country' | 'sea' | 'city' }[] = [
@@ -148,12 +159,8 @@ const PLACES: { vi: string; en: string; at: LngLat; kind: 'country' | 'sea' | 'c
   { vi: 'Hà Tiên', en: 'Ha Tien', at: [104.4875, 10.3831], kind: 'city' },
 ];
 
-// Warm the connections to the tile hosts while the page is still being read.
-const TILE_HOSTS = [
-  'https://tiles.openfreemap.org',
-  'https://gibs.earthdata.nasa.gov',
-  'https://s3.amazonaws.com',
-];
+// Warm the connection to the tile host while the page is still being read.
+const TILE_HOSTS = ['https://api.mapbox.com'];
 const PANEL_W = 440;
 
 /**
@@ -231,7 +238,8 @@ const C = {
     recommended: 'Đề xuất',
     alt: 'Hoặc',
     perPerson: 'mỗi người',
-    multiDay: 'Chuyến nhiều ngày có thể giữ xe và tài xế theo lịch trình; điều phối viên báo giá trọn gói.',
+    onRequest: 'Liên hệ báo giá',
+    multiDay: (stay: string) => `Giá khứ hồi tính cho ${stay}, xe và tài xế ở lại theo lịch trình. Chi phí ăn nghỉ của tài xế được ghi riêng trong báo giá.`,
     tooMany: 'Đoàn trên 90 khách: điều phối viên sắp xếp nhiều xe và báo giá riêng.',
     book: (name: string) => `Đặt xe đi ${name}`,
     route: 'Hướng dẫn tuyến →',
@@ -312,7 +320,8 @@ const C = {
     recommended: 'Recommended',
     alt: 'Or',
     perPerson: 'per person',
-    multiDay: 'On multi-day trips the car and chauffeur can stay with you; the coordinator quotes it as one package.',
+    onRequest: 'Price on request',
+    multiDay: (stay: string) => `The return price covers ${stay}, with the car and chauffeur staying with you. The chauffeur’s meals and lodging are listed separately in the quote.`,
     tooMany: 'Over 90 people: the coordinator arranges several vehicles and quotes separately.',
     book: (name: string) => `Book a car to ${name}`,
     route: 'Route guide →',
@@ -477,23 +486,6 @@ function overlayLayers(locale: Locale): LayerSpecification[] {
         ],
       },
     },
-    // A light that runs out from Saigon along every drive (animated in the effect below).
-    {
-      id: 'jm-flow', type: 'line', source: 'jm-routes', layout: { 'line-join': 'round', 'line-cap': 'round' },
-      paint: {
-        'line-gradient': cometGradient(-1),
-        'line-width': ['interpolate', ['linear'], ['zoom'], 6, 4.5, 10, 8],
-        'line-blur': 2,
-        'line-opacity': [
-          'case',
-          ['boolean', ['feature-state', 'hot'], false], 1,
-          ['==', ['get', 'id'], ['global-state', 'active']], 0,
-          ['!', noActive], 0.22,
-          ['!', inRegion], 0.12,
-          0.9,
-        ],
-      },
-    },
     {
       id: 'jm-active-glow', type: 'line', source: 'jm-active', layout: { 'line-join': 'round', 'line-cap': 'round' },
       // Daylight map: a soft gold halo, a white casing and a deep champagne line, so the drive reads on pale land.
@@ -549,6 +541,17 @@ function overlayLayers(locale: Locale): LayerSpecification[] {
         'text-optional': true, 'text-max-width': 9, 'symbol-sort-key': 40,
       },
       paint: { 'text-color': labelColor, 'text-halo-color': labelHalo, 'text-halo-width': 1.4 },
+    },
+    // The lights that run out from Saigon along every drive (animated in the effect below).
+    {
+      id: 'jm-flow', type: 'circle', source: 'jm-flow',
+      paint: {
+        'circle-radius': ['interpolate', ['linear'], ['zoom'], 6, ['*', 4.5, ['get', 'k']], 10, ['*', 8, ['get', 'k']]],
+        'circle-color': '#FFE3A0',
+        'circle-blur': 0.7,
+        'circle-opacity': ['*', 0.95, ['get', 'k']],
+        'circle-pitch-alignment': 'viewport',
+      },
     },
     // A warm glow under each destination that brightens as the light arrives.
     {
@@ -672,7 +675,9 @@ export default function JourneyStageMapbox({ locale = 'vi' }: { locale?: Locale 
   const [roundTrip, setRoundTrip] = useState(true);
   const [layers, setLayers] = useState({ terrain: true, roads: true, sights: true });
   const [mode, setMode] = useState<BaseMode>('map');
-  const [cam, setCam] = useState({ bearing: 0, pitch: 0, zoom: 3 });
+  // The compass turns through its ref: React re-rendering the planner on every camera frame is slow.
+  const [is3D, setIs3D] = useState(false);
+  const needleRef = useRef<HTMLSpanElement | null>(null);
 
   const activeRef = useRef<string | null>(null);
   const regionRef = useRef<Region>('all');
@@ -823,11 +828,36 @@ export default function JourneyStageMapbox({ locale = 'vi' }: { locale?: Locale 
     map.setTerrain(want ? { source: 'mapbox-dem', exaggeration: EXAGGERATION } : null);
   }, []);
 
+  /**
+   * During a trip only the chosen road, its name and the car are drawn. The other
+   * roads and labels are out of sight or faint, yet cost half of every frame.
+   */
+  const quiet = useRef(false);
+  const syncVisibility = useCallback(() => {
+    const map = mapRef.current;
+    if (!map) return;
+    const { roads, sights: pins, terrain } = layersRef.current;
+    const show = (ids: string[], on: boolean) => ids.forEach((id) => {
+      if (map.getLayer(id)) map.setLayoutProperty(id, 'visibility', on ? 'visible' : 'none');
+    });
+    const full = !quiet.current;
+    show(['jm-routes', 'jm-routes-case'], full && roads);
+    show(['jm-sights', 'jm-pins', 'jm-peaks'], full && pins);
+    show(['jm-routes-glow', 'jm-places', 'jm-flow', 'jm-dest-glow', 'jm-dest-dots', 'jm-dest', 'jm-origin'], full);
+    show(['hillshade'], terrain);
+  }, []);
+  const setQuiet = useCallback((on: boolean) => {
+    if (quiet.current === on) return;
+    quiet.current = on;
+    syncVisibility();
+  }, [syncVisibility]);
+
   const stopFly = useCallback(() => {
     cancelAnimationFrame(rafs.current.fly);
     rafs.current.fly = 0;
+    setQuiet(false);
     setFlying(false);
-  }, []);
+  }, [setQuiet]);
 
   const setActiveLine = useCallback((coords: LngLat[] | null, car: LngLat | null, brg = 0) => {
     const map = mapRef.current;
@@ -840,6 +870,18 @@ export default function JourneyStageMapbox({ locale = 'vi' }: { locale?: Locale 
     );
     carRef.current = { pos: car, brg };
     modelsRef.current?.setCar(car, brg);
+  }, []);
+
+  /**
+   * Moves the car along a road that is already drawn. Growing the line behind it
+   * instead would redraw the relief under it on every frame of the trip.
+   */
+  const moveCar = useCallback((car: LngLat, brg: number) => {
+    carRef.current = { pos: car, brg };
+    if (modelsRef.current) { modelsRef.current.setCar(car, brg); return; }
+    (mapRef.current?.getSource('jm-car') as GeoJSONSource | undefined)?.setData(
+      { type: 'Feature', properties: { brg }, geometry: { type: 'Point', coordinates: car } },
+    );
   }, []);
 
   /** The whole road drawn, the car parked at the destination. */
@@ -865,7 +907,7 @@ export default function JourneyStageMapbox({ locale = 'vi' }: { locale?: Locale 
       const d = m.total * (0.5 - Math.cos(Math.PI * k) / 2); // pull away, cruise, brake
       const pos = along(m, d);
       brg += turn(brg, headingAt(m, d)) * 0.3;
-      setActiveLine(slice(m, d), pos, brg);
+      moveCar(pos, brg);
       if (k < 1) {
         rafs.current.route = requestAnimationFrame(frame);
       } else {
@@ -874,7 +916,7 @@ export default function JourneyStageMapbox({ locale = 'vi' }: { locale?: Locale 
       }
     };
     rafs.current.route = requestAnimationFrame(frame);
-  }, [setActiveLine]);
+  }, [moveCar]);
 
   /* -------------------------------------------------------------- actions */
 
@@ -929,7 +971,7 @@ export default function JourneyStageMapbox({ locale = 'vi' }: { locale?: Locale 
         flyRouteRef.current();
         return;
       }
-      // The champagne road grows from District 1 while the camera flies.
+      // The limousine drives the champagne road from District 1 while the camera flies.
       busy.current = true;
       arrive();
       const t0 = performance.now();
@@ -938,13 +980,13 @@ export default function JourneyStageMapbox({ locale = 'vi' }: { locale?: Locale 
         if (token !== seq.current) return;
         const k = Math.min((now - t0) / ms, 1);
         const d = m.total * easeInOutCubic(k);
-        setActiveLine(slice(m, d), along(m, d), headingAt(m, d));
+        moveCar(along(m, d), headingAt(m, d));
         if (k < 1) rafs.current.route = requestAnimationFrame(grow);
         else busy.current = false;
       };
       rafs.current.route = requestAnimationFrame(grow);
     },
-    [destCamera, drive, goOverview, padding, park, reduced, setActiveLine, stopFly, syncTerrain],
+    [destCamera, drive, goOverview, padding, park, reduced, moveCar, stopFly, syncTerrain],
   );
 
   const chooseRegion = useCallback(
@@ -1023,6 +1065,7 @@ export default function JourneyStageMapbox({ locale = 'vi' }: { locale?: Locale 
     rafs.current.route = 0;
     want3d.current = true;
     syncTerrain();
+    setQuiet(true);
     setFlying(true);
     const km = m.total / 1000;
     // Every trip plays in 7 to 10 seconds, camera low behind the car.
@@ -1030,7 +1073,9 @@ export default function JourneyStageMapbox({ locale = 'vi' }: { locale?: Locale 
     const zFar = km > 120 ? 12.6 : km > 50 ? 13.4 : 14.2;
     const zNear = 15.6;
     let brg = bearingOf(m.coords[0], along(m, 2500));
-    map.jumpTo({ center: m.coords[0], zoom: zNear, pitch: 66, bearing: brg });
+    // Every degree of tilt brings in more distant tiles: 58 needs half as many draws as 66.
+    const pitch = 58;
+    map.jumpTo({ center: m.coords[0], zoom: zNear, pitch, bearing: brg });
     const t0 = performance.now();
     const frame = (now: number) => {
       const k = Math.min((now - t0) / dur, 1);
@@ -1042,8 +1087,8 @@ export default function JourneyStageMapbox({ locale = 'vi' }: { locale?: Locale 
       brg += turn(brg, target) * 0.045;
       const edge = Math.min(d, m.total - d);
       const z = zFar + (zNear - zFar) * Math.exp(-edge / 9000);
-      map.jumpTo({ center: pos, zoom: z, pitch: 66, bearing: brg });
-      setActiveLine(slice(m, d), pos, headingAt(m, d));
+      map.jumpTo({ center: pos, zoom: z, pitch, bearing: brg });
+      moveCar(pos, headingAt(m, d));
       if (k < 1) {
         rafs.current.fly = requestAnimationFrame(frame);
       } else {
@@ -1051,10 +1096,11 @@ export default function JourneyStageMapbox({ locale = 'vi' }: { locale?: Locale 
         setFlying(false);
         const p = pointById[id];
         map.flyTo({ ...destCamera(p), duration: 2400, essential: true });
+        map.once('moveend', () => setQuiet(false));
       }
     };
     rafs.current.fly = requestAnimationFrame(frame);
-  }, [destCamera, setActiveLine, stopFly, syncTerrain]);
+  }, [destCamera, moveCar, setQuiet, stopFly, syncTerrain]);
 
   const flyRouteRef = useRef<(() => void) | null>(null);
   /** Loads the three.js models now (a trip needs the car) instead of waiting for idle time. */
@@ -1068,9 +1114,10 @@ export default function JourneyStageMapbox({ locale = 'vi' }: { locale?: Locale 
     const node = frameRef.current;
     if (!node) return;
     if (!('IntersectionObserver' in window)) { setNear(true); setRevealed(true); setOnScreen(true); return; }
-    const pre = new IntersectionObserver(([e]) => { if (e.isIntersecting) setNear(true); }, { rootMargin: '1600px 0px' });
+    const pre = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) setNear(true); }, { rootMargin: '1600px 0px' });
     const io = new IntersectionObserver(
-      ([entry]) => {
+      (entries) => {
+        const entry = entries[entries.length - 1]; // the newest state; older ones queue up while the page is busy
         setOnScreen(entry.isIntersecting);
         if (entry.isIntersecting && entry.intersectionRatio > 0.3) setRevealed(true);
       },
@@ -1090,9 +1137,7 @@ export default function JourneyStageMapbox({ locale = 'vi' }: { locale?: Locale 
       done = true;
       TILE_HOSTS.forEach((h) => preconnect(h, { crossOrigin: 'anonymous' }));
       void import('mapbox-gl');
-      void fetch('/data/journey/basemap.json');
       void fetch(GEO_URL);
-      void fetch(WORKER);
     };
     const w = window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number };
     const onFirstScroll = () => {
@@ -1152,6 +1197,7 @@ export default function JourneyStageMapbox({ locale = 'vi' }: { locale?: Locale 
         geometry: { type: 'Point', coordinates: pl.at },
       })),
     });
+    add('jm-flow', emptyFC());
     add('jm-active', emptyFC());
     add('jm-car', emptyFC());
     add('jm-dest', {
@@ -1294,10 +1340,12 @@ export default function JourneyStageMapbox({ locale = 'vi' }: { locale?: Locale 
           if (pending) return;
           pending = requestAnimationFrame(() => {
             pending = 0;
-            setCam({ bearing: map.getBearing(), pitch: map.getPitch(), zoom: map.getZoom() });
+            if (needleRef.current) needleRef.current.style.transform = `rotate(${-map.getBearing()}deg)`;
+            setIs3D(map.getPitch() > 8);
           });
         };
         map.on('move', sync);
+        sync();
         // Trees are scattered from the park polygons once every tile on screen has arrived.
         map.on('idle', () => modelsRef.current?.refreshTrees());
         map.on('moveend', () => {
@@ -1365,6 +1413,7 @@ export default function JourneyStageMapbox({ locale = 'vi' }: { locale?: Locale 
         // Any direct handling of the map ends a fly-over or a tour.
         const interrupt = () => {
           if (rafs.current.fly) { cancelAnimationFrame(rafs.current.fly); rafs.current.fly = 0; setFlying(false); }
+          setQuiet(false);
           if (busy.current) {
             // Mid-journey: park the car at the destination and hand over the camera.
             seq.current++;
@@ -1383,7 +1432,7 @@ export default function JourneyStageMapbox({ locale = 'vi' }: { locale?: Locale 
       }
     })();
     return () => { cancelled = true; };
-  }, [near, locale, c, addOverlays, addImages, padding, syncTerrain, loadSightPhotos]);
+  }, [near, locale, c, addOverlays, addImages, padding, syncTerrain, setQuiet, loadSightPhotos]);
 
   useEffect(() => () => {
     const r = rafs.current;
@@ -1394,41 +1443,43 @@ export default function JourneyStageMapbox({ locale = 'vi' }: { locale?: Locale 
 
   /* Lights run out from Saigon to every destination; each place glows and its name
      warms as the light arrives. Off for reduced motion: places keep a steady glow. */
-  // Performance: runs only while the map is on screen, at ~15 fps,
-  // and leaves the map idle (no repaints) between runs.
+  // Performance: a couple of runs at ~20 fps each time the map scrolls into view, on the
+  // overview only. The map then has nothing left to draw and costs the page nothing.
   useEffect(() => {
     const map = mapRef.current;
-    if (!map || !ready || reduced || !onScreen) return;
+    if (!map || !ready || !introDone || reduced || !onScreen || active) return;
+    const drives = geoRef.current?.drives;
+    const flow = map.getSource('jm-flow') as GeoJSONSource | undefined;
+    if (!drives || !flow) return;
     let raf = 0;
     let last = 0;
-    let resting = false;
     const start = performance.now();
+    const glow = (pulse: number) => {
+      if (!map.getLayer('jm-dest-glow')) return;
+      const k = 1 + 0.7 * pulse;
+      map.setPaintProperty('jm-dest-glow', 'circle-radius', ['interpolate', ['linear'], ['zoom'], 5, 9 * k, 10, 16 * k]);
+      map.setPaintProperty('jm-dest-glow', 'circle-opacity', 0.4 + 0.5 * pulse);
+    };
     const tick = (now: number) => {
+      const elapsed = now - start;
+      if (elapsed >= COMET_CYCLE_MS * COMET_RUNS) { flow.setData(emptyFC()); glow(0); return; }
       raf = requestAnimationFrame(tick);
-      if (now - last < 66) return;
+      if (now - last < 48) return;
       last = now;
-      const t = (now - start) % COMET_CYCLE_MS;
-      const head = (t / COMET_RUN_MS) * 1.25;
-      const since = t - COMET_RUN_MS / 1.25;
-      const pulse = since >= 0 ? Math.exp(-since / 700) : 0;
-      // Between runs nothing moves: paint once more at rest, then stop touching the map.
-      if (head > 1.25 && pulse < 0.02) {
-        if (resting) return;
-        resting = true;
-      } else resting = false;
-      if (map.getLayer('jm-flow')) map.setPaintProperty('jm-flow', 'line-gradient', cometGradient(head));
-      if (map.getLayer('jm-dest-glow')) {
-        const k = 1 + 0.7 * pulse;
-        map.setPaintProperty('jm-dest-glow', 'circle-radius', ['interpolate', ['linear'], ['zoom'], 5, 9 * k, 10, 16 * k]);
-        map.setPaintProperty('jm-dest-glow', 'circle-opacity', (0.4 + 0.5 * pulse) * (activeRef.current ? 0.4 : 1));
-      }
+      const t = elapsed % COMET_CYCLE_MS;
+      flow.setData(cometPoints(drives, (t / COMET_RUN_MS) * 1.1, regionRef.current));
+      const since = t - COMET_RUN_MS / 1.1;
+      if (since >= 0) glow(Math.exp(-since / 400));
     };
     raf = requestAnimationFrame(tick);
     return () => {
       cancelAnimationFrame(raf);
-      if (map.getLayer('jm-flow')) map.setPaintProperty('jm-flow', 'line-gradient', cometGradient(-1));
+      // The map may already be gone when the page is left.
+      if (mapRef.current !== map) return;
+      flow.setData(emptyFC());
+      glow(0);
     };
-  }, [ready, reduced, onScreen]);
+  }, [ready, introDone, reduced, onScreen, active]);
 
   /* ------------------------------------------------------- pointer input */
 
@@ -1450,7 +1501,12 @@ export default function JourneyStageMapbox({ locale = 'vi' }: { locale?: Locale 
       hot = id;
       if (hot) map.setFeatureState({ source: 'jm-routes', id: hot }, { hot: true });
     };
+    let hover = 0;
     const onMove = (e: { point: { x: number; y: number } }) => {
+      if (hover || map.isMoving()) return;
+      hover = requestAnimationFrame(() => { hover = 0; hoverAt(e); });
+    };
+    const hoverAt = (e: { point: { x: number; y: number } }) => {
       const f = pick(e.point.x, e.point.y);
       map.getCanvas().style.cursor = f ? 'pointer' : '';
       const l = f?.layer.id;
@@ -1476,7 +1532,7 @@ export default function JourneyStageMapbox({ locale = 'vi' }: { locale?: Locale 
     map.on('mousemove', onMove);
     map.on('click', onClick);
     map.on('mouseout', onLeave);
-    return () => { map.off('mousemove', onMove); map.off('click', onClick); map.off('mouseout', onLeave); };
+    return () => { cancelAnimationFrame(hover); map.off('mousemove', onMove); map.off('click', onClick); map.off('mouseout', onLeave); };
   }, [ready, select, showPin, destCamera]);
 
   // Chip hover lights the road on the map.
@@ -1505,8 +1561,12 @@ export default function JourneyStageMapbox({ locale = 'vi' }: { locale?: Locale 
     const longest = Math.max(...Object.values(geo.drives).map((m) => m.total));
     const t0 = performance.now() + 250;
     const dur = 1900;
+    let drawn = 0;
     const frame = (now: number) => {
       const k = Math.max(0, Math.min((now - t0) / dur, 1));
+      // Each step redraws the relief under all the roads, so the lines grow in ~12 steps a second.
+      if (k < 1 && now - drawn < 80) { rafs.current.intro = requestAnimationFrame(frame); return; }
+      drawn = now;
       const d = longest * easeInOutCubic(k);
       src.setData({
         type: 'FeatureCollection',
@@ -1577,14 +1637,10 @@ export default function JourneyStageMapbox({ locale = 'vi' }: { locale?: Locale 
   /* -------------------------------------------------------------- layers */
 
   useEffect(() => {
-    const map = mapRef.current;
-    if (!map || !ready) return;
-    const vis = (ids: string[], on: boolean) => ids.forEach((id) => map.getLayer(id) && map.setLayoutProperty(id, 'visibility', on ? 'visible' : 'none'));
-    vis(['jm-routes', 'jm-routes-case'], layers.roads);
-    vis(['jm-sights', 'jm-pins', 'jm-peaks'], layers.sights);
-    vis(['hillshade'], layers.terrain);
+    if (!ready) return;
+    syncVisibility();
     syncTerrain();
-  }, [layers, ready, syncTerrain]);
+  }, [layers, ready, syncTerrain, syncVisibility]);
 
   /* --------------------------------------------------------------- light */
 
@@ -1659,15 +1715,16 @@ export default function JourneyStageMapbox({ locale = 'vi' }: { locale?: Locale 
 
   /* -------------------------------------------------------------- booking */
 
-  const book = (placeName: string, id: string, vehicle?: string) => {
+  const book = (placeName: string, id: string, vehicle?: string, nights = 0) => {
+    const days = roundTrip ? nights + 1 : 1;
     track('destination_book_clicked', { destination: id, passengers: group, vehicle });
     const form = document.getElementById('dat-xe');
     if (!form) {
-      const q = new URLSearchParams({ to: placeName, pax: String(group), ...(vehicle ? { xe: vehicle } : {}) });
+      const q = new URLSearchParams({ to: placeName, pax: String(group), ...(vehicle ? { xe: vehicle } : {}), chuyen: roundTrip ? 'khu-hoi' : 'mot-chieu', ngay: String(days) });
       window.location.href = `${paths.booking(locale)}?${q}`;
       return;
     }
-    window.dispatchEvent(new CustomEvent('hth:prefill', { detail: { dropoff: placeName, vehicle, pax: group, roundTrip } }));
+    window.dispatchEvent(new CustomEvent('hth:prefill', { detail: { dropoff: placeName, vehicle, pax: group, roundTrip, days } }));
     form.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
     window.setTimeout(() => {
       form.querySelector<HTMLInputElement>('input[name="pickup"]')?.focus({ preventScroll: true });
@@ -1746,7 +1803,7 @@ export default function JourneyStageMapbox({ locale = 'vi' }: { locale?: Locale 
     const placeName = f.place ? (en ? f.place.en : f.place.vi) : displayName;
     const options = vehiclesFor(group);
     const primary = options[0];
-    const primaryPrice = primary ? priceFor(f, primary, roundTrip) : null;
+    const primaryPrice = primary ? priceFor(f, primary, roundTrip, x.nights) : null;
     const ph = photos[j.id];
 
     return (
@@ -1935,7 +1992,7 @@ export default function JourneyStageMapbox({ locale = 'vi' }: { locale?: Locale 
 
               {options.length ? options.map((o, i) => {
                 const v = fleetByKey[o.key];
-                const price = priceFor(f, o, roundTrip);
+                const price = priceFor(f, o, roundTrip, x.nights);
                 return (
                   <div key={o.key} className={styles.vehicle} data-primary={i === 0}>
                     <div className={styles.vehicleMedia}>
@@ -1946,14 +2003,18 @@ export default function JourneyStageMapbox({ locale = 'vi' }: { locale?: Locale 
                       <h4>{o.count > 1 ? `${o.count} × ` : ''}{en ? v.nameEn : v.name}</h4>
                       <p>{t(o.why)}</p>
                       <div className={styles.vehiclePrice}>
-                        <strong className="u-num">{formatVnd(price.low, locale)} – {formatVnd(price.high, locale)}₫</strong>
-                        <span className="u-num">≈ {formatVnd(Math.round(price.low / group / 1000) * 1000, locale)}₫ {c.perPerson}</span>
+                        {price ? (
+                          <>
+                            <strong className="u-num">{formatVnd(price.low, locale)} – {formatVnd(price.high, locale)}₫</strong>
+                            <span className="u-num">≈ {formatVnd(Math.round(price.low / group / 1000) * 1000, locale)}₫ {c.perPerson}</span>
+                          </>
+                        ) : <strong>{c.onRequest}</strong>}
                       </div>
                     </div>
                   </div>
                 );
               }) : <p className={styles.note}>{c.tooMany}</p>}
-              {x.nights > 0 ? <p className={styles.planNote}>{c.multiDay}</p> : null}
+              {x.nights > 0 && roundTrip ? <p className={styles.planNote}>{c.multiDay(daysLabel(x.nights, locale))}</p> : null}
             </div>
           ) : null}
 
@@ -1965,13 +2026,13 @@ export default function JourneyStageMapbox({ locale = 'vi' }: { locale?: Locale 
         </div>
 
         <div className={styles.cta}>
-          <button type="button" className="btn btn--gold" onClick={() => book(placeName, j.id, primary?.key)}>
+          <button type="button" className="btn btn--gold" onClick={() => book(placeName, j.id, primary?.key, x.nights)}>
             {c.book(displayName)}
           </button>
-          {primary && primaryPrice ? (
+          {primary ? (
             <span className={styles.ctaMeta}>
               {group} {c.people} · {en ? fleetByKey[primary.key].nameEn : fleetByKey[primary.key].name}
-              {primary.count > 1 ? ` ×${primary.count}` : ''} · {c.from} {formatVnd(primaryPrice.low, locale)}₫
+              {primary.count > 1 ? ` ×${primary.count}` : ''} · {primaryPrice ? `${(roundTrip ? c.roundTrip : c.oneWay).toLowerCase()} ${c.from} ${formatVnd(primaryPrice.low, locale)}₫` : c.onRequest}
             </span>
           ) : null}
         </div>
@@ -2006,7 +2067,6 @@ export default function JourneyStageMapbox({ locale = 'vi' }: { locale?: Locale 
 
   /* -------------------------------------------------------------- render */
 
-  const is3D = cam.pitch > 8;
   const map = mapRef.current;
 
   return (
@@ -2139,7 +2199,7 @@ export default function JourneyStageMapbox({ locale = 'vi' }: { locale?: Locale 
               title={c.north}
               aria-label={c.north}
             >
-              <span style={{ transform: `rotate(${-cam.bearing}deg)` }}>
+              <span ref={needleRef}>
                 <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M11 2.5 13.4 11H8.6Z" fill="#e5484d" /><path d="M11 19.5 8.6 11h4.8Z" fill="currentColor" opacity="0.55" /></svg>
                 <i>N</i>
               </span>
