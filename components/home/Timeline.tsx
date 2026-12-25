@@ -191,6 +191,7 @@ export default function Timeline({ locale = 'vi' }: { locale?: Locale }) {
               cards: [...el.querySelectorAll<HTMLElement>('[data-card]')],
               railBtns: [...el.querySelectorAll<HTMLButtonElement>('[data-rail] button')],
               fill: q<HTMLElement>('[data-fill]'),
+              snapClass: styles.snap,
             },
             { locale, reduced, signal: ac.signal },
           ),
@@ -269,7 +270,7 @@ export default function Timeline({ locale = 'vi' }: { locale?: Locale }) {
           <img className={styles.outroLogo} src="/img/logo-on-dark.webp" alt="HTH Limousine" width={760} height={492} loading="lazy" decoding="async" data-part />
           <h3 className={styles.outroTitle} data-part>{t.outroTitle}</h3>
           <p className={styles.outroBody} data-part>{t.outroBody}</p>
-          <Link className="btn btn--gold" href={paths.booking(locale)} data-part>{t.cta}</Link>
+          <Link className={`btn ${styles.cta}`} href={paths.booking(locale)} data-part>{t.cta}</Link>
         </div>
 
         <nav className={styles.rail} aria-label={t.rail} data-rail>

@@ -67,7 +67,8 @@ const copyFor = {
     onRequest: 'Liên hệ báo giá',
     bookCar: 'Đặt xe',
     replay: 'Xem lại',
-    photos: 'Xem ảnh',
+    photosOutside: 'Ảnh xe',
+    photosInside: 'Nội thất',
     prevPhoto: 'Ảnh trước',
     nextPhoto: 'Ảnh tiếp theo',
     filmAlt: (name: string) => `${name} chạy vào khung hình và dừng lại`,
@@ -108,7 +109,8 @@ const copyFor = {
     onRequest: 'Price on request',
     bookCar: 'Book a car',
     replay: 'Play again',
-    photos: 'Photos',
+    photosOutside: 'Exterior',
+    photosInside: 'Interior',
     prevPhoto: 'Previous photo',
     nextPhoto: 'Next photo',
     filmAlt: (name: string) => `The ${name} drives into frame and parks`,
@@ -148,7 +150,7 @@ export function fleetIndexMetadata(locale: Locale): Metadata {
 /** DCar President (Solati) first: it is the default film. */
 const SHOWROOM_FIRST = 'hyundai-solati-dcar-limousine';
 
-type GalleryPhoto = { src: string; alt: string; altEn: string; width: number; height: number };
+type GalleryPhoto = { src: string; alt: string; altEn: string; width: number; height: number; inside?: boolean };
 const gallery = showroomGallery as Record<string, GalleryPhoto[]>;
 
 function showroomCars(locale: Locale): ShowroomCar[] {
@@ -169,7 +171,7 @@ function showroomCars(locale: Locale): ShowroomCar[] {
         priceLabel: v.from ? (en ? v.from.labelEn : v.from.label) : '',
         href: paths.vehicle(locale, v.slug),
         alt: c.filmAlt(name),
-        photos: (gallery[v.key] ?? []).map((p) => ({ src: p.src, alt: en ? p.altEn : p.alt, width: p.width, height: p.height })),
+        photos: (gallery[v.key] ?? []).map((p) => ({ src: p.src, alt: en ? p.altEn : p.alt, width: p.width, height: p.height, inside: p.inside })),
       };
     });
 
@@ -211,7 +213,8 @@ export function LocalShowroom({ locale = 'vi' }: { locale?: Locale }) {
         book: c.bookCar,
         bookHref: paths.booking(locale),
         replay: c.replay,
-        photos: c.photos,
+        photosOutside: c.photosOutside,
+        photosInside: c.photosInside,
         prev: c.prevPhoto,
         next: c.nextPhoto,
       }}

@@ -708,7 +708,7 @@ export const guidesDec2026: Article[] = [
       {
         heading: 'Chia lại danh sách cho chiều về',
         image: {
-          src: '/img/photos/v1/bus45/07-1600.webp',
+          src: '/img/photos/v1/bus45/07b-1600.webp',
           alt: 'Dàn xe Hyundai Universe của HTH trong bãi đỗ',
         },
         paragraphs: [
@@ -757,7 +757,7 @@ export const guidesDec2026: Article[] = [
     minutes: 4,
     published: '2026-12-24',
     lead: 'Hai nhà xe cùng báo giá cho chuyến đi Vũng Tàu. Một bên tính đến lúc trả khách tại khách sạn, bên kia đã tính cả thời gian chờ và lượt về. Muốn biết bên nào phù hợp hơn, trước hết hãy gửi cùng một lịch trình cho cả hai rồi so từng câu trả lời dưới đây.',
-    image: '/img/photos/v1/bus45/08-1600.webp',
+    image: '/img/photos/v1/bus45/08b-1600.webp',
     imageAlt: 'Hai xe Hyundai Universe của HTH trên con đường nhiều cây',
     sections: [
       {
@@ -1046,8 +1046,8 @@ export const guidesDec2026: Article[] = [
         heading: 'Hồ Tràm cho một ngày nghỉ tại một nơi',
         level: 3,
         image: {
-          src: '/img/photos/v1/solati/15-1600.webp',
-          alt: 'Hyundai Solati đón khách chơi golf buổi sớm',
+          src: '/img/photos/v1/transitdcar/14-1600.webp',
+          alt: 'Bốn bộ gậy golf trong cốp sau Ford Transit D’Car buổi tối',
         },
         paragraphs: [
           'Thời gian đi Hồ Tràm chỉ dài hơn khoảng 15 phút mỗi chiều theo bảng trên. Nếu muốn dành phần lớn thời gian ở khu nghỉ dưỡng hoặc chơi golf tại The Bluffs, hãy tính giờ đi theo giờ nhận phòng hoặc giờ phát bóng. Bạn nên gửi đúng tên khu nghỉ dưỡng vì các điểm dọc bờ biển có thể cách nhau vài kilômét.',

@@ -27,6 +27,7 @@ T, H, C = N + 'FORD TRANSIT/', N + 'THACO 29/', N + '45/'
 
 # key -> (slug, hero crop left/right in source px, photos).
 # A photo is (file, vi, en) plus True when it also belongs on the vehicle page; the first is the hero.
+# None holds the number of a photo that was taken off the site, so the others keep their file names.
 # The vehicle page has four columns, so its count reads best as 1 + a multiple of 4.
 CARS = {
     'bmw': ('bmw-520i', (100, 1672), [
@@ -93,13 +94,13 @@ CARS = {
         ('Black minibus on Vung Tau coast.png', 'Hyundai Solati D’Car trên đường ven biển Vũng Tàu', 'A Hyundai Solati D’Car on the Vung Tau coast road'),
         ("Minibus Along Vung Tau's Coastal Road.png", 'Hyundai Solati D’Car chạy dọc biển Vũng Tàu, xa xa là tượng Chúa', 'A Hyundai Solati D’Car along the sea in Vung Tau, the Christ statue in the distance'),
         ('Sunrise van beside Dau Tieng Lake.png', 'Hyundai Solati chạy ven hồ Dầu Tiếng lúc bình minh', 'A Hyundai Solati beside Dau Tieng Lake at sunrise', True),
-        ('Misty Morning Golf Transfer in Vietnam.png', 'Hyundai Solati đón khách chơi golf buổi sớm', 'A Hyundai Solati picking up a golfer in the early morning'),
+        None,
         (SI + '01_01_19 PM.png', 'Ghế da màu cam có bệ tì tay gỗ trong Solati D’Car', 'Tan leather armchairs with wood trim in the Solati D’Car', True),
         (SI + '04_40_00 PM.png', 'Tựa đầu ghế da trong Solati D’Car', 'A leather headrest in the Solati D’Car'),
         (SI + '01_02_37 PM.png', 'Bệ tì tay ốp gỗ có sạc không dây trong Solati D’Car', 'A wood-trimmed armrest with wireless charging in the Solati D’Car'),
         (SI + '04_42_35 PM.png', 'Trần đèn hoa văn trong khoang Solati D’Car', 'The patterned light ceiling of the Solati D’Car', True),
         (O + 'SOLATI/open.webp', 'Hyundai Solati D’Car mở cửa trượt trong xưởng', 'The Hyundai Solati D’Car in the workshop, door open'),
-        (O + 'SOLATI/black-bg-hth-door-logo.png', 'Hyundai Solati D’Car trên nền đen', 'The Hyundai Solati D’Car on a black background'),
+        None,
         (O + 'SOLATI/open curtian.png', 'Khoang khách Solati D’Car, rèm mở', 'The Solati D’Car cabin, curtains open', True),
         (O + 'SOLATI/closed curtain.png', 'Khoang khách Solati D’Car, rèm đóng', 'The Solati D’Car cabin, curtains closed'),
         (O + 'SOLATI/closed curtain back interior.png', 'Khoang Solati D’Car nhìn từ hàng ghế trước về phía sau', 'The Solati D’Car cabin looking back from the front row'),
@@ -132,6 +133,15 @@ CARS = {
     ]),
 }
 
+# Numbers of the photos taken inside the vehicle or of its luggage hold: the showroom
+# lists them under "Noi that", the rest under "Anh xe".
+INSIDE = {
+    'bmw': {8, 9, 10}, 'carnival': {9, 10, 11}, 'transitdcar': set(range(6, 15)),
+    'solati': {16, 17, 18, 19, 22, 23, 24, 25}, 'bus29': {5, 6, 7}, 'bus45': set(range(10, 15)),
+}
+# Photos replaced since V: a new file name, because the old one is cached for a year.
+REV = {('bus45', 7): 'b', ('bus45', 8): 'b'}
+
 # name -> (file, centre of the crop 0..1, width/height). None keeps the whole photo.
 PAGES = {
     'san-bay': (SX + '12_19_46 PM.png', .52, 4 / 3),
@@ -153,7 +163,6 @@ PAGES = {
     'bai-vung-tau': ('Black minibus on Vung Tau coast.png', 1, 1.6),
     'bai-da-lat-gia-dinh': ('Black Kia Carnival Through Da Lat Mist.png', .5, None),
     'bai-da-lat-giuong-nam': (T + 'TRANSIT-6.png', .5, None),
-    'bai-ho-tram-golf': ('Misty Morning Golf Transfer in Vietnam.png', 1, 1.64),
     'bai-gia-dinh-6-nguoi': ('Caramel captain chairs overlooking a green park.png', .5, None),
 }
 # link preview for Facebook, Zalo and the rest: 1200 x 630
@@ -161,7 +170,13 @@ SHARE = ('Twin black Hyundai Solatis in Saigon.png', .5)
 
 # Not published: TRANSIT-7 is the same shot as transit-9, and the BMW 7 Series and
 # Mercedes V-Class are not in the fleet (owner, 2026-12-24: do not post them yet).
-SKIP = {T + 'TRANSIT-7.png', '14-BMW7-Sai-Gon.png', '08-V-Class-Da-Nang.png'}
+# The golf pick-up and the Solati on black were taken off the site (owner, 2026-12-25).
+SKIP = {T + 'TRANSIT-7.png', '14-BMW7-Sai-Gon.png', '08-V-Class-Da-Nang.png',
+        'Misty Morning Golf Transfer in Vietnam.png', O + 'SOLATI/black-bg-hth-door-logo.png'}
+
+
+def stem(key, i):
+    return f'{i:02d}' + REV.get((key, i), '')
 
 
 def load(f):
@@ -189,7 +204,7 @@ def job(a):
         key, i, f = a
         im = load(f)
         for s in (1600, 800):
-            save(im, os.path.join(OUT, key, f'{i:02d}-{s}.webp'), s)
+            save(im, os.path.join(OUT, key, f'{stem(key, i)}-{s}.webp'), s)
         return key, i, im.size
     if kind == 'hero':
         key, f, (x0, x1) = a
@@ -202,7 +217,7 @@ def job(a):
 
 
 def main():
-    used = {f for _, _, ps in CARS.values() for f, *_ in ps} | {p[0] for p in PAGES.values()} | SKIP
+    used = {p[0] for _, _, ps in CARS.values() for p in ps if p} | {p[0] for p in PAGES.values()} | SKIP
     here = set()
     for d, _, fs in os.walk(SRC):
         rel = os.path.relpath(d, SRC).replace(os.sep, '/')
@@ -212,7 +227,7 @@ def main():
     if here - used or used - here:
         raise SystemExit(f'not placed: {sorted(here - used)}\nmissing: {sorted(used - here)}')
     shutil.rmtree(OUT, ignore_errors=True)
-    jobs = [('car', k, i, p[0]) for k, (_, _, ps) in CARS.items() for i, p in enumerate(ps, 1)]
+    jobs = [('car', k, i, p[0]) for k, (_, _, ps) in CARS.items() for i, p in enumerate(ps, 1) if p]
     jobs += [('hero', k, ps[0][0], c) for k, (_, c, ps) in CARS.items()]
     jobs += [('page', n, *p) for n, p in PAGES.items()]
     with ThreadPoolExecutor(8) as ex:
@@ -224,12 +239,15 @@ def main():
     show, fleet = {}, {}
     for k, (slug, _, ps) in CARS.items():
         rows = []
-        for i, (f, vi, en, *page) in enumerate(ps, 1):
+        for i, p in enumerate(ps, 1):
+            if not p:
+                continue
+            f, vi, en, *page = p
             w, h = size[(k, i)]
-            rows.append(({'src': f'/img/photos/{V}/{k}/{i:02d}', 'alt': vi, 'altEn': en, 'width': w, 'height': h}, bool(page)))
-        show[k] = [r for r, _ in rows]
+            rows.append(({'src': f'/img/photos/{V}/{k}/{stem(k, i)}', 'alt': vi, 'altEn': en, 'width': w, 'height': h}, bool(page), i))
+        show[k] = [{**r, **({'inside': True} if i in INSIDE.get(k, ()) else {})} for r, _, i in rows]
         fleet[slug] = [{**r, 'src': f'/img/photos/{V}/{k}/hero.webp' if n == 0 else r['src'] + '-1600.webp'}
-                       for n, (r, page) in enumerate(rows) if page]
+                       for n, (r, page, _) in enumerate(rows) if page]
         print(f'{k}: {len(rows)} photos, {len(fleet[slug])} on the vehicle page')
     for name, data in (('showroomGallery', show), ('fleetPhotos', fleet)):
         with open(os.path.join(ROOT, 'data', name + '.json'), 'w', encoding='utf-8', newline='\n') as fh:

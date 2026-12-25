@@ -1,7 +1,7 @@
 /* The 3D timeline (Timeline.tsx, timeline3d/scene.ts).
    A tall scroll track; its sticky stage holds the map canvas and one story card
-   at a time. Height = one screen of stage + 4.2 screens of drive, the
-   SCROLL_SCREENS constant in scene.ts. */
+   at a time. Height = one screen of stage + the drive: 3.4 screens with a
+   mouse, 7.6 on touch screens. */
 
 .tl {
   /* A night passage: keeps the gold accent and light ink of the original dark
@@ -30,6 +30,22 @@
   height: 100vh;
   height: 100svh;
   overflow: hidden;
+}
+/* A finger moves the page much further than a wheel notch. On the short track
+   two milestones were only about 230 px apart, so one swipe ran past two or three.
+   On touch screens they are about 480 px apart, and scene.ts puts a snap point on
+   each one that a flick may not run past. */
+@media (hover: none) and (pointer: coarse) {
+  .tl { height: 860vh; height: 860svh; }
+}
+.snap {
+  position: absolute;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
 }
 /* The map fades in once it is drawn; until then the stage is plain night. */
 .gl {
@@ -137,6 +153,13 @@
 .outroLogo { display: block; width: min(340px, 26vw); height: auto; margin: 0 0 clamp(28px, 5vh, 48px); }
 .outroTitle { margin: 0 0 14px; font-size: clamp(1.7rem, 2.6vw, 2.4rem); font-weight: 600; line-height: 1.25; }
 .outroBody { margin: 0 0 28px; max-width: 34ch; font-size: clamp(18px, 1.6vw, 22px); line-height: 1.6; color: var(--ivory-2); }
+
+/* The same burgundy as the hotline button in the header. */
+.cta { background: var(--crimson); color: var(--ivory); }
+.cta:focus-visible { outline: 2px solid var(--ivory); outline-offset: 3px; }
+@media (hover: hover) and (pointer: fine) {
+  .cta:hover { background: #8F2A30; }
+}
 
 /* Year rail: where you are, and a way to jump. Clear of the fixed contact dock. */
 .rail { position: absolute; left: var(--tl-side); right: clamp(112px, 9vw, 140px); bottom: 20px; }

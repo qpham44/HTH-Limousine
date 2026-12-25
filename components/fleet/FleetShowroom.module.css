@@ -137,15 +137,20 @@
 
 /* Photos ------------------------------------------------------------------- */
 
-/* "Photos" sits on the right edge of the card, clear of the parked car. */
-.photosBtn {
+/* Outside and cabin photos: two buttons on the right edge of the card, clear of the parked car. */
+.photosBtns {
   position: absolute;
   z-index: 2;
   right: 14px;
   top: 50%;
   transform: translateY(-50%);
-  display: inline-flex;
+  display: grid;
+  gap: 10px;
+}
+.photosBtn {
+  display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: 8px;
   min-height: 40px;
   padding: 6px 8px 6px 16px;
@@ -228,8 +233,39 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* The same two sets, to switch between while the photos are open. */
+.setTabs {
+  position: absolute;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  padding: 3px;
+  border-radius: 999px;
+  background: rgba(28, 26, 23, 0.55);
+}
+.setTabs button {
+  min-height: 38px;
+  padding: 6px 16px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: #fdfbf7;
+  font: inherit;
+  font-size: 12.5px;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.setTabs button[aria-pressed='true'] { background: #fdfbf7; color: #2c2822; }
+.setTabs button:focus-visible { outline: 2px solid #fdfbf7; outline-offset: 2px; }
+
 @media (max-width: 640px) {
-  .photosBtn { right: 10px; min-height: 36px; padding-left: 13px; }
+  /* One row under the parked car, level with "watch again" on the right. */
+  .photosBtns { left: 10px; right: auto; top: auto; bottom: 12px; transform: none; grid-auto-flow: column; gap: 6px; }
+  .photosBtn { min-height: 36px; padding: 5px 5px 5px 11px; gap: 6px; font-size: 12px; letter-spacing: 0.02em; }
+  .replay { right: 10px; padding-inline: 11px; font-size: 12px; letter-spacing: 0.02em; }
   .arrow { width: 38px; height: 38px; font-size: 22px; }
   .arrowPrev { left: 8px; }
   .arrowNext { right: 8px; }

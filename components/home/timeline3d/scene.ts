@@ -28,8 +28,6 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 gsap.registerPlugin(ScrollTrigger);
 
 const BASE = '/timeline/v1/';
-/** The whole timeline is this many screens of scrolling (keep in step with Timeline.module.css). */
-export const SCROLL_SCREENS = 4.2;
 /** Phones get the map on top and the story as a sheet below it (keep in step with the CSS). */
 const PHONE_MAX = 767;
 
@@ -42,6 +40,8 @@ export type TimelineDom = {
   cards: HTMLElement[];
   railBtns: HTMLButtonElement[];
   fill: HTMLElement;
+  /** Class of the invisible snap points on touch screens. */
+  snapClass: string;
 };
 
 type Bounds = { img: string; x0: number; x1: number; z0: number; z1: number };
@@ -64,7 +64,7 @@ type Beat = { kind: 'intro' | 'dwell' | 'travel' | 'finale' | 'outro'; len: numb
 
 /** Mounts the scene; resolves to a cleanup function. Rejects if WebGL is unavailable. */
 export async function mountTimelineScene(dom: TimelineDom, opts: { locale: 'vi' | 'en'; reduced: boolean; signal: AbortSignal }): Promise<() => void> {
-  const { section, canvas, intro, outro, cards, railBtns, fill } = dom;
+  const { section, canvas, intro, outro, cards, railBtns, fill, snapClass } = dom;
   const { locale, reduced, signal } = opts;
   const isPhone = () => window.innerWidth <= PHONE_MAX;
   const root = getComputedStyle(document.documentElement);
@@ -1001,17 +1001,61 @@ export async function mountTimelineScene(dom: TimelineDom, opts: { locale: 'vi' 
   } else {
     gsap.set([...cards, outro], { autoAlpha: 0 });
     let target = 0, cur = 0;
+    let onDriveToggle = () => {};
     const st = ScrollTrigger.create({
       trigger: section, start: 'top top', end: 'bottom bottom', invalidateOnRefresh: true,
       onUpdate: (self) => { target = self.progress * TOTAL_B; },
+      onToggle: () => onDriveToggle(),
     });
     cleanups.push(() => st.kill());
     // Start where the reader already is, without replaying the intro.
     cur = target = st.progress * TOTAL_B;
 
+    /** Where the page rests to read stop i, as a share of the whole drive. */
+    const restAt = (i: number) => (dwellBeats[i].b0 + dwellBeats[i].len * 0.45) / TOTAL_B;
+
+    // Touch screens: one swipe, one milestone. Each stop is a snap point that a
+    // flick may not run past, however fast it is (scroll-snap-stop: always).
+    if (window.matchMedia('(hover: none) and (pointer: coarse)').matches) {
+      const html = document.documentElement;
+      const pad = parseFloat(getComputedStyle(html).scrollPaddingTop) || 0;
+      // The lift-off after 2026 is long: one more rest inside it, so a slow drag gets through too.
+      const liftOff = (finaleBeat.b0 + finaleBeat.len * 0.75) / TOTAL_B;
+      const points = [0, ...dwellBeats.map((_, i) => restAt(i)), liftOff, 1].map((p) => {
+        const el = document.createElement('i');
+        el.className = snapClass;
+        el.setAttribute('aria-hidden', 'true');
+        el.style.top = `calc((100% - 100svh) * ${p.toFixed(5)} + ${pad}px)`;
+        section.appendChild(el);
+        return el;
+      });
+      // During the drive the page always comes to rest on a stop, never between
+      // two years where no card shows. Outside it the page scrolls freely.
+      let scripted = false;
+      const setSnap = () => { html.style.scrollSnapType = scripted ? 'none' : st.isActive ? 'y mandatory' : 'y proximity'; };
+      onDriveToggle = setSnap;
+      // Scripted scrolling (the year rail, "skip", in-page links) must not be
+      // caught by the snap points on its way, so it runs with snapping off
+      // until the next touch.
+      const on = () => { scripted = false; setSnap(); };
+      const off = (e: Event) => {
+        if ((e.target as Element | null)?.closest?.('a[href*="#"], [data-rail] button')) { scripted = true; setSnap(); }
+      };
+      on();
+      window.addEventListener('touchstart', on, { passive: true });
+      document.addEventListener('click', off, true);
+      cleanups.push(() => {
+        onDriveToggle = () => {};
+        window.removeEventListener('touchstart', on);
+        document.removeEventListener('click', off, true);
+        html.style.scrollSnapType = '';
+        points.forEach((el) => el.remove());
+      });
+    }
+
     railBtns.forEach((btn, i) => {
       const onClick = () => {
-        const d = dwellBeats[i], y = st.start + (st.end - st.start) * ((d.b0 + d.len * 0.45) / TOTAL_B);
+        const y = st.start + (st.end - st.start) * restAt(i);
         const lenis = (window as unknown as { __lenis?: { scrollTo: (y: number, o?: { duration?: number }) => void } }).__lenis;
         if (lenis) lenis.scrollTo(y, { duration: 1.4 });
         else window.scrollTo({ top: y, behavior: 'smooth' });

@@ -678,8 +678,8 @@ export const articles: Article[] = [
     published: '2026-12-17',
     lead:
       'Nếu giờ phát bóng là 6 giờ 30, bạn nên rời trung tâm TP.HCM từ khoảng 3 giờ sáng. Cách tính này dành sẵn một giờ tại sân để làm thủ tục và khởi động.',
-    image: '/img/photos/v1/pages/bai-ho-tram-golf.webp',
-    imageAlt: 'Khách kéo túi gậy golf tới xe Hyundai Solati của HTH buổi sớm',
+    image: '/img/photos/v1/transitdcar/14-1600.webp',
+    imageAlt: 'Bốn bộ gậy golf trong cốp sau Ford Transit D’Car buổi tối',
     sections: [
       {
         heading: 'Cách tính',

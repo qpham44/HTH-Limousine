@@ -38,6 +38,8 @@ export interface ShowroomPhoto {
   alt: string;
   width: number;
   height: number;
+  /** Taken inside the vehicle, or of its luggage hold. */
+  inside?: boolean;
 }
 
 const VIDEO_DIR = '/video/fleet/v1';
@@ -71,7 +73,8 @@ export default function FleetShowroom({
     book: string;
     bookHref: string;
     replay: string;
-    photos: string;
+    photosOutside: string;
+    photosInside: string;
     prev: string;
     next: string;
   };
@@ -85,6 +88,7 @@ export default function FleetShowroom({
   const [seen, setSeen] = useState(false);
   // Photo mode: the card shows the car's photos instead of the film.
   const [photoAt, setPhotoAt] = useState<number | null>(null);
+  const [inside, setInside] = useState(false);
   const swipeX = useRef<number | null>(null);
   const photosRef = useRef<HTMLDivElement>(null);
   const photoOpen = useRef(false);
@@ -187,12 +191,18 @@ export default function FleetShowroom({
     setActive(index);
   };
 
-  const photos = car.photos ?? [];
+  // Two sets, each with its own button: the vehicle from outside, and its cabin.
+  const sets = [
+    { inside: false, label: copy.photosOutside, photos: (car.photos ?? []).filter((p) => !p.inside) },
+    { inside: true, label: copy.photosInside, photos: (car.photos ?? []).filter((p) => p.inside) },
+  ].filter((s) => s.photos.length);
+  const photos = sets.find((s) => s.inside === inside)?.photos ?? [];
   const showing = photoAt !== null && photos.length > 0;
   const photo = showing ? photos[photoAt] : null;
 
-  const openPhotos = () => {
+  const openPhotos = (set: boolean) => {
     videoRef.current?.pause();
+    setInside(set);
     setPhotoAt(0);
   };
   const step = (dir: number) =>
@@ -375,15 +385,28 @@ export default function FleetShowroom({
                   </button>
                 </>
               ) : null}
+              {sets.length > 1 ? (
+                <div className={styles.setTabs}>
+                  {sets.map((s) => (
+                    <button key={s.label} type="button" aria-pressed={s.inside === inside} onClick={() => openPhotos(s.inside)}>
+                      {s.label}
+                    </button>
+                  ))}
+                </div>
+              ) : null}
               <span className={styles.count} aria-hidden="true">
                 {photoAt! + 1} / {photos.length}
               </span>
             </div>
-          ) : photos.length ? (
-            <button type="button" className={styles.photosBtn} onClick={openPhotos}>
-              {copy.photos}
-              <span className={styles.photosNum}>{photos.length}</span>
-            </button>
+          ) : sets.length ? (
+            <div className={styles.photosBtns}>
+              {sets.map((s) => (
+                <button key={s.label} type="button" className={styles.photosBtn} onClick={() => openPhotos(s.inside)}>
+                  {s.label}
+                  <span className={styles.photosNum}>{s.photos.length}</span>
+                </button>
+              ))}
+            </div>
           ) : null}
           {(ended && !still && !model) || showing ? (
             <button type="button" className={styles.replay} onClick={replay}>
