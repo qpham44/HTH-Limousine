@@ -89,6 +89,7 @@ export const legacyRedirects: Redirect[] = [
   { source: '/vi/tuyen-dung-hth.html', destination: '/lien-he', permanent: true },
   { source: '/en/about-us.html', destination: '/en/about', permanent: true },
   { source: '/en/brief-introduction.html', destination: '/en/about', permanent: true },
+  { source: '/en/core-values.html', destination: '/en/about', permanent: true },
   { source: '/en/mission.html', destination: '/en/about', permanent: true },
   { source: '/en/cac-gia-tri-cot-loi.html', destination: '/en/about', permanent: true },
   { source: '/en/quality-policy.html', destination: '/en/about', permanent: true },

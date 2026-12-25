@@ -58,7 +58,7 @@ export const articles: Article[] = [
     title: 'Đoàn 16 người nên thuê một xe hay chia thành hai xe D’Car?',
     metaTitle: 'Đoàn 16 khách nên đi xe 16 chỗ hay D’Car?',
     description:
-      'So sánh chi phí, số ghế và chỗ để vali khi thuê một xe Transit hoặc hai xe D’Car cho đoàn 16 người.',
+      'So sánh chi phí, số ghế và chỗ để vali khi thuê một xe Transit 16 chỗ hoặc hai xe D’Car cho đoàn 16 người, kèm cách chọn theo hành lý.',
     category: 'Chọn xe',
     minutes: 4,
     lead:
@@ -323,7 +323,7 @@ export const articles: Article[] = [
     title: 'Một ngày ở Vũng Tàu, đi từ 6 giờ sáng và về lúc 7 giờ tối',
     metaTitle: 'Đi Vũng Tàu trong ngày bằng xe riêng: lịch trình mẫu',
     description:
-      'Gợi ý giờ đón, điểm tham quan, giờ về và giá thuê xe cho một ngày đi Vũng Tàu từ TP.HCM.',
+      'Lịch trình một ngày đi Vũng Tàu từ TP.HCM bằng xe riêng: giờ đón, điểm tham quan, giờ về để tránh kẹt xe và giá thuê từng loại xe.',
     category: 'Tuyến đường',
     minutes: 4,
     published: '2026-12-17',
@@ -371,7 +371,7 @@ export const articles: Article[] = [
       {
         heading: 'Giá trọn gói gồm những gì',
         paragraphs: [
-          'Theo bảng giá 2027, gói đi về Vũng Tàu trong ngày là 3.200.000 đồng với Kia Carnival, 3.000.000 đồng với Ford Transit D’Car, 3.500.000 đồng với Solati D’Car hoặc BMW 5 Series, 4.200.000 đồng với xe 29 chỗ và 5.500.000 đồng với xe 45 chỗ.',
+          'Theo [bảng giá 2027](/bang-gia), gói đi về Vũng Tàu trong ngày là 3.200.000 đồng với Kia Carnival, 3.000.000 đồng với Ford Transit D’Car, 3.500.000 đồng với Solati D’Car hoặc BMW 5 Series, 4.200.000 đồng với [xe 29 chỗ](/doi-xe/thaco-29-cho) và 5.500.000 đồng với [xe 45 chỗ](/doi-xe/hyundai-universe-45-cho).',
           'Mức giá trên tính cho cả xe. Bạn có thể chia tổng tiền thuê cho số người đi cùng để dự trù chi phí mỗi người.',
           'Khi đặt xe, hãy cho HTH biết số người, các địa chỉ cần đón và giờ bạn muốn về đến TP.HCM.',
         ],
@@ -429,7 +429,7 @@ export const articles: Article[] = [
         {
           heading: 'What the price covers',
           paragraphs: [
-            'On our 2027 rates, a Vung Tau day trip costs 3,200,000 dong in a Kia Carnival, 3,000,000 in a Ford Transit D’Car, 3,500,000 in a Solati D’Car or BMW 5 Series, 4,200,000 in the 29-seat coach and 5,500,000 in the 45-seat coach.',
+            'On our [2027 rates](/en/rates), a Vung Tau day trip costs 3,200,000 dong in a Kia Carnival, 3,000,000 in a Ford Transit D’Car, 3,500,000 in a Solati D’Car or BMW 5 Series, 4,200,000 in the [29-seat coach](/en/fleet/thaco-29-cho) and 5,500,000 in the [45-seat coach](/en/fleet/hyundai-universe-45-cho).',
             'That is the price for the whole car, not per person, and it includes the driver, fuel, tolls and passenger insurance. If you would rather stay the night, the two-day rate keeps the car and driver with you.',
             'When you book, tell us how many people, how many cases, every pickup address and what time you want to leave Vung Tau.',
           ],
@@ -503,7 +503,7 @@ export const articles: Article[] = [
       title: 'Da Lat with grandparents and small children: making seven hours easier',
       metaTitle: 'Saigon to Da Lat by private car with elderly parents and kids',
       description:
-        'Driving from Ho Chi Minh City to Da Lat with older relatives and young children: when to leave, where to sit over the Bao Loc pass, rest stops and what to keep in the cabin.',
+        'Driving to Da Lat with older relatives and young children: when to leave, where to sit over the Bao Loc pass, rest stops and what to keep in the cabin.',
       category: 'Routes',
       lead:
         'It is 305 km and about seven hours, two rest stops included. That is tiring even for fit adults. With grandparents and small children in the car, it pays to plan the departure time, the seating and the stops in advance.',
@@ -559,7 +559,7 @@ export const articles: Article[] = [
     title: 'Sài Gòn – Đà Lạt: thuê xe riêng hay đi xe giường nằm?',
     metaTitle: 'Từ TP.HCM đi Đà Lạt: thuê xe riêng hay xe giường nằm?',
     description:
-      'So sánh tổng tiền vé giường nằm với giá thuê xe riêng đi Đà Lạt cho nhóm 2, 6 hoặc 10 người.',
+      'So sánh tổng tiền vé giường nằm với giá thuê xe riêng từ TP.HCM đi Đà Lạt cho nhóm 2, 6 hoặc 10 người, cùng giờ đi và chỗ để hành lý.',
     category: 'Tuyến đường',
     minutes: 4,
     published: '2026-12-17',
@@ -579,7 +579,7 @@ export const articles: Article[] = [
         heading: 'Xe riêng',
         paragraphs: [
           'Thuê xe riêng, gia đình tự chọn giờ đi, lên xe tại nhà và xuống tại khách sạn. Nếu muốn nghỉ ở Bảo Lộc hoặc ghé ăn trưa dọc đường, bạn có thể đưa các điểm này vào lịch từ đầu.',
-          'Giá tính cho cả xe. Theo bảng giá 2027, một chiều Sài Gòn – Đà Lạt là 5.500.000 đồng với Kia Carnival (6 khách), 6.000.000 đồng với Ford Transit D’Car (9 đến 11 khách) và 6.800.000 đồng với Solati D’Car (9 đến 12 khách).',
+          'Giá tính cho cả xe. Theo [bảng giá 2027](/bang-gia), một chiều Sài Gòn – Đà Lạt là 5.500.000 đồng với Kia Carnival (6 khách), 6.000.000 đồng với Ford Transit D’Car (9 đến 11 khách) và 6.800.000 đồng với Solati D’Car (9 đến 12 khách).',
         ],
       },
       {
@@ -618,7 +618,7 @@ export const articles: Article[] = [
       title: 'Saigon to Da Lat: private car or sleeper bus?',
       metaTitle: 'Saigon to Da Lat: private car with driver or sleeper bus?',
       description:
-        'An honest comparison of a private car with driver and the sleeper bus from Ho Chi Minh City to Da Lat: cost for the whole group, timing, pickup, luggage, and when the bus makes more sense.',
+        'Private car with driver or sleeper bus from Ho Chi Minh City to Da Lat: total cost for your group, timing, pickup, luggage and when the bus makes more sense.',
       category: 'Routes',
       lead:
         'For one or two people, the sleeper bus costs a fraction of a private car. From five or six people up, the gap in price narrows a lot, while the difference in timing and convenience stays the same.',
@@ -714,7 +714,7 @@ export const articles: Article[] = [
       {
         heading: 'Giá',
         paragraphs: [
-          'Theo bảng giá 2027, gói một ngày Sài Gòn – sân The Bluffs là 3.200.000 đồng với Ford Transit D’Car, 3.500.000 đồng với Solati D’Car và 3.800.000 đồng với Kia Carnival hoặc BMW 5 Series. Giá tính cho cả xe, đã gồm tài xế, nhiên liệu, phí cầu đường và bảo hiểm hành khách.',
+          'Theo [bảng giá 2027](/bang-gia), gói một ngày Sài Gòn – sân The Bluffs là 3.200.000 đồng với Ford Transit D’Car, 3.500.000 đồng với Solati D’Car và 3.800.000 đồng với Kia Carnival hoặc BMW 5 Series. Giá tính cho cả xe, đã gồm tài xế, nhiên liệu, phí cầu đường và bảo hiểm hành khách.',
         ],
       },
     ],

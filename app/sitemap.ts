@@ -7,8 +7,6 @@ import { pagePairs } from '@/lib/routeMap';
  * see the pair rather than two unrelated pages.
  */
 export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date();
-
   const priorityFor = (path: string) => {
     if (path === '/' || path === '/en') return 1;
     if (path.includes('book') || path.includes('dat-xe') || path.includes('gia') || path.includes('rates')) return 0.9;
@@ -20,13 +18,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     [pair.vi, pair.en].filter((path) => path !== undefined).map((path) => {
       return {
         url: `${site.url}${path === '/' ? '' : path}`,
-        lastModified: now,
+        // Only a real date: Google ignores lastmod when every page claims the build time.
+        ...(pair.updated ? { lastModified: pair.updated } : {}),
         changeFrequency: 'monthly' as const,
         priority: priorityFor(path),
         alternates: {
           languages: {
             'vi-VN': `${site.url}${pair.vi === '/' ? '' : pair.vi}`,
-            ...(pair.en ? { 'en-US': `${site.url}${pair.en}` } : {}),
+            ...(pair.en ? { en: `${site.url}${pair.en}` } : {}),
             'x-default': `${site.url}${pair.vi === '/' ? '' : pair.vi}`,
           },
         },

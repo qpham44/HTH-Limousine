@@ -1064,7 +1064,7 @@ export const guidesDec2026: Article[] = [
           alt: 'Kia Carnival trên con đường ven kênh ở miền Tây',
         },
         paragraphs: [
-          'Bạn có thể rời TP.HCM vào thứ Bảy, đến Cần Thơ ăn trưa rồi dành buổi chiều đi dạo. Nghỉ lại một đêm giúp bạn ra bến sớm hôm sau mà không cần ngồi xe hơn 3 giờ giữa đêm. Nếu muốn ghé thêm Bến Tre trên đường về, hãy hỏi lại thời gian đi để tránh xếp quá nhiều điểm trong chiều Chủ nhật.',
+          'Bạn có thể rời TP.HCM vào thứ Bảy, [đến Cần Thơ](/tuyen-duong/sai-gon-di-can-tho) ăn trưa rồi dành buổi chiều đi dạo. Nghỉ lại một đêm giúp bạn ra bến sớm hôm sau mà không cần ngồi xe hơn 3 giờ giữa đêm. Nếu muốn ghé thêm Bến Tre trên đường về, hãy hỏi lại thời gian đi để tránh xếp quá nhiều điểm trong chiều Chủ nhật.',
         ],
       },
       {

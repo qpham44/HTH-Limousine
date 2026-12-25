@@ -1145,7 +1145,8 @@
   .ghostBtn:hover { color: #1a73e8; }
 }
 
-.chipNum { color: var(--rc); }
+/* Darkened so 12px digits reach 4.5:1 on white. */
+.chipNum { color: color-mix(in srgb, var(--rc) 74%, #000000); }
 .chip[aria-pressed='true'] { background: var(--rc); color: #ffffff; border-color: transparent; }
 .chip[aria-pressed='true'] .chipNum { color: #ffffff; }
 

@@ -60,7 +60,7 @@ const copyFor = {
 export function journalIndexMetadata(locale: Locale): Metadata {
   const c = copyFor[locale];
   return {
-    title: c.indexTitle,
+    title: locale === 'en' ? 'Guides to hiring a car with a driver' : c.indexTitle,
     description: c.indexDescription,
     alternates: { canonical: paths.journal(locale), languages: alternates('/cam-nang') },
     openGraph: pageOpenGraph({
@@ -138,7 +138,8 @@ export function articleMetadata(slug: string, locale: Locale): Metadata {
   if (!base || (locale === 'en' && !base.en)) return {};
   const article = localised(base, locale);
   return {
-    title: article.metaTitle,
+    // The brand suffix is dropped when it would push the title past what Google shows.
+    title: `${article.metaTitle} | ${site.name}`.length > 60 ? { absolute: article.metaTitle } : article.metaTitle,
     description: article.description,
     alternates: {
       canonical: paths.article(locale, article.slug),

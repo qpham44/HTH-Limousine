@@ -47,6 +47,8 @@ export interface Route {
   vehicles: string[];
   faq: RouteFaq[];
   related: string[];
+  /** ISO date this page's own text last changed, when later than the price table. */
+  updated?: string;
   /** Written for an English reader, not translated. */
   en: RouteCopy;
 }
@@ -54,6 +56,7 @@ export interface Route {
 export const routes: Route[] = [
   {
     slug: 'sai-gon-di-vung-tau',
+    updated: '2026-12-25',
     nav: 'Sài Gòn – Vũng Tàu',
     h1: 'Thuê xe Sài Gòn đi Vũng Tàu',
     title: 'Thuê xe limousine đi Vũng Tàu từ 2,6 triệu',
@@ -142,6 +145,7 @@ export const routes: Route[] = [
 
   {
     slug: 'sai-gon-di-ho-tram',
+    updated: '2026-12-25',
     nav: 'Sài Gòn – Hồ Tràm',
     h1: 'Thuê xe Sài Gòn đi Hồ Tràm',
     title: 'Thuê xe Sài Gòn đi Hồ Tràm từ 3 triệu',
@@ -222,6 +226,7 @@ export const routes: Route[] = [
 
   {
     slug: 'sai-gon-di-da-lat',
+    updated: '2026-12-25',
     nav: 'Sài Gòn – Đà Lạt',
     h1: 'Thuê xe Sài Gòn đi Đà Lạt',
     title: 'Thuê xe Sài Gòn đi Đà Lạt từ 5,5 triệu',

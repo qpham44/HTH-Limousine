@@ -11,6 +11,9 @@
  * Prices are all-in: car, chauffeur, fuel, tolls and passenger insurance.
  */
 
+/** Day this table last changed on the site. Feeds the sitemap, so update it with the prices. */
+export const ratesUpdated = '2026-12-24';
+
 export const rateColumns = [
   { key: 'bmw', label: 'BMW 5 Series', short: 'BMW' },
   { key: 'carnival', label: 'Kia Carnival', short: 'Carnival' },

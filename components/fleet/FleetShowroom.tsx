@@ -85,6 +85,8 @@ export default function FleetShowroom({
   const [tall, setTall] = useState(false);
   const [still, setStill] = useState(false);
   const [ended, setEnded] = useState(false);
+  // Close enough to start downloading the film.
+  const [near, setNear] = useState(false);
   const [seen, setSeen] = useState(false);
   // Photo mode: the card shows the car's photos instead of the film.
   const [photoAt, setPhotoAt] = useState<number | null>(null);
@@ -112,6 +114,24 @@ export default function FleetShowroom({
       mq.removeEventListener('change', sync);
       rm.removeEventListener('change', sync);
     };
+  }, []);
+
+  // Fetch the film only as the card approaches. By then the screen shape is known,
+  // so a phone never downloads the landscape film as well as the portrait one.
+  useEffect(() => {
+    const el = stageRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setNear(true);
+          io.disconnect();
+        }
+      },
+      { rootMargin: '1000px 0px' },
+    );
+    io.observe(el);
+    return () => io.disconnect();
   }, []);
 
   // The first film waits until the card is mostly on screen, so the drive-in is not missed.
@@ -149,11 +169,11 @@ export default function FleetShowroom({
     setEnded(false);
     const v = videoRef.current;
     // Photos already open (opened before the card was fully in view): leave them be.
-    if (!v || still || !seen || photoOpen.current) return;
+    if (!v || still || !near || !seen || photoOpen.current) return;
     v.currentTime = 0;
     const p = v.play();
     if (p) p.catch(() => setEnded(true));
-  }, [active, shape, still, seen]);
+  }, [active, shape, still, near, seen]);
 
   // Warm the next films once the first one has played, so switching is instant.
   useEffect(() => {
@@ -337,7 +357,7 @@ export default function FleetShowroom({
               key={src}
               ref={videoRef}
               className={styles.film}
-              src={src}
+              src={near ? src : undefined}
               muted
               playsInline
               preload="auto"
