@@ -74,11 +74,15 @@ export default function PhoneArrival({
         }
       };
 
-      // Every eighth frame first, then the ones between.
+      // Every eighth frame first, enough to play the film coarsely. The ones
+      // between wait for the first touch or scroll, or a pause after the page has
+      // loaded, so they do not hold up the opening screen.
       const order: number[] = reduced ? [FRAMES - 1] : [0, FRAMES - 1];
+      const rest: number[] = [];
       if (!reduced) {
-        for (const step of [8, 4, 2, 1]) {
-          for (let i = 0; i < FRAMES; i += step) if (!order.includes(i)) order.push(i);
+        for (let i = 0; i < FRAMES; i += 8) if (!order.includes(i)) order.push(i);
+        for (const step of [4, 2, 1]) {
+          for (let i = 0; i < FRAMES; i += step) if (!order.includes(i) && !rest.includes(i)) rest.push(i);
         }
       }
       const next = () => {
@@ -97,6 +101,22 @@ export default function PhoneArrival({
           .finally(next);
       };
       for (let n = 0; n < 6; n++) next();
+
+      const waits = new AbortController();
+      let pause = 0;
+      const fill = () => {
+        waits.abort();
+        window.clearTimeout(pause);
+        if (!live || rest.length === 0) return;
+        order.push(...rest.splice(0));
+        for (let n = 0; n < 6; n++) next();
+      };
+      const afterLoad = () => { pause = window.setTimeout(fill, 2500); };
+      for (const type of ['touchstart', 'pointerdown', 'wheel', 'scroll', 'keydown']) {
+        window.addEventListener(type, fill, { passive: true, signal: waits.signal });
+      }
+      if (document.readyState === 'complete') afterLoad();
+      else window.addEventListener('load', afterLoad, { once: true, signal: waits.signal });
 
       const tell = (told: boolean) => {
         const now = stage.dataset.told;
@@ -127,6 +147,8 @@ export default function PhoneArrival({
 
       return () => {
         live = false;
+        waits.abort();
+        window.clearTimeout(pause);
         delete stage.dataset.told;
       };
     });
