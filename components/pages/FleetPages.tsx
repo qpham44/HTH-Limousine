@@ -8,22 +8,39 @@ import { SEVEN_DIR, sevenCopy, sevenSeaters } from '@/data/fleet7';
 import { rateRows } from '@/data/rates';
 import { serviceBySlug } from '@/data/services';
 import { formatVnd } from '@/lib/quote';
+import { vehicleFaq } from '@/lib/rateFaq';
 import { site } from '@/lib/site';
 import { localised, paths, t, type Locale } from '@/lib/i18n';
 import { alternates } from '@/lib/routeMap';
 import { pageOpenGraph } from '@/lib/seo';
-import JsonLd, { breadcrumbLd } from '@/components/site/JsonLd';
+import JsonLd, { breadcrumbLd, faqLd } from '@/components/site/JsonLd';
 import {
   Breadcrumbs,
   CtaBand,
   Facts,
   Gallery,
+  FaqList,
   LinkList,
+  RelatedGuides,
   pageStyles,
 } from '@/components/site/PageParts';
 import RateTable from '@/components/rates/RateTable';
 import FleetShowroom, { type ShowroomCar } from '@/components/fleet/FleetShowroom';
 import styles from '@/app/(vi)/doi-xe/fleet.module.css';
+
+/** "1,1 triệu", for page titles. */
+const inMillions = (n: number) => `${String(n / 1_000_000).replace('.', ',')} triệu`;
+
+/** Page titles use the words people search for: seats, "có tài xế", and the lowest price from data/fleet.ts. */
+const viMetaTitle: Record<string, (price: string) => string> = {
+  'bmw-520i': (price) => `Thuê xe BMW 5 Series có tài xế từ ${price}`,
+  'kia-carnival': (price) => `Thuê xe Kia Carnival 7 chỗ có tài xế từ ${price}`,
+  'ford-transit-dcar-limousine': (price) => `Thuê xe limousine 9 chỗ Transit D’Car từ ${price}`,
+  'ford-transit-16-cho': () => 'Thuê xe 16 chỗ Ford Transit có tài xế TP.HCM',
+  'hyundai-solati-dcar-limousine': (price) => `Thuê limousine Hyundai Solati D’Car từ ${price}`,
+  'thaco-29-cho': (price) => `Thuê xe 29 chỗ có tài xế TP.HCM từ ${price}`,
+  'hyundai-universe-45-cho': (price) => `Thuê xe 45 chỗ có tài xế TP.HCM từ ${price}`,
+};
 
 /** Search descriptions written per car. The price comes from data/fleet.ts. */
 const viMetaDescription: Record<string, (price: string) => string> = {
@@ -77,6 +94,7 @@ const copyFor = {
       `Với tuyến đưa đón cố định, doanh nghiệp vui lòng gửi giờ đón trả và số chuyến dự kiến mỗi tháng. HTH sẽ khảo sát tuyến trước khi báo giá.`,
     bookThis: 'Đặt dòng xe này',
     suits: (name: string) => `${name} thường được đặt cho`,
+    faq: (name: string) => `Câu hỏi thường gặp về ${name}`,
     otherVehicles: 'Các dòng xe khác',
     quoteLead: (name: string) =>
       `Giá thuê ${name} phụ thuộc vào quãng đường và số ngày thuê. HTH sẽ gửi báo giá trọn chuyến sau khi nhận lịch trình của đoàn.`,
@@ -119,6 +137,7 @@ const copyFor = {
       `The ${name} mostly runs fixed routes and monthly contracts, so the price depends on the number of runs and the hours. Send the route and we survey it before quoting.`,
     bookThis: 'Book this car',
     suits: (name: string) => `People usually book the ${name} for`,
+    faq: (name: string) => `Questions about the ${name}`,
     otherVehicles: 'Other classes',
     quoteLead: (name: string) =>
       `The ${name} is priced on the schedule, the days and the distance. Send the plan and the coordinator quotes one all-in price before the car sets off.`,
@@ -254,7 +273,9 @@ export function vehicleMetadata(slug: string, locale: Locale): Metadata {
   const luggage = locale === 'en' ? vehicle.luggageEn : vehicle.luggage;
 
   return {
-    title: c.metaTitle(name),
+    title: locale === 'vi' && viMetaTitle[slug]
+      ? { absolute: viMetaTitle[slug](vehicle.from ? inMillions(vehicle.from.amount) : '') }
+      : c.metaTitle(name),
     description: locale === 'vi' && viMetaDescription[slug]
       ? viMetaDescription[slug](vehicle.from ? formatVnd(vehicle.from.amount, locale) : '')
       : vehicle.from
@@ -298,6 +319,12 @@ export function VehiclePage({ slug, locale = 'vi' }: { slug: string; locale?: Lo
     .filter(Boolean)
     .map((s) => localised(s, locale));
 
+  const faq = vehicleFaq(
+    { name, seats: en ? vehicle.seatsEn : vehicle.seats, luggage: en ? vehicle.luggageEn : vehicle.luggage, column: vehicle.rateColumn },
+    rows,
+    locale,
+  );
+
   const productLd = {
     '@context': 'https://schema.org',
     '@type': 'Product',
@@ -321,6 +348,7 @@ export function VehiclePage({ slug, locale = 'vi' }: { slug: string; locale?: Lo
     <>
       <JsonLd data={breadcrumbLd(trail)} />
       <JsonLd data={productLd} />
+      <JsonLd data={faqLd(faq)} />
       <Breadcrumbs trail={trail} locale={locale} />
 
       <div className="wrap" style={{ paddingTop: 22 }}>
@@ -408,6 +436,17 @@ export function VehiclePage({ slug, locale = 'vi' }: { slug: string; locale?: Lo
           </div>
         </section>
       ) : null}
+
+      <section className="section section--alt section--rule-top">
+        <div className="wrap">
+          <div className={pageStyles.split}>
+            <h2>{c.faq(name)}</h2>
+            <FaqList faq={faq} />
+          </div>
+        </div>
+      </section>
+
+      <RelatedGuides page={vehicle.slug} locale={locale} />
 
       <section className="section--tight">
         <div className="wrap">

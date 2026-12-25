@@ -6,6 +6,7 @@ import { routes, routeBySlug } from '@/data/routes';
 import { rateRows } from '@/data/rates';
 import { fleetBySlug, priceText } from '@/data/fleet';
 import { formatDuration, formatVnd } from '@/lib/quote';
+import { routePriceFaq } from '@/lib/rateFaq';
 import { site } from '@/lib/site';
 import { localised, paths, t, type Locale } from '@/lib/i18n';
 import { alternates } from '@/lib/routeMap';
@@ -18,6 +19,7 @@ import {
   Facts,
   LinkList,
   PageHero,
+  RelatedGuides,
   VehicleCards,
   pageStyles,
 } from '@/components/site/PageParts';
@@ -192,6 +194,10 @@ export function RouteDetailPage({ slug, locale = 'vi' }: { slug: string; locale?
     ...rows.flatMap((r) => Object.values(r.prices).filter((v): v is number => v !== null)),
   );
 
+  // The table may also list a nearby stop. The answer is about this destination only.
+  const priceRows = rows.filter((r) => r.route.includes(base.nav.split(' – ')[1]));
+  const faq = [routePriceFaq(route.nav.replace(' – ', ' đi '), priceRows.length ? priceRows : rows, locale), ...route.faq];
+
   const serviceLd = {
     '@context': 'https://schema.org',
     '@type': 'Service',
@@ -207,7 +213,7 @@ export function RouteDetailPage({ slug, locale = 'vi' }: { slug: string; locale?
     <>
       <JsonLd data={breadcrumbLd(trail)} />
       <JsonLd data={serviceLd} />
-      <JsonLd data={faqLd(route.faq)} />
+      <JsonLd data={faqLd(faq)} />
       <Breadcrumbs trail={trail} locale={locale} />
 
       <PageHero
@@ -309,7 +315,7 @@ export function RouteDetailPage({ slug, locale = 'vi' }: { slug: string; locale?
               <h2>{c.faq(route.nav)}</h2>
               <p className="u-lead">{c.faqLead(site.phone.display)}</p>
             </div>
-            <FaqList faq={route.faq} />
+            <FaqList faq={faq} />
           </div>
         </div>
       </section>
@@ -319,6 +325,8 @@ export function RouteDetailPage({ slug, locale = 'vi' }: { slug: string; locale?
           <CtaBand title={route.h1} body={c.ctaBody} locale={locale} />
         </div>
       </section>
+
+      <RelatedGuides page={base.slug} locale={locale} />
 
       {related.length > 0 ? (
         <section className="section">

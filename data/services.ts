@@ -58,9 +58,9 @@ export const services: Service[] = [
     slug: 'dua-don-san-bay-tan-son-nhat',
     nav: 'Đưa đón sân bay',
     h1: 'Đưa đón sân bay Tân Sơn Nhất',
-    title: 'Đưa đón sân bay Tân Sơn Nhất',
+    title: 'Thuê xe đón sân bay Tân Sơn Nhất từ 1,1 triệu',
     description:
-      'Đặt xe đón hoặc tiễn tại sân bay Tân Sơn Nhất. HTH báo giá theo tuyến và theo dõi giờ hạ cánh để sắp xếp xe đón bạn.',
+      'Xe riêng có tài xế đón, tiễn sân bay Tân Sơn Nhất từ 1,1 triệu một chiều. Theo dõi giờ hạ cánh, đón bằng bảng tên, xe 4 đến 45 chỗ. Gọi 0903 760 187.',
     eyebrow: 'Dịch vụ',
     lead:
       'Khi bạn ra khỏi ga đến, tài xế sẽ chờ tại điểm hẹn với bảng tên. Nếu chuyến bay đổi giờ, HTH sẽ điều chỉnh giờ đón theo giờ hạ cánh thực tế.',
@@ -117,7 +117,7 @@ export const services: Service[] = [
       slug: 'airport-transfer-tan-son-nhat',
       nav: 'Airport transfers',
       h1: 'Tan Son Nhat airport transfers',
-      title: 'Tan Son Nhat airport transfers',
+      title: 'Tan Son Nhat airport transfer, private car',
       description:
         'Chauffeured airport transfers at Tan Son Nhat, Ho Chi Minh City. Fixed price by route, flight tracked, and a driver waiting at arrivals with a name board.',
       eyebrow: 'Service',
@@ -175,9 +175,9 @@ export const services: Service[] = [
     slug: 'thue-xe-theo-gio',
     nav: 'Thuê xe theo giờ',
     h1: 'Thuê xe theo giờ có tài xế',
-    title: 'Thuê xe theo giờ có tài xế tại TP.HCM',
+    title: 'Thuê xe theo giờ có tài xế TP.HCM từ 1,9 triệu',
     description:
-      'Thuê xe theo giờ tại TP.HCM từ 4 giờ. Một tài xế đưa đón bạn tại các điểm hẹn trong suốt thời gian thuê.',
+      'Thuê xe có tài xế theo giờ tại TP.HCM, tối thiểu 4 giờ. Nửa ngày từ 1,9 triệu, trọn ngày từ 2,5 triệu. Tài xế chờ giữa các điểm hẹn. Gọi 0903 760 187.',
     eyebrow: 'Dịch vụ',
     lead:
       'Nếu bạn có nhiều cuộc hẹn trong một buổi, tài xế sẽ đưa bạn đến từng nơi và chờ gần đó. Thời gian thuê tối thiểu là 4 giờ.',
@@ -282,9 +282,9 @@ export const services: Service[] = [
     slug: 'thue-xe-theo-ngay',
     nav: 'Thuê xe theo ngày',
     h1: 'Thuê xe theo ngày có tài xế',
-    title: 'Thuê xe theo ngày có tài xế tại TP.HCM',
+    title: 'Thuê xe 1 ngày có tài xế TP.HCM từ 2,5 triệu',
     description:
-      'Đặt xe có tài xế cho một ngày làm việc tại TP.HCM hoặc một chuyến đi tỉnh. HTH báo giá theo lịch trình của bạn.',
+      'Thuê xe theo ngày có tài xế tại TP.HCM: 8 đến 10 giờ nội thành từ 2,5 triệu, đi Củ Chi, Cần Giờ, Vũng Tàu trong ngày. Xe 4 đến 45 chỗ. Gọi 0903 760 187.',
     eyebrow: 'Dịch vụ',
     lead:
       'Bạn có thể dành cả ngày gặp đối tác ở nhiều nơi trong thành phố hoặc đi tỉnh và về trong ngày. HTH sẽ sắp xếp xe theo giờ hẹn của bạn.',
@@ -335,7 +335,7 @@ export const services: Service[] = [
       slug: 'daily-car-hire',
       nav: 'By the day',
       h1: 'Daily car hire with a chauffeur',
-      title: 'Daily chauffeured car hire',
+      title: 'Car rental with driver in Ho Chi Minh City',
       description:
         'Chauffeured car hire by the day in Ho Chi Minh City or out to the southern provinces. One driver for the whole trip, one price agreed before you leave.',
       eyebrow: 'Service',
@@ -375,7 +375,7 @@ export const services: Service[] = [
     slug: 'thue-xe-doanh-nghiep',
     nav: 'Xe cho doanh nghiệp',
     h1: 'Đưa đón nhân viên và khách doanh nghiệp',
-    title: 'Đưa đón nhân viên và khách doanh nghiệp',
+    title: 'Thuê xe doanh nghiệp, đưa đón nhân viên TP.HCM',
     description:
       'Thuê xe đưa đón nhân viên theo ca, đón khách và phục vụ các tuyến nhà máy. HTH khảo sát lộ trình và báo giá theo tháng.',
     eyebrow: 'Dịch vụ',
@@ -478,9 +478,9 @@ export const services: Service[] = [
     slug: 'tour-du-lich',
     nav: 'Thuê xe du lịch, đi tỉnh',
     h1: 'Thuê xe du lịch và đi tỉnh',
-    title: 'Thuê xe đi tỉnh và tour du lịch có tài xế',
+    title: 'Thuê xe du lịch có tài xế từ TP.HCM đi tỉnh',
     description:
-      'Thuê xe từ TP.HCM đi biển, lên Đà Lạt hoặc tham quan miền Tây. HTH tư vấn giờ đón, điểm nghỉ và báo giá trọn chuyến.',
+      'Thuê xe du lịch 4 đến 45 chỗ có tài xế từ TP.HCM đi Vũng Tàu, Phan Thiết, Đà Lạt, Nha Trang, miền Tây. Báo giá trọn chuyến. Gọi 0903 760 187.',
     eyebrow: 'Dịch vụ',
     lead:
       'Bạn đã đặt phòng ở Hồ Tràm, Phan Thiết hay Đà Lạt? HTH sẽ dựa vào giờ nhận phòng để gợi ý giờ khởi hành. Với chuyến đi xa đến Đà Nẵng, Huế hoặc Hà Nội, chúng tôi cùng bạn chia từng chặng để cả đoàn có thời gian nghỉ.',

@@ -111,10 +111,10 @@ export const routes: Route[] = [
       slug: 'saigon-to-vung-tau',
       nav: 'Saigon to Vung Tau',
       h1: 'Car and chauffeur, Saigon to Vung Tau',
-      title: 'Saigon to Vung Tau by chauffeured car',
+      title: 'Saigon to Vung Tau by car: 125 km, 2h15',
       description:
         'Chauffeured car from Ho Chi Minh City to Vung Tau: 125 km, about 2 hours 15 minutes. All-in prices one way, for the day or two days and a night.',
-      lead: 'The route we drive most. 125 km on the Long Thanh expressway, and a little over two hours if you leave early.',
+      lead: 'Vung Tau is 125 km from Saigon, about 2 hours 15 minutes by car on the Long Thanh expressway. It is the route we drive most.',
       body: [
         'The road barely varies: the Ho Chi Minh City to Long Thanh expressway, onto Highway 51, through Ba Ria and down into Vung Tau. There is no meaningful choice of route, so the time depends almost entirely on when you leave the city.',
         'The hours to watch are Friday afternoon and Saturday morning, when Highway 51 around Ba Ria backs up. Weekenders usually leave before six in the morning or after eight at night to miss it.',
@@ -151,7 +151,7 @@ export const routes: Route[] = [
     title: 'Thuê xe Sài Gòn đi Hồ Tràm từ 3 triệu',
     description:
       'Xe riêng có tài xế từ TP.HCM đến tận resort Hồ Tràm, sân golf The Bluffs. Giá trong ngày từ 3 triệu, đã gồm nhiên liệu, phí cầu đường. Gọi 0903 760 187.',
-    lead: 'Đi Hồ Tràm thường lâu hơn đi Vũng Tàu khoảng 15 phút. HTH đón khách đến các khu nghỉ dưỡng ven biển và sân golf The Bluffs.',
+    lead: 'Từ TP.HCM đến Hồ Tràm khoảng 130 km, đi xe mất khoảng 2 giờ 30 phút. HTH đón khách đến các khu nghỉ dưỡng ven biển và sân golf The Bluffs.',
     km: 130,
     minutes: 150,
     image: '/img/photos/v1/pages/ho-tram.webp',
@@ -187,6 +187,10 @@ export const routes: Route[] = [
         a: 'Transit D’Car có thể chở bốn bộ gậy trong cốp mà vẫn đủ ghế cho khách. Nếu nhóm mang nhiều hơn, HTH sẽ sắp xếp xe lớn hơn hoặc thêm xe.',
       },
       {
+        q: 'Đoàn 12 đến 16 người đi Hồ Tràm nên thuê xe nào?',
+        a: 'Đến 12 người, bạn có thể chọn Solati D’Car. Đông hơn thì chọn Ford Transit 16 chỗ, HTH báo giá theo ngày đi và nơi nghỉ của đoàn. Nếu mang nhiều vali, hãy gửi số lượng trước.',
+      },
+      {
         q: 'Có đón tại sân bay Tân Sơn Nhất đi thẳng Hồ Tràm không?',
         a: 'Có. Bạn gửi số hiệu chuyến bay để tài xế đón tại ga đến và đưa bạn đi thẳng Hồ Tràm.',
       },
@@ -196,10 +200,10 @@ export const routes: Route[] = [
       slug: 'saigon-to-ho-tram',
       nav: 'Saigon to Ho Tram',
       h1: 'Car and chauffeur, Saigon to Ho Tram',
-      title: 'Saigon to Ho Tram by chauffeured car',
+      title: 'Saigon to Ho Tram by car: 130 km, 2h30',
       description:
         'Chauffeured car from Ho Chi Minh City to Ho Tram: 130 km, about 2 hours 30 minutes. All-in prices for the Ho Tram resorts and The Bluffs golf course.',
-      lead: 'About fifteen minutes further than Vung Tau and far quieter. The usual run for resort guests and for tee times at The Bluffs.',
+      lead: 'Ho Tram is 130 km from Saigon, about 2 hours 30 minutes by car. The usual run for resort guests and for tee times at The Bluffs.',
       body: [
         'The same road as Vung Tau as far as Ba Ria, then off onto the coast road through Long Hai to Ho Tram. The last stretch runs beside the sea, wide and largely empty.',
         'Golfers book very early pickups to make their tee time, which means leaving the city around four in the morning. Our chauffeurs take that booking often enough that it needs no explaining.',
@@ -281,10 +285,10 @@ export const routes: Route[] = [
       slug: 'saigon-to-da-lat',
       nav: 'Saigon to Da Lat',
       h1: 'Car and chauffeur, Saigon to Da Lat',
-      title: 'Saigon to Da Lat by chauffeured car',
+      title: 'Saigon to Da Lat by car: 305 km, 7 hours',
       description:
         'Chauffeured car from Ho Chi Minh City to Da Lat: 305 km, around 7 hours driving. All-in prices one way, two days and three days, for 4 to 45 seats.',
-      lead: 'Seven hours on the road, including the Bao Loc pass. This is the trip where the seat you sit in decides what state you arrive in.',
+      lead: 'Da Lat is 305 km from Saigon, about 7 hours by car with two stops and the Bao Loc pass on the way. On a drive this long, the seat matters.',
       body: [
         'The road runs through Dau Giay and Bao Loc, then climbs. The Bao Loc pass is the slowest part and the part that makes people car sick if they are in a hard seat or the back row.',
         'Seven hours is the realistic figure and it already includes two stops. Driving it straight through is quicker, but nobody has asked for that twice.',
@@ -312,11 +316,12 @@ export const routes: Route[] = [
 
   {
     slug: 'sai-gon-di-phan-thiet',
+    updated: '2026-12-25',
     nav: 'Sài Gòn – Phan Thiết',
     h1: 'Thuê xe Sài Gòn đi Phan Thiết, Mũi Né',
-    title: 'Thuê xe từ TP.HCM đi Phan Thiết, Mũi Né',
+    title: 'Thuê xe đi Phan Thiết, Mũi Né từ 4,5 triệu',
     description:
-      'Xem giá thuê xe đi Phan Thiết và Mũi Né trong ngày hoặc 2 ngày 1 đêm. Từ TP.HCM đến Phan Thiết khoảng 205 km, mất khoảng 4 giờ.',
+      'Xe riêng có tài xế từ TP.HCM đi Phan Thiết, Mũi Né: trong ngày từ 4,5 triệu, 2 ngày 1 đêm từ 6,8 triệu. Đường 205 km, khoảng 4 giờ. Gọi 0903 760 187.',
     lead: 'Đi theo cao tốc Dầu Giây – Phan Thiết, bạn sẽ đến nơi sau khoảng 4 giờ. Tuyến này ít đoạn đèo.',
     km: 205,
     minutes: 240,
@@ -362,10 +367,10 @@ export const routes: Route[] = [
       slug: 'saigon-to-phan-thiet',
       nav: 'Saigon to Phan Thiet',
       h1: 'Car and chauffeur, Saigon to Phan Thiet and Mui Ne',
-      title: 'Saigon to Phan Thiet and Mui Ne by car',
+      title: 'Saigon to Phan Thiet, Mui Ne: 205 km, 4 hours',
       description:
         'Chauffeured car from Ho Chi Minh City to Phan Thiet and Mui Ne: 205 km, about 4 hours. All-in prices for a day trip or two days and a night.',
-      lead: 'Four hours on the Dau Giay to Phan Thiet expressway. Considerably shorter than Da Lat, and with almost no mountain road.',
+      lead: 'Phan Thiet is 205 km from Saigon, about 4 hours by car on the Dau Giay to Phan Thiet expressway. Mui Ne is another 20 minutes along the coast.',
       body: [
         'The expressway has cut this run to around four hours, which makes Phan Thiet a sensible day trip. A few years ago it was not.',
         'Mui Ne is another twenty minutes beyond the centre of Phan Thiet, along the coast. If your hotel is in Mui Ne, add that to the arrival time.',
@@ -389,11 +394,12 @@ export const routes: Route[] = [
 
   {
     slug: 'sai-gon-di-can-tho',
+    updated: '2026-12-25',
     nav: 'Sài Gòn – Cần Thơ',
     h1: 'Thuê xe Sài Gòn đi Cần Thơ, miền Tây',
-    title: 'Thuê xe từ TP.HCM đi Cần Thơ, miền Tây',
+    title: 'Thuê xe Sài Gòn đi Cần Thơ từ 4,2 triệu',
     description:
-      'Đi Cần Thơ từ TP.HCM mất khoảng 3 giờ 15 phút cho chặng 170 km. Xem giá đi về trong ngày và lịch trình 2 ngày 1 đêm.',
+      'Thuê xe riêng có tài xế từ TP.HCM đi Cần Thơ, miền Tây: trong ngày từ 4,2 triệu, 2 ngày 1 đêm từ 6,5 triệu. 170 km, khoảng 3 giờ 15. Gọi 0903 760 187.',
     lead: 'Qua cao tốc Trung Lương và cầu Mỹ Thuận, xe đến Cần Thơ sau khoảng 3 giờ 15 phút. Từ đây, bạn có thể đi tiếp đến các tỉnh miền Tây.',
     km: 170,
     minutes: 195,
@@ -439,10 +445,10 @@ export const routes: Route[] = [
       slug: 'saigon-to-can-tho',
       nav: 'Saigon to Can Tho',
       h1: 'Car and chauffeur, Saigon to Can Tho and the Mekong',
-      title: 'Saigon to Can Tho and the Mekong Delta',
+      title: 'Saigon to Can Tho by car: 170 km, 3h15',
       description:
         'Chauffeured car from Ho Chi Minh City to Can Tho and the Mekong Delta: 170 km, about 3 hours 15 minutes. All-in prices for a day or a longer itinerary.',
-      lead: 'Three and a quarter hours on the Trung Luong expressway and over the Can Tho bridge. The start of most Mekong itineraries.',
+      lead: 'Can Tho is 170 km from Saigon, about 3 hours 15 minutes by car over the Trung Luong expressway and the Can Tho bridge. Most Mekong itineraries start here.',
       body: [
         'Expressway as far as Trung Luong, then Highway 1 through Cai Be and Vinh Long and across the Can Tho bridge. Good road, easy going.',
         'Most people going to Can Tho are not stopping at Can Tho. It is the first leg of something longer, down to Soc Trang or Ca Mau, or round through Ben Tre and Tra Vinh. Send the whole itinerary and we price the trip rather than each leg.',

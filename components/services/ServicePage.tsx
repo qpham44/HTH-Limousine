@@ -17,6 +17,7 @@ import {
   FaqList,
   LinkList,
   PageHero,
+  RelatedGuides,
   Steps,
   VehicleCards,
   pageStyles,
@@ -199,6 +200,8 @@ export default function ServicePage({ slug, locale = 'vi' }: { slug: string; loc
           <CtaBand locale={locale} />
         </div>
       </section>
+
+      <RelatedGuides page={base.slug} locale={locale} />
 
       <section className="section">
         <div className="wrap">

@@ -87,6 +87,12 @@ export const legacyRedirects: Redirect[] = [
   { source: '/tuyen-dung-hth/:slug*', destination: '/lien-he', permanent: true },
   { source: '/thong-tin-tuyen-dung.html', destination: '/lien-he', permanent: true },
   { source: '/vi/tuyen-dung-hth.html', destination: '/lien-he', permanent: true },
+  // Old addresses Search Console still reported as 404 on 24 Dec 2026.
+  { source: '/khach-hang-hth/:slug*', destination: '/#khach-hang', permanent: true },
+  { source: '/component/:path*', destination: '/lien-he', permanent: true },
+  { source: '/tin-tuc.feed', destination: '/cam-nang', permanent: true },
+  { source: '/en/news.feed', destination: '/en/guides', permanent: true },
+  { source: '/media/pdf/:path*', destination: '/tuyen-duong', permanent: true },
   { source: '/en/about-us.html', destination: '/en/about', permanent: true },
   { source: '/en/brief-introduction.html', destination: '/en/about', permanent: true },
   { source: '/en/core-values.html', destination: '/en/about', permanent: true },

@@ -18,6 +18,7 @@ import {
   CtaBand,
   FaqList,
   LinkList,
+  RelatedGuides,
   PageHero,
   pageStyles,
 } from '@/components/site/PageParts';
@@ -38,9 +39,9 @@ const C = {
     servicesCtaBody: 'Xe cưới, đoàn phim, lịch lưu diễn hay đón đoàn ngoại giao. Bạn mô tả nhu cầu, chúng tôi sắp xếp xe và tài xế.',
     servicesMore: 'Xem thông tin xe →',
 
-    ratesTitle: 'Bảng giá thuê xe có tài xế tại TP.HCM',
+    ratesTitle: 'Bảng giá thuê xe có tài xế TP.HCM năm 2027',
     ratesDescription:
-      'Tra giá thuê xe có tài xế theo tuyến, thời gian thuê và dòng xe. Liên hệ HTH để nhận báo giá cho lịch trình riêng.',
+      'Bảng giá thuê xe 4, 7, 9, 12, 29 và 45 chỗ có tài xế tại TP.HCM: sân bay, theo ngày, đi Vũng Tàu, Đà Lạt, Phan Thiết, Cần Thơ. Gọi 0903 760 187.',
     ratesH1: 'Biết trước giá thuê cho cả chuyến',
     ratesLead:
       'Giá trong bảng áp dụng cho cả xe, đã bao gồm tài xế, nhiên liệu và phí cầu đường. Nếu đi đúng lịch trình đã xác nhận, bạn chỉ thanh toán số tiền đã thống nhất.',
@@ -196,7 +197,7 @@ const C = {
     servicesCtaBody: 'Weddings, film crews, artist tours, diplomatic parties. Call and describe the situation and we will arrange it.',
     servicesMore: 'Read more →',
 
-    ratesTitle: 'Chauffeured car rates in Ho Chi Minh City',
+    ratesTitle: 'Limousine and car with driver prices, Saigon',
     ratesDescription:
       'All-in rates from HTH Limousine: airport transfers, half and full days in the city, and routes out to the provinces, for vehicles from 4 to 45 seats.',
     ratesH1: 'One price, agreed before the car sets off',
@@ -426,6 +427,8 @@ export function RatesPage({ locale = 'vi' }: { locale?: Locale }) {
           </div>
         </div>
       </section>
+
+      <RelatedGuides page="bang-gia" locale={locale} />
 
       <section className="section--tight">
         <div className="wrap">

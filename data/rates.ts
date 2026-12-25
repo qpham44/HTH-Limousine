@@ -9,6 +9,9 @@
  * and 1.200.000.
  *
  * Prices are all-in: car, chauffeur, fuel, tolls and passenger insurance.
+ *
+ * The lowest prices are also written into page titles and descriptions in
+ * data/routes.ts and data/services.ts. Change them there when this table changes.
  */
 
 /** Day this table last changed on the site. Feeds the sitemap, so update it with the prices. */
