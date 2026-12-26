@@ -25,11 +25,11 @@ const first: Record<string, string[]> = {
   'hyundai-universe-45-cho': ['thue-xe-29-cho-hay-45-cho-tphcm', 'thue-xe-cho-hoi-nghi-su-kien'],
   // Services
   'thue-xe-limousine-tphcm': ['gia-thue-xe-limousine-9-cho-tphcm', 'solati-dcar-hay-transit-dcar', 'xe-limousine-dcar-la-gi', 'sai-gon-da-lat-xe-rieng-hay-xe-giuong-nam'],
-  'dua-don-san-bay-tan-son-nhat': ['don-khach-san-bay-tan-son-nhat', 'tan-son-nhat-ve-trung-tam-mat-bao-lau', 'chon-xe-theo-so-vali', 'don-doi-tac-nuoc-ngoai-can-chuan-bi'],
+  'dua-don-san-bay-tan-son-nhat': ['don-khach-san-bay-tan-son-nhat', 'san-bay-long-thanh-khi-nao-khai-thac', 'tan-son-nhat-ve-trung-tam-mat-bao-lau', 'chon-xe-theo-so-vali', 'don-doi-tac-nuoc-ngoai-can-chuan-bi'],
   'thue-xe-theo-gio': ['thue-xe-theo-gio-theo-ngay-hay-theo-tuyen', 'don-doi-tac-nuoc-ngoai-can-chuan-bi', 'thue-xe-4-cho-co-tai-xe-tphcm', 'bao-gia-thue-xe-gom-nhung-gi'],
-  'thue-xe-theo-ngay': ['thue-xe-theo-gio-theo-ngay-hay-theo-tuyen', 'thue-xe-co-tai-xe-tphcm-can-biet-gi', 'thue-xe-tu-lai-hay-co-tai-xe', 'thue-xe-7-cho-co-tai-xe-tphcm'],
+  'thue-xe-theo-ngay': ['di-nui-ba-den-tu-tphcm-trong-ngay', 'thue-xe-theo-gio-theo-ngay-hay-theo-tuyen', 'thue-xe-co-tai-xe-tphcm-can-biet-gi', 'thue-xe-tu-lai-hay-co-tai-xe', 'thue-xe-7-cho-co-tai-xe-tphcm'],
   'thue-xe-doanh-nghiep': ['thue-xe-theo-thang-cho-doanh-nghiep', 'thue-xe-cho-hoi-nghi-su-kien', 'don-doi-tac-nuoc-ngoai-can-chuan-bi', 'bao-gia-thue-xe-gom-nhung-gi'],
-  'tour-du-lich': ['cuoi-tuan-tu-tphcm-di-dau-bang-xe-rieng', 'du-lich-vung-tau', 'du-lich-phan-thiet-mui-ne', 'du-lich-da-lat', 'du-lich-ho-tram', 'du-lich-can-tho-mien-tay'],
+  'tour-du-lich': ['cuoi-tuan-tu-tphcm-di-dau-bang-xe-rieng', 'sai-gon-di-nha-trang-bao-nhieu-km-may-tieng', 'di-nui-ba-den-tu-tphcm-trong-ngay', 'du-lich-vung-tau', 'du-lich-phan-thiet-mui-ne', 'du-lich-da-lat', 'du-lich-ho-tram', 'du-lich-can-tho-mien-tay'],
   // Rates
   'bang-gia': ['bao-gia-thue-xe-gom-nhung-gi', 'gia-thue-xe-limousine-9-cho-tphcm', 'thue-xe-di-vung-tau-1-chieu-hay-khu-hoi', 'thue-xe-7-cho-co-tai-xe-tphcm', 'thue-xe-16-cho-co-tai-xe-tphcm', 'thue-xe-29-cho-hay-45-cho-tphcm'],
 };

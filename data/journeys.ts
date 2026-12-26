@@ -195,8 +195,8 @@ export const journeys: Journey[] = [
     tier: 2,
     anchor: 'e',
     tagline: {
-      vi: 'Sân bay mới của vùng, dự kiến đón chuyến bay thương mại từ tháng 12/2026.',
-      en: 'The region’s new airport, due to open to commercial flights in December 2026.',
+      vi: 'Sân bay mới của vùng, chưa đón khách. Mốc khai thác đang được đề xuất là tháng 10/2027.',
+      en: 'The region’s new airport, not yet open to passengers. The proposed opening is October 2027.',
     },
     highlights: [
       h('Nhà ga hình hoa sen', 'The lotus terminal',
