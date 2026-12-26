@@ -105,6 +105,57 @@ const baseFleet: Vehicle[] = [
       'BMW 5 Series phù hợp khi cần đón đối tác tại khách sạn hoặc đưa khách đến cuộc họp. Khoang xe riêng tư để khách nghỉ ngơi hay xem lại tài liệu trên đường.',
     introEn:
       'Meeting a partner under a hotel portico, taking the board to a meeting, following a diplomatic party. The chauffeur knows when to speak and when not to.',
+    guide: [
+      {
+        heading: 'Ai nên thuê BMW 5 Series?',
+        paragraphs: [
+          'BMW 5 Series hợp để chở một đến ba khách, từ đón đối tác ở sân bay, đưa ban giám đốc đi công tác cho tới đi họp nhiều nơi trong ngày. Khoang sau yên tĩnh và đủ riêng tư, nên khách dễ gọi điện hay xem lại tài liệu ngay trên xe.',
+          'Cốp xe xếp được 2 vali lớn. Nếu khách mang nhiều hành lý hơn hoặc đi từ bốn người, bạn chuyển sang [Kia Carnival](/doi-xe/kia-carnival) sẽ vừa vặn hơn.',
+        ],
+      },
+      {
+        heading: 'Giá thuê BMW 5 Series có tài xế',
+        paragraphs: [
+          'Đưa đón giữa sân bay Tân Sơn Nhất và trung tâm giá 1.500.000đ một chiều. Chạy trong nội thành thì nửa ngày 2.000.000đ, còn trọn ngày 8 đến 10 giờ là 2.800.000đ.',
+          'Chặng Bình Dương hoặc Biên Hòa một ngày giá 3.000.000đ, còn Vũng Tàu trong ngày 3.500.000đ. Mức giá đã gồm tài xế, nhiên liệu, phí cầu đường và bảo hiểm hành khách, chưa gồm VAT.',
+        ],
+      },
+      {
+        heading: 'Thuê BMW đón đối tác cần chuẩn bị gì?',
+        paragraphs: [
+          'Bạn chỉ cần gửi cho HTH số hiệu chuyến bay, tên khách, địa chỉ khách sạn cùng lịch họp trong ngày. Tài xế sẽ canh theo giờ hạ cánh để đón, nên chuyến bay có trễ bạn cũng không phải gọi báo lại nhiều lần.',
+          'Bạn xem thêm bài [đón đối tác nước ngoài cần chuẩn bị gì](/cam-nang/don-doi-tac-nuoc-ngoai-can-chuan-bi) để nắm danh sách việc nên làm trước ngày khách đến.',
+        ],
+      },
+      {
+        heading: 'Nên thuê theo giờ hay trọn ngày?',
+        paragraphs: [
+          'Chỉ có một cuộc họp thì bạn [thuê theo giờ](/thue-xe-theo-gio) cho gọn, tối thiểu 4 giờ. Còn khi lịch có từ hai cuộc hẹn ở hai quận trở lên, thuê trọn ngày thường thoải mái hơn vì xe chờ sẵn sau mỗi buổi.',
+        ],
+      },
+    ],
+    guideEn: [
+      {
+        heading: 'Who is the BMW 5 Series for?',
+        paragraphs: [
+          'One to three passengers: a guest arriving at the airport, a day of meetings around the city, or a manager travelling on business. The back seat is quiet enough for a phone call.',
+          'The boot takes two large suitcases. With more luggage, or four people or more, choose the [Kia Carnival](/en/fleet/kia-carnival).',
+        ],
+      },
+      {
+        heading: 'What does a BMW with driver cost?',
+        paragraphs: [
+          'A transfer between Tan Son Nhat airport and the city centre is 1,500,000 dong one way. In the city, a half day is 2,000,000 and a full day of 8 to 10 hours is 2,800,000.',
+          'A day in Binh Duong or Bien Hoa is 3,000,000, and a day trip to Vung Tau is 3,500,000. Prices include the driver, fuel, tolls and passenger insurance. VAT is extra.',
+        ],
+      },
+      {
+        heading: 'By the hour or for the day?',
+        paragraphs: [
+          'For a single meeting, book [by the hour](/en/hourly-chauffeur-hire), with a minimum of four hours. For two or more meetings in different districts, a full day is usually easier, because the car waits for you after each one.',
+        ],
+      },
+    ],
     hero: '/img/photos/v1/bmw/hero.webp',
     heroAlt: 'BMW 5 Series màu xanh đậm đỗ bên bờ sông Sài Gòn',
     gallery: [],
@@ -129,6 +180,58 @@ const baseFleet: Vehicle[] = [
       'Với gia đình hoặc nhóm công tác 4–5 người, Kia Carnival còn khá nhiều chỗ để hành lý. Cửa trượt điện giúp khách lên xuống dễ dàng khi xe đỗ sát lề hoặc cạnh xe khác.',
     introEn:
       'Room for a family or a working group of four or five, with the boot still free. The power sliding doors make boarding easy in tight downtown kerbside spots.',
+    guide: [
+      {
+        heading: 'Kia Carnival chở được mấy người?',
+        paragraphs: [
+          'Bản Carnival của HTH là xe 7 chỗ, đi được 6 khách cùng một tài xế. Khoang hành lý phía sau chứa được 4 vali lớn, đủ cho một gia đình đi từ sân bay về hoặc đi nghỉ vài ngày.',
+          'Trường hợp đoàn có 7 khách và bạn đang tìm Carnival 8 chỗ, hãy cân nhắc [Ford Transit D’Car](/doi-xe/ford-transit-dcar-limousine) chở được 9 đến 11 khách. Nhiều tuyến đi bằng Transit D’Car có mức giá ngang hoặc thấp hơn Carnival.',
+        ],
+      },
+      {
+        heading: 'Giá thuê Kia Carnival có tài xế',
+        paragraphs: [
+          'Chặng đưa đón giữa sân bay Tân Sơn Nhất và trung tâm thành phố giá 1.100.000đ một chiều. Nếu thuê đi trong nội thành, nửa ngày là 1.900.000đ, còn trọn ngày 8 đến 10 giờ là 2.500.000đ.',
+          'Với tuyến Vũng Tàu, xe có giá 3.000.000đ một chiều và 3.200.000đ cho chuyến đi về trong ngày. Mức giá trên đã gồm tài xế, nhiên liệu, phí cầu đường và bảo hiểm hành khách, chưa gồm VAT.',
+        ],
+      },
+      {
+        heading: 'Khi nào nên chọn Carnival?',
+        paragraphs: [
+          'Dòng này hợp với gia đình có trẻ nhỏ hay ông bà nhờ cửa lùa điện mở rộng, bước lên dễ hơn so với xe gầm cao. Hàng ghế thứ hai bố trí hai ghế tách riêng, ngả lưng thoải mái khi chạy đường dài.',
+          'Khi đi họp chỉ có một đến ba khách, bạn có thể đổi sang [BMW 5 Series](/doi-xe/bmw-520i). Nếu đoàn mang nhiều hành lý và còn phân vân, bài [gia đình 6 người đi Carnival hay Solati](/cam-nang/gia-dinh-6-nguoi-carnival-hay-solati) sẽ giúp bạn dễ so sánh.',
+        ],
+      },
+      {
+        heading: 'Thuê Carnival theo ngày hay theo tháng?',
+        paragraphs: [
+          'Chỉ cần xe vài buổi thì bạn cứ [thuê theo ngày](/thue-xe-theo-ngay). Còn nếu dùng xe gần như mỗi ngày làm việc, bạn nên xem qua [thuê xe theo tháng](/thue-xe-theo-thang) rồi gửi lộ trình cho HTH để nhận báo giá riêng.',
+        ],
+      },
+    ],
+    guideEn: [
+      {
+        heading: 'How many people fit in the Carnival?',
+        paragraphs: [
+          'Our Carnival is the seven-seat version: six passengers and the driver. The boot holds four large suitcases, enough for a family arriving from the airport or going away for a few days.',
+          'If you are seven people looking for an eight-seat car, take the [Ford Transit D’Car](/en/fleet/ford-transit-dcar-limousine), which seats 9 to 11. On many routes it costs the same or less.',
+        ],
+      },
+      {
+        heading: 'What does a Kia Carnival with driver cost?',
+        paragraphs: [
+          'A transfer between Tan Son Nhat airport and the city centre is 1,100,000 dong one way. In the city, a half day is 1,900,000 and a full day of 8 to 10 hours is 2,500,000.',
+          'Vung Tau is 3,000,000 one way and 3,200,000 for a day trip. Prices include the driver, fuel, tolls and passenger insurance. VAT is extra.',
+        ],
+      },
+      {
+        heading: 'When to choose it',
+        paragraphs: [
+          'The wide sliding doors make it easy for small children and older relatives to get in, and the second row has two separate reclining seats. For one to three people going to meetings, the [BMW 5 Series](/en/fleet/bmw-520i) is a better fit.',
+          'If you need the car on most working days, ask us about [monthly hire](/en/monthly-car-hire).',
+        ],
+      },
+    ],
     hero: '/img/photos/v1/carnival/hero.webp',
     heroAlt: 'Kia Carnival màu đen đỗ cạnh bờ biển',
     gallery: [],
@@ -227,6 +330,59 @@ const baseFleet: Vehicle[] = [
       'Hyundai Universe có ghế ngả với tựa chân, khoang hành lý dưới sàn và micro cho hướng dẫn viên. Nếu đoàn cần nhiều xe, một điều phối viên của HTH sẽ phụ trách chung.',
     introEn:
       'Reclining seats with footrests, an under-floor hold, and a PA system for the guide. A movement of several hundred guests still runs through one coordinator.',
+    guide: [
+      {
+        heading: 'Khi nào nên thuê xe 45 chỗ?',
+        paragraphs: [
+          'Bạn nên thuê xe 45 chỗ khi đoàn từ 30 người trở lên, như công ty đi du lịch, dự hội nghị, trường học hoặc đoàn đi lễ. Xe có hầm hành lý dưới sàn, micro cho hướng dẫn viên và ghế ngả để nghỉ lưng trên đường dài.',
+          'Còn nếu đoàn chỉ khoảng 20 đến 25 người, chọn [xe 29 chỗ](/doi-xe/thaco-29-cho) sẽ đỡ tốn kém và dễ vào đường nhỏ hơn.',
+        ],
+      },
+      {
+        heading: 'Giá thuê xe 45 chỗ là bao nhiêu?',
+        paragraphs: [
+          'Đi nội thành, xe 45 chỗ giá 3.200.000đ một ngày 8 đến 10 giờ, còn nửa ngày là 2.400.000đ. Với chuyến đi về trong ngày, tuyến Tây Ninh giá 5.000.000đ và tuyến Vũng Tàu 5.500.000đ.',
+          'Lịch 2 ngày 1 đêm đi Vũng Tàu giá 8.000.000đ, còn tuyến [Nha Trang](/tuyen-duong/sai-gon-di-nha-trang) 3 ngày 2 đêm là 18.000.000đ. Các mức giá này chưa gồm VAT; từ 2 ngày trở lên, ăn nghỉ của tài xế được tách thành một dòng riêng.',
+        ],
+      },
+      {
+        heading: 'Xe 45 chỗ tính ra mỗi người bao nhiêu tiền?',
+        paragraphs: [
+          'Đoàn 40 người đi Vũng Tàu trong ngày tốn khoảng 137.500đ mỗi người tiền xe, chưa gồm VAT. Số khách càng sát ghế xe thì tiền chia đầu người càng nhẹ.',
+          'Khi đoàn khoảng 30 người, bạn nên so thêm phương án đi hai xe nhỏ bằng bảng giá đối chiếu trong bài [thuê xe 29 chỗ hay 45 chỗ](/cam-nang/thue-xe-29-cho-hay-45-cho-tphcm).',
+        ],
+      },
+      {
+        heading: 'Xe 45 chỗ đón khách ở đâu cho tiện?',
+        paragraphs: [
+          'Vì thân xe dài, khó vào hẻm và nhiều đường nhỏ, bạn nên hẹn đoàn ở cổng công ty, bãi xe khách sạn hoặc đoạn đường rộng có chỗ dừng.',
+          'Trước khi đặt, bạn gửi điểm hẹn để HTH xem xe có vào được không và gợi ý chỗ khác nếu cần. Dù đoàn thuê nhiều xe, bạn vẫn chỉ làm việc với một điều phối viên.',
+        ],
+      },
+    ],
+    guideEn: [
+      {
+        heading: 'When does a 45-seat coach make sense?',
+        paragraphs: [
+          'It suits groups of 30 or more, such as company trips, conferences and schools. There is a luggage hold under the floor, a microphone for the guide and reclining seats for long drives.',
+          'For 20 to 25 people, the [29-seat bus](/en/fleet/thaco-29-cho) costs less and copes better with small streets.',
+        ],
+      },
+      {
+        heading: 'What does a 45-seat coach with driver cost?',
+        paragraphs: [
+          'In the city, a full day is 3,200,000 dong and a half day 2,400,000. A day trip is 5,000,000 to [Tay Ninh](/en/routes/saigon-to-tay-ninh) and 5,500,000 to Vung Tau.',
+          'Two days and a night in Vung Tau is 8,000,000, and three days and two nights in [Nha Trang](/en/routes/saigon-to-nha-trang) is 18,000,000. VAT is extra. On overnight trips the driver’s meals and room are a separate line.',
+        ],
+      },
+      {
+        heading: 'Where can the coach pick you up?',
+        paragraphs: [
+          'A full-size coach cannot enter many of the city’s lanes and narrow streets. Meet at your office gate, a hotel car park or a wide road where it can stop.',
+          'Send us the meeting point before you book. We will tell you whether the coach can get there and suggest another spot if it cannot.',
+        ],
+      },
+    ],
     hero: '/img/photos/v1/bus45/hero.webp',
     heroAlt: 'Xe Hyundai Universe 45 chỗ của HTH trên đường ven biển',
     gallery: [],
@@ -251,6 +407,57 @@ const baseFleet: Vehicle[] = [
       'Thaco 29 chỗ phù hợp để đưa khách đi dự hội nghị hoặc tham quan trong ngày. Mỗi ô cửa có rèm che nắng. Vali được xếp trong khoang dưới sàn xe.',
     introEn:
       'A company group heading to a conference, or a short sightseeing trip. Cases go in the hold under the floor, and every window has its own curtain.',
+    guide: [
+      {
+        heading: 'Xe 29 chỗ hợp với đoàn bao nhiêu người?',
+        paragraphs: [
+          'Xe 29 chỗ đi thoải mái nhất khi đoàn có khoảng 20 đến 25 người. Mỗi người ngồi một ghế vẫn dư vài chỗ để áo khoác với túi xách, còn vali thì xếp trong hầm dưới sàn xe.',
+          'Đoàn từ 16 người trở xuống thì chọn [xe 16 chỗ](/doi-xe/ford-transit-16-cho) là vừa. Còn nếu đông hơn 28 người hoặc có thể thêm người vào phút cuối, bạn lấy [xe 45 chỗ](/doi-xe/hyundai-universe-45-cho) cho chắc.',
+        ],
+      },
+      {
+        heading: 'Giá thuê xe 29 chỗ một ngày là bao nhiêu?',
+        paragraphs: [
+          'Thuê xe 29 chỗ trọn ngày trong nội thành giá 2.800.000đ cho 8 đến 10 giờ, còn nửa ngày là 2.000.000đ. Với chuyến đi về trong ngày, tuyến Vũng Tàu hết 4.200.000đ, còn tuyến Tây Ninh hoặc Mỹ Tho, Bến Tre là 4.000.000đ.',
+          'Chia đều theo đầu người, đoàn 25 người đi Vũng Tàu trong ngày tốn khoảng 168.000đ mỗi người tiền xe, chưa gồm VAT. Bạn xem đủ các tuyến trong [bảng giá](/bang-gia).',
+        ],
+      },
+      {
+        heading: 'Xe 29 chỗ hay hai xe nhỏ?',
+        paragraphs: [
+          'Đi chung một xe thì cả đoàn xuất phát lẫn tới nơi đều cùng lượt, hướng dẫn viên cũng dễ điểm danh hơn. Tách hai xe nhỏ sẽ hợp hơn khi đoàn đón ở hai khu xa nhau hoặc khách sạn nằm trong hẻm hẹp.',
+          'Bạn xem thêm bài [đoàn 30 người nên thuê một xe 45 chỗ hay hai xe nhỏ](/cam-nang/thue-xe-29-cho-hay-45-cho-tphcm) để so giá từng phương án.',
+        ],
+      },
+      {
+        heading: 'Đặt xe 29 chỗ cần gửi thông tin gì?',
+        paragraphs: [
+          'Bạn cần gửi ngày đi, giờ đón, các điểm đón trả cùng số khách và số vali. Nếu đón ở đường nhỏ, bạn gửi trước vị trí để HTH tìm chỗ dừng xe thuận tiện cho cả đoàn.',
+        ],
+      },
+    ],
+    guideEn: [
+      {
+        heading: 'How many people is a 29-seat bus right for?',
+        paragraphs: [
+          'It works best for 20 to 25 people. Everyone has a seat, a few are left for coats and bags, and suitcases go in the hold under the floor.',
+          'For 16 or fewer, look at the [16-seat van](/en/fleet/ford-transit-16-cho). For more than 28, or if people may join late, take the [45-seat coach](/en/fleet/hyundai-universe-45-cho).',
+        ],
+      },
+      {
+        heading: 'What does a 29-seat bus with driver cost?',
+        paragraphs: [
+          'In the city, a full day of 8 to 10 hours is 2,800,000 dong and a half day is 2,000,000. A day trip is 4,200,000 to Vung Tau and 4,000,000 to Tay Ninh, My Tho or Ben Tre.',
+          'For 25 people going to Vung Tau and back, that is about 168,000 dong each, before VAT. All routes are in the [price table](/en/rates).',
+        ],
+      },
+      {
+        heading: 'What to send when you book',
+        paragraphs: [
+          'Send the date, the pick-up time, every stop, and the number of people and suitcases. If the pick-up is on a narrow street, share the location so we can find a place for the bus to stop.',
+        ],
+      },
+    ],
     hero: '/img/photos/v1/bus29/hero.webp',
     heroAlt: 'Xe Thaco 29 chỗ của HTH trong khu nghỉ dưỡng ven biển',
     gallery: [],

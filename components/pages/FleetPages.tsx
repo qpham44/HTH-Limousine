@@ -43,6 +43,39 @@ const viMetaTitle: Record<string, (price: string) => string> = {
   'hyundai-universe-45-cho': (price) => `Thuê xe 45 chỗ có tài xế TP.HCM từ ${price}`,
 };
 
+/** English titles lead with the size a visitor searches for. */
+const enMetaTitle: Record<string, string> = {
+  'bmw-520i': 'BMW 5 Series with driver, Ho Chi Minh City',
+  'kia-carnival': '7-seater car with driver, Ho Chi Minh City: Kia Carnival',
+  'ford-transit-dcar-limousine': '9 to 11-seat limousine van with driver, Ho Chi Minh City',
+  'ford-transit-16-cho': '16-seat van with driver, Ho Chi Minh City',
+  'hyundai-solati-dcar-limousine': '12-seat limousine van with driver, Ho Chi Minh City',
+  'thaco-29-cho': '29-seat bus hire with driver, Ho Chi Minh City',
+  'hyundai-universe-45-cho': '45-seat coach hire with driver, Ho Chi Minh City',
+};
+
+/** Main headings say what is on offer, not only the model name. */
+const pageHeading: Record<Locale, Record<string, string>> = {
+  vi: {
+    'bmw-520i': 'Thuê xe BMW 5 Series có tài xế',
+    'kia-carnival': 'Thuê xe Kia Carnival có tài xế',
+    'ford-transit-dcar-limousine': 'Thuê limousine Ford Transit D’Car',
+    'ford-transit-16-cho': 'Thuê xe 16 chỗ Ford Transit',
+    'hyundai-solati-dcar-limousine': 'Thuê limousine Hyundai Solati D’Car',
+    'thaco-29-cho': 'Thuê xe 29 chỗ Thaco',
+    'hyundai-universe-45-cho': 'Thuê xe 45 chỗ Hyundai Universe',
+  },
+  en: {
+    'bmw-520i': 'BMW 5 Series with driver',
+    'kia-carnival': 'Kia Carnival with driver',
+    'ford-transit-dcar-limousine': 'Ford Transit D’Car limousine van',
+    'ford-transit-16-cho': 'Ford Transit 16-seat van',
+    'hyundai-solati-dcar-limousine': 'Hyundai Solati D’Car limousine van',
+    'thaco-29-cho': 'Thaco 29-seat bus with driver',
+    'hyundai-universe-45-cho': 'Hyundai Universe 45-seat coach',
+  },
+};
+
 /** Search descriptions written per car. The price comes from data/fleet.ts. */
 const viMetaDescription: Record<string, (price: string) => string> = {
   'bmw-520i': (price) =>
@@ -276,6 +309,8 @@ export function vehicleMetadata(slug: string, locale: Locale): Metadata {
   return {
     title: locale === 'vi' && viMetaTitle[slug]
       ? { absolute: viMetaTitle[slug](vehicle.from ? inMillions(vehicle.from.amount) : '') }
+      : locale === 'en' && enMetaTitle[slug]
+      ? { absolute: `${enMetaTitle[slug]} | HTH` }
       : c.metaTitle(name),
     description: locale === 'vi' && viMetaDescription[slug]
       ? viMetaDescription[slug](vehicle.from ? formatVnd(vehicle.from.amount, locale) : '')
@@ -363,7 +398,7 @@ export function VehiclePage({ slug, locale = 'vi' }: { slug: string; locale?: Lo
           <div className={pageStyles.split}>
             <div className={styles.detailIntro}>
               <div className="eyebrow">{en ? vehicle.categoryEn : vehicle.category}</div>
-              <h1>{name}</h1>
+              <h1>{pageHeading[locale][slug] ?? name}</h1>
               <p>{en ? vehicle.introEn : vehicle.intro}</p>
             </div>
 
