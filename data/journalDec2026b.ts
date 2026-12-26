@@ -1316,7 +1316,7 @@ export const guidesDec2026b: Article[] = [
     sections: [
       {
         paragraphs: [
-          'Bài viết này tập trung vào kinh nghiệm bố trí xe đưa đón hai bên gia đình và khách mời dự tiệc có tài xế riêng (nếu gia đình có nhu cầu dùng xe làm xe hoa gắn trang trí, hãy xác nhận trực tiếp với HTH trước khi đặt).',
+          'Bài viết này tập trung vào kinh nghiệm bố trí xe đưa đón hai bên gia đình và khách mời dự tiệc có tài xế riêng. HTH không nhận làm xe hoa.',
         ],
       },
       {
@@ -1548,7 +1548,7 @@ export const guidesDec2026b: Article[] = [
         heading: 'HTH Limousine có nhận cho thuê xe hoa trang trí cho cô dâu chú rể không?',
         level: 3,
         paragraphs: [
-          'Dịch vụ chính của HTH trong ngày cưới là xe đưa đón họ hàng và khách mời, từ 4 đến 45 chỗ. Nếu bạn muốn dùng BMW 5 Series hoặc Kia Carnival làm xe đón dâu có gắn hoa, hãy gọi 0903 760 187 để hỏi trước khi đặt.',
+          'Không. HTH không nhận làm xe hoa hay xe đón dâu. Trong ngày cưới, HTH chỉ đưa đón họ hàng và khách mời bằng xe từ 4 đến 45 chỗ.',
         ],
       },
     ],
