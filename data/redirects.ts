@@ -59,6 +59,8 @@ export const legacyRedirects: Redirect[] = [
   { source: '/thong-tin-duong-bo-va-du-lich-viet.html', destination: '/tuyen-duong', permanent: true },
   { source: '/hoi-dap.html', destination: '/cam-nang', permanent: true },
   { source: '/tin-tuc.html', destination: '/cam-nang', permanent: true },
+  // Removed Dec 2026: HTH does not serve weddings.
+  { source: '/cam-nang/thue-xe-dua-don-khach-dam-cuoi', destination: '/cam-nang/thue-xe-29-cho-hay-45-cho-tphcm', permanent: true },
   { source: '/gioi-thieu-xe-hth-dcar-limousine.html', destination: '/doi-xe/ford-transit-dcar-limousine', permanent: true },
   { source: '/gioi-thieu-xe-hth-transit-dcar-limousine-7-cho.html', destination: '/doi-xe/ford-transit-dcar-limousine', permanent: true },
   { source: '/hth-dcar-limousine-7-ch%E1%BB%97.html', destination: '/doi-xe/ford-transit-dcar-limousine', permanent: true },

@@ -36,7 +36,7 @@ const C = {
     servicesLead:
       'Chuyến nào cũng theo một quy trình: thống nhất lịch trình, chọn xe hợp với số khách và hành lý, chốt giá trước khi khởi hành.',
     servicesCtaTitle: 'Nhu cầu nằm ngoài năm nhóm trên?',
-    servicesCtaBody: 'Xe cưới, đoàn phim, lịch lưu diễn hay đón đoàn ngoại giao. Bạn mô tả nhu cầu, chúng tôi sắp xếp xe và tài xế.',
+    servicesCtaBody: 'Đoàn phim, lịch lưu diễn hay đón đoàn ngoại giao. Bạn mô tả nhu cầu, chúng tôi sắp xếp xe và tài xế.',
     servicesMore: 'Xem thông tin xe →',
 
     ratesTitle: 'Bảng giá thuê xe có tài xế TP.HCM năm 2027',
@@ -194,7 +194,7 @@ const C = {
     servicesLead:
       'Collecting one guest from the airport or running a shuttle for a whole company, the process is the same: fix the schedule, fix the car, fix the price before anyone sets off.',
     servicesCtaTitle: 'Something outside those five?',
-    servicesCtaBody: 'Weddings, film crews, artist tours, diplomatic parties. Call and describe the situation and we will arrange it.',
+    servicesCtaBody: 'Film crews, artist tours, diplomatic parties. Call and describe the situation and we will arrange it.',
     servicesMore: 'Read more →',
 
     ratesTitle: 'Limousine and car with driver prices, Saigon',

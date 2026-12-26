@@ -55,7 +55,7 @@ const viMetaDescription: Record<string, (price: string) => string> = {
   'hyundai-solati-dcar-limousine': (price) =>
     `Đặt Hyundai Solati D’Car có tài xế cho nhóm 9–12 khách tại TP.HCM. Giá đón hoặc tiễn sân bay từ ${price} đồng.`,
   'thaco-29-cho': (price) =>
-    `Đặt Thaco 29 chỗ đưa đón khách dự hội nghị, tiệc cưới hoặc đi tham quan từ TP.HCM. Giá thuê cả ngày trong nội thành từ ${price} đồng.`,
+    `Đặt Thaco 29 chỗ đưa đón khách dự hội nghị hoặc đi tham quan từ TP.HCM. Giá thuê cả ngày trong nội thành từ ${price} đồng.`,
   'hyundai-universe-45-cho': (price) =>
     `Thuê Hyundai Universe 45 chỗ có tài xế cho khách đoàn tại TP.HCM. Giá thuê cả ngày trong nội thành từ ${price} đồng.`,
 };

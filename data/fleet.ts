@@ -193,9 +193,9 @@ const baseFleet: Vehicle[] = [
     blurb: 'Cỡ xe cho đoàn hai, ba chục người, khi xe 16 chỗ không đủ và xe 45 chỗ thì thừa.',
     blurbEn: 'For groups of twenty or so: too many for the 16-seat, too few for a 45-seat coach.',
     intro:
-      'Thaco 29 chỗ phù hợp để đưa khách đi dự tiệc cưới, hội nghị hoặc tham quan trong ngày. Mỗi ô cửa có rèm che nắng. Vali được xếp trong khoang dưới sàn xe.',
+      'Thaco 29 chỗ phù hợp để đưa khách đi dự hội nghị hoặc tham quan trong ngày. Mỗi ô cửa có rèm che nắng. Vali được xếp trong khoang dưới sàn xe.',
     introEn:
-      'A company group heading to a conference, wedding guests, a short sightseeing trip. Cases go in the hold under the floor, and every window has its own curtain.',
+      'A company group heading to a conference, or a short sightseeing trip. Cases go in the hold under the floor, and every window has its own curtain.',
     hero: '/img/photos/v1/bus29/hero.webp',
     heroAlt: 'Xe Thaco 29 chỗ của HTH trong khu nghỉ dưỡng ven biển',
     gallery: [],
