@@ -120,7 +120,7 @@ const C = {
     clientsCtaTitle: 'Đoàn của bạn cần bao nhiêu xe?',
     clientsCtaBody: 'Sự kiện, hội nghị, lịch lưu diễn hay đón đoàn nhiều ngày. Bạn gửi lịch trình, phần điều phối đã có chúng tôi lo.',
 
-    aboutTitle: 'Câu chuyện của HTH Limousine từ năm 2011',
+    aboutTitle: 'HTH Limousine: thuê xe có tài xế tại TP.HCM từ 2011',
     aboutDescription:
       'HTH bắt đầu đưa đón khách tại TP.HCM năm 2011 và đưa D’Car Limousine vào phục vụ từ năm 2013. Tìm hiểu về đội xe và những người phụ trách từng chuyến đi.',
     aboutH1: '15 năm đưa đón khách từ TP.HCM',
@@ -551,6 +551,76 @@ export function aboutMetadata(locale: Locale): Metadata {
   };
 }
 
+/**
+ * Plain facts about the company, in question form. Search engines and AI
+ * assistants quote this block when someone asks who HTH Limousine is, so every
+ * answer stands on its own and repeats only what the site states elsewhere.
+ */
+const ABOUT_FAQ = {
+  vi: {
+    h2: 'Vài điều khách hay hỏi về HTH',
+    intro:
+      'HTH Limousine cho thuê xe có tài xế tại TP.HCM từ năm 2011. Đội xe có từ sedan 4 chỗ đến xe khách 45 chỗ, chạy đưa đón sân bay, thuê theo giờ, theo ngày, phục vụ doanh nghiệp và đi các tỉnh.',
+    faq: [
+      {
+        q: 'HTH Limousine là công ty nào, văn phòng ở đâu?',
+        a: 'HTH Limousine là thương hiệu của Công ty Cổ phần Đầu tư Phát Triển HTH. Văn phòng ở B3.21 và B3.22, tòa nhà Millennium, 132 Bến Vân Đồn, phường Khánh Hội, TP.HCM. Bạn gọi hoặc nhắn Zalo số 0903 760 187 vào giờ nào cũng có người trực, hoặc gửi thư đến sales4@hth.com.vn.',
+      },
+      {
+        q: 'HTH có những xe nào?',
+        a: 'Khách đi ít người thường chọn BMW 5 Series chở 3 khách hoặc Kia Carnival chở 6 khách. Nhóm 9 đến 12 người có hai mẫu limousine là Ford Transit D’Car và Hyundai Solati D’Car. Đoàn đông hơn thì có Ford Transit 16 chỗ, Thaco 29 chỗ và Hyundai Universe 45 chỗ.',
+      },
+      {
+        q: 'HTH có cho thuê xe tự lái không?',
+        a: 'Không. Mọi xe của HTH đều đi kèm tài xế, nên bạn không cần đặt cọc xe hay tự lo giấy tờ, bãi đỗ. HTH cũng không bán vé lẻ từng ghế: bạn thuê trọn chiếc xe và tự chọn giờ đi, điểm đón, điểm dừng.',
+      },
+      {
+        q: 'Giá thuê xe của HTH gồm những gì?',
+        a: 'Giá trọn gói gồm xe, tài xế, nhiên liệu theo lịch trình, phí cầu đường và bảo hiểm hành khách, chưa gồm VAT. Ngày lễ, cuối tuần cao điểm và quãng đường phát sinh được tính riêng và báo trước khi bạn chốt xe. Mức giá từng dòng xe, từng tuyến có ở trang bảng giá.',
+      },
+      {
+        q: 'HTH phục vụ ở những tỉnh nào?',
+        a: 'Xe xuất phát từ TP.HCM và chạy nhiều nhất tới Vũng Tàu, Hồ Tràm, Phan Thiết, Đà Lạt và Cần Thơ. Nếu nơi bạn muốn đến chưa có trong bảng giá, hãy gửi điểm đón, điểm đến và ngày đi để HTH tính quãng đường rồi báo giá.',
+      },
+      {
+        q: 'Đặt xe với HTH như thế nào?',
+        a: 'Bạn gửi ngày giờ, điểm đón, điểm đến, số người và số vali qua điện thoại, Zalo hoặc biểu mẫu đặt xe trên trang này. Điều phối viên chọn dòng xe vừa với đoàn, báo giá, rồi xác nhận lại thông tin chuyến với bạn trước ngày đi.',
+      },
+    ],
+  },
+  en: {
+    h2: 'What people ask about HTH',
+    intro:
+      'HTH Limousine has hired out cars with drivers in Ho Chi Minh City since 2011. The fleet runs from a four-seat sedan to a 45-seat coach, for airport transfers, hourly and daily hire, company transport and trips to the provinces.',
+    faq: [
+      {
+        q: 'Who runs HTH Limousine, and where is the office?',
+        a: 'HTH Limousine is the trading name of Công ty Cổ phần Đầu tư Phát Triển HTH. The office is at B3.21 and B3.22, Millennium building, 132 Ben Van Don, Khanh Hoi Ward, Ho Chi Minh City. The phone, WhatsApp and Zalo number is +84 903 760 187, answered day and night. Email: sales4@hth.com.vn.',
+      },
+      {
+        q: 'Which vehicles does HTH have?',
+        a: 'For a few people there is the BMW 5 Series (3 passengers) or the Kia Carnival (6 passengers). Groups of 9 to 12 travel in one of two limousine vans, the Ford Transit D’Car or the Hyundai Solati D’Car. Larger groups take the 16-seat Ford Transit, the 29-seat Thaco or the 45-seat Hyundai Universe.',
+      },
+      {
+        q: 'Can I rent a car without a driver?',
+        a: 'No. Every HTH vehicle comes with its driver, so there is no car deposit and no licence paperwork. HTH does not sell single seats either: you hire the whole vehicle and set the time, the pick-up point and the stops.',
+      },
+      {
+        q: 'What does the price include?',
+        a: 'The vehicle, the driver, fuel for the agreed route, road tolls and passenger insurance. VAT is not included. Public holidays, peak weekends and extra distance are priced separately, and you are told before you confirm.',
+      },
+      {
+        q: 'Which places does HTH drive to?',
+        a: 'Trips start in Ho Chi Minh City. The most frequent ones go to Vung Tau, Ho Tram, Phan Thiet, Da Lat and Can Tho. For anywhere else, send the pick-up point, the destination and the date, and HTH works out the distance and the price.',
+      },
+      {
+        q: 'How do I book?',
+        a: 'Send the date and time, pick-up point, destination, number of people and number of suitcases by phone, WhatsApp, Zalo or the booking form. The dispatcher suggests a vehicle that fits, gives you the price, and confirms the details with you before the day.',
+      },
+    ],
+  },
+} as const;
+
 export function AboutPage({ locale = 'vi' }: { locale?: Locale }) {
   const copy = t(locale);
   const trail = [{ name: copy.nav.about, href: paths.about(locale) }];
@@ -558,7 +628,36 @@ export function AboutPage({ locale = 'vi' }: { locale?: Locale }) {
   return (
     <>
       <JsonLd data={breadcrumbLd(trail)} />
+      <JsonLd data={faqLd([...ABOUT_FAQ[locale].faq])} />
       <AboutFilm locale={locale} />
+      <section className="section">
+        <div className="wrap">
+          <div className="head">
+            <div className="head-title">
+              <h2>{ABOUT_FAQ[locale].h2}</h2>
+              <p>{ABOUT_FAQ[locale].intro}</p>
+            </div>
+          </div>
+          <FaqList faq={[...ABOUT_FAQ[locale].faq]} />
+          <div style={{ marginTop: 28 }}>
+            <LinkList
+              items={
+                locale === 'en'
+                  ? [
+                      { href: paths.rates(locale), label: 'Prices by vehicle and route' },
+                      { href: paths.fleet(locale), label: 'All vehicles, with photos' },
+                      { href: paths.contact(locale), label: 'Office address and map' },
+                    ]
+                  : [
+                      { href: paths.rates(locale), label: 'Bảng giá theo dòng xe và theo tuyến' },
+                      { href: paths.fleet(locale), label: 'Toàn bộ đội xe, có ảnh' },
+                      { href: paths.contact(locale), label: 'Địa chỉ văn phòng và bản đồ' },
+                    ]
+              }
+            />
+          </div>
+        </div>
+      </section>
       <section className="section--tight">
         <div className="wrap">
           <CtaBand locale={locale} />
