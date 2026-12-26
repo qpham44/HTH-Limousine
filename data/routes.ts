@@ -537,7 +537,7 @@ export const routes: Route[] = [
 
   {
     slug: 'sai-gon-di-phan-thiet',
-    updated: '2026-12-25',
+    updated: '2026-12-26',
     nav: 'Sài Gòn – Phan Thiết',
     h1: 'Thuê xe Sài Gòn đi Phan Thiết, Mũi Né',
     title: 'Thuê xe đi Phan Thiết, Mũi Né từ 4,5 triệu',
@@ -569,6 +569,29 @@ export const routes: Route[] = [
     ],
     rateFilter: (row) => row.route.includes('Phan Thiết'),
     vehicles: ['hyundai-solati-dcar-limousine', 'kia-carnival', 'ford-transit-dcar-limousine', 'ford-transit-16-cho'],
+    guide: [
+      {
+        heading: 'Đi Phan Thiết nên thuê xe nào?',
+        paragraphs: [
+          'Gia đình từ 6 người trở xuống chọn [Kia Carnival](/doi-xe/kia-carnival) là vừa, còn nhóm 9 đến 11 người thì đi [Ford Transit D’Car](/doi-xe/ford-transit-dcar-limousine). Cả hai dòng xe này đều có giá 4.500.000đ cho chuyến đi về trong ngày.',
+          'Đi tối đa 12 khách, bạn có thể chọn [Hyundai Solati D’Car](/doi-xe/hyundai-solati-dcar-limousine) với giá 5.000.000đ trong ngày và 7.500.000đ cho 2 ngày 1 đêm. Khoang sau xếp vừa 5 vali lớn, tiện khi cả nhóm ở lại resort. Riêng đoàn công ty đi 2 ngày 1 đêm, xe 29 chỗ giá 9.500.000đ, còn xe 45 chỗ là 11.000.000đ.',
+        ],
+      },
+      {
+        heading: 'Đi trong ngày hay 2 ngày 1 đêm?',
+        paragraphs: [
+          'Mỗi chiều chạy xe mất khoảng 4 giờ, nên bạn vẫn có thể đi trong ngày hoặc chọn 2 ngày 1 đêm cho thong thả. Chẳng hạn, rời TP.HCM lúc 5 giờ sáng thì khoảng 9 giờ bạn tới Phan Thiết, còn 16 giờ khởi hành về thì khoảng 20 giờ vào lại thành phố.',
+          'Gói 2 ngày 1 đêm bằng Transit D’Car giá 6.800.000đ, cao hơn chuyến trong ngày 2.300.000đ. Đổi lại, xe và tài xế ở lại nên sáng hôm sau bạn có thể đi đồi cát sớm rồi về TP.HCM sau bữa trưa. Bài [du lịch Phan Thiết, Mũi Né](/cam-nang/du-lich-phan-thiet-mui-ne) có thêm gợi ý điểm đến cho bạn.',
+        ],
+      },
+      {
+        heading: 'Đường đi Phan Thiết, Mũi Né',
+        paragraphs: [
+          'Xe đi theo cao tốc TP.HCM - Long Thành - Dầu Giây rồi nhập thẳng vào cao tốc Dầu Giây - Phan Thiết. Đoạn đông xe nhất thường rơi vào lúc mới ra khỏi thành phố, nên đi cuối tuần bạn nên xuất phát sớm.',
+          'Nếu nghỉ ở Mũi Né, bạn nhớ gửi trước tên khách sạn khi đặt xe. Từ trung tâm Phan Thiết chạy ra Mũi Né mất thêm khoảng 20 phút, và tài xế sẽ đưa bạn vào tận sảnh.',
+        ],
+      },
+    ],
     faq: [
       {
         q: 'Sài Gòn đi Phan Thiết mất bao lâu?',
@@ -581,6 +604,14 @@ export const routes: Route[] = [
       {
         q: 'Đoàn 16 người nên chọn xe nào?',
         a: 'Nếu muốn cả đoàn đi chung với chi phí thấp hơn, bạn có thể cân nhắc Ford Transit 16 chỗ. Nếu cần thêm chỗ để đồ và ghế ngả, hãy hỏi giá hai xe D’Car để so sánh.',
+      },
+      {
+        q: 'Thuê xe limousine đi Phan Thiết giá bao nhiêu?',
+        a: 'Nếu đi về trong ngày, Ford Transit D’Car có giá 4.500.000đ còn Hyundai Solati D’Car là 5.000.000đ; với gói 2 ngày 1 đêm, giá lần lượt là 6.800.000đ và 7.500.000đ. Chi phí này tính cho cả xe, đã gồm nhiên liệu và phí cầu đường.',
+      },
+      {
+        q: 'Thuê xe đi Mũi Né một chiều được không?',
+        a: 'Được. Do bảng giá trên trang chỉ hiển thị chuyến trong ngày và 2 ngày 1 đêm, bạn gửi giúp ngày đi cùng tên khách sạn để HTH báo giá một chiều riêng.',
       },
     ],
     related: ['sai-gon-di-da-lat', 'sai-gon-di-ho-tram'],
@@ -602,6 +633,22 @@ export const routes: Route[] = [
         { title: 'There and back in a day', body: 'Four hours each way makes a day trip possible, if long. Groups with small children usually stay the night.' },
         { title: 'Straight from the airport', body: 'Plenty of guests land at Tan Son Nhat and drive straight out. The flight number is all we need.' },
       ],
+      guide: [
+        {
+          heading: 'Which car should you take to Phan Thiet or Mui Ne?',
+          paragraphs: [
+            'The [Kia Carnival](/en/fleet/kia-carnival) and the [Ford Transit D’Car](/en/fleet/ford-transit-dcar-limousine) are both 4,500,000 dong for a day trip. Take the Carnival for six or fewer and the Transit for 9 to 11.',
+            'The [Hyundai Solati D’Car](/en/fleet/hyundai-solati-dcar-limousine) seats up to 12 and holds five large cases, which helps if everyone is staying at a resort. It is 5,000,000 for the day and 7,500,000 for two days and a night.',
+          ],
+        },
+        {
+          heading: 'A day trip or overnight?',
+          paragraphs: [
+            'It is about four hours each way. Leave at five in the morning and you reach Phan Thiet around nine. Start back at four and you are in the city around eight.',
+            'Two days and a night in the Transit D’Car is 6,800,000 dong, 2,300,000 more than the day trip. The van stays with you, so you can see the dunes early the next morning and drive home after lunch.',
+          ],
+        },
+      ],
       faq: [
         { q: 'How long is Saigon to Phan Thiet?', a: '205 km, about 4 hours on the Dau Giay to Phan Thiet expressway. Carrying on to Mui Ne adds roughly 20 minutes.' },
         { q: 'Can it be done in one day?', a: 'Yes. Four hours each way makes for a long day, but many groups still choose it.' },
@@ -609,25 +656,29 @@ export const routes: Route[] = [
           q: 'What car for a group of 16?',
           a: 'A 16-seat Transit if you want it simple and economical, or two D’Cars for the wider cabin and reclining seats. The coordinator quotes both so you can compare.',
         },
+        {
+          q: 'Can I book a one-way car to Mui Ne?',
+          a: 'Yes. The table here covers day trips and overnight stays, so send the date and the name of your hotel and we will quote the one-way trip.',
+        },
       ],
     },
   },
 
   {
     slug: 'sai-gon-di-can-tho',
-    updated: '2026-12-25',
+    updated: '2026-12-26',
     nav: 'Sài Gòn – Cần Thơ',
     h1: 'Thuê xe Sài Gòn đi Cần Thơ, miền Tây',
     title: 'Thuê xe Sài Gòn đi Cần Thơ từ 4,2 triệu',
     description:
       'Thuê xe riêng có tài xế từ TP.HCM đi Cần Thơ, miền Tây: trong ngày từ 4,2 triệu, 2 ngày 1 đêm từ 6,5 triệu. 170 km, khoảng 3 giờ 15. Gọi 0903 760 187.',
-    lead: 'Qua cao tốc Trung Lương và cầu Mỹ Thuận, xe đến Cần Thơ sau khoảng 3 giờ 15 phút. Từ đây, bạn có thể đi tiếp đến các tỉnh miền Tây.',
+    lead: 'Đi cao tốc qua Trung Lương và Mỹ Thuận, xe đến Cần Thơ sau khoảng 3 giờ 15 phút. Từ đây, bạn có thể đi tiếp đến các tỉnh miền Tây.',
     km: 170,
     minutes: 195,
     image: '/img/photos/v1/pages/can-tho.webp',
     imageAlt: 'Kia Carnival của HTH trên con đường ven kênh ở miền Tây',
     body: [
-      'Một lộ trình từ TP.HCM đi Cần Thơ là theo cao tốc đến Trung Lương, sau đó đi Quốc lộ 1 qua Cái Bè, Vĩnh Long và cầu Cần Thơ.',
+      'Từ TP.HCM đi Cần Thơ, phần lớn quãng đường là cao tốc: qua Trung Lương, Mỹ Thuận, Vĩnh Long rồi tới cầu Cần Thơ.',
       'Nếu sau Cần Thơ bạn còn đi Sóc Trăng, Cà Mau hoặc muốn ghé Bến Tre, Trà Vinh, hãy gửi cả lịch trình để HTH báo giá cho toàn chuyến.',
       'Chợ nổi Cái Răng họp từ sáng sớm. Bạn có thể đến Cần Thơ từ chiều hôm trước, nghỉ một đêm rồi ra bến vào sáng hôm sau.',
     ],
@@ -647,6 +698,29 @@ export const routes: Route[] = [
     ],
     rateFilter: (row) => row.route.includes('Cần Thơ') || row.route.includes('Mỹ Tho'),
     vehicles: ['kia-carnival', 'hyundai-solati-dcar-limousine', 'ford-transit-16-cho', 'hyundai-universe-45-cho'],
+    guide: [
+      {
+        heading: 'Đi Cần Thơ nên thuê xe nào?',
+        paragraphs: [
+          'Đi về trong ngày, [Ford Transit D’Car](/doi-xe/ford-transit-dcar-limousine) và BMW 5 Series đều có giá 4.200.000đ, nhưng Transit D’Car chở được 9 đến 11 khách cho nhóm đông còn BMW chở 3 khách. Với gia đình từ 6 người trở xuống, bạn có thể chọn [Kia Carnival](/doi-xe/kia-carnival) giá 4.500.000đ.',
+          'Nếu nhóm đến 12 khách, bạn đi [Hyundai Solati D’Car](/doi-xe/hyundai-solati-dcar-limousine) với giá 4.800.000đ trong ngày và 7.000.000đ cho chuyến 2 ngày 1 đêm. Đoàn đông hơn nữa thì lấy xe 29 chỗ giá 6.000.000đ hoặc xe 45 chỗ giá 7.500.000đ cho chuyến trong ngày.',
+        ],
+      },
+      {
+        heading: 'Từ TP.HCM đi Cần Thơ đường nào?',
+        paragraphs: [
+          'Xe chạy cao tốc TP.HCM - Trung Lương - Mỹ Thuận, qua cầu Mỹ Thuận 2 rồi nối sang cao tốc Mỹ Thuận - Cần Thơ, qua cầu Cần Thơ là vào thành phố. Quãng đường khoảng 170 km, thường mất khoảng 3 giờ 15 phút.',
+          'Đoạn TP.HCM - Trung Lương - Mỹ Thuận hiện đang thi công mở rộng, dự kiến xong vào tháng 12/2028. Trong giai đoạn này có lúc đường được phân luồng ban đêm, nên nếu cần kịp giờ họp hay giờ bay, bạn chịu khó xuất phát sớm hơn dự tính.',
+        ],
+      },
+      {
+        heading: 'Đi trong ngày hay ở lại một đêm?',
+        paragraphs: [
+          'Tính riêng chuyện ngồi xe cả đi lẫn về đã khoảng 6 giờ 30 phút, thành ra đi trong ngày hợp với chuyến công tác có một cuộc hẹn. Còn nếu muốn ghé chợ nổi Cái Răng, bạn nên ở lại một đêm vì chợ họp từ sáng sớm.',
+          'Với gói 2 ngày 1 đêm, BMW 5 Series, Kia Carnival và Transit D’Car đều có giá 6.500.000đ. Nếu chỉ có một ngày để đi miền Tây, bạn có thể chọn Mỹ Tho hoặc Bến Tre với giá Transit D’Car là 2.800.000đ; bài [thuê xe đi miền Tây](/cam-nang/thue-xe-di-mien-tay-tu-tphcm) có sẵn lịch mẫu từ 1 đến 3 ngày.',
+        ],
+      },
+    ],
     faq: [
       {
         q: 'Sài Gòn đi Cần Thơ bao nhiêu km?',
@@ -660,6 +734,10 @@ export const routes: Route[] = [
         q: 'Giá đã gồm phí phà chưa?',
         a: 'HTH sẽ ghi rõ các chặng qua phà trong báo giá gửi bạn trước ngày đi.',
       },
+      {
+        q: 'Thuê xe limousine đi Cần Thơ giá bao nhiêu?',
+        a: 'Đi về trong ngày, Ford Transit D’Car có giá 4.200.000đ và Hyundai Solati D’Car có giá 4.800.000đ. Gói 2 ngày 1 đêm lần lượt là 6.500.000đ và 7.000.000đ, tính cho cả xe chứ không thu theo ghế.',
+      },
     ],
     related: ['sai-gon-di-vung-tau', 'sai-gon-di-phan-thiet'],
     en: {
@@ -671,7 +749,7 @@ export const routes: Route[] = [
         'Chauffeured car from Ho Chi Minh City to Can Tho and the Mekong Delta: 170 km, about 3 hours 15 minutes. All-in prices for a day or a longer itinerary.',
       lead: 'Can Tho is 170 km from Saigon, about 3 hours 15 minutes by car over the Trung Luong expressway and the Can Tho bridge. Most Mekong itineraries start here.',
       body: [
-        'Expressway as far as Trung Luong, then Highway 1 through Cai Be and Vinh Long and across the Can Tho bridge. Good road, easy going.',
+        'It is expressway for most of the way, past Trung Luong, My Thuan and Vinh Long, then across Can Tho bridge into the city.',
         'Most people going to Can Tho are not stopping at Can Tho. It is the first leg of something longer, down to Soc Trang or Ca Mau, or round through Ben Tre and Tra Vinh. Send the whole itinerary and we price the trip rather than each leg.',
         'Cai Rang floating market starts early, so guests who want to see it either leave Saigon late the night before or stay a night in Can Tho.',
       ],
@@ -680,6 +758,29 @@ export const routes: Route[] = [
         { title: 'Going further into the delta', body: 'Can Tho is usually just the first leg. Send the full itinerary for one price covering the whole trip.' },
         { title: 'Ferries', body: 'A few places in the delta still involve a ferry. Where your itinerary includes one, we say so in the quote.' },
       ],
+      guide: [
+        {
+          heading: 'Which car should you take to Can Tho?',
+          paragraphs: [
+            'For a day trip, the [Ford Transit D’Car](/en/fleet/ford-transit-dcar-limousine) and the BMW 5 Series are both 4,200,000 dong. The Transit is a limousine van for 9 to 11, the BMW takes three. A family of six or fewer fits in the [Kia Carnival](/en/fleet/kia-carnival) at 4,500,000.',
+            'The [Hyundai Solati D’Car](/en/fleet/hyundai-solati-dcar-limousine) seats up to 12: 4,800,000 for the day, 7,000,000 for two days and a night. Larger groups can take the 29-seat bus at 6,000,000 or the 45-seat coach at 7,500,000 for the day.',
+          ],
+        },
+        {
+          heading: 'A private car or the bus?',
+          paragraphs: [
+            'A bus or a seat on a scheduled limousine van costs less if you are travelling alone or as a pair. You go at its times, from its stops.',
+            'A private car makes sense from about four people, or if you want to stop on the way. It collects you at your hotel, leaves when you say and drops you at the door in Can Tho. The price is for the whole vehicle, with tolls included.',
+          ],
+        },
+        {
+          heading: 'A day trip or a night in Can Tho?',
+          paragraphs: [
+            'There and back is about six and a half hours on the road, which suits a business trip with one meeting. For Cai Rang floating market, stay the night, because it starts early. The two-day package is 6,500,000 dong in the BMW, Carnival or Transit D’Car.',
+            'If you only have one day for the Mekong Delta, My Tho or Ben Tre is closer. A day there is 2,800,000 in the Transit D’Car.',
+          ],
+        },
+      ],
       faq: [
         { q: 'How far is Saigon to Can Tho?', a: '170 km, about 3 hours 15 minutes via the Trung Luong expressway and the Can Tho bridge.' },
         {
@@ -687,6 +788,10 @@ export const routes: Route[] = [
           a: 'Send the whole itinerary and we quote one price for the trip instead of adding up the legs. It usually works out cheaper.',
         },
         { q: 'Are ferry fares included?', a: 'If your itinerary involves a ferry, we set it out in the quote we send you before the trip.' },
+        {
+          q: 'How do you get from Ho Chi Minh City to Can Tho by car?',
+          a: 'Take the Ho Chi Minh City to Trung Luong to My Thuan expressway, cross My Thuan 2 bridge, continue on the My Thuan to Can Tho expressway and cross Can Tho bridge into the city. The first part is being widened until late 2028, so allow extra time if you have a flight or a meeting.',
+        },
       ],
     },
   },

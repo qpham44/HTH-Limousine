@@ -331,6 +331,29 @@ export const services: Service[] = [
     rateNote:
       'Bảng giá áp dụng cho một chiều. Nếu bạn đi xa hơn khu vực trung tâm, hãy tra giá dự kiến trên trang chủ hoặc gọi HTH để được báo giá.',
     vehicles: ['kia-carnival', 'ford-transit-dcar-limousine', 'hyundai-solati-dcar-limousine', 'bmw-520i'],
+    guide: [
+      {
+        heading: 'Đón sân bay nên chọn xe nào?',
+        paragraphs: [
+          'Đi công tác một mình hoặc nhóm 3 người, bạn có thể chọn [BMW 5 Series](/doi-xe/bmw-520i) giá 1.500.000đ một chiều, xe để được 2 vali lớn. Với gia đình từ 6 người trở xuống, [Kia Carnival](/doi-xe/kia-carnival) giá 1.100.000đ hợp hơn vì để được 4 vali lớn, lại có cửa lùa cho trẻ nhỏ lên xuống dễ.',
+          'Nhóm 9 đến 11 người nên đi [Ford Transit D’Car](/doi-xe/ford-transit-dcar-limousine) giá 1.200.000đ, còn nếu đi 12 người hoặc mang nhiều vali lớn thì [Hyundai Solati D’Car](/doi-xe/hyundai-solati-dcar-limousine) giá 1.300.000đ sẽ rộng hơn. Với đoàn đông, HTH có xe 29 chỗ giá 1.500.000đ và xe 45 chỗ giá 1.800.000đ.',
+        ],
+      },
+      {
+        heading: 'Khi nào nên thuê xe riêng thay vì gọi taxi?',
+        paragraphs: [
+          'Nếu chỉ đi một hai người và ít hành lý về trung tâm, taxi hay xe công nghệ thường rẻ hơn. Xe riêng hợp hơn khi bạn đi cả gia đình, mang nhiều vali, hạ cánh khuya, hoặc cần đón đối tác lúc bạn không tự ra sân bay được.',
+          'Riêng với khách của công ty, HTH chuẩn bị bảng tên theo đúng nội dung bạn gửi. Bạn có thể xem bài [chuẩn bị đón đối tác nước ngoài](/cam-nang/don-doi-tac-nuoc-ngoai-can-chuan-bi) để nắm danh sách việc nên làm trước.',
+        ],
+      },
+      {
+        heading: 'Từ sân bay đi thẳng Vũng Tàu, Hồ Tràm, Phan Thiết',
+        paragraphs: [
+          'Bạn không cần ghé qua khách sạn trong thành phố, vì tài xế đón ở ga đến rồi chạy thẳng [Vũng Tàu](/tuyen-duong/sai-gon-di-vung-tau), [Hồ Tràm](/tuyen-duong/sai-gon-di-ho-tram) hay [Phan Thiết](/tuyen-duong/sai-gon-di-phan-thiet). HTH sẽ báo giá theo giờ hạ cánh, điểm đến và loại xe bạn đi.',
+          'Ở chiều ngược lại từ tỉnh về sân bay, bạn báo trước giờ bay để HTH tính giờ xuất phát. Bạn nên trừ hao thêm thời gian cho đoạn vào thành phố, nhất là buổi chiều.',
+        ],
+      },
+    ],
     faq: [
       {
         q: 'Nếu chuyến bay hạ cánh trễ thì sao?',
@@ -347,6 +370,14 @@ export const services: Service[] = [
       {
         q: 'Nên đặt xe trước bao lâu?',
         a: 'Bạn nên đặt sớm nếu bay vào cuối tuần hoặc dịp lễ. Nếu cần xe ngay, hãy gọi 0903 760 187 để HTH kiểm tra xe còn trống.',
+      },
+      {
+        q: 'Thuê xe 7 chỗ đón sân bay Tân Sơn Nhất giá bao nhiêu?',
+        a: 'Xe Kia Carnival chở 6 khách có giá 1.100.000đ một chiều cho chặng giữa sân bay và khu trung tâm TP.HCM. Mức giá này đã tính xe, tài xế, nhiên liệu cùng phí cầu đường, nhưng chưa gồm VAT.',
+      },
+      {
+        q: 'Bay đêm hoặc sáng sớm có xe đón không?',
+        a: 'Có, HTH nghe máy 24/7 và đón theo giờ hạ cánh. Với những chuyến hạ cánh khuya, bạn nên đặt trước ngày bay để HTH xếp tài xế.',
       },
     ],
     en: {
@@ -386,6 +417,27 @@ export const services: Service[] = [
       ],
       rateNote:
         'Airport routes are priced one way. For destinations outside the centre, use the quote tool on the home page or call the hotline.',
+      guide: [
+        {
+          heading: 'Which car should meet you at Tan Son Nhat?',
+          paragraphs: [
+            'One to three people with two large cases fit in the [BMW 5 Series](/en/fleet/bmw-520i), 1,500,000 dong one way. A family of six or fewer can take the [Kia Carnival](/en/fleet/kia-carnival) at 1,100,000. It holds four large cases and has sliding doors.',
+            'For 9 to 11, the [Ford Transit D’Car](/en/fleet/ford-transit-dcar-limousine) is 1,200,000. For 12, or a lot of large luggage, take the [Hyundai Solati D’Car](/en/fleet/hyundai-solati-dcar-limousine) at 1,300,000. The 29-seat bus is 1,500,000 and the 45-seat coach 1,800,000.',
+          ],
+        },
+        {
+          heading: 'When is a taxi enough?',
+          paragraphs: [
+            'For one or two people with light bags going to the centre, a taxi or a ride-hailing car is usually cheaper. A private car is worth it for a family with several cases, a late landing, or a visitor you cannot meet yourself.',
+          ],
+        },
+        {
+          heading: 'Straight from the airport to the coast',
+          paragraphs: [
+            'You do not have to stop in the city first. The chauffeur can meet you at arrivals and drive to [Vung Tau](/en/routes/saigon-to-vung-tau), [Ho Tram](/en/routes/saigon-to-ho-tram) or [Phan Thiet](/en/routes/saigon-to-phan-thiet). We quote from your landing time, the destination and the vehicle.',
+          ],
+        },
+      ],
       faq: [
         {
           q: 'What happens if my flight is late?',
@@ -402,6 +454,10 @@ export const services: Service[] = [
         {
           q: 'How far ahead should I book?',
           a: 'Earlier is safer, especially at weekends and around holidays. We still take last-minute bookings when a car is free, though for those it is quicker to call than to fill in the form.',
+        },
+        {
+          q: 'Can you meet a flight that lands at night?',
+          a: 'Yes. Our phone is answered 24 hours a day and the chauffeur works to the actual landing time. For a late arrival, book before the day you fly.',
         },
       ],
     },
@@ -447,6 +503,29 @@ export const services: Service[] = [
     rateNote:
       'Giá theo giờ áp dụng trong nội thành. Nếu bạn cần đi xa hơn, hãy xem bảng giá theo tuyến hoặc gọi HTH.',
     vehicles: ['bmw-520i', 'kia-carnival', 'ford-transit-dcar-limousine', 'hyundai-solati-dcar-limousine'],
+    guide: [
+      {
+        heading: 'Thuê nửa ngày hay trọn ngày?',
+        paragraphs: [
+          'Lịch có ba cuộc hẹn trở lên hoặc kèm bữa tối tiếp khách thì bạn nên lấy trọn ngày, còn nếu chỉ có một cuộc họp rồi ra sân bay thì nửa ngày thường đủ. Trong nội thành, nửa ngày kéo dài 4 đến 5 giờ và trọn ngày là 8 đến 10 giờ.',
+          'Với [Kia Carnival](/doi-xe/kia-carnival) và [Ford Transit D’Car](/doi-xe/ford-transit-dcar-limousine), nửa ngày giá 1.900.000đ, trọn ngày 2.500.000đ, chênh nhau 600.000đ. Riêng [BMW 5 Series](/doi-xe/bmw-520i) là 2.000.000đ cho nửa ngày và 2.800.000đ cho trọn ngày.',
+        ],
+      },
+      {
+        heading: 'Lịch nào hợp với thuê xe theo giờ?',
+        paragraphs: [
+          'Thuê theo giờ tiện khi bạn cần ghé nhiều nơi mà ngại gọi xe lại từng chặng. Chẳng hạn như gặp khách hàng ở hai ba quận, đưa đối tác xem nhà xưởng rồi về khách sạn, hay đưa người lớn tuổi đi khám bệnh rồi chờ đón về.',
+          'Còn nếu chỉ đi từ một điểm đến một điểm, giá theo chuyến sẽ hợp hơn. Bạn xem bài [thuê xe theo giờ, theo ngày hay theo tuyến](/cam-nang/thue-xe-theo-gio-theo-ngay-hay-theo-tuyen) để chọn nhanh.',
+        ],
+      },
+      {
+        heading: 'Cách để không bị quá giờ',
+        paragraphs: [
+          'Trước khi đi, bạn gửi sẵn địa chỉ và giờ hẹn từng nơi để HTH xem lại thứ tự các điểm có hợp lý chưa. Ở TP.HCM, giờ cao điểm buổi sáng và buổi chiều dễ làm trễ cuộc hẹn sau, nên bạn nhớ chừa dư thời gian giữa hai điểm ở xa nhau.',
+          'Nếu cuộc họp kéo dài, bạn báo tài xế càng sớm càng tốt. HTH sẽ báo phần phát sinh trước để bạn quyết định có thuê thêm hay không.',
+        ],
+      },
+    ],
     faq: [
       {
         q: 'Gói thuê ngắn nhất là bao lâu?',
@@ -459,6 +538,10 @@ export const services: Service[] = [
       {
         q: 'Gói theo giờ có đi ra ngoại thành được không?',
         a: 'Có. HTH sẽ xem lịch trình và báo giá theo tuyến hoặc theo ngày.',
+      },
+      {
+        q: 'Thuê xe theo giờ ở Sài Gòn giá bao nhiêu?',
+        a: 'Với gói nửa ngày 4 đến 5 giờ trong nội thành, Kia Carnival và Ford Transit D’Car có giá 1.900.000đ, BMW 5 Series và Hyundai Solati D’Car 2.000.000đ, xe 29 chỗ 2.000.000đ, còn xe 45 chỗ là 2.400.000đ. Mức giá này tính cho cả xe và có tài xế.',
       },
     ],
     en: {
@@ -553,6 +636,29 @@ export const services: Service[] = [
     rateFilter: (row) => row.duration === '1 ngày' || row.duration.includes('Trọn ngày'),
     rateNote: 'Giá các gói từ hai ngày nằm trong trang Bảng giá. Bạn cũng có thể gọi HTH để được tư vấn.',
     vehicles: ['kia-carnival', 'hyundai-solati-dcar-limousine', 'ford-transit-dcar-limousine', 'ford-transit-16-cho'],
+    guide: [
+      {
+        heading: 'Một ngày thuê xe từ Sài Gòn đi được đâu?',
+        paragraphs: [
+          'Trong ngày bạn có thể đi các tuyến gần như Củ Chi, Biên Hòa và Bình Dương, hoặc xa hơn tới Mỹ Tho, Bến Tre, Cần Giờ và Tây Ninh. Tính theo xe [Ford Transit D’Car](/doi-xe/ford-transit-dcar-limousine), Củ Chi và Biên Hòa cùng giá 2.500.000đ, Bình Dương 2.600.000đ, Mỹ Tho hoặc Bến Tre 2.800.000đ, còn Cần Giờ và Tây Ninh cùng mức 3.000.000đ.',
+          'Muốn ra biển thì [Vũng Tàu](/tuyen-duong/sai-gon-di-vung-tau) cách khoảng 125 km và [Hồ Tràm](/tuyen-duong/sai-gon-di-ho-tram) khoảng 130 km, đi về trong ngày bằng Transit D’Car đều giá 3.000.000đ. Phan Thiết và Cần Thơ cũng đi về trong ngày được, nhưng bạn phải ngồi xe từ 6 đến 8 giờ nên ở lại một đêm sẽ thoải mái hơn.',
+        ],
+      },
+      {
+        heading: 'Nhóm mấy người thì thuê xe nào?',
+        paragraphs: [
+          'Từ 3 người trở xuống đi nội thành, bạn chọn [BMW 5 Series](/doi-xe/bmw-520i) giá 2.800.000đ một ngày. Gia đình 6 người trở xuống hợp với [Kia Carnival](/doi-xe/kia-carnival) giá 2.500.000đ, còn nhóm 9 đến 11 người đi Transit D’Car cũng giá 2.500.000đ nên chia đầu người sẽ rẻ hơn nhiều.',
+          'Với đoàn 12 người, HTH có [Hyundai Solati D’Car](/doi-xe/hyundai-solati-dcar-limousine) giá 2.800.000đ. Đoàn lớn hơn nữa thì đi xe 29 chỗ giá 2.800.000đ hoặc xe 45 chỗ giá 3.200.000đ.',
+        ],
+      },
+      {
+        heading: 'Thuê xe có tài xế khác thuê xe tự lái thế nào?',
+        paragraphs: [
+          'Khác biệt rõ nhất nằm ở khâu lo liệu trên đường: thuê xe tự lái thì bạn phải đặt cọc, tự đổ xăng, tự dò đường và lo chỗ đậu. Khi có tài xế, tiền nhiên liệu và phí cầu đường đã tính gọn trong một mức giá, còn bạn có thể nghỉ ngơi hoặc làm việc ngay trên xe. Riêng HTH chỉ nhận thuê xe có tài xế.',
+          'Tất nhiên, nếu bạn quen tay lái và chỉ chạy quanh thành phố thì xe tự lái có thể rẻ hơn. Bạn xem so sánh từng khoản ở bài [thuê xe tự lái hay có tài xế](/cam-nang/thue-xe-tu-lai-hay-co-tai-xe).',
+        ],
+      },
+    ],
     faq: [
       {
         q: 'Một ngày được tính bao nhiêu giờ?',
@@ -565,6 +671,14 @@ export const services: Service[] = [
       {
         q: 'Có thể ghé thêm điểm giữa đường không?',
         a: 'Có. Bạn có thể báo trực tiếp cho tài xế hoặc gọi điều phối viên để điều chỉnh lịch.',
+      },
+      {
+        q: 'Thuê xe 7 chỗ 1 ngày ở Sài Gòn giá bao nhiêu?',
+        a: 'Kia Carnival có tài xế giá 2.500.000đ cho 8 đến 10 giờ đi nội thành TP.HCM. Đi tỉnh trong ngày sẽ tính theo tuyến, chẳng hạn Vũng Tàu 3.200.000đ và Tây Ninh 3.500.000đ.',
+      },
+      {
+        q: 'Thuê xe nhiều ngày có rẻ hơn không?',
+        a: 'Tùy tuyến và loại xe. Với chuyến từ 2 ngày, HTH tính giá trọn gói theo tuyến trong [bảng giá](/bang-gia). Phần ăn nghỉ của tài xế được tách riêng một dòng để bạn nắm trước tổng số tiền.',
       },
     ],
     en: {
