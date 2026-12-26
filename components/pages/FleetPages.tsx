@@ -24,6 +24,7 @@ import {
   RelatedGuides,
   pageStyles,
 } from '@/components/site/PageParts';
+import { rich } from '@/components/pages/JournalPages';
 import RateTable from '@/components/rates/RateTable';
 import FleetShowroom, { type ShowroomCar } from '@/components/fleet/FleetShowroom';
 import styles from '@/app/(vi)/doi-xe/fleet.module.css';
@@ -418,6 +419,19 @@ export function VehiclePage({ slug, locale = 'vi' }: { slug: string; locale?: Lo
           ) : null}
         </div>
       </section>
+
+      {(en ? vehicle.guideEn : vehicle.guide)?.map((block) => (
+        <section key={block.heading} className="section--tight">
+          <div className="wrap">
+            <div className={pageStyles.split}>
+              <h2>{block.heading}</h2>
+              <div className="stack stack-20">
+                {block.paragraphs.map((text) => <p key={text}>{rich(text)}</p>)}
+              </div>
+            </div>
+          </div>
+        </section>
+      ))}
 
       {relatedServices.length > 0 ? (
         <section className="section">

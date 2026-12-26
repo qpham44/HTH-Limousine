@@ -32,6 +32,9 @@ export interface Vehicle {
   from?: { label: string; labelEn: string; amount: number };
   /** Column in the published rate table, when the survey covers this class. */
   rateColumn?: RateColumn;
+  /** Longer copy under the prices. Paragraphs may hold [text](/path) links. */
+  guide?: { heading: string; paragraphs: string[] }[];
+  guideEn?: { heading: string; paragraphs: string[] }[];
   /** Services this vehicle is actually the right answer for. */
   services: string[];
 }
@@ -153,6 +156,58 @@ const baseFleet: Vehicle[] = [
     hero: '/img/photos/v1/transit16/hero.webp',
     heroAlt: 'Ford Transit 16 chỗ màu bạc chạy ngang ruộng bậc thang',
     gallery: [],
+    guide: [
+      {
+        heading: 'Xe 16 chỗ hợp với đoàn nào?',
+        paragraphs: [
+          'Ford Transit 16 chỗ hợp cho công ty đưa đón nhân viên theo ca, đoàn khách đi họp ở khu công nghiệp, hay nhóm bạn đi chơi cuối tuần muốn ngồi chung một xe. Khoang sau chứa được khoảng 10 vali cỡ vừa; nếu mỗi người mang theo một vali lớn, bạn nhớ gửi trước số lượng để HTH tính xem có cần thêm xe không.',
+          'Còn với đoàn vừa đúng 16 người mà đi đường dài, bạn nên cân nhắc dòng xe rộng hơn để ngồi thoải mái. Bài [đoàn 16 khách nên đi xe gì](/cam-nang/doan-16-khach-nen-di-xe-gi) so sánh giữa một xe 16 chỗ và hai xe limousine.',
+        ],
+      },
+      {
+        heading: 'Xe 16 chỗ khác limousine D’Car thế nào?',
+        paragraphs: [
+          'Cùng là dòng Ford Transit nhưng khoang khách của hai xe lại bố trí khác nhau. Bản 16 chỗ lắp ghế thường để chở được nhiều người hơn, còn [Ford Transit D’Car](/doi-xe/ford-transit-dcar-limousine) chỉ giữ 9 đến 11 chỗ, bù lại có ghế da ngả, bàn gấp và rèm che cho từng khoang.',
+          'HTH không có xe limousine 16 chỗ. Nhóm từ 12 người trở xuống muốn ngồi rộng rãi thì chọn [Hyundai Solati D’Car](/doi-xe/hyundai-solati-dcar-limousine), còn đoàn đông hơn có thể tách thành hai xe D’Car hoặc đi một xe [Thaco 29 chỗ](/doi-xe/thaco-29-cho).',
+        ],
+      },
+      {
+        heading: 'Giá thuê xe 16 chỗ tính thế nào?',
+        paragraphs: [
+          'Với xe 16 chỗ, HTH báo giá riêng theo từng chuyến, dựa vào ngày đi, quãng đường, số giờ dùng xe và số đêm ở lại. Giá báo đã gồm xe, tài xế, nhiên liệu, phí cầu đường cùng bảo hiểm hành khách, nhưng chưa gồm VAT.',
+          'Để ước lượng trước chi phí, bạn có thể tham khảo hai dòng xe gần nhất trong [bảng giá](/bang-gia). Nếu đi trọn ngày trong nội thành, Transit D’Car có giá 2.500.000đ và xe 29 chỗ là 2.800.000đ; còn đi Vũng Tàu trong ngày, hai dòng này lần lượt là 3.000.000đ và 4.200.000đ.',
+        ],
+      },
+      {
+        heading: 'Thuê xe 16 chỗ đưa đón nhân viên',
+        paragraphs: [
+          'Khi công ty cần xe chạy cố định hằng ngày, bạn chỉ cần gửi giờ vào ca, giờ tan ca và các điểm đón. HTH sẽ sắp thứ tự đón rồi báo giá theo lịch chạy thực tế. Bạn xem thêm trang [thuê xe doanh nghiệp](/thue-xe-doanh-nghiep) để nắm cách làm việc và xuất hóa đơn.',
+        ],
+      },
+    ],
+    guideEn: [
+      {
+        heading: 'Who is the 16-seat van for?',
+        paragraphs: [
+          'Companies moving staff by shift, visitors heading to a meeting at an industrial park, and friends who want to travel together for a weekend. The rear hold takes around ten medium cases. If everyone has a large one, send us the number first so we can tell you whether a second vehicle is needed.',
+          'A full group of 16 on a long road may want more space. Our guide on [one van or two limousines for sixteen people](/en/guides/one-van-or-two-limousines-for-sixteen) compares the two.',
+        ],
+      },
+      {
+        heading: 'How is it different from a D’Car limousine?',
+        paragraphs: [
+          'Both start as a Ford Transit, but the cabins are different. The 16-seat van has standard seats, so it carries more people. The [Ford Transit D’Car](/en/fleet/ford-transit-dcar-limousine) keeps only 9 to 11, with reclining leather seats, folding tables and a curtain for each bay.',
+          'HTH does not have a 16-seat limousine. Up to 12 people who want the wider seats can take the [Hyundai Solati D’Car](/en/fleet/hyundai-solati-dcar-limousine). A larger group can split into two D’Cars or ride in one [29-seat Thaco](/en/fleet/thaco-29-cho).',
+        ],
+      },
+      {
+        heading: 'How is the price worked out?',
+        paragraphs: [
+          'We quote the 16-seat van trip by trip, from the date, the distance, the hours and any nights away. The quote covers the vehicle, chauffeur, fuel, tolls and passenger insurance. It excludes VAT.',
+          'For a rough idea, look at the two nearest vehicles in our [price table](/en/rates). A full day in the city is 2,500,000 dong in the Transit D’Car and 2,800,000 in the 29-seat bus. A day trip to Vung Tau is 3,000,000 and 4,200,000.',
+        ],
+      },
+    ],
     services: ['thue-xe-doanh-nghiep', 'tour-du-lich', 'thue-xe-theo-ngay'],
   },
   {

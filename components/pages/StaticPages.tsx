@@ -197,7 +197,7 @@ const C = {
     servicesCtaBody: 'Film crews, artist tours, diplomatic parties. Call and describe the situation and we will arrange it.',
     servicesMore: 'Read more →',
 
-    ratesTitle: 'Limousine and car with driver prices, Saigon',
+    ratesTitle: 'Limousine rental prices, Ho Chi Minh City 2027',
     ratesDescription:
       'All-in rates from HTH Limousine: airport transfers, half and full days in the city, and routes out to the provinces, for vehicles from 4 to 45 seats.',
     ratesH1: 'One price, agreed before the car sets off',
