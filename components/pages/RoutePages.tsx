@@ -23,6 +23,7 @@ import {
   VehicleCards,
   pageStyles,
 } from '@/components/site/PageParts';
+import { rich } from '@/components/pages/JournalPages';
 import RateTable from '@/components/rates/RateTable';
 import styles from '@/app/(vi)/tuyen-duong/routes.module.css';
 
@@ -307,6 +308,19 @@ export function RouteDetailPage({ slug, locale = 'vi' }: { slug: string; locale?
           />
         </div>
       </section>
+
+      {locale === 'vi' && base.guide?.map((block) => (
+        <section key={block.heading} className="section--tight">
+          <div className="wrap">
+            <div className={pageStyles.split}>
+              <h2>{block.heading}</h2>
+              <div className="stack stack-20">
+                {block.paragraphs.map((text) => <p key={text}>{rich(text)}</p>)}
+              </div>
+            </div>
+          </div>
+        </section>
+      ))}
 
       <section className="section">
         <div className="wrap">

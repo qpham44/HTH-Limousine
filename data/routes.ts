@@ -43,6 +43,8 @@ export interface Route {
   body: string[];
   /** Concrete things worth knowing before booking this route. */
   notes: { title: string; body: string }[];
+  /** Longer Vietnamese copy below the vehicles. Paragraphs may hold [text](/path) links. */
+  guide?: { heading: string; paragraphs: string[] }[];
   rateFilter: (row: RateRow) => boolean;
   vehicles: string[];
   faq: RouteFaq[];
@@ -56,7 +58,7 @@ export interface Route {
 export const routes: Route[] = [
   {
     slug: 'sai-gon-di-vung-tau',
-    updated: '2026-12-25',
+    updated: '2026-12-26',
     nav: 'Sài Gòn – Vũng Tàu',
     h1: 'Thuê xe Sài Gòn đi Vũng Tàu',
     title: 'Thuê xe limousine đi Vũng Tàu từ 2,6 triệu',
@@ -86,6 +88,36 @@ export const routes: Route[] = [
         body: 'Nếu cần đón ở hai hoặc ba địa chỉ, hãy gửi trước từng địa chỉ để HTH sắp xếp thứ tự đón.',
       },
     ],
+    guide: [
+      {
+        heading: 'Thuê xe limousine đi Vũng Tàu loại nào?',
+        paragraphs: [
+          'Có giá thấp nhất trong bảng ở cả ba lịch là [Ford Transit D’Car](/doi-xe/ford-transit-dcar-limousine), chở 9 đến 11 khách với mức 2.600.000đ một chiều và 3.000.000đ đi về trong ngày. Nếu đoàn có 10 người đi trong ngày, chia ra mỗi người tốn khoảng 300.000đ.',
+          'Rộng rãi hơn và chở tối đa 12 khách là [Hyundai Solati D’Car](/doi-xe/hyundai-solati-dcar-limousine), giá 3.000.000đ một chiều và 3.500.000đ trong ngày. Nhờ trần cao cùng khoang sau xếp vừa 5 vali lớn, xe này rất hợp nếu nhóm bạn ở qua đêm và mang nhiều hành lý.',
+          'Đi gia đình từ 6 người trở xuống thì bạn chọn [Kia Carnival](/doi-xe/kia-carnival), giá 3.000.000đ một chiều và 3.200.000đ trong ngày. Đoàn đông hơn có xe 29 chỗ giá 4.200.000đ và xe 45 chỗ giá 5.500.000đ nếu đi về trong ngày.',
+        ],
+      },
+      {
+        heading: 'Thuê một chiều, trong ngày hay 2 ngày 1 đêm?',
+        paragraphs: [
+          'Đi và về luôn thì nên lấy gói trong ngày, vì giá chỉ chênh so với một chiều 400.000đ với Transit D’Car và 200.000đ với Kia Carnival. Thuê một chiều chỉ hợp khi bạn ở lại dài ngày hoặc đã có xe khác đón lượt về.',
+          'Trường hợp ngủ lại một đêm, gói 2 ngày 1 đêm của Transit D’Car và Kia Carnival đồng giá 5.500.000đ, gồm cả xe và tài xế ở lại Vũng Tàu để sáng hôm sau đưa bạn đi tiếp. Bạn có thể đọc thêm bài [thuê xe Vũng Tàu một chiều hay khứ hồi](/cam-nang/thue-xe-di-vung-tau-1-chieu-hay-khu-hoi) để so sánh kỹ hơn từng loại xe.',
+        ],
+      },
+      {
+        heading: 'Từ TP.HCM đi Vũng Tàu đường nào?',
+        paragraphs: [
+          'Đường đi quen thuộc là cao tốc TP.HCM - Long Thành - Dầu Giây rồi rẽ vào Quốc lộ 51. Gần đây có thêm cao tốc Biên Hòa - Vũng Tàu, nhưng trong giai đoạn khai thác tạm thì chỉ xe dưới 9 chỗ mới được chạy.',
+          'Theo thông tin công bố ngày 23/12/2026, tuyến này dự kiến mở cho các loại ô tô đủ điều kiện trước Tết Dương lịch 2027 với tốc độ tối đa 100 km/h. Khi tuyến đã mở, tài xế sẽ chọn đường theo tình hình đường sá trong ngày. Giá thuê đã tính luôn phí cầu đường, nên bạn không phải trả thêm tiền nếu đổi đường.',
+        ],
+      },
+      {
+        heading: 'Thuê nguyên xe khác mua vé limousine thế nào?',
+        paragraphs: [
+          'Khác với xe chạy tuyến, HTH không bán vé từng ghế và cũng không ghép khách lạ. Bạn tự chọn giờ đi, điểm đón lẫn chỗ dừng, còn xe chở thẳng tới tận khách sạn. Nếu chỉ đi một hoặc hai người, mua vé ghế lẻ sẽ rẻ hơn. Từ sáu người trở lên, bạn cứ lấy giá thuê nguyên xe chia đều đầu người rồi so lại với tiền vé.',
+        ],
+      },
+    ],
     rateFilter: (row) => row.route.includes('Vũng Tàu'),
     vehicles: ['kia-carnival', 'hyundai-solati-dcar-limousine', 'ford-transit-dcar-limousine', 'hyundai-universe-45-cho'],
     faq: [
@@ -104,6 +136,18 @@ export const routes: Route[] = [
       {
         q: 'Xe có chờ tại Vũng Tàu trong lúc đoàn tham quan không?',
         a: 'Có. Gói trong ngày đã tính cả thời gian chờ. Khi cần đi tiếp, bạn gọi tài xế quay lại điểm hẹn.',
+      },
+      {
+        q: 'Thuê xe đi Vũng Tàu 1 chiều giá bao nhiêu?',
+        a: 'Giá một chiều từ TP.HCM đi Vũng Tàu tính cho cả xe là: Ford Transit D’Car 2.600.000đ, Kia Carnival 3.000.000đ, Hyundai Solati D’Car 3.000.000đ, BMW 5 Series 3.500.000đ, xe 29 chỗ 4.000.000đ và xe 45 chỗ 5.000.000đ.',
+      },
+      {
+        q: 'Thuê xe 16 chỗ đi Vũng Tàu giá bao nhiêu?',
+        a: 'HTH có dòng Ford Transit 16 chỗ, nhưng mức giá chưa có trong bảng nên sẽ báo theo ngày đi. Bạn chỉ cần gửi ngày đi, số khách và giờ về là nhận được giá trọn chuyến.',
+      },
+      {
+        q: 'Có đón ở sân bay Tân Sơn Nhất đi thẳng Vũng Tàu không?',
+        a: 'Có. Bạn gửi số hiệu chuyến bay để tài xế đón ngay tại ga đến rồi chạy thẳng Vũng Tàu. HTH sẽ xác nhận giá dựa trên giờ hạ cánh và loại xe bạn chọn.',
       },
     ],
     related: ['sai-gon-di-ho-tram', 'sai-gon-di-phan-thiet'],
@@ -145,7 +189,7 @@ export const routes: Route[] = [
 
   {
     slug: 'sai-gon-di-ho-tram',
-    updated: '2026-12-25',
+    updated: '2026-12-26',
     nav: 'Sài Gòn – Hồ Tràm',
     h1: 'Thuê xe Sài Gòn đi Hồ Tràm',
     title: 'Thuê xe Sài Gòn đi Hồ Tràm từ 3 triệu',
@@ -175,6 +219,37 @@ export const routes: Route[] = [
         body: 'Các khu nghỉ dưỡng ở Hồ Tràm có thể cách nhau vài kilômét. Hãy gửi đúng tên nơi bạn đặt phòng để tài xế đưa bạn đến tận sảnh.',
       },
     ],
+    guide: [
+      {
+        heading: 'Thuê xe đi Hồ Tràm nên chọn xe nào?',
+        paragraphs: [
+          'Trong bảng giá, [Ford Transit D’Car](/doi-xe/ford-transit-dcar-limousine) có mức thấp nhất: 3.000.000đ cho chuyến đi về trong ngày và 5.700.000đ nếu đi 2 ngày 1 đêm. Xe chở được 9 đến 11 khách, nên nhóm 10 người đi trong ngày tính ra khoảng 300.000đ mỗi người.',
+          'Đi ít người hơn, nhóm 3 khách có thể chọn [BMW 5 Series](/doi-xe/bmw-520i) giá 3.800.000đ trong ngày, cốp vừa 2 vali lớn. Gia đình 6 người trở xuống thì hợp với [Kia Carnival](/doi-xe/kia-carnival), giá 4.000.000đ trong ngày và 6.000.000đ cho 2 ngày 1 đêm.',
+          'Với đoàn công ty đi nghỉ hoặc họp ở resort, bạn có thể thuê xe 29 chỗ giá 4.500.000đ trong ngày hoặc xe 45 chỗ giá 6.000.000đ.',
+        ],
+      },
+      {
+        heading: 'Đi trong ngày hay ở lại một đêm?',
+        paragraphs: [
+          'Chuyến trong ngày để lại cho bạn khoảng nửa ngày ở biển, vì mỗi lượt chạy xe mất khoảng 2 giờ 30 phút. Ví dụ rời TP.HCM lúc 7 giờ thì khoảng 9 giờ 30 mới tới nơi, còn 16 giờ quay về thì khoảng 18 giờ 30 vào tới thành phố.',
+          'Nếu ở lại một đêm, bạn có thể thuê gói 2 ngày 1 đêm để xe ở lại cùng đoàn. Riêng khách chỉ nghỉ trong resort và không cần đi đâu thì nên hỏi giá hai lượt đưa và đón riêng, HTH sẽ xác nhận khi báo giá. Bạn có thể xem thêm bài [du lịch Hồ Tràm](/cam-nang/du-lich-ho-tram) để có thêm gợi ý lịch đi.',
+        ],
+      },
+      {
+        heading: 'Thuê xe đi sân golf The Bluffs',
+        paragraphs: [
+          'Tuyến đi The Bluffs trong ngày áp dụng mức giá riêng: Transit D’Car 3.200.000đ, Solati D’Car 3.500.000đ, còn BMW 5 Series và Kia Carnival cùng giá 3.800.000đ. Cốp xe Transit D’Car xếp được 4 bộ gậy mà vẫn giữ nguyên hàng ghế.',
+          'Bạn chỉ cần gửi giờ phát bóng, HTH sẽ tính ngược ra giờ đón. Bài [tính giờ đón theo giờ tee-off](/cam-nang/the-bluffs-ho-tram-tinh-gio-don-theo-gio-tee-off) có sẵn vài mốc giờ để bạn đối chiếu trước.',
+        ],
+      },
+      {
+        heading: 'Đường đi Hồ Tràm có gì mới?',
+        paragraphs: [
+          'Cao tốc Biên Hòa - Vũng Tàu đang khai thác tạm, nhưng giai đoạn này chỉ xe dưới 9 chỗ mới được chạy. Theo thông tin công bố ngày 23/12/2026, tuyến dự kiến mở cho các loại ô tô đủ điều kiện trước Tết Dương lịch 2027.',
+          'Từ TP.HCM đi Hồ Tràm, rời cao tốc xong xe vẫn phải chạy tiếp đường tỉnh. Tài xế sẽ chọn đường tùy tình hình trong ngày, và phí cầu đường đã gồm trong giá thuê.',
+        ],
+      },
+    ],
     rateFilter: (row) => row.route.includes('Hồ Tràm'),
     vehicles: ['ford-transit-dcar-limousine', 'hyundai-solati-dcar-limousine', 'kia-carnival', 'bmw-520i'],
     faq: [
@@ -193,6 +268,18 @@ export const routes: Route[] = [
       {
         q: 'Có đón tại sân bay Tân Sơn Nhất đi thẳng Hồ Tràm không?',
         a: 'Có. Bạn gửi số hiệu chuyến bay để tài xế đón tại ga đến và đưa bạn đi thẳng Hồ Tràm.',
+      },
+      {
+        q: 'Thuê xe 16 chỗ đi Hồ Tràm giá bao nhiêu?',
+        a: 'HTH có Ford Transit 16 chỗ và sẽ báo giá theo ngày đi, vì mức giá xe này chưa nằm trong bảng. Để bạn dễ so sánh, limousine D’Car 9 đến 11 chỗ đi trong ngày là 3.000.000đ và xe 29 chỗ là 4.500.000đ.',
+      },
+      {
+        q: 'Thuê xe đi Hồ Tràm một chiều được không?',
+        a: 'Được. Bạn gửi ngày đi và tên khu nghỉ dưỡng, HTH sẽ báo giá một chiều riêng vì bảng giá trên trang chỉ có chuyến trong ngày và 2 ngày 1 đêm.',
+      },
+      {
+        q: 'Từ Vũng Tàu sang Hồ Tràm có đi chung một chuyến được không?',
+        a: 'Được. Bạn báo trước các điểm muốn ghé để HTH tính lại quãng đường rồi báo giá cho cả lịch đi.',
       },
     ],
     related: ['sai-gon-di-vung-tau', 'sai-gon-di-phan-thiet'],
@@ -230,7 +317,7 @@ export const routes: Route[] = [
 
   {
     slug: 'sai-gon-di-da-lat',
-    updated: '2026-12-25',
+    updated: '2026-12-26',
     nav: 'Sài Gòn – Đà Lạt',
     h1: 'Thuê xe Sài Gòn đi Đà Lạt',
     title: 'Thuê xe Sài Gòn đi Đà Lạt từ 5,5 triệu',
@@ -260,6 +347,37 @@ export const routes: Route[] = [
         body: 'Với chuyến đi từ hai ngày, HTH ghi riêng chi phí ăn nghỉ của tài xế trong báo giá.',
       },
     ],
+    guide: [
+      {
+        heading: 'Đi Đà Lạt nên thuê xe mấy chỗ?',
+        paragraphs: [
+          'Nhóm từ 6 người trở xuống chọn [Kia Carnival](/doi-xe/kia-carnival) là vừa, giá 5.500.000đ một chiều và 12.000.000đ cho 3 ngày 2 đêm. Xe chở được 4 vali lớn, nên nếu cả 6 người đều mang vali to thì bạn báo trước số lượng.',
+          'Từ 7 đến 11 người, [Ford Transit D’Car](/doi-xe/ford-transit-dcar-limousine) có giá 6.000.000đ một chiều và 11.000.000đ cho 3 ngày 2 đêm. Đoàn 12 người hay nhà có ông bà đi cùng thì nên xem [Hyundai Solati D’Car](/doi-xe/hyundai-solati-dcar-limousine), vì trần cao giúp người lớn đứng được trong khoang, giá 3 ngày 2 đêm là 12.000.000đ.',
+          'Đoàn đông hơn có thể chuyển sang xe 29 chỗ giá 15.000.000đ cho 3 ngày 2 đêm, hoặc xe 45 chỗ giá 17.000.000đ. Hai loại xe này đều có hầm riêng để hành lý.',
+        ],
+      },
+      {
+        heading: 'Thuê một chiều hay trọn gói 3 ngày 2 đêm?',
+        paragraphs: [
+          'Để biết cách nào lợi hơn, bạn cứ lấy giá một chiều nhân đôi rồi so với giá trọn gói. Với Transit D’Car, hai lượt một chiều là 12.000.000đ, trong khi gói 3 ngày 2 đêm chỉ 11.000.000đ mà xe còn ở lại đưa đoàn đi chơi. Solati D’Car cũng vậy, chọn trọn gói thấp hơn 1.600.000đ.',
+          'Kia Carnival thì ngược lại, bởi hai lượt một chiều là 11.000.000đ, thấp hơn gói 3 ngày 2 đêm 1.000.000đ. Nếu lên Đà Lạt chỉ ở một chỗ và không cần xe đi lại, bạn có thể hỏi giá tách riêng hai lượt; riêng giá lượt từ Đà Lạt về, HTH sẽ xác nhận khi báo giá.',
+          'Chuyến 2 ngày 1 đêm bằng Transit D’Car có giá 9.200.000đ. Do riêng chặng đi và về đã mất khoảng 14 giờ, lịch này chỉ hợp khi bạn có việc cụ thể ở Đà Lạt.',
+        ],
+      },
+      {
+        heading: 'Nên khởi hành lúc mấy giờ?',
+        paragraphs: [
+          'Bạn đi lúc 6 giờ sáng thì khoảng 13 giờ tới nơi, vừa kịp giờ nhận phòng của nhiều khách sạn. Nếu chạy lúc 22 giờ, xe lên đến Đà Lạt khoảng 5 giờ sáng hôm sau, nên bạn nhớ hỏi trước khách sạn có cho nhận phòng sớm không.',
+          'Ngày về, rời Đà Lạt lúc 8 giờ thì khoảng 15 giờ sẽ tới TP.HCM. Nếu sau đó vẫn phải ra sân bay Tân Sơn Nhất, bạn nên chừa thêm vài giờ vì đường vào thành phố buổi chiều thường đông.',
+        ],
+      },
+      {
+        heading: 'Đã có cao tốc lên Đà Lạt chưa?',
+        paragraphs: [
+          'Hiện vẫn chưa có cao tốc đi suốt tuyến lên Đà Lạt. Cao tốc Tân Phú - Bảo Lộc đang được xây. Trong lúc chờ, xe vẫn chạy theo Quốc lộ 20 và qua đèo Bảo Lộc, nên thời gian khoảng 7 giờ ghi trên trang này đã tính cả đoạn đèo lẫn hai lần dừng nghỉ.',
+        ],
+      },
+    ],
     rateFilter: (row) => row.route.includes('Đà Lạt'),
     vehicles: ['hyundai-solati-dcar-limousine', 'ford-transit-dcar-limousine', 'kia-carnival', 'hyundai-universe-45-cho'],
     faq: [
@@ -278,6 +396,18 @@ export const routes: Route[] = [
       {
         q: 'Nếu muốn xe ở lại Đà Lạt vài ngày thì tính thế nào?',
         a: 'Bạn có thể chọn gói 2 ngày 1 đêm hoặc 3 ngày 2 đêm. Trong thời gian đó, tài xế ở lại để đưa đoàn đi các điểm trong thành phố.',
+      },
+      {
+        q: 'Thuê xe limousine đi Đà Lạt 3 ngày 2 đêm giá bao nhiêu?',
+        a: 'Giá cả xe là 11.000.000đ với Ford Transit D’Car và 12.000.000đ với Hyundai Solati D’Car. Nếu đi nhóm 10 người bằng Transit D’Car thì mỗi người khoảng 1.100.000đ, chưa tính ăn nghỉ của tài xế.',
+      },
+      {
+        q: 'Thuê xe 16 chỗ đi Đà Lạt giá bao nhiêu?',
+        a: 'HTH có Ford Transit 16 chỗ nhưng chưa đưa vào bảng giá nên sẽ báo theo ngày đi. Bạn gửi ngày khởi hành, số khách và số vali để HTH tính giá trọn chuyến.',
+      },
+      {
+        q: 'Giá đi Đà Lạt đã gồm ăn nghỉ của tài xế chưa?',
+        a: 'Chưa gồm với chuyến từ 2 ngày trở lên. Giá trong bảng đã tính xe, tài xế, nhiên liệu, phí cầu đường và bảo hiểm hành khách, còn ăn nghỉ của tài xế được ghi thành một dòng riêng trong báo giá để bạn biết trước tổng số tiền.',
       },
     ],
     related: ['sai-gon-di-phan-thiet', 'sai-gon-di-vung-tau'],
