@@ -77,9 +77,9 @@ export const journalTet2027: Article[] = [
         table: {
           head: [
             'Loại xe',
-            'Vũng Tàu',
-            'Mỹ Tho / Bến Tre',
-            'Tây Ninh',
+            'Vũng Tàu (1 ngày)',
+            'Mỹ Tho / Bến Tre (1 ngày)',
+            'Tây Ninh (1 ngày)',
           ],
           rows: [
             [
