@@ -761,6 +761,29 @@ export const services: Service[] = [
     rateNote:
       'Với tuyến cố định hoặc hợp đồng tháng, HTH sẽ khảo sát đường đi và báo giá dựa trên quãng đường, số chuyến và khung giờ đưa đón.',
     vehicles: ['ford-transit-16-cho', 'hyundai-universe-45-cho', 'bmw-520i', 'kia-carnival'],
+    guide: [
+      {
+        heading: 'Doanh nghiệp thường thuê xe cho việc gì?',
+        paragraphs: [
+          'Thường có ba việc chính mà doanh nghiệp cần đến xe: một là đưa đón nhân viên theo ca trên cùng một tuyến mỗi ngày, hai là đón đối tác ở sân bay rồi đưa đi họp, thăm nhà máy, ăn tối, ba là chở cả đoàn đi hội nghị hoặc du lịch công ty.',
+          'Nếu chạy tuyến cố định thì bạn nên ký hợp đồng theo tháng, còn chuyến đón khách hay đi lẻ cứ đặt theo ngày hoặc theo tuyến, giá có sẵn trong [bảng giá](/bang-gia).',
+        ],
+      },
+      {
+        heading: 'Chọn xe theo số người',
+        paragraphs: [
+          'Nếu cần đón giám đốc hoặc một đến ba khách trong nội thành, bạn chọn [BMW 5 Series](/doi-xe/bmw-520i) với giá 2.800.000đ một ngày. Nhóm 9 đến 11 người muốn trao đổi công việc trên đường có thể đi [Ford Transit D’Car](/doi-xe/ford-transit-dcar-limousine) giá 2.500.000đ.',
+          'Đoàn hội nghị có xe 29 chỗ giá 2.800.000đ và xe 45 chỗ giá 3.200.000đ, còn xe 16 chỗ chở nhân viên được HTH báo giá riêng theo tuyến. Bạn xem thêm bài [thuê xe cho hội nghị, sự kiện](/cam-nang/thue-xe-cho-hoi-nghi-su-kien) để biết cách tính số xe.',
+        ],
+      },
+      {
+        heading: 'Cần gửi gì để nhận báo giá theo tháng?',
+        paragraphs: [
+          'Để HTH báo giá theo tháng, bạn gửi giúp năm thông tin gồm địa chỉ các điểm đón, số người ở mỗi điểm, giờ vào ca và tan ca, số ngày chạy trong tuần và ngày muốn bắt đầu. Nếu có làm thêm giờ hoặc làm thứ Bảy, bạn ghi rõ ngay từ đầu.',
+          'Khi so sánh báo giá, bạn nhớ xem trên cùng một số ngày chạy và cùng quãng đường. Bài [thuê xe theo tháng cho doanh nghiệp](/cam-nang/thue-xe-theo-thang-cho-doanh-nghiep) giải thích rõ từng khoản.',
+        ],
+      },
+    ],
     faq: [
       {
         q: 'Thời hạn hợp đồng ngắn nhất là bao lâu?',
@@ -777,6 +800,10 @@ export const services: Service[] = [
       {
         q: 'HTH có xuất hóa đơn cho doanh nghiệp không?',
         a: 'Có. Doanh nghiệp cung cấp thông tin xuất hóa đơn khi ký hợp đồng. Kế toán HTH sẽ xuất hóa đơn theo từng kỳ.',
+      },
+      {
+        q: 'Thuê xe đón đối tác một ngày giá bao nhiêu?',
+        a: 'Thuê trọn ngày 8 đến 10 giờ trong nội thành TP.HCM, BMW 5 Series có giá 2.800.000đ, còn Kia Carnival và Ford Transit D’Car cùng mức 2.500.000đ. Giá này chưa gồm VAT.',
       },
     ],
     en: {
@@ -803,6 +830,28 @@ export const services: Service[] = [
       ],
       rateNote:
         'Monthly contracts and fixed routes are priced individually on the number of runs, the distance and the hours. Send us the route and we will survey it before quoting.',
+      guide: [
+        {
+          heading: 'What do companies book?',
+          paragraphs: [
+            'Mostly three things: a daily run that brings staff to work, a car for a visitor who has to get from the airport to meetings and a factory, and a coach for a conference or company trip.',
+            'A fixed run is best on a monthly contract. Visitors and one-off trips are booked by the day or by route, at the prices in our [price table](/en/rates).',
+          ],
+        },
+        {
+          heading: 'Choosing the vehicle',
+          paragraphs: [
+            'For a director or up to three guests, the [BMW 5 Series](/en/fleet/bmw-520i) is 2,800,000 dong for a full day in the city. A group of 9 to 11 who want to talk on the way can take the [Ford Transit D’Car](/en/fleet/ford-transit-dcar-limousine) at 2,500,000.',
+            'For a conference, the 29-seat bus is 2,800,000 and the 45-seat coach 3,200,000. The 16-seat staff van is quoted by route.',
+          ],
+        },
+        {
+          heading: 'What to send for a monthly quote',
+          paragraphs: [
+            'Send the pick-up addresses, the number of people at each one, shift start and finish times, how many days a week you run and the date you want to start. If there is overtime or Saturday work, say so at the beginning.',
+          ],
+        },
+      ],
       faq: [
         {
           q: 'What is the shortest contract?',
@@ -864,6 +913,29 @@ export const services: Service[] = [
     rateNote:
       'Nếu bạn đi dài ngày hơn hoặc chưa thấy điểm đến trong bảng giá, hãy gọi HTH để cùng lên lịch và nhận báo giá trọn chuyến.',
     vehicles: ['hyundai-solati-dcar-limousine', 'ford-transit-dcar-limousine', 'kia-carnival', 'hyundai-universe-45-cho'],
+    guide: [
+      {
+        heading: 'Đi mấy ngày thì chọn điểm nào?',
+        paragraphs: [
+          'Nếu chỉ có một ngày, bạn chọn [Vũng Tàu](/tuyen-duong/sai-gon-di-vung-tau) hay [Hồ Tràm](/tuyen-duong/sai-gon-di-ho-tram) cho gần, mỗi chiều mất khoảng 2 giờ 15 đến 2 giờ 30 phút. Có hai ngày một đêm thì đi [Phan Thiết](/tuyen-duong/sai-gon-di-phan-thiet) hoặc [Cần Thơ](/tuyen-duong/sai-gon-di-can-tho) sẽ thong thả, không bị vội.',
+          'Riêng [Đà Lạt](/tuyen-duong/sai-gon-di-da-lat) chạy khoảng 7 giờ mỗi chiều kể cả lúc dừng nghỉ, nên bạn dành ba ngày hai đêm là vừa. Nha Trang cũng vậy.',
+        ],
+      },
+      {
+        heading: 'Giá thuê xe du lịch trọn chuyến',
+        paragraphs: [
+          'Chọn Ford Transit D’Car thì Vũng Tàu 2 ngày 1 đêm là 5.500.000đ, Phan Thiết 2 ngày 1 đêm là 6.800.000đ. Với Đà Lạt 3 ngày 2 đêm, giá là 11.000.000đ và Nha Trang 3 ngày 2 đêm là 12.000.000đ.',
+          'Nếu đoàn đông đi xe 45 chỗ, giá cho Vũng Tàu 2 ngày 1 đêm là 8.000.000đ, Đà Lạt 3 ngày 2 đêm là 17.000.000đ và Nha Trang 3 ngày 2 đêm là 18.000.000đ. Mức giá này tính cho cả xe, đã gồm tài xế, nhiên liệu cùng phí cầu đường, chưa gồm VAT và phần ăn nghỉ của tài xế.',
+        ],
+      },
+      {
+        heading: 'Thuê xe riêng hay mua tour ghép?',
+        paragraphs: [
+          'Nếu đi một mình hoặc hai người, tour ghép sẽ hợp hơn vì tiền tính theo đầu khách, đổi lại bạn phải đi theo giờ và điểm dừng của đoàn.',
+          'Từ khoảng 5 người trở lên thì thuê xe riêng dễ chủ động hơn: bạn tự chọn giờ xuất phát, chỗ ăn và ở lại lâu hơn khi thích. Gia đình có trẻ nhỏ hay người lớn tuổi cũng dễ ghé dừng nghỉ giữa đường. HTH lo xe và tài xế, còn phòng khách sạn với vé tham quan bạn tự đặt.',
+        ],
+      },
+    ],
     faq: [
       {
         q: 'Giá đã gồm chi phí ăn nghỉ của tài xế chưa?',
@@ -876,6 +948,14 @@ export const services: Service[] = [
       {
         q: 'Đi Đà Lạt hoặc Nha Trang nên chọn xe nào?',
         a: 'Nhiều gia đình chọn Solati D’Car hoặc Transit D’Car vì khoang khách cao và ghế có thể ngả sâu để nghỉ trên đường.',
+      },
+      {
+        q: 'Thuê xe đi Nha Trang 3 ngày 2 đêm giá bao nhiêu?',
+        a: 'Giá thuê Ford Transit D’Car là 12.000.000đ, Kia Carnival và BMW 5 Series đồng giá 13.000.000đ, còn Hyundai Solati D’Car là 13.500.000đ. Với xe lớn hơn, xe 29 chỗ có giá 16.000.000đ và xe 45 chỗ là 18.000.000đ.',
+      },
+      {
+        q: 'Nên đặt xe du lịch trước bao lâu?',
+        a: 'Cuối tuần và ngày lễ xe hết nhanh nhất, vì vậy bạn cứ đặt ngay khi đã chốt ngày đi. Còn ngày thường, bạn gọi 0903 760 187 để HTH kiểm tra xe còn trống.',
       },
     ],
     en: {
