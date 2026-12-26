@@ -354,7 +354,7 @@ export function VehiclePage({ slug, locale = 'vi' }: { slug: string; locale?: Lo
 
       <div className="wrap" style={{ paddingTop: 22 }}>
         <div className={styles.detailHero}>
-          <Image src={vehicle.hero} alt={vehicle.heroAlt} width={1672} height={716} priority sizes="100vw" />
+          <Image src={vehicle.hero} alt={vehicle.heroAlt} width={1672} height={716} priority fetchPriority="high" sizes="100vw" />
         </div>
       </div>
 

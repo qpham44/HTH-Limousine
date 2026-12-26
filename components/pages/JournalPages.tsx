@@ -224,7 +224,7 @@ export function ArticlePage({ slug, locale = 'vi' }: { slug: string; locale?: Lo
           </div>
 
           <div className={styles.hero}>
-            <Image src={base.image} alt={base.imageAlt} width={1600} height={900} priority sizes="100vw" />
+            <Image src={base.image} alt={base.imageAlt} width={1600} height={900} priority fetchPriority="high" sizes="100vw" />
           </div>
 
           <div className={styles.article}>

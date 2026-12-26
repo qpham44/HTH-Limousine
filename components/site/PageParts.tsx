@@ -77,6 +77,7 @@ export function PageHero({
           width={1400}
           height={1050}
           priority={priority}
+          fetchPriority={priority ? 'high' : undefined}
           sizes="(max-width: 880px) 100vw, 46vw"
         />
       </div>

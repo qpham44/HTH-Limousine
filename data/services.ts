@@ -580,6 +580,27 @@ export const services: Service[] = [
       ],
       rateNote:
         'City rates. If the day takes you out of town, look at the route prices or call the hotline.',
+      guide: [
+        {
+          heading: 'Half a day or a full day?',
+          paragraphs: [
+            'Half a day is four to five hours and a full day is eight to ten, inside the city. The [Kia Carnival](/en/fleet/kia-carnival) and the [Ford Transit D’Car](/en/fleet/ford-transit-dcar-limousine) are 1,900,000 dong for the half day and 2,500,000 for the full day. The [BMW 5 Series](/en/fleet/bmw-520i) is 2,000,000 and 2,800,000.',
+            'With three meetings or a client dinner, take the full day. One meeting and then the airport usually fits in half a day.',
+          ],
+        },
+        {
+          heading: 'When does hiring by the hour make sense?',
+          paragraphs: [
+            'It suits a day with several stops: clients in two or three districts, a factory visit and back to the hotel, or taking an older relative to a clinic and waiting to bring them home. If you only need to get from one place to another, a one-way price is usually better.',
+          ],
+        },
+        {
+          heading: 'How to avoid running over',
+          paragraphs: [
+            'Send every address and appointment time in advance and we will check whether the order works. Morning and late afternoon traffic in Ho Chi Minh City can make you late for the next appointment, so leave a gap between two stops that are far apart. If a meeting runs on, tell the chauffeur early. We tell you the extra cost before you decide to keep the car longer.',
+          ],
+        },
+      ],
       faq: [
         {
           q: 'What is the shortest booking?',
@@ -592,6 +613,10 @@ export const services: Service[] = [
         {
           q: 'Can an hourly booking leave the city?',
           a: 'Yes, though at that point a route or full-day price is usually cheaper. Tell us the real plan and we will quote the cheaper option.',
+        },
+        {
+          q: 'How much is a car with a driver per hour in Ho Chi Minh City?',
+          a: 'We hire by the block, from four hours. A half day of four to five hours is 1,900,000 dong in the Kia Carnival or Ford Transit D’Car, and 2,000,000 in the BMW 5 Series or Hyundai Solati D’Car. That is for the whole vehicle with a chauffeur.',
         },
       ],
     },
@@ -704,6 +729,28 @@ export const services: Service[] = [
         'Passenger insurance',
       ],
       rateNote: 'Packages of two days or more are on the Rates page, or call the hotline.',
+      guide: [
+        {
+          heading: 'Where can you go in a day from Ho Chi Minh City?',
+          paragraphs: [
+            'Close to the city, Cu Chi and Bien Hoa are 2,500,000 dong each in the [Ford Transit D’Car](/en/fleet/ford-transit-dcar-limousine). My Tho or Ben Tre is 2,800,000, and Can Gio or Tay Ninh is 3,000,000.',
+            'For the sea, [Vung Tau](/en/routes/saigon-to-vung-tau) is about 125 km away and [Ho Tram](/en/routes/saigon-to-ho-tram) about 130 km, both 3,000,000 for the day. Phan Thiet and Can Tho are possible in a day, but you would spend six to eight hours in the car. A night there is easier.',
+          ],
+        },
+        {
+          heading: 'Which car for how many people?',
+          paragraphs: [
+            'For up to three, the [BMW 5 Series](/en/fleet/bmw-520i) is 2,800,000 dong a day in the city. A family of six or fewer fits in the [Kia Carnival](/en/fleet/kia-carnival) at 2,500,000. The Transit D’Car takes 9 to 11 for the same price.',
+            'For 12, the [Hyundai Solati D’Car](/en/fleet/hyundai-solati-dcar-limousine) is 2,800,000. The 29-seat bus is 2,800,000 and the 45-seat coach 3,200,000.',
+          ],
+        },
+        {
+          heading: 'Do you rent cars without a driver?',
+          paragraphs: [
+            'No. Every HTH vehicle comes with a chauffeur, and fuel and tolls are already in the price. You do not need a Vietnamese driving licence, a deposit for the car or a place to park.',
+          ],
+        },
+      ],
       faq: [
         {
           q: 'How long is a day?',
@@ -716,6 +763,10 @@ export const services: Service[] = [
         {
           q: 'Can we add a stop along the way?',
           a: 'Yes. Tell the chauffeur or call the coordinator. If it adds significantly to the original plan we tell you before anything is charged.',
+        },
+        {
+          q: 'How much does a car with a driver cost per day in Ho Chi Minh City?',
+          a: 'From 2,500,000 dong for eight to ten hours in the city, in a Kia Carnival or Ford Transit D’Car. Trips out of town are priced by route, for example 3,200,000 to Vung Tau and back in the Carnival. Prices exclude VAT.',
         },
       ],
     },
@@ -982,6 +1033,28 @@ export const services: Service[] = [
       ],
       rateNote:
         'For a route outside the table or a longer itinerary, call the hotline. We plan the trip and then quote one all-in price.',
+      guide: [
+        {
+          heading: 'How many days do you need?',
+          paragraphs: [
+            'With one day, [Vung Tau](/en/routes/saigon-to-vung-tau) and [Ho Tram](/en/routes/saigon-to-ho-tram) are the closest, a little over two hours each way. Two days and a night is comfortable for [Phan Thiet](/en/routes/saigon-to-phan-thiet) or [Can Tho](/en/routes/saigon-to-can-tho).',
+            '[Da Lat](/en/routes/saigon-to-da-lat) is about seven hours each way with stops, so give it three days and two nights. The same goes for Nha Trang.',
+          ],
+        },
+        {
+          heading: 'What a whole trip costs',
+          paragraphs: [
+            'In the Ford Transit D’Car, two days in Vung Tau is 5,500,000 dong and two days in Phan Thiet is 6,800,000. Three days in Da Lat is 11,000,000 and three days in Nha Trang is 12,000,000.',
+            'The price is for the whole vehicle with chauffeur, fuel and tolls. It excludes VAT and the chauffeur’s meals and room, which we list on a separate line for trips of two days or more.',
+          ],
+        },
+        {
+          heading: 'A private car or a group tour?',
+          paragraphs: [
+            'If you are travelling alone or as a couple, a group tour usually costs less, but you follow its timetable. From about five people, a private car is easier: you choose when to leave and where to eat, and can stop when a child or an older relative needs a break. We provide the vehicle and the chauffeur. You book your own hotel and tickets.',
+          ],
+        },
+      ],
       faq: [
         {
           q: 'Does the price include the chauffeur food and lodging?',
@@ -994,6 +1067,10 @@ export const services: Service[] = [
         {
           q: 'Which car for Da Lat or Nha Trang?',
           a: 'On long runs a high cabin and a deep-reclining seat make a real difference. The Solati and the Transit D’Car are what most people on those routes choose.',
+        },
+        {
+          q: 'How much is a car with a driver to Nha Trang for three days?',
+          a: 'The Ford Transit D’Car is 12,000,000 dong, the Kia Carnival and BMW 5 Series 13,000,000, and the Hyundai Solati D’Car 13,500,000, for three days and two nights.',
         },
       ],
     },
