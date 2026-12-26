@@ -31,7 +31,7 @@ const copyFor = {
   vi: {
     indexTitle: 'Đi tỉnh từ TP.HCM | Thời gian di chuyển và giá thuê xe HTH',
     indexDescription:
-      'Xem đường đi, thời gian dự kiến và giá thuê xe từ TP.HCM đến Vũng Tàu, Hồ Tràm, Đà Lạt, Phan Thiết và Cần Thơ.',
+      'Xem đường đi, thời gian dự kiến và giá thuê xe từ TP.HCM đến Vũng Tàu, Hồ Tràm, Đà Lạt, Phan Thiết, Nha Trang, Tây Ninh và Cần Thơ.',
     indexH1: 'Các tuyến thường đi từ TP.HCM',
     indexLead:
       'HTH tổng hợp quãng đường và thời gian di chuyển từ những chuyến xe đã thực hiện. Nếu bạn đi tuyến khác, hãy gọi để nhận báo giá.',
@@ -57,7 +57,7 @@ const copyFor = {
   en: {
     indexTitle: 'Routes: distances, times and prices',
     indexDescription:
-      'The routes HTH runs regularly from Ho Chi Minh City: Vung Tau, Ho Tram, Da Lat, Phan Thiet and Can Tho. Real distances, real drive times and all-in prices.',
+      'The routes HTH runs regularly from Ho Chi Minh City: Vung Tau, Ho Tram, Da Lat, Phan Thiet, Nha Trang, Tay Ninh and Can Tho. Real distances, real drive times and all-in prices.',
     indexH1: 'The runs we make every week',
     indexLead:
       'The distances and times below are our own measurements, not a map estimate. Routes outside the list are still welcome, they are just quoted by phone.',

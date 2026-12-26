@@ -469,7 +469,7 @@ export const routes: Route[] = [
         a: 'Chưa gồm với chuyến từ 2 ngày trở lên. Giá trong bảng đã tính xe, tài xế, nhiên liệu, phí cầu đường và bảo hiểm hành khách, còn ăn nghỉ của tài xế được ghi thành một dòng riêng trong báo giá để bạn biết trước tổng số tiền.',
       },
     ],
-    related: ['sai-gon-di-phan-thiet', 'sai-gon-di-vung-tau'],
+    related: ['sai-gon-di-nha-trang', 'sai-gon-di-phan-thiet', 'sai-gon-di-vung-tau'],
     en: {
       slug: 'saigon-to-da-lat',
       nav: 'Saigon to Da Lat',
@@ -614,7 +614,7 @@ export const routes: Route[] = [
         a: 'Được. Do bảng giá trên trang chỉ hiển thị chuyến trong ngày và 2 ngày 1 đêm, bạn gửi giúp ngày đi cùng tên khách sạn để HTH báo giá một chiều riêng.',
       },
     ],
-    related: ['sai-gon-di-da-lat', 'sai-gon-di-ho-tram'],
+    related: ['sai-gon-di-nha-trang', 'sai-gon-di-da-lat', 'sai-gon-di-ho-tram'],
     en: {
       slug: 'saigon-to-phan-thiet',
       nav: 'Saigon to Phan Thiet',
@@ -739,7 +739,7 @@ export const routes: Route[] = [
         a: 'Đi về trong ngày, Ford Transit D’Car có giá 4.200.000đ và Hyundai Solati D’Car có giá 4.800.000đ. Gói 2 ngày 1 đêm lần lượt là 6.500.000đ và 7.000.000đ, tính cho cả xe chứ không thu theo ghế.',
       },
     ],
-    related: ['sai-gon-di-vung-tau', 'sai-gon-di-phan-thiet'],
+    related: ['sai-gon-di-tay-ninh', 'sai-gon-di-vung-tau', 'sai-gon-di-phan-thiet'],
     en: {
       slug: 'saigon-to-can-tho',
       nav: 'Saigon to Can Tho',
@@ -791,6 +791,277 @@ export const routes: Route[] = [
         {
           q: 'How do you get from Ho Chi Minh City to Can Tho by car?',
           a: 'Take the Ho Chi Minh City to Trung Luong to My Thuan expressway, cross My Thuan 2 bridge, continue on the My Thuan to Can Tho expressway and cross Can Tho bridge into the city. The first part is being widened until late 2028, so allow extra time if you have a flight or a meeting.',
+        },
+      ],
+    },
+  },
+  {
+    slug: 'sai-gon-di-nha-trang',
+    updated: '2026-12-27',
+    nav: 'Sài Gòn – Nha Trang',
+    h1: 'Thuê xe Sài Gòn đi Nha Trang',
+    title: 'Thuê xe Sài Gòn đi Nha Trang từ 12 triệu',
+    description: 'Thuê xe riêng có tài xế từ TP.HCM đi Nha Trang, 3 ngày 2 đêm từ 12 triệu, đã gồm nhiên liệu và phí cầu đường. Khoảng 400 km đường cao tốc. Gọi 0903 760 187.',
+    lead: 'Từ TP.HCM ra Nha Trang dài khoảng 400 km, gần như trọn tuyến đều là cao tốc. Riêng giờ xe chạy mất khoảng 6 giờ, còn cộng thêm lúc dừng ăn uống và nghỉ dọc đường thì bạn nên dành từ 7 đến 8 giờ.',
+    km: 400,
+    minutes: 360,
+    image: '/img/photos/v1/solati/03-1600.webp',
+    imageAlt: 'Tài xế đứng cạnh Hyundai Solati D’Car trên đèo ven biển',
+    body: [
+      'Xe lần lượt qua Dầu Giây, Phan Thiết, Vĩnh Hảo và Cam Lâm rồi vào Nha Trang. Đường này không có đèo dài như lối lên Đà Lạt, nên người dễ say xe đi cũng đỡ mệt hơn.',
+      'Với gói 3 ngày 2 đêm, xe và tài xế sẽ ở lại cùng bạn suốt chuyến. Muốn ghé những chỗ nào quanh Nha Trang, bạn cứ báo trước để HTH tính vào lịch trình.',
+    ],
+    notes: [
+      {
+        title: 'Nên đi từ sáng sớm',
+        body: 'Rời thành phố khoảng 5 giờ 30, bạn sẽ tới Nha Trang đầu giờ chiều, vừa đúng lúc nhiều khách sạn bắt đầu nhận phòng.',
+      },
+      {
+        title: 'Không nên đi về trong ngày',
+        body: 'Cả đi lẫn về dài khoảng 800 km, quá sức cho một ngày và vượt số giờ một tài xế được phép lái. Chuyến này bạn nên ở lại ít nhất hai đêm.',
+      },
+      {
+        title: 'Bay ra, đi xe về',
+        body: 'Nếu chỉ cần xe một chiều hoặc muốn đón tại sân bay Cam Ranh, bạn gửi lịch bay để HTH báo giá riêng.',
+      },
+    ],
+    rateFilter: (row) => row.route.includes('Nha Trang'),
+    vehicles: ['ford-transit-dcar-limousine', 'kia-carnival', 'hyundai-solati-dcar-limousine', 'ford-transit-16-cho'],
+    guide: [
+      {
+        heading: 'Đi Nha Trang nên thuê xe nào?',
+        paragraphs: [
+          'Gia đình từ 6 người trở xuống có thể chọn [Kia Carnival](/doi-xe/kia-carnival), giá 13.000.000đ cho gói 3 ngày 2 đêm, để vừa 4 vali lớn. Nhóm từ 9 đến 11 người thì đi [Ford Transit D’Car](/doi-xe/ford-transit-dcar-limousine), giá 12.000.000đ.',
+          '[Hyundai Solati D’Car](/doi-xe/hyundai-solati-dcar-limousine) chở tối đa 12 khách với giá 13.500.000đ, khoang sau chứa được 5 vali lớn. Đoàn công ty đi xe 29 chỗ giá 16.000.000đ, còn xe 45 chỗ giá 18.000.000đ.',
+        ],
+      },
+      {
+        heading: 'Giá thuê xe đi Nha Trang gồm những gì?',
+        paragraphs: [
+          'Giá gói 3 ngày 2 đêm tính cho cả xe, đã gồm tài xế, nhiên liệu, phí cầu đường và bảo hiểm hành khách, nhưng chưa gồm VAT. Tiền ăn ở của tài xế được tách thành một dòng riêng ngay trong báo giá.',
+          'Nếu đi 4 ngày 3 đêm hoặc ghé thêm Phan Rang, Đà Lạt lúc về, bạn gửi lịch trình để HTH tính lại. Đừng lấy giá 3 ngày chia ra rồi nhân lên, vì quãng đường mỗi ngày khác nhau.',
+        ],
+      },
+      {
+        heading: 'Nghỉ ở đâu trên đường đi?',
+        paragraphs: [
+          'Dọc đường bạn nên dừng nghỉ ít nhất hai lần cho đỡ mỏi. Phan Thiết nằm gần giữa chặng, tiện để ăn trưa hoặc ngủ lại một đêm khi đi cùng ông bà, trẻ nhỏ. Các trạm dừng nghỉ và lịch trình theo giờ có sẵn trong bài [Sài Gòn đi Nha Trang bao nhiêu km](/cam-nang/sai-gon-di-nha-trang-bao-nhieu-km-may-tieng).',
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: 'Thuê xe 16 chỗ đi Nha Trang giá bao nhiêu?',
+        a: 'Dòng Ford Transit 16 chỗ được báo giá theo lịch trình. Bạn gửi ngày đi, số khách và số vali để HTH kiểm tra xe rồi báo giá.',
+      },
+      {
+        q: 'Có xe một chiều đi Nha Trang không?',
+        a: 'Có. Giá niêm yết trên trang áp dụng cho gói 3 ngày 2 đêm, nên nếu chỉ đi một chiều thì bạn gửi ngày đi và địa chỉ khách sạn để nhận báo giá riêng.',
+      },
+      {
+        q: 'Đi Nha Trang rồi về qua Đà Lạt được không?',
+        a: 'Được. Bạn cứ gửi số đêm ở mỗi nơi, HTH sẽ báo một giá chung cho cả hành trình.',
+      },
+      {
+        q: 'Đi ban đêm có được không?',
+        a: 'Được, có điều bạn sẽ tới nơi trước giờ nhận phòng nhiều giờ. Nếu vẫn muốn đi đêm, bạn báo sớm để HTH sắp xếp tài xế.',
+      },
+    ],
+    related: ['sai-gon-di-phan-thiet', 'sai-gon-di-da-lat'],
+    en: {
+      slug: 'saigon-to-nha-trang',
+      nav: 'Saigon to Nha Trang',
+      h1: 'Private car with driver, Saigon to Nha Trang',
+      title: 'Saigon to Nha Trang by private car: 400 km',
+      description: 'Private car and driver from Ho Chi Minh City to Nha Trang: about 400 km, 7 to 8 hours with stops. Three days and two nights from 12,000,000 dong, fuel and tolls included.',
+      lead: 'Nha Trang is about 400 km from Saigon, nearly all of it on expressway. Allow around 6 hours of driving, or 7 to 8 hours with meals and rest stops.',
+      body: [
+        'The road runs through Dau Giay, Phan Thiet, Vinh Hao and Cam Lam. There is no long mountain pass like the one on the way to Da Lat, which helps if anyone gets carsick.',
+        'Our price is for three days and two nights, with the car and driver staying with you. Tell us which places around Nha Trang you want to visit so we can include them.',
+      ],
+      notes: [
+        {
+          title: 'Leave early',
+          body: 'Set off around 5:30 and you arrive in the early afternoon, when many hotels start check-in.',
+        },
+        {
+          title: 'Not a day trip',
+          body: 'There and back is about 800 km, more than one driver may legally drive in a day. Plan on at least two nights.',
+        },
+        {
+          title: 'Fly one way',
+          body: 'If you want a car for one direction only, or a pick-up at Cam Ranh airport, send your flight details for a separate quote.',
+        },
+      ],
+      guide: [
+        {
+          heading: 'Which car should you take?',
+          paragraphs: [
+            'For up to six people, the [Kia Carnival](/en/fleet/kia-carnival) is 13,000,000 dong for three days and two nights and holds four large suitcases. Groups of 9 to 11 can take the [Ford Transit D’Car](/en/fleet/ford-transit-dcar-limousine) for 12,000,000.',
+            'The [Hyundai Solati D’Car](/en/fleet/hyundai-solati-dcar-limousine) seats up to 12 for 13,500,000 and carries five large suitcases. Company groups can book a 29-seat bus for 16,000,000 or a 45-seat coach for 18,000,000.',
+          ],
+        },
+        {
+          heading: 'What the price includes',
+          paragraphs: [
+            'You pay for the whole vehicle, not per person. The price covers the driver, fuel, tolls and passenger insurance. VAT is extra, and the driver’s meals and room appear as a separate line in your quote.',
+            'For four days, or a return through Da Lat or Phan Rang, send us the plan and we will price the full trip.',
+          ],
+        },
+        {
+          heading: 'Where to stop on the way',
+          paragraphs: [
+            'Take at least two breaks. Phan Thiet is roughly halfway and works for lunch, or for a night by the sea if you are travelling with small children or older relatives. We also run cars [from Saigon to Phan Thiet and Mui Ne](/en/routes/saigon-to-phan-thiet).',
+          ],
+        },
+      ],
+      faq: [
+        {
+          q: 'How long is the drive from Saigon to Nha Trang?',
+          a: 'About 6 hours on the road for roughly 400 km. With meals and rest stops, plan on 7 to 8 hours.',
+        },
+        {
+          q: 'Can I book a one-way car?',
+          a: 'Yes. The table shows the three-day price, so send your date and hotel for a one-way quote.',
+        },
+        {
+          q: 'Can we come back through Da Lat?',
+          a: 'Yes. Tell us how many nights you want in each place and we will give you one price for the whole trip.',
+        },
+      ],
+    },
+  },
+  {
+    slug: 'sai-gon-di-tay-ninh',
+    updated: '2026-12-27',
+    nav: 'Sài Gòn – Tây Ninh',
+    h1: 'Thuê xe Sài Gòn đi Tây Ninh, Núi Bà Đen',
+    title: 'Thuê xe đi Tây Ninh, Núi Bà Đen từ 3 triệu',
+    description: 'Thuê xe riêng có tài xế từ TP.HCM đi Tây Ninh, Núi Bà Đen trong ngày từ 3 triệu, đã gồm nhiên liệu và phí cầu đường. Xe 4 đến 45 chỗ. Gọi 0903 760 187.',
+    lead: 'Chuyến từ trung tâm TP.HCM tới chân Núi Bà Đen dài khoảng 100 km, chạy mất hơn 2 giờ nên khá gọn để thuê xe đi về trong ngày.',
+    km: 100,
+    minutes: 130,
+    image: '/img/photos/v1/bus45/06-1600.webp',
+    imageAlt: 'Xe Hyundai Universe 45 chỗ dưới chân núi Bà Đen',
+    body: [
+      'Tuyến này đi theo quốc lộ 22, ngang qua Củ Chi và Trảng Bàng rồi tới Tây Ninh. Do không có cao tốc song song nên đoạn ra khỏi thành phố vào sáng cuối tuần dễ bị chậm.',
+      'Lúc bạn lên núi hoặc vào Tòa Thánh, tài xế sẽ chờ ngoài bãi xe, đồ đạc chưa dùng tới bạn cứ để lại trên xe.',
+    ],
+    notes: [
+      {
+        title: 'Đi sớm để tránh nắng',
+        body: 'Rời nhà khoảng 5 giờ 30, tính cả lúc ghé ăn sáng thì hơn 8 giờ bạn đã tới chân núi.',
+      },
+      {
+        title: 'Tháng Giêng rất đông',
+        body: 'Sau Tết vào đúng mùa lễ hội Núi Bà Đen nên lượng người rất đông. Bạn nên ưu tiên ngày giữa tuần và đặt xe từ sớm.',
+      },
+      {
+        title: 'Ghé thêm Tòa Thánh hoặc Củ Chi',
+        body: 'Hai điểm này đều nằm gần tuyến đường, bạn báo trước nơi muốn ghé để HTH xếp giờ chạy và báo giá theo đúng lịch đó.',
+      },
+    ],
+    rateFilter: (row) => row.route.includes('Tây Ninh'),
+    vehicles: ['kia-carnival', 'hyundai-solati-dcar-limousine', 'ford-transit-dcar-limousine', 'hyundai-universe-45-cho'],
+    guide: [
+      {
+        heading: 'Đi Tây Ninh nên thuê xe nào?',
+        paragraphs: [
+          'Gia đình từ 6 người trở xuống cứ chọn [Kia Carnival](/doi-xe/kia-carnival), giá 3.500.000đ một ngày, còn nhóm 9 đến 11 người đi [Ford Transit D’Car](/doi-xe/ford-transit-dcar-limousine) giá chỉ 3.000.000đ.',
+          'Với đoàn tối đa 12 khách, [Hyundai Solati D’Car](/doi-xe/hyundai-solati-dcar-limousine) giá 3.500.000đ khá tiện vì trần xe cao, ông bà lên xuống đỡ phải cúi. Đoàn đi lễ đông hơn có thể lấy [xe 29 chỗ](/doi-xe/thaco-29-cho) giá 4.000.000đ hoặc [xe 45 chỗ](/doi-xe/hyundai-universe-45-cho) giá 5.000.000đ.',
+        ],
+      },
+      {
+        heading: 'Giá thuê xe đi Tây Ninh gồm những gì?',
+        paragraphs: [
+          'Mức giá một ngày tính cho cả xe, đã gồm tài xế, nhiên liệu, phí cầu đường cùng bảo hiểm hành khách, chưa gồm VAT. Riêng vé cáp treo với tiền ăn uống bạn trả riêng tại chỗ.',
+          'Nếu đoàn 30 người đi xe 45 chỗ, chia ra mỗi người khoảng 167.000đ tiền xe, chưa gồm VAT. Đi đông thì lấy chung một xe lớn sẽ dễ giữ đoàn hơn là chia nhiều xe nhỏ.',
+        ],
+      },
+      {
+        heading: 'Đi Núi Bà Đen trong ngày thế nào cho thong thả?',
+        paragraphs: [
+          'Bạn nên lên núi vào buổi sáng, xuống ăn trưa dưới chân núi rồi khoảng 14 giờ quay về. Xem thêm lịch theo giờ và cách chọn tuyến cáp treo ở bài [đi Núi Bà Đen trong một ngày](/cam-nang/di-nui-ba-den-tu-tphcm-trong-ngay).',
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: 'Sài Gòn đi Tây Ninh bao nhiêu km?',
+        a: 'Tính từ trung tâm TP.HCM đến Núi Bà Đen khoảng 100 km, chạy xe mất hơn 2 giờ mỗi chiều.',
+      },
+      {
+        q: 'Thuê xe 16 chỗ đi Tây Ninh trong ngày được không?',
+        a: 'Được. Xe Ford Transit 16 chỗ sẽ báo giá theo lịch trình, bạn gửi ngày đi, điểm đón và số khách để HTH tính giá.',
+      },
+      {
+        q: 'Đi chùa Bà Tây Ninh lúc nửa đêm có xe không?',
+        a: 'Có. Bạn báo giờ đón và giờ về dự kiến để HTH xếp tài xế rồi gửi báo giá theo khung giờ đó.',
+      },
+      {
+        q: 'Đi Tây Ninh 2 ngày 1 đêm tính giá thế nào?',
+        a: 'Bảng giá trên trang chỉ áp dụng cho chuyến trong ngày. Nếu ở lại một đêm, bạn gửi lịch trình để HTH báo giá riêng.',
+      },
+    ],
+    related: ['sai-gon-di-vung-tau', 'sai-gon-di-can-tho'],
+    en: {
+      slug: 'saigon-to-tay-ninh',
+      nav: 'Saigon to Tay Ninh',
+      h1: 'Private car with driver, Saigon to Tay Ninh and Ba Den Mountain',
+      title: 'Saigon to Tay Ninh, Ba Den Mountain by car',
+      description: 'Private car and driver from Ho Chi Minh City to Ba Den Mountain and the Cao Dai temple in Tay Ninh. 100 km, just over 2 hours. Day trips from 3,000,000 dong.',
+      lead: 'Ba Den Mountain in Tay Ninh is about 100 km from central Saigon, a little over 2 hours by car. It is an easy day trip.',
+      body: [
+        'The route follows National Highway 22 through Cu Chi and Trang Bang. There is no expressway yet, so getting out of the city can be slow on weekend mornings.',
+        'Your driver waits in the car park while you take the cable car or visit the Cao Dai temple. You can leave anything you do not need in the car.',
+      ],
+      notes: [
+        {
+          title: 'Start early',
+          body: 'Leave around 5:30, stop for breakfast, and you reach the mountain soon after 8:00, before the heat.',
+        },
+        {
+          title: 'Busy after Tet',
+          body: 'The festival season follows the lunar new year. Choose a weekday and book early.',
+        },
+        {
+          title: 'Add the temple or Cu Chi',
+          body: 'The Cao Dai Holy See and the Cu Chi tunnels are both close to the route. Tell us which stops you want and we will plan the times and the price.',
+        },
+      ],
+      guide: [
+        {
+          heading: 'Which car should you take?',
+          paragraphs: [
+            'Up to six people fit in the [Kia Carnival](/en/fleet/kia-carnival) for 3,500,000 dong a day. Groups of 9 to 11 pay 3,000,000 for the [Ford Transit D’Car](/en/fleet/ford-transit-dcar-limousine).',
+            'The [Hyundai Solati D’Car](/en/fleet/hyundai-solati-dcar-limousine) is 3,500,000 for up to 12 people, and its high roof makes getting in easier for older passengers. Larger groups can take a [29-seat bus](/en/fleet/thaco-29-cho) for 4,000,000 or a [45-seat coach](/en/fleet/hyundai-universe-45-cho) for 5,000,000.',
+          ],
+        },
+        {
+          heading: 'What the price includes',
+          paragraphs: [
+            'The day price is for the whole vehicle and covers the driver, fuel, tolls and passenger insurance. VAT, cable car tickets and meals are extra.',
+          ],
+        },
+        {
+          heading: 'A relaxed day on Ba Den Mountain',
+          paragraphs: [
+            'Go up in the morning, come down for lunch and start back at about 14:00. Check the cable car hours the day before, because they change with the season and on public holidays.',
+          ],
+        },
+      ],
+      faq: [
+        {
+          q: 'How far is Tay Ninh from Ho Chi Minh City?',
+          a: 'Ba Den Mountain is about 100 km from the centre, a little over 2 hours each way.',
+        },
+        {
+          q: 'Can we see the Cu Chi tunnels on the same day?',
+          a: 'Yes, if you start early and keep one of the visits short. Tell us when you book so the driver can plan the route.',
+        },
+        {
+          q: 'Can we stay overnight?',
+          a: 'Yes. The table shows the day-trip price, so send us your plan for a two-day quote.',
         },
       ],
     },

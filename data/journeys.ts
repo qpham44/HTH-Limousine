@@ -299,6 +299,7 @@ export const journeys: Journey[] = [
       vi: 'Đi ngày thường để tránh hàng chờ cáp treo cuối tuần.',
       en: 'Go on a weekday. Weekend cable-car queues are long.',
     },
+    routeSlug: { vi: 'sai-gon-di-tay-ninh', en: 'saigon-to-tay-ninh' },
   },
 
   /* Coast ----------------------------------------------------------------- */
@@ -513,6 +514,7 @@ export const journeys: Journey[] = [
         'Tháp Chăm hơn nghìn năm bên cửa sông Cái; gần đó là các khu tắm bùn khoáng.',
         'Cham towers over a thousand years old at the mouth of the Cai river, near the mud baths.'),
     ],
+    routeSlug: { vi: 'sai-gon-di-nha-trang', en: 'saigon-to-nha-trang' },
   },
 
   /* Highlands ------------------------------------------------------------- */

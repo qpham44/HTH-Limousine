@@ -53,6 +53,8 @@ export interface Service {
   /** Which published rows to show, or null to show none. */
   rateFilter: ((row: RateRow) => boolean) | null;
   rateNote?: string;
+  /** Quoted per contract: no vehicle price is shown on the page. */
+  quoteOnly?: boolean;
   guide?: GuideBlock[];
   /** Photos shown above the guide sections. */
   photos?: { src: string; alt: string; altEn: string }[];
@@ -818,6 +820,7 @@ export const services: Service[] = [
         paragraphs: [
           'Thường có ba việc chính mà doanh nghiệp cần đến xe: một là đưa đón nhân viên theo ca trên cùng một tuyến mỗi ngày, hai là đón đối tác ở sân bay rồi đưa đi họp, thăm nhà máy, ăn tối, ba là chở cả đoàn đi hội nghị hoặc du lịch công ty.',
           'Nếu chạy tuyến cố định thì bạn nên ký hợp đồng theo tháng, còn chuyến đón khách hay đi lẻ cứ đặt theo ngày hoặc theo tuyến, giá có sẵn trong [bảng giá](/bang-gia).',
+          'Nếu chỉ cần xe riêng cho ban giám đốc hoặc chuyên gia, bạn xem trang [thuê xe theo tháng](/thue-xe-theo-thang).',
         ],
       },
       {
@@ -887,6 +890,7 @@ export const services: Service[] = [
           paragraphs: [
             'Mostly three things: a daily run that brings staff to work, a car for a visitor who has to get from the airport to meetings and a factory, and a coach for a conference or company trip.',
             'A fixed run is best on a monthly contract. Visitors and one-off trips are booked by the day or by route, at the prices in our [price table](/en/rates).',
+            'For a car and driver for one manager or a visiting specialist, see [monthly hire](/en/monthly-car-hire).',
           ],
         },
         {
@@ -1071,6 +1075,167 @@ export const services: Service[] = [
         {
           q: 'How much is a car with a driver to Nha Trang for three days?',
           a: 'The Ford Transit D’Car is 12,000,000 dong, the Kia Carnival and BMW 5 Series 13,000,000, and the Hyundai Solati D’Car 13,500,000, for three days and two nights.',
+        },
+      ],
+    },
+  },
+  {
+    slug: 'thue-xe-theo-thang',
+    nav: 'Thuê xe theo tháng',
+    h1: 'Thuê xe theo tháng có tài xế',
+    title: 'Thuê xe theo tháng có tài xế tại TP.HCM',
+    description: 'Thuê xe theo tháng có tài xế tại TP.HCM, xe 4 đến 45 chỗ cho ban giám đốc, chuyên gia, nhóm dự án và nhân viên. Gửi lộ trình để nhận báo giá. Gọi 0903 760 187.',
+    eyebrow: 'Dịch vụ',
+    lead: 'HTH nhận thuê xe theo tháng có tài xế cho người cần xe gần như mỗi ngày làm việc. Bạn gửi lộ trình và số ngày cần xe, HTH báo giá riêng theo lịch đó.',
+    image: '/img/photos/v1/carnival/03-1600.webp',
+    imageAlt: 'Kia Carnival nhìn thẳng từ phía trước ở Thủ Thiêm',
+    steps: [
+      {
+        title: 'Gửi lịch đi lại',
+        body: 'Bạn gửi điểm đón, điểm đến, giờ dùng xe mỗi ngày và số ngày cần xe trong tuần.',
+      },
+      {
+        title: 'Chọn xe và nhận báo giá',
+        body: 'HTH kiểm tra xe còn trống, đề xuất loại xe hợp với số khách rồi gửi báo giá cho cả tháng.',
+      },
+      {
+        title: 'Ký hợp đồng',
+        body: 'Hai bên ghi rõ số ngày, số giờ đã gồm trong giá và cách tính khi dùng thêm.',
+      },
+      {
+        title: 'Bắt đầu chạy',
+        body: 'Khi cần đổi giờ đón hoặc thêm điểm dừng, bạn báo cho điều phối viên phụ trách.',
+      },
+    ],
+    included: ['Tài xế đi cùng xe', 'Bảng kê chuyến hằng tháng', 'Một điều phối viên phụ trách hợp đồng', 'Xe thay thế khi có sự cố dọc đường'],
+    rateFilter: null,
+    quoteOnly: true,
+    rateNote: 'Giá thuê theo tháng được báo riêng theo loại xe, số ngày, số giờ mỗi ngày và quãng đường. Bạn gửi lộ trình để HTH tính giá cho đúng lịch của mình.',
+    vehicles: ['bmw-520i', 'kia-carnival', 'ford-transit-dcar-limousine', 'ford-transit-16-cho'],
+    guide: [
+      {
+        heading: 'Ai nên thuê xe theo tháng?',
+        paragraphs: [
+          'Thuê theo tháng sẽ hợp khi gần như ngày làm việc nào bạn cũng cần xe, như đưa đón ban giám đốc, chuyên gia nước ngoài sang làm việc vài tháng, nhóm dự án đi công trường hay nhân viên đi làm theo ca.',
+          'Còn nếu mỗi tháng chỉ cần xe vài buổi, bạn nên đặt từng chuyến. Bạn xem mức theo chuyến và theo ngày trong [bảng giá](/bang-gia), cộng thử số ngày cần xe rồi so với báo giá tháng là rõ.',
+        ],
+      },
+      {
+        heading: 'Chọn xe nào để thuê theo tháng?',
+        paragraphs: [
+          'Nếu chỉ đưa đón một đến ba người, [BMW 5 Series](/doi-xe/bmw-520i) là lựa chọn gọn. Với chuyên gia hay đi sân bay hoặc nhóm nhỏ đi chung, [Kia Carnival](/doi-xe/kia-carnival) hợp hơn vì chở được 6 khách và để vừa 4 vali lớn.',
+          'Đi đông hơn, nhóm 9 đến 11 người có thể chọn [Ford Transit D’Car](/doi-xe/ford-transit-dcar-limousine) để làm việc hoặc nghỉ ngơi trên đường. Khi cần chở nhiều nhân viên hơn, HTH có [xe 16 chỗ](/doi-xe/ford-transit-16-cho), [xe 29 chỗ](/doi-xe/thaco-29-cho) và [xe 45 chỗ](/doi-xe/hyundai-universe-45-cho).',
+        ],
+      },
+      {
+        heading: 'Giá thuê xe theo tháng tính thế nào?',
+        paragraphs: [
+          'Lịch chạy mỗi khách mỗi khác nên HTH báo giá riêng cho từng hợp đồng. Mức giá phụ thuộc vào loại xe, số ngày dùng trong tháng, số giờ mỗi ngày, quãng đường và việc có đi tỉnh hay không.',
+          'Lúc nhận báo giá, bạn nhớ xem kỹ ba điểm: số ngày và số giờ đã nằm trong giá, cách tính khi phát sinh thêm giờ hoặc chạy ngày lễ, và giá đã gồm VAT hay chưa. Bạn cũng có thể đọc bài [thuê xe theo tháng cho doanh nghiệp](/cam-nang/thue-xe-theo-thang-cho-doanh-nghiep) để nắm danh sách điều khoản cần ghi trong hợp đồng.',
+        ],
+      },
+      {
+        heading: 'Gửi gì để nhận báo giá?',
+        paragraphs: [
+          'Bạn nhắn qua Zalo 0903 760 187 bốn thông tin: điểm đón và điểm đến thường đi, giờ bắt đầu và kết thúc, số ngày cần xe mỗi tuần, cùng số người đi. Nếu đã có ngày bắt đầu, bạn gửi kèm luôn để HTH kiểm tra xe.',
+          'Trường hợp lịch chưa cố định, bạn cứ mô tả một tuần điển hình. Phần còn thiếu HTH sẽ hỏi thêm rồi gửi báo giá.',
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: 'Thuê xe theo tháng giá bao nhiêu?',
+        a: 'Thuê tháng ở HTH không áp một mức giá chung. Bạn gửi lộ trình cùng số ngày và số giờ cần xe, HTH sẽ báo giá sát theo đúng lịch đó.',
+      },
+      {
+        q: 'Thuê xe Kia Carnival theo tháng được không?',
+        a: 'Được. Dòng Carnival chở được 6 khách, có tài xế đi cùng; bạn gửi ngày bắt đầu và lịch đi lại để HTH kiểm tra xe còn trống rồi báo giá.',
+      },
+      {
+        q: 'Hợp đồng thuê xe ngắn nhất là bao lâu?',
+        a: 'HTH ký hợp đồng theo tháng. Nếu bạn chỉ cần xe vài ngày hay một đợt ngắn, có thể thuê theo ngày hoặc lấy báo giá riêng cho đợt đó.',
+      },
+      {
+        q: 'Thuê xe theo tháng có tự lái được không?',
+        a: 'Không. Dù thuê theo tháng thì xe của HTH vẫn luôn có tài xế đi cùng.',
+      },
+      {
+        q: 'Có xuất hóa đơn cho công ty không?',
+        a: 'Có. Lúc ký hợp đồng bạn gửi thông tin xuất hóa đơn, sau đó kế toán HTH sẽ xuất theo từng kỳ.',
+      },
+    ],
+    en: {
+      slug: 'monthly-car-hire',
+      nav: 'Monthly hire',
+      h1: 'Monthly car hire with a driver',
+      title: 'Monthly car hire with driver, Ho Chi Minh City',
+      description: 'A car and driver by the month in Ho Chi Minh City, from a BMW sedan to a 45-seat coach. Send your usual route and hours and we will quote. Call +84 903 760 187.',
+      eyebrow: 'Service',
+      lead: 'If you need a car on most working days, hire one by the month. Tell us where you go and how many days a week, and we quote for that schedule.',
+      steps: [
+        {
+          title: 'Send your usual week',
+          body: 'Where you are picked up, where you go, the hours each day and how many days a week.',
+        },
+        {
+          title: 'Get a car and a price',
+          body: 'We check which cars are free, suggest one that fits your group and quote for the month.',
+        },
+        {
+          title: 'Sign the contract',
+          body: 'It states the days and hours included and what extra time costs.',
+        },
+        {
+          title: 'Start driving',
+          body: 'To move a pick-up or add a stop, call the coordinator who looks after your contract.',
+        },
+      ],
+      included: [
+        'A driver with the car',
+        'A monthly trip log',
+        'One coordinator for the contract',
+        'A replacement car if a vehicle fails on the road',
+      ],
+      rateNote: 'Monthly hire is quoted individually. The price depends on the vehicle, the days, the hours per day and the distance. Send us your route and we will work it out.',
+      guide: [
+        {
+          heading: 'Who is monthly hire for?',
+          paragraphs: [
+            'It suits managers who travel to the office and to meetings every day, engineers and specialists posted to Vietnam for a few months, project teams visiting a site, and companies that need to bring staff to work.',
+            'If you only need a car a few times a month, book each trip instead. Add up the days in our [price table](/en/rates) and compare the total with a monthly quote.',
+          ],
+        },
+        {
+          heading: 'Which car should you choose?',
+          paragraphs: [
+            'For one to three people, take the [BMW 5 Series](/en/fleet/bmw-520i). The [Kia Carnival](/en/fleet/kia-carnival) seats six and holds four large suitcases, which helps if you fly often.',
+            'Teams of 9 to 11 can work on the road in the [Ford Transit D’Car](/en/fleet/ford-transit-dcar-limousine). For staff transport we have [16-seat vans](/en/fleet/ford-transit-16-cho), [29-seat buses](/en/fleet/thaco-29-cho) and [45-seat coaches](/en/fleet/hyundai-universe-45-cho). Fixed staff routes are covered on our [corporate transport](/en/corporate-transport) page.',
+          ],
+        },
+        {
+          heading: 'What to check in a monthly quote',
+          paragraphs: [
+            'Look at three things: how many days and hours are included, what you pay for extra hours and public holidays, and whether VAT is in the price.',
+            'To get a quote, send your usual pick-up and drop-off points, start and finish times, days per week and number of passengers by WhatsApp or phone on +84 903 760 187.',
+          ],
+        },
+      ],
+      faq: [
+        {
+          q: 'How much does monthly car hire cost?',
+          a: 'There is no single price. We quote for your vehicle, days, hours and route, so send us a typical week.',
+        },
+        {
+          q: 'Can I hire a car by the month and drive it myself?',
+          a: 'No. Every HTH car comes with a driver.',
+        },
+        {
+          q: 'What is the shortest contract?',
+          a: 'One month. For a few days or a short project, book by the day or ask us for a separate quote.',
+        },
+        {
+          q: 'Can you invoice my company?',
+          a: 'Yes. Send the invoicing details when you sign, and our accounts team will invoice each period.',
         },
       ],
     },

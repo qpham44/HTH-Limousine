@@ -162,7 +162,7 @@ export default function ServicePage({ slug, locale = 'vi' }: { slug: string; loc
                 seats: locale === 'en' ? vehicle.seatsEn : vehicle.seats,
                 hero: vehicle.hero,
                 heroAlt: vehicle.heroAlt,
-                priceLabel: priceText(vehicle, locale),
+                priceLabel: base.quoteOnly ? (locale === 'en' ? 'Price on request' : 'Liên hệ báo giá') : priceText(vehicle, locale),
               }))}
             />
           </div>

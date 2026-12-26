@@ -98,6 +98,7 @@ export const destinations: Destination[] = [
     kind: 'city',
     coordinateSource: 'GeoNames 1572151, “Nha Trang”',
     crossCheck: { source: 'NE populated places, “Nha Trang”', coordinates: [109.17002, 12.25004] },
+    routeSlug: { vi: 'sai-gon-di-nha-trang', en: 'saigon-to-nha-trang' },
   },
   {
     id: 'can-tho',
@@ -175,6 +176,7 @@ export const destinations: Destination[] = [
     kind: 'ward',
     coordinateSource: 'GeoNames 1566559, “Tây Ninh”',
     crossCheck: { source: 'NE populated places, “Tây Ninh”', coordinates: [106.147, 11.323] },
+    routeSlug: { vi: 'sai-gon-di-tay-ninh', en: 'saigon-to-tay-ninh' },
   },
   {
     id: 'my-tho',

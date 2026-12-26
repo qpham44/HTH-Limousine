@@ -31,11 +31,11 @@ const C = {
   vi: {
     servicesTitle: 'Dịch vụ thuê xe có tài xế tại TP.HCM',
     servicesDescription:
-      'Năm nhóm dịch vụ của HTH Limousine tại TP.HCM: đưa đón sân bay Tân Sơn Nhất, thuê xe theo giờ, theo ngày, hợp đồng đưa đón doanh nghiệp và tour đi tỉnh.',
+      'Sáu nhóm dịch vụ của HTH Limousine tại TP.HCM: đưa đón sân bay Tân Sơn Nhất, thuê xe theo giờ, theo ngày, theo tháng, đưa đón doanh nghiệp và tour đi tỉnh.',
     servicesH1: 'Từ một chuyến ra sân bay đến tuyến đưa đón cả công ty',
     servicesLead:
       'Chuyến nào cũng theo một quy trình: thống nhất lịch trình, chọn xe hợp với số khách và hành lý, chốt giá trước khi khởi hành.',
-    servicesCtaTitle: 'Nhu cầu nằm ngoài năm nhóm trên?',
+    servicesCtaTitle: 'Nhu cầu nằm ngoài các nhóm trên?',
     servicesCtaBody: 'Đoàn phim, lịch lưu diễn hay đón đoàn ngoại giao. Bạn mô tả nhu cầu, chúng tôi sắp xếp xe và tài xế.',
     servicesMore: 'Xem thông tin xe →',
 
@@ -189,11 +189,11 @@ const C = {
   en: {
     servicesTitle: 'Chauffeured car services in Ho Chi Minh City',
     servicesDescription:
-      'The five things HTH does in Ho Chi Minh City: Tan Son Nhat airport transfers, hourly hire, daily hire, corporate shuttles and intercity trips.',
-    servicesH1: 'Five services, one way of working',
+      'What HTH does in Ho Chi Minh City: Tan Son Nhat airport transfers, hourly, daily and monthly hire, corporate shuttles and intercity trips.',
+    servicesH1: 'Our services, one way of working',
     servicesLead:
       'Collecting one guest from the airport or running a shuttle for a whole company, the process is the same: fix the schedule, fix the car, fix the price before anyone sets off.',
-    servicesCtaTitle: 'Something outside those five?',
+    servicesCtaTitle: 'Something not on the list?',
     servicesCtaBody: 'Film crews, artist tours, diplomatic parties. Call and describe the situation and we will arrange it.',
     servicesMore: 'Read more →',
 
