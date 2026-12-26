@@ -54,6 +54,8 @@ export interface Service {
   rateFilter: ((row: RateRow) => boolean) | null;
   rateNote?: string;
   guide?: GuideBlock[];
+  /** Photos shown above the guide sections. */
+  photos?: { src: string; alt: string; altEn: string }[];
   /** Show only these vehicles' prices. Omit to show every class. */
   rateColumns?: RateColumn[];
   /** Vehicle slugs, most relevant first. */
@@ -88,6 +90,16 @@ export const services: Service[] = [
       'Nước suối và khăn lạnh',
       'Bảo hiểm hành khách',
     ],
+    photos: [
+      { src: '/img/photos/v1/transitdcar/08-1600.webp', alt: 'Khoang khách Ford Transit D’Car nhìn từ cửa trượt', altEn: 'The Ford Transit D’Car cabin from the sliding door' },
+      { src: '/img/photos/v1/transitdcar/07-1600.webp', alt: 'Ghế da đen có bệ tì tay trong Ford Transit D’Car', altEn: 'A black leather armchair in the Ford Transit D’Car' },
+      { src: '/img/photos/v1/transitdcar/06-1600.webp', alt: 'Khoang khách Ford Transit D’Car nhìn dọc lối đi', altEn: 'The Ford Transit D’Car cabin along the aisle' },
+      { src: '/img/photos/v1/transitdcar/14-1600.webp', alt: 'Bốn bộ gậy golf trong cốp sau Ford Transit D’Car', altEn: 'Four sets of golf clubs in the Ford Transit D’Car hold' },
+      { src: '/img/photos/v1/solati/20-1600.webp', alt: 'Hyundai Solati D’Car mở cửa trượt trong xưởng', altEn: 'The Hyundai Solati D’Car in the workshop, door open' },
+      { src: '/img/photos/v1/solati/16-1600.webp', alt: 'Ghế da màu cam có bệ tì tay gỗ trong Solati D’Car', altEn: 'Tan leather armchairs with wood trim in the Solati D’Car' },
+      { src: '/img/photos/v1/solati/19-1600.webp', alt: 'Trần đèn hoa văn trong khoang Solati D’Car', altEn: 'The patterned light ceiling of the Solati D’Car' },
+      { src: '/img/photos/v1/solati/25-1600.webp', alt: 'Khoang hành lý Solati D’Car xếp vali nhôm và túi xách', altEn: 'The Solati D’Car luggage hold with aluminium cases and bags' },
+    ],
     guide: [
       {
         heading: 'Nên thuê Transit D’Car hay Solati D’Car?',
@@ -109,6 +121,34 @@ export const services: Service[] = [
         paragraphs: [
           'HTH không bán vé lẻ theo ghế và không ghép khách lạ. Nguyên chiếc xe là của riêng nhóm nên bạn chủ động chọn giờ đi, điểm đón và chỗ dừng dọc đường. Nếu chỉ có một hoặc hai người đi Vũng Tàu thì mua vé ghế lẻ của nhà xe chạy tuyến sẽ rẻ hơn; từ sáu người trở lên, bạn cứ lấy giá thuê xe chia đầu người rồi so với giá vé.',
           'Nhóm 6 khách trở xuống có thể chọn [Kia Carnival](/doi-xe/kia-carnival). Nếu đoàn đông hơn 12 khách, bạn xem các xe 16, 29 và 45 chỗ trong [danh sách xe](/doi-xe).',
+        ],
+      },
+      {
+        heading: 'Bên trong xe limousine D’Car có gì?',
+        paragraphs: [
+          'Transit D’Car bố trí ghế da ngả, bàn gấp cùng rèm che cho từng khoang, để bạn kéo rèm nghỉ ngơi hoặc mở bàn làm việc ngay lúc di chuyển.',
+          'Solati D’Car lại có trần cao với đèn hoa văn, ghế da và bệ tì tay ốp gỗ kèm sạc điện thoại không dây. Vì vali để ở khoang riêng phía sau nên lối đi giữa các ghế vẫn trống. Xe nào của HTH cũng để sẵn nước suối và khăn lạnh.',
+        ],
+      },
+      {
+        heading: 'Giá thuê limousine nửa ngày, trọn ngày và đi tỉnh',
+        paragraphs: [
+          'Nếu đi trong nội thành, Transit D’Car có giá 1.900.000đ cho gói nửa ngày từ 4 đến 5 giờ và 2.500.000đ cho trọn ngày từ 8 đến 10 giờ, còn Solati D’Car là 2.000.000đ và 2.800.000đ. Với Transit, gói trọn ngày chỉ nhỉnh hơn nửa ngày 600.000đ, nên bạn cứ chọn trọn ngày nếu thấy lịch trình có thể kéo dài.',
+          'Trường hợp đi về trong ngày quanh TP.HCM bằng Transit D’Car, tuyến Củ Chi và Biên Hòa đồng giá 2.500.000đ, Bình Dương 2.600.000đ, Mỹ Tho và Bến Tre 2.800.000đ, còn Tây Ninh là 3.000.000đ. Bạn xem bảng so sánh từng tuyến trong bài [giá thuê xe limousine 9 chỗ](/cam-nang/gia-thue-xe-limousine-9-cho-tphcm).',
+        ],
+      },
+      {
+        heading: 'Thuê limousine đi đánh golf',
+        paragraphs: [
+          'Với chuyến đi sân golf Long Thành trong 8 giờ, Transit D’Car giá 3.000.000đ và Solati D’Car 3.200.000đ, còn đi The Bluffs ở Hồ Tràm trong ngày lần lượt là 3.200.000đ và 3.500.000đ. Cốp Transit D’Car xếp vừa 4 bộ gậy.',
+          'Bạn cứ gửi giờ phát bóng, HTH sẽ tính ngược ra giờ đón ở nhà. Bạn có thể xem thêm đường đi và thời gian ở tuyến [Sài Gòn đi Hồ Tràm](/tuyen-duong/sai-gon-di-ho-tram).',
+        ],
+      },
+      {
+        heading: 'Đoàn đông hơn 12 người thì thuê xe nào?',
+        paragraphs: [
+          'Dòng limousine D’Car của HTH chở tối đa 12 khách, nên đoàn khoảng 13 đến 15 người có thể chuyển sang [Ford Transit 16 chỗ](/doi-xe/ford-transit-16-cho) hoặc tách thành hai xe limousine nếu muốn ghế rộng. Hai phương án này được so sánh trong bài [đoàn 16 khách nên đi xe gì](/cam-nang/doan-16-khach-nen-di-xe-gi).',
+          'Khi đoàn từ khoảng 20 người, bạn cân nhắc [xe 29 chỗ](/doi-xe/thaco-29-cho) và [xe 45 chỗ](/doi-xe/hyundai-universe-45-cho) vì cả hai đều có hầm hành lý riêng.',
         ],
       },
     ],
@@ -135,6 +175,22 @@ export const services: Service[] = [
       {
         q: 'Cần đặt limousine trước bao lâu?',
         a: 'Bạn nên đặt ngay khi chốt ngày đi, nhất là dịp cuối tuần và lễ Tết. Cần xe gấp thì gọi thẳng 0903 760 187 để biết ngay còn xe hay không.',
+      },
+      {
+        q: 'Thuê xe limousine tối thiểu mấy giờ?',
+        a: 'HTH nhận thuê theo giờ từ 4 giờ trở lên. Riêng đón hoặc tiễn sân bay Tân Sơn Nhất lại tính theo chuyến, giá từ 1.200.000đ cho Transit D’Car.',
+      },
+      {
+        q: 'Giá thuê limousine đã gồm VAT chưa?',
+        a: 'Chưa, giá trên trang chưa gồm VAT. Nếu công ty cần xuất hóa đơn, bạn dặn trước khi đặt để HTH ghi rõ vào báo giá.',
+      },
+      {
+        q: 'HTH có xe limousine 16 chỗ không?',
+        a: 'Không, dòng 16 chỗ bên HTH là Ford Transit ghế thường, còn limousine D’Car có từ 9 đến 12 chỗ. Trường hợp cần chỗ ngồi rộng cho 16 người, bạn có thể đặt hai xe limousine.',
+      },
+      {
+        q: 'Thuê limousine nhiều ngày thì tính thế nào?',
+        a: 'Đi từ 2 ngày sẽ có giá trọn gói theo tuyến, chẳng hạn Đà Lạt 3 ngày 2 đêm bằng Transit D’Car là 11.000.000đ. Chi phí ăn nghỉ của tài xế được tách thành một dòng riêng trong báo giá.',
       },
     ],
     en: {
@@ -182,6 +238,20 @@ export const services: Service[] = [
             'Groups of six or fewer can take the [Kia Carnival](/en/fleet/kia-carnival). For more than 12, look at the 16, 29 and 45-seat vehicles in [our fleet](/en/fleet).',
           ],
         },
+        {
+          heading: 'What is inside a D’Car limousine van?',
+          paragraphs: [
+            'The Transit D’Car has reclining leather seats, folding tables and a curtain for each bay, so you can sleep or get some work done on the way.',
+            'The Solati D’Car adds a high roof with patterned lighting and wood-trimmed armrests with wireless phone charging. Cases go in their own hold at the back, which keeps the aisle clear. Every HTH vehicle carries bottled water and cold towels.',
+          ],
+        },
+        {
+          heading: 'Half day, full day and golf prices',
+          paragraphs: [
+            'In the city, the Transit D’Car is 1,900,000 dong for four to five hours and 2,500,000 for eight to ten. The Solati D’Car is 2,000,000 and 2,800,000. The Transit’s full day costs only 600,000 more, so take it if your schedule might run over.',
+            'Eight hours for the Long Thanh golf course is 3,000,000 in the Transit D’Car and 3,200,000 in the Solati D’Car. A day at The Bluffs in [Ho Tram](/en/routes/saigon-to-ho-tram) is 3,200,000 and 3,500,000. The Transit takes four golf bags.',
+          ],
+        },
       ],
       faq: [
         {
@@ -203,6 +273,18 @@ export const services: Service[] = [
         {
           q: 'How far ahead should I book?',
           a: 'As soon as you know the date, especially for weekends and public holidays. If you need a car today, call +84 903 760 187 and we will tell you what is free.',
+        },
+        {
+          q: 'What is the minimum hire time?',
+          a: 'Four hours for hourly hire. Tan Son Nhat airport transfers are priced per trip, from 1,200,000 dong in the Transit D’Car.',
+        },
+        {
+          q: 'Does the price include VAT?',
+          a: 'No. Prices on this page exclude VAT. If your company needs a VAT invoice, tell us before booking and it will be in the quote.',
+        },
+        {
+          q: 'Do you have a 16-seat limousine?',
+          a: 'No. Our 16-seat Ford Transit has standard seats, and the D’Car limousines seat 9 to 12. For 16 people who want the wide seats, two limousines work well.',
         },
       ],
     },

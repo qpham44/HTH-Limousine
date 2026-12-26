@@ -15,6 +15,7 @@ import {
   Checklist,
   CtaBand,
   FaqList,
+  Gallery,
   LinkList,
   PageHero,
   RelatedGuides,
@@ -183,6 +184,14 @@ export default function ServicePage({ slug, locale = 'vi' }: { slug: string; loc
           )}
         </div>
       </section>
+
+      {base.photos ? (
+        <section className="section--tight">
+          <div className="wrap">
+            <Gallery images={base.photos.map((p) => ({ src: p.src, alt: locale === 'en' ? p.altEn : p.alt }))} />
+          </div>
+        </section>
+      ) : null}
 
       {service.guide?.map((block) => (
         <section key={block.heading} className="section--tight">

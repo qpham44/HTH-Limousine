@@ -309,7 +309,7 @@ export function RouteDetailPage({ slug, locale = 'vi' }: { slug: string; locale?
         </div>
       </section>
 
-      {locale === 'vi' && base.guide?.map((block) => (
+      {(locale === 'vi' ? base : base.en).guide?.map((block) => (
         <section key={block.heading} className="section--tight">
           <div className="wrap">
             <div className={pageStyles.split}>

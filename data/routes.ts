@@ -23,6 +23,8 @@ export interface RouteCopy {
   lead: string;
   body: string[];
   notes: { title: string; body: string }[];
+  /** Longer copy below the vehicles. Paragraphs may hold [text](/path) links. */
+  guide?: { heading: string; paragraphs: string[] }[];
   faq: RouteFaq[];
 }
 
@@ -169,6 +171,29 @@ export const routes: Route[] = [
         { title: 'One sensible stop', body: 'There is a rest area about halfway. The chauffeur pulls in if you want it, otherwise drives straight through.' },
         { title: 'Several pickups in town', body: 'Collecting people from two or three addresses before the expressway is routine. Tell us in advance so we can order the stops sensibly.' },
       ],
+      guide: [
+        {
+          heading: 'Which car should you take to Vung Tau?',
+          paragraphs: [
+            'The [Ford Transit D’Car](/en/fleet/ford-transit-dcar-limousine), a limousine van for 9 to 11, has the lowest price in our table: 2,600,000 dong one way and 3,000,000 for a day trip. Shared by ten people, a day trip works out at about 300,000 each.',
+            'The [Hyundai Solati D’Car](/en/fleet/hyundai-solati-dcar-limousine) seats up to 12 and costs 3,000,000 one way or 3,500,000 for the day. Six or fewer can take the [Kia Carnival](/en/fleet/kia-carnival), 3,000,000 one way and 3,200,000 for the day.',
+          ],
+        },
+        {
+          heading: 'One way, a day trip or overnight?',
+          paragraphs: [
+            'A day trip costs only 400,000 dong more than one way in the Transit D’Car, and 200,000 more in the Carnival. One way makes sense if you are staying several days or already have a ride back.',
+            'For one night, the two-day package is 5,500,000 in either vehicle. The car and chauffeur stay in Vung Tau and drive you again the next morning.',
+          ],
+        },
+        {
+          heading: 'Which road do we take?',
+          paragraphs: [
+            'The usual way is the Ho Chi Minh City to Long Thanh expressway, then National Road 51. The new Bien Hoa to Vung Tau expressway is running on a trial basis, for cars with fewer than nine seats only.',
+            'According to an update on 23 December 2026, it should open to all cars that qualify for expressways before New Year 2027. Once it does, your chauffeur picks the road on the day. Tolls are in the price either way.',
+          ],
+        },
+      ],
       faq: [
         {
           q: 'How far is Saigon to Vung Tau, and how long does it take?',
@@ -182,6 +207,14 @@ export const routes: Route[] = [
         {
           q: 'Can the car wait while we are at the beach?',
           a: 'Yes, that is how the day package works. The chauffeur parks near where you are and comes back when you call.',
+        },
+        {
+          q: 'How much is a one-way private car from Ho Chi Minh City to Vung Tau?',
+          a: 'For the whole vehicle: Ford Transit D’Car 2,600,000 dong, Kia Carnival 3,000,000, Hyundai Solati D’Car 3,000,000, BMW 5 Series 3,500,000, 29-seat bus 4,000,000 and 45-seat coach 5,000,000.',
+        },
+        {
+          q: 'Can you collect us at Tan Son Nhat airport and drive straight to Vung Tau?',
+          a: 'Yes. Send the flight number and the chauffeur meets you at arrivals. We confirm the price from your landing time and the vehicle.',
         },
       ],
     },
@@ -301,6 +334,28 @@ export const routes: Route[] = [
         { title: 'Room for the clubs', body: 'Four sets fit in the Transit D’Car. More than that, say so in advance and we will change the car or add one.' },
         { title: 'The resorts are spread out', body: 'The properties along Ho Tram sit kilometres apart. Give the exact resort so the chauffeur takes you to the door.' },
       ],
+      guide: [
+        {
+          heading: 'Which car should you take to Ho Tram?',
+          paragraphs: [
+            'The [Ford Transit D’Car](/en/fleet/ford-transit-dcar-limousine) is the lowest price in our table: 3,000,000 dong for a day trip, 5,700,000 for two days and a night. It seats 9 to 11.',
+            'A party of three can take the [BMW 5 Series](/en/fleet/bmw-520i) for 3,800,000 a day, with room for two large cases. Six or fewer fit in the [Kia Carnival](/en/fleet/kia-carnival), 4,000,000 for the day and 6,000,000 overnight.',
+          ],
+        },
+        {
+          heading: 'A day trip or a night at the resort?',
+          paragraphs: [
+            'Each leg takes about two and a half hours, so a day trip leaves roughly half a day by the sea. Leave the city at seven, arrive around half past nine, start back at four and you are home around half past six.',
+            'If you stay a night, the two-day package keeps the car with you. If you will not leave the resort, ask us to price a drop-off and a pickup instead.',
+          ],
+        },
+        {
+          heading: 'Playing The Bluffs',
+          paragraphs: [
+            'A day at The Bluffs has its own price: 3,200,000 dong in the Transit D’Car, 3,500,000 in the Solati D’Car, 3,800,000 in the BMW 5 Series or Kia Carnival. The Transit D’Car takes four golf bags without folding a seat. Send us your tee time and we work back to a pickup time.',
+          ],
+        },
+      ],
       faq: [
         { q: 'How long does Saigon to Ho Tram take?', a: '130 km, about 2 hours 30 minutes outside peak. Leaving between four and five in the morning, the road is almost empty.' },
         {
@@ -310,6 +365,10 @@ export const routes: Route[] = [
         {
           q: 'Can you collect from Tan Son Nhat and drive straight to Ho Tram?',
           a: 'Yes. Send the flight number and the chauffeur meets you at arrivals and goes direct, with no stop in the city.',
+        },
+        {
+          q: 'Can I book one way to Ho Tram?',
+          a: 'Yes. Send the date and the name of your resort. The table on this page covers day trips and overnight stays, so we quote one-way trips separately.',
         },
       ],
     },
@@ -429,6 +488,30 @@ export const routes: Route[] = [
         { title: 'Two stops', body: 'Usually at Dau Giay and again before the climb. If you want to add somewhere, say so and we build it into the plan.' },
         { title: 'Multi-day trips', body: 'On two days or more, the chauffeur costs are written into the quote we send you.' },
       ],
+      guide: [
+        {
+          heading: 'Which car should you take to Da Lat?',
+          paragraphs: [
+            'Up to six people fit in a [Kia Carnival](/en/fleet/kia-carnival): 5,500,000 dong one way, 12,000,000 for three days and two nights. It holds four large cases, so tell us if all six of you are bringing one.',
+            'For 7 to 11, the [Ford Transit D’Car](/en/fleet/ford-transit-dcar-limousine) is 6,000,000 one way and 11,000,000 for three days. A group of 12, or a family travelling with grandparents, will be better off in the [Hyundai Solati D’Car](/en/fleet/hyundai-solati-dcar-limousine), where adults can stand up inside. That is 12,000,000 for three days.',
+            'Larger groups take the 29-seat bus, 15,000,000 for three days, or the 45-seat coach at 17,000,000. Both have a separate luggage hold.',
+          ],
+        },
+        {
+          heading: 'One way, or a three-day package?',
+          paragraphs: [
+            'Double the one-way price and compare. In the Transit D’Car that comes to 12,000,000 dong, while the three-day package is 11,000,000 and the van stays to drive you around Da Lat. In the Solati D’Car the package is 1,600,000 lower.',
+            'The Carnival works the other way: two one-way fares come to 11,000,000, which is 1,000,000 less than the package. If you are staying in one place and will not need a car, ask us to price two separate trips. We confirm the return leg when we quote.',
+          ],
+        },
+        {
+          heading: 'When should you leave Saigon?',
+          paragraphs: [
+            'Leave at six in the morning and you arrive around one in the afternoon. Leave at ten at night and you arrive around five, so ask your hotel about early check-in first.',
+            'Coming back, an eight o’clock start puts you in Ho Chi Minh City around three. If you have a flight that evening, leave several spare hours, because afternoon traffic into the city is slow.',
+          ],
+        },
+      ],
       faq: [
         { q: 'How far is Saigon to Da Lat and how long does it take?', a: '305 km. About 7 hours including two rest stops. The Bao Loc pass is the slow section.' },
         {
@@ -439,6 +522,14 @@ export const routes: Route[] = [
         {
           q: 'What if we want the car with us in Da Lat for a few days?',
           a: 'Take the two-day or three-day package. The car and chauffeur stay with the group and drive you around the town. Prices are in the table below.',
+        },
+        {
+          q: 'Is there an expressway all the way to Da Lat?',
+          a: 'Not yet. The Tan Phu to Bao Loc expressway is under construction. For now cars use National Road 20 over the Bao Loc pass, and our seven-hour figure already allows for the pass and two stops.',
+        },
+        {
+          q: 'Are the chauffeur’s meals and hotel included?',
+          a: 'Not on trips of two days or more. The price covers the vehicle, chauffeur, fuel, tolls and passenger insurance. The chauffeur’s meals and room are a separate line in the quote, so you know the total before you book.',
         },
       ],
     },
