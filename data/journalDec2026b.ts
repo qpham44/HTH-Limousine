@@ -2006,9 +2006,9 @@ export const guidesDec2026b: Article[] = [
       },
     ],
     related: [
+      'tet-2027-ve-que-ngay-nao-do-ket-xe',
       'cuoi-tuan-tu-tphcm-di-dau-bang-xe-rieng',
       'thue-xe-7-cho-co-tai-xe-tphcm',
-      'bao-gia-thue-xe-gom-nhung-gi',
     ],
     routes: [
       'sai-gon-di-can-tho',
@@ -2214,9 +2214,9 @@ export const guidesDec2026b: Article[] = [
       },
     ],
     related: [
+      'tet-2027-ve-que-ngay-nao-do-ket-xe',
       'chon-nha-xe-uy-tin-tphcm',
       'thue-xe-co-tai-xe-tphcm-can-biet-gi',
-      'thue-xe-theo-gio-theo-ngay-hay-theo-tuyen',
     ],
     routes: [],
     vehicles: [],

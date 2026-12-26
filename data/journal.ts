@@ -8,6 +8,7 @@
 import { guidesDec2026 } from './journalDec2026';
 import { guidesDec2026b } from './journalDec2026b';
 import { guidesDec2026c } from './journalDec2026c';
+import { journalTet2027 } from './journalTet2027';
 
 export interface Section {
   heading?: string;
@@ -56,6 +57,7 @@ export interface Article {
 }
 
 export const articles: Article[] = [
+  ...journalTet2027,
   ...guidesDec2026c,
   ...guidesDec2026b,
   ...guidesDec2026,

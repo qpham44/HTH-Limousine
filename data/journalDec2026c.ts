@@ -355,9 +355,9 @@ export const guidesDec2026c: Article[] = [
       },
     ],
     related: [
+      'thue-xe-du-xuan-tet-2027-tu-tphcm',
       'di-vung-tau-trong-ngay-lich-trinh-mau',
       'thue-xe-di-vung-tau-1-chieu-hay-khu-hoi',
-      'du-lich-ho-tram',
     ],
     routes: [
       'sai-gon-di-vung-tau',
@@ -680,9 +680,9 @@ export const guidesDec2026c: Article[] = [
       },
     ],
     related: [
+      'thue-xe-du-xuan-tet-2027-tu-tphcm',
       'du-lich-da-lat',
       'cuoi-tuan-tu-tphcm-di-dau-bang-xe-rieng',
-      'gia-thue-xe-limousine-9-cho-tphcm',
     ],
     routes: [
       'sai-gon-di-phan-thiet',
