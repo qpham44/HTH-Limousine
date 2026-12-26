@@ -5,8 +5,8 @@ import styles from './RateTable.module.css';
 
 interface Props {
   rows: RateRow[];
-  /** Restrict to one vehicle's column; omit to show every class. */
-  only?: RateColumn;
+  /** Restrict to one or more vehicles' columns; omit to show every class. */
+  only?: RateColumn | RateColumn[];
   note?: string;
   caption?: string;
   locale?: Locale;
@@ -15,7 +15,7 @@ interface Props {
 export default function RateTable({ rows, only, note, caption, locale = 'vi' }: Props) {
   if (rows.length === 0) return null;
   const copy = t(locale);
-  const columns = only ? rateColumns.filter((column) => column.key === only) : rateColumns;
+  const columns = only ? rateColumns.filter((column) => [only].flat().includes(column.key)) : rateColumns;
 
   return (
     <>

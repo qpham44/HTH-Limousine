@@ -6,11 +6,11 @@ import SiteShell, { cormorant, montserrat } from '@/components/site/SiteShell';
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: 'Thuê xe có tài xế tại TP.HCM | HTH Limousine',
+    default: 'Thuê xe Sài Gòn có tài xế, 4 đến 45 chỗ | HTH Limousine',
     template: '%s | HTH Limousine',
   },
   description:
-    'HTH cho thuê xe từ 4 đến 45 chỗ tại TP.HCM, gồm cả dòng limousine D’Car. Đặt xe đưa đón sân bay, đi tỉnh, thuê theo giờ, theo ngày hoặc theo hợp đồng.',
+    'HTH cho thuê xe từ 4 đến 45 chỗ tại Sài Gòn, TP.HCM, gồm cả dòng limousine D’Car. Đặt xe đưa đón sân bay, đi tỉnh, thuê theo giờ, theo ngày hoặc theo hợp đồng.',
   alternates: {
     canonical: '/',
     languages: { 'vi-VN': '/', en: '/en', 'x-default': '/' },
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     alternateLocale: 'en_US',
     siteName: site.name,
     url: site.url,
-    title: 'Thuê xe có tài xế tại TP.HCM | HTH Limousine',
+    title: 'Thuê xe Sài Gòn có tài xế, 4 đến 45 chỗ | HTH Limousine',
     description:
       'Đơn vị đầu tiên đưa D’Car Limousine về Việt Nam. Đưa đón sân bay, thuê theo giờ và theo ngày, hợp đồng doanh nghiệp, tour đi tỉnh.',
     images: [{ url: '/img/photos/v1/share.webp', width: 1200, height: 630, alt: 'Hai xe Hyundai Solati của HTH Limousine tại TP.HCM' }],

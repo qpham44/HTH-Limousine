@@ -54,3 +54,15 @@
   color: var(--ink-3);
   max-width: 56rem;
 }
+
+/* One or two vehicle columns fit a phone without sideways scrolling. */
+@media (max-width: 620px) {
+  .table.narrow { min-width: 0; }
+  .table.narrow th,
+  .table.narrow td { padding: 12px 8px; }
+  .table.narrow th:first-child { padding-left: 12px; }
+  .table.narrow thead th { letter-spacing: 0.02em; font-size: 11.5px; white-space: normal; }
+  .table.narrow th.route { min-width: 0; font-size: 15.5px; }
+  .table.narrow .duration { font-size: 13.5px; }
+  .table.narrow .amount { font-size: 14.5px; }
+}

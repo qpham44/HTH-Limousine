@@ -15,7 +15,7 @@ import { Breadcrumbs, CtaBand, PageHero, pageStyles } from '@/components/site/Pa
 import styles from '@/app/(vi)/cam-nang/journal.module.css';
 
 /** Turns [text](/path) in guide copy into links. */
-function rich(text: string): ReactNode {
+export function rich(text: string): ReactNode {
   return text.split(/(\[[^\]]+\]\([^)]+\))/).map((part, i) => {
     const link = /^\[([^\]]+)\]\(([^)]+)\)$/.exec(part);
     return link ? <Link key={i} href={link[2]} className={styles.inlineLink}>{link[1]}</Link> : part;

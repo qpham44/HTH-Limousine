@@ -22,6 +22,7 @@ import {
   VehicleCards,
   pageStyles,
 } from '@/components/site/PageParts';
+import { rich } from '@/components/pages/JournalPages';
 import RateTable from '@/components/rates/RateTable';
 
 const headings = {
@@ -176,12 +177,25 @@ export default function ServicePage({ slug, locale = 'vi' }: { slug: string; loc
             {rows.length > 0 ? <p className="u-lead">{h.ratesLead}</p> : null}
           </div>
           {rows.length > 0 ? (
-            <RateTable rows={rows} note={service.rateNote} caption={h.unit} locale={locale} />
+            <RateTable rows={rows} only={base.rateColumns} note={service.rateNote} caption={h.unit} locale={locale} />
           ) : (
             <p className="u-lead u-prose">{service.rateNote}</p>
           )}
         </div>
       </section>
+
+      {service.guide?.map((block) => (
+        <section key={block.heading} className="section--tight">
+          <div className="wrap">
+            <div className={pageStyles.split}>
+              <h2>{block.heading}</h2>
+              <div className="stack stack-20">
+                {block.paragraphs.map((text) => <p key={text}>{rich(text)}</p>)}
+              </div>
+            </div>
+          </div>
+        </section>
+      ))}
 
       <section className="section section--alt section--rule-top">
         <div className="wrap">

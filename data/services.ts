@@ -1,4 +1,4 @@
-import type { RateRow } from '@/data/rates';
+import type { RateColumn, RateRow } from '@/data/rates';
 
 /**
  * Service pages. Copy describes how HTH actually works — no invented policies,
@@ -15,6 +15,12 @@ export interface Faq {
   a: string;
 }
 
+/** Longer copy under the steps. Paragraphs may hold [text](/path) links. */
+export interface GuideBlock {
+  heading: string;
+  paragraphs: string[];
+}
+
 export interface ServiceCopy {
   slug: string;
   nav: string;
@@ -26,6 +32,7 @@ export interface ServiceCopy {
   steps: ServiceStep[];
   included: string[];
   rateNote?: string;
+  guide?: GuideBlock[];
   faq: Faq[];
 }
 
@@ -46,6 +53,9 @@ export interface Service {
   /** Which published rows to show, or null to show none. */
   rateFilter: ((row: RateRow) => boolean) | null;
   rateNote?: string;
+  guide?: GuideBlock[];
+  /** Show only these vehicles' prices. Omit to show every class. */
+  rateColumns?: RateColumn[];
   /** Vehicle slugs, most relevant first. */
   vehicles: string[];
   faq: Faq[];
@@ -54,6 +64,150 @@ export interface Service {
 }
 
 export const services: Service[] = [
+  {
+    slug: 'thue-xe-limousine-tphcm',
+    nav: 'Thuê xe limousine',
+    h1: 'Thuê xe limousine TP.HCM có tài xế',
+    title: 'Thuê xe limousine TP.HCM 9 đến 12 chỗ từ 1,2 triệu',
+    description:
+      'Thuê xe limousine D’Car 9 đến 12 chỗ có tài xế tại TP.HCM: sân bay từ 1,2 triệu, trọn ngày từ 2,5 triệu, Vũng Tàu từ 2,6 triệu. Gọi 0903 760 187.',
+    eyebrow: 'Dịch vụ',
+    lead:
+      'HTH cho thuê nguyên xe limousine D’Car từ 9 đến 12 chỗ có tài xế tại Sài Gòn. Giá khởi điểm từ 1.200.000đ cho một chuyến sân bay Tân Sơn Nhất, 2.500.000đ khi đi trọn ngày trong thành phố và 2.600.000đ cho chuyến Vũng Tàu một chiều.',
+    image: '/img/photos/v1/solati/hero.webp',
+    imageAlt: 'Hyundai Solati D’Car, xe limousine 9 đến 12 chỗ của HTH tại TP.HCM',
+    steps: [
+      { title: 'Cho biết ngày đi và số khách', body: 'Gửi ngày giờ, điểm đón, điểm đến, số người và số vali qua Zalo hoặc biểu mẫu đặt xe.' },
+      { title: 'Chọn Transit hay Solati', body: 'HTH gợi ý dòng xe theo số khách, hành lý và quãng đường.' },
+      { title: 'Xác nhận giá trọn gói', body: 'Bạn nhận một giá cho cả xe trước khi chốt chuyến.' },
+      { title: 'Nhận thông tin tài xế', body: 'Trước giờ đón, HTH gửi tên, số điện thoại tài xế và biển số xe.' },
+    ],
+    included: [
+      'Nguyên xe D’Car và tài xế theo lịch đã thống nhất',
+      'Nhiên liệu và phí cầu đường trên lộ trình',
+      'Nước suối và khăn lạnh',
+      'Bảo hiểm hành khách',
+    ],
+    guide: [
+      {
+        heading: 'Nên thuê Transit D’Car hay Solati D’Car?',
+        paragraphs: [
+          '[Ford Transit D’Car](/doi-xe/ford-transit-dcar-limousine) chở 9 đến 11 khách, giá thấp hơn trên phần lớn các tuyến. Cốp sau đủ sâu để xếp gọn 4 bộ gậy golf, hợp khi nhóm đi họp trong thành phố, ra sân golf hoặc đi Vũng Tàu về trong ngày.',
+          'Còn [Hyundai Solati D’Car](/doi-xe/hyundai-solati-dcar-limousine) chở 9 đến 12 khách, trần xe cao nên người lớn đứng được trong khoang và khoang sau để vừa 5 vali lớn kèm túi xách. Nếu đi Đà Lạt, trong đoàn có người lớn tuổi hoặc ai cũng mang vali thì bạn nên chọn Solati. Chi tiết từng khoang xe có trong bài [so sánh Solati và Transit D’Car](/cam-nang/solati-dcar-hay-transit-dcar).',
+        ],
+      },
+      {
+        heading: 'Thuê limousine hợp với chuyến nào?',
+        paragraphs: [
+          'Ngắn nhất là chuyến đón sân bay: bạn gửi số hiệu chuyến bay, tài xế canh giờ hạ cánh thực tế rồi cầm bảng tên chờ ở cửa ra. Thông tin thêm nằm ở trang [đưa đón sân bay Tân Sơn Nhất](/dua-don-san-bay-tan-son-nhat).',
+          'Đi đường dài thì khoảng trống trước đầu gối và lưng ghế ngả sâu mới thật sự đáng tiền. Từ TP.HCM xuống [Vũng Tàu](/tuyen-duong/sai-gon-di-vung-tau) khoảng 125 km, chạy chừng 2 giờ 15 phút. Còn lên [Đà Lạt](/tuyen-duong/sai-gon-di-da-lat) khoảng 305 km, tính cả hai lần dừng nghỉ là khoảng 7 giờ.',
+          'Với lịch đón đối tác, các công ty thường thuê nửa ngày hoặc trọn ngày để một tài xế đi cùng suốt buổi. Nếu cần xe đều đặn, bạn xem trang [thuê xe doanh nghiệp](/thue-xe-doanh-nghiep).',
+        ],
+      },
+      {
+        heading: 'Thuê nguyên xe khác mua vé limousine thế nào?',
+        paragraphs: [
+          'HTH không bán vé lẻ theo ghế và không ghép khách lạ. Nguyên chiếc xe là của riêng nhóm nên bạn chủ động chọn giờ đi, điểm đón và chỗ dừng dọc đường. Nếu chỉ có một hoặc hai người đi Vũng Tàu thì mua vé ghế lẻ của nhà xe chạy tuyến sẽ rẻ hơn; từ sáu người trở lên, bạn cứ lấy giá thuê xe chia đầu người rồi so với giá vé.',
+          'Nhóm 6 khách trở xuống có thể chọn [Kia Carnival](/doi-xe/kia-carnival). Nếu đoàn đông hơn 12 khách, bạn xem các xe 16, 29 và 45 chỗ trong [danh sách xe](/doi-xe).',
+        ],
+      },
+    ],
+    rateFilter: () => true,
+    rateColumns: ['transitdcar', 'solati'],
+    vehicles: ['ford-transit-dcar-limousine', 'hyundai-solati-dcar-limousine'],
+    faq: [
+      {
+        q: 'Thuê xe limousine 9 chỗ một ngày giá bao nhiêu?',
+        a: 'Với lịch trình trong TP.HCM từ 8 đến 10 giờ, Ford Transit D’Car có giá 2.500.000đ, còn Hyundai Solati D’Car là 2.800.000đ. Đi tỉnh sẽ tính theo từng tuyến, chẳng hạn Vũng Tàu trong ngày từ 3.000.000đ.',
+      },
+      {
+        q: 'Giá thuê limousine gồm những gì?',
+        a: 'Giá bao gồm xe, tài xế, nhiên liệu, phí cầu đường và bảo hiểm hành khách. Nếu phát sinh khoản nào ngoài lịch trình đã thống nhất, HTH báo trước để bạn quyết định.',
+      },
+      {
+        q: 'HTH có cho thuê limousine tự lái không?',
+        a: 'Không. Xe của HTH luôn đi kèm tài xế, và chi phí tài xế đã tính trong giá thuê.',
+      },
+      {
+        q: 'HTH có xe limousine từ khi nào?',
+        a: 'HTH bắt đầu chạy dịch vụ xe có tài xế tại TP.HCM từ năm 2011. Đến tháng 3/2013, HTH hợp tác cùng D’Car đưa dòng limousine 10 chỗ vào chở khách tại Việt Nam.',
+      },
+      {
+        q: 'Cần đặt limousine trước bao lâu?',
+        a: 'Bạn nên đặt ngay khi chốt ngày đi, nhất là dịp cuối tuần và lễ Tết. Cần xe gấp thì gọi thẳng 0903 760 187 để biết ngay còn xe hay không.',
+      },
+    ],
+    en: {
+      slug: 'limousine-hire-ho-chi-minh-city',
+      nav: 'Limousine hire',
+      h1: 'Limousine hire in Ho Chi Minh City',
+      title: 'Limousine hire Ho Chi Minh City, 9 to 12 seats',
+      description:
+        'Private 9 to 12-seat limousine vans with a chauffeur in Ho Chi Minh City. Airport from 1,200,000 dong, full day from 2,500,000, Vung Tau from 2,600,000.',
+      eyebrow: 'Service',
+      lead:
+        'A private D’Car limousine van with a chauffeur, for 9 to 12 people. From 1,200,000 dong for Tan Son Nhat airport, 2,500,000 for a full day in the city and 2,600,000 one way to Vung Tau.',
+      steps: [
+        { title: 'Send the date and group size', body: 'Tell us the time, pickup, destination, number of passengers and number of cases.' },
+        { title: 'Pick Transit or Solati', body: 'We suggest one based on passengers, luggage and distance.' },
+        { title: 'Agree the price', body: 'One price for the whole vehicle, before you confirm.' },
+        { title: 'Get the chauffeur’s details', body: 'Name, phone number and plate arrive before pickup.' },
+      ],
+      included: [
+        'The whole D’Car and its chauffeur for the agreed plan',
+        'Fuel and tolls along the route',
+        'Bottled water and cold towels',
+        'Passenger insurance',
+      ],
+      guide: [
+        {
+          heading: 'Transit D’Car or Solati D’Car?',
+          paragraphs: [
+            'The [Ford Transit D’Car](/en/fleet/ford-transit-dcar-limousine) seats 9 to 11 and costs less on most routes. Its rear hold takes four golf bags, so it suits a morning on the course, a day of meetings in the city or a day trip to Vung Tau.',
+            'The [Hyundai Solati D’Car](/en/fleet/hyundai-solati-dcar-limousine) seats 9 to 12. Adults can stand up inside, and the hold behind the seats takes five large cases plus soft bags. For Da Lat, for older passengers, or when everyone has a suitcase, take the Solati.',
+          ],
+        },
+        {
+          heading: 'Which trips is a limousine van good for?',
+          paragraphs: [
+            'The shortest is an [airport transfer](/en/airport-transfer-tan-son-nhat). Send the flight number, and the chauffeur follows the actual landing time and waits at arrivals with a name board.',
+            'Legroom and deep-reclining seats matter most on long roads. [Vung Tau](/en/routes/saigon-to-vung-tau) is about 125 km, or 2 hours 15 minutes. [Da Lat](/en/routes/saigon-to-da-lat) is about 305 km, roughly seven hours with two stops.',
+            'Companies hosting visitors usually book a half day or a full day, so one chauffeur stays with the group throughout. For regular use, see [corporate transport](/en/corporate-transport).',
+          ],
+        },
+        {
+          heading: 'Private hire or a limousine bus ticket?',
+          paragraphs: [
+            'HTH hires out the whole vehicle. There are no strangers on board and no seat tickets, so your group sets the departure time, the pickup point and the stops. For one or two people going to Vung Tau, a seat on a scheduled limousine bus is cheaper. From six people up, divide our price by the number of passengers and compare.',
+            'Groups of six or fewer can take the [Kia Carnival](/en/fleet/kia-carnival). For more than 12, look at the 16, 29 and 45-seat vehicles in [our fleet](/en/fleet).',
+          ],
+        },
+      ],
+      faq: [
+        {
+          q: 'How much is a limousine van for a day in Ho Chi Minh City?',
+          a: 'For 8 to 10 hours in the city, the Ford Transit D’Car is 2,500,000 dong and the Hyundai Solati D’Car is 2,800,000 dong. Trips out of town are priced by route: a day trip to Vung Tau starts at 3,000,000 dong.',
+        },
+        {
+          q: 'What does the price cover?',
+          a: 'The vehicle, the chauffeur, fuel, tolls and passenger insurance. If something falls outside the agreed plan, HTH tells you before you decide.',
+        },
+        {
+          q: 'Can I rent a limousine without a driver?',
+          a: 'No. Every HTH vehicle comes with a chauffeur, and that is already in the price.',
+        },
+        {
+          q: 'How long has HTH run limousines?',
+          a: 'HTH has offered chauffeured vehicles in Ho Chi Minh City since 2011. In March 2013 it worked with D’Car to bring a 10-seat limousine into passenger service in Vietnam.',
+        },
+        {
+          q: 'How far ahead should I book?',
+          a: 'As soon as you know the date, especially for weekends and public holidays. If you need a car today, call +84 903 760 187 and we will tell you what is free.',
+        },
+      ],
+    },
+  },
+
   {
     slug: 'dua-don-san-bay-tan-son-nhat',
     nav: 'Đưa đón sân bay',
