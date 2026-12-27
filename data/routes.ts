@@ -801,9 +801,9 @@ export const routes: Route[] = [
     nav: 'Sài Gòn – Nha Trang',
     h1: 'Thuê xe Sài Gòn đi Nha Trang',
     title: 'Thuê xe Sài Gòn đi Nha Trang từ 12 triệu',
-    description: 'Thuê xe riêng có tài xế từ TP.HCM đi Nha Trang, 3 ngày 2 đêm từ 12 triệu, đã gồm nhiên liệu và phí cầu đường. Khoảng 400 km đường cao tốc. Gọi 0903 760 187.',
-    lead: 'Từ TP.HCM ra Nha Trang dài khoảng 400 km, gần như trọn tuyến đều là cao tốc. Riêng giờ xe chạy mất khoảng 6 giờ, còn cộng thêm lúc dừng ăn uống và nghỉ dọc đường thì bạn nên dành từ 7 đến 8 giờ.',
-    km: 400,
+    description: 'Thuê xe riêng có tài xế từ TP.HCM đi Nha Trang, 3 ngày 2 đêm từ 12 triệu, đã gồm nhiên liệu và phí cầu đường. Khoảng 435 km, phần lớn là cao tốc. Gọi 0903 760 187.',
+    lead: 'Từ TP.HCM ra Nha Trang dài khoảng 435 km, gần như trọn tuyến đều là cao tốc. Riêng giờ xe chạy mất khoảng 6 giờ, còn cộng thêm lúc dừng ăn uống và nghỉ dọc đường thì bạn nên dành từ 7 đến 8 giờ.',
+    km: 435,
     minutes: 360,
     image: '/img/photos/v1/solati/03-1600.webp',
     imageAlt: 'Tài xế đứng cạnh Hyundai Solati D’Car trên đèo ven biển',
@@ -818,7 +818,7 @@ export const routes: Route[] = [
       },
       {
         title: 'Không nên đi về trong ngày',
-        body: 'Cả đi lẫn về dài khoảng 800 km, quá sức cho một ngày và vượt số giờ một tài xế được phép lái. Chuyến này bạn nên ở lại ít nhất hai đêm.',
+        body: 'Cả đi lẫn về dài khoảng 870 km, quá sức cho một ngày và vượt số giờ một tài xế được phép lái. Chuyến này bạn nên ở lại ít nhất hai đêm.',
       },
       {
         title: 'Bay ra, đi xe về',
@@ -872,9 +872,9 @@ export const routes: Route[] = [
       slug: 'saigon-to-nha-trang',
       nav: 'Saigon to Nha Trang',
       h1: 'Private car with driver, Saigon to Nha Trang',
-      title: 'Saigon to Nha Trang by private car: 400 km',
-      description: 'Private car and driver from Ho Chi Minh City to Nha Trang: about 400 km, 7 to 8 hours with stops. Three days and two nights from 12,000,000 dong, fuel and tolls included.',
-      lead: 'Nha Trang is about 400 km from Saigon, nearly all of it on expressway. Allow around 6 hours of driving, or 7 to 8 hours with meals and rest stops.',
+      title: 'Saigon to Nha Trang by private car: 435 km',
+      description: 'Private car and driver from Ho Chi Minh City to Nha Trang: about 435 km, 7 to 8 hours with stops. Three days and two nights from 12,000,000 dong, fuel and tolls included.',
+      lead: 'Nha Trang is about 435 km from Saigon, nearly all of it on expressway. Allow around 6 hours of driving, or 7 to 8 hours with meals and rest stops.',
       body: [
         'The road runs through Dau Giay, Phan Thiet, Vinh Hao and Cam Lam. There is no long mountain pass like the one on the way to Da Lat, which helps if anyone gets carsick.',
         'Our price is for three days and two nights, with the car and driver staying with you. Tell us which places around Nha Trang you want to visit so we can include them.',
@@ -886,7 +886,7 @@ export const routes: Route[] = [
         },
         {
           title: 'Not a day trip',
-          body: 'There and back is about 800 km, more than one driver may legally drive in a day. Plan on at least two nights.',
+          body: 'There and back is about 870 km, more than one driver may legally drive in a day. Plan on at least two nights.',
         },
         {
           title: 'Fly one way',
@@ -918,7 +918,7 @@ export const routes: Route[] = [
       faq: [
         {
           q: 'How long is the drive from Saigon to Nha Trang?',
-          a: 'About 6 hours on the road for roughly 400 km. With meals and rest stops, plan on 7 to 8 hours.',
+          a: 'About 6 hours on the road for roughly 435 km. With meals and rest stops, plan on 7 to 8 hours.',
         },
         {
           q: 'Can I book a one-way car?',

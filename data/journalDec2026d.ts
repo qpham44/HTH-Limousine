@@ -94,11 +94,11 @@ export const journalDec2026d: Article[] = [
     slug: 'sai-gon-di-nha-trang-bao-nhieu-km-may-tieng',
     title: 'Sài Gòn đi Nha Trang bao nhiêu km và nên tính mấy tiếng trên đường?',
     metaTitle: 'Sài Gòn đi Nha Trang bao nhiêu km, đi xe mấy tiếng?',
-    description: 'Đường cao tốc từ TP.HCM đi Nha Trang dài hơn 400 km. Xem thời gian chạy xe, 5 trạm dừng nghỉ và lịch trình cho gia đình đi ban ngày.',
+    description: 'Đường cao tốc từ TP.HCM đi Nha Trang dài khoảng 435 km. Xem thời gian chạy xe, 5 trạm dừng nghỉ và lịch trình cho gia đình đi ban ngày.',
     category: 'Đi đâu',
     minutes: 4,
     published: '2026-12-26',
-    lead: 'Tính theo trục cao tốc, quãng đường từ TP.HCM đi Nha Trang dài hơn 400 km. Khi đường sá thông thoáng, riêng thời gian xe lăn bánh mất khoảng 5 đến 6 giờ, còn nếu cộng thêm lúc ăn sáng, nghỉ trưa, ghé vệ sinh và đoạn thoát ra khỏi thành phố thì một gia đình nên tính 7 đến 8 giờ từ lúc rời nhà cho tới khi nhận phòng.',
+    lead: 'Tính theo trục cao tốc, quãng đường từ TP.HCM đi Nha Trang dài khoảng 435 km. Khi đường sá thông thoáng, riêng thời gian xe lăn bánh mất khoảng 5 đến 6 giờ, còn nếu cộng thêm lúc ăn sáng, nghỉ trưa, ghé vệ sinh và đoạn thoát ra khỏi thành phố thì một gia đình nên tính 7 đến 8 giờ từ lúc rời nhà cho tới khi nhận phòng.',
     image: '/img/photos/v1/solati/06-1600.webp',
     imageAlt: 'Hyundai Solati D’Car trên đường qua đồi cát đỏ',
     sections: [
@@ -252,9 +252,9 @@ export const journalDec2026d: Article[] = [
         ],
       },
       {
-        heading: 'Chọn xe nào cho hơn 400 km?',
+        heading: 'Chọn xe nào cho 435 km?',
         paragraphs: [
-          'Với quãng đường dài hơn 400 km, độ ngả của ghế và khoảng để chân càng quan trọng nếu bạn muốn cả nhà tới nơi vẫn còn sức đi chơi. Dòng [Kia Carnival](/doi-xe/kia-carnival) hợp với gia đình tối đa 6 khách cùng 4 vali lớn, còn nhóm từ 8 đến 10 người thì bạn nên xem qua [Ford Transit D’Car](/doi-xe/ford-transit-dcar-limousine) hoặc [Hyundai Solati D’Car](/doi-xe/hyundai-solati-dcar-limousine). Khi xếp chỗ, bạn cũng nên chừa lại một, hai ghế trống để có nơi đặt túi đồ ăn và đồ của trẻ nhỏ.',
+          'Với quãng đường dài khoảng 435 km, độ ngả của ghế và khoảng để chân càng quan trọng nếu bạn muốn cả nhà tới nơi vẫn còn sức đi chơi. Dòng [Kia Carnival](/doi-xe/kia-carnival) hợp với gia đình tối đa 6 khách cùng 4 vali lớn, còn nhóm từ 8 đến 10 người thì bạn nên xem qua [Ford Transit D’Car](/doi-xe/ford-transit-dcar-limousine) hoặc [Hyundai Solati D’Car](/doi-xe/hyundai-solati-dcar-limousine). Khi xếp chỗ, bạn cũng nên chừa lại một, hai ghế trống để có nơi đặt túi đồ ăn và đồ của trẻ nhỏ.',
         ],
       },
       {

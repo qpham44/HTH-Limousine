@@ -57,6 +57,58 @@ const baseFleet: Vehicle[] = [
       'Trên đường đi Đà Lạt, bạn có thể ngả ghế da để nghỉ hoặc dùng bàn gỗ giữa hai hàng ghế. Vali được xếp ở khoang riêng phía sau, để lối đi trong xe thông thoáng.',
     introEn:
       'Deep-reclining leather seats, a wood table between the rows, and a separate luggage hold at the back. It handles a city morning and a Saigon–Đà Lạt run equally well.',
+    guide: [
+      {
+        heading: 'Solati D’Car chở được bao nhiêu người?',
+        paragraphs: [
+          'Hyundai Solati D’Car chở được 9 đến 12 khách, tùy cách bố trí ghế. Do trần xe cao đủ để người lớn đứng trong khoang, ông bà lên xuống hay ra vào ghế đều dễ hơn.',
+          'Hành lý để riêng ở khoang phía sau, xếp vừa 5 vali lớn và túi xách. Nhờ vậy, lối đi giữa hai hàng ghế vẫn thoáng, không bị vướng đồ đạc.',
+        ],
+      },
+      {
+        heading: 'Giá thuê limousine Solati D’Car',
+        paragraphs: [
+          'Chuyến đưa đón sân bay Tân Sơn Nhất và trung tâm có giá 1.300.000đ một chiều. Trong nội thành, giá thuê nửa ngày là 2.000.000đ, còn trọn ngày 8 đến 10 giờ là 2.800.000đ.',
+          'Đi [Đà Lạt](/tuyen-duong/sai-gon-di-da-lat), giá xe là 6.800.000đ một chiều, 10.500.000đ cho 2 ngày 1 đêm và 12.000.000đ cho 3 ngày 2 đêm. Mức này tính cho cả xe, chưa gồm VAT. Với chuyến từ 2 ngày trở lên, chi phí ăn nghỉ của tài xế sẽ tách thành một dòng riêng trong báo giá.',
+        ],
+      },
+      {
+        heading: 'Khi nào nên chọn Solati D’Car?',
+        paragraphs: [
+          'Bạn nên chọn Solati D’Car cho chuyến đi từ ba giờ trở lên như Đà Lạt, Nha Trang, Phan Thiết hay miền Tây. Ghế da ngả sâu cùng bàn gỗ đặt giữa hai hàng ghế khá tiện cho gia đình nhiều thế hệ hoặc nhóm công tác cần trao đổi trên đường.',
+          'Còn nếu chỉ đi trong nội thành hoặc đi golf, [Ford Transit D’Car](/doi-xe/ford-transit-dcar-limousine) có giá thấp hơn nhưng vẫn đủ rộng cho 9 đến 11 khách.',
+        ],
+      },
+      {
+        heading: 'Đi hơn 12 người thì sao?',
+        paragraphs: [
+          'Đoàn 13 đến 16 người có thể đi [xe 16 chỗ](/doi-xe/ford-transit-16-cho) hoặc chia sang hai xe limousine để ai cũng có ghế ngả. Bạn chỉ cần gửi số khách và số vali, HTH sẽ báo giá cả hai phương án để bạn so sánh.',
+        ],
+      },
+    ],
+    guideEn: [
+      {
+        heading: 'How many people fit in the Solati D’Car?',
+        paragraphs: [
+          'It seats 9 to 12, depending on the layout. The roof is high enough for an adult to stand, which makes getting to a seat easier for older passengers.',
+          'Bags go in a separate hold at the back, with room for five large suitcases, so the aisle stays clear.',
+        ],
+      },
+      {
+        heading: 'What does it cost with a driver?',
+        paragraphs: [
+          'A transfer between Tan Son Nhat airport and the city centre is 1,300,000 dong one way. In the city, a half day is 2,000,000 and a full day of 8 to 10 hours is 2,800,000.',
+          '[Da Lat](/en/routes/saigon-to-da-lat) is 6,800,000 one way, 10,500,000 for two days and a night, and 12,000,000 for three days and two nights. VAT is extra. On overnight trips the driver’s meals and room are a separate line.',
+        ],
+      },
+      {
+        heading: 'When to choose it',
+        paragraphs: [
+          'Take it for drives of three hours or more, such as Da Lat, Nha Trang, Phan Thiet or the Mekong Delta. The seats recline deeply and there is a wooden table between the rows. For city trips or golf, the [Ford Transit D’Car](/en/fleet/ford-transit-dcar-limousine) costs less.',
+          'If you are 13 to 16 people, choose the [16-seat van](/en/fleet/ford-transit-16-cho) or two limousines. Send your numbers and we will quote both.',
+        ],
+      },
+    ],
     hero: '/img/photos/v1/solati/hero.webp',
     heroAlt: 'Hyundai Solati D’Car bên hồ lúc hoàng hôn',
     gallery: [],
@@ -81,6 +133,58 @@ const baseFleet: Vehicle[] = [
       'Từ những chuyến đón đoàn ở sân bay đến buổi đi chơi golf lúc sáng sớm, Ford Transit D’Car có đủ không gian để khách ngả ghế nghỉ trong khi hành lý được xếp riêng ở phía sau.',
     introEn:
       'The D’Car conversion on a Ford Transit: a wide cabin, and business-class seats the moment the sliding door opens. A familiar choice for foreign delegations and early tee times.',
+    guide: [
+      {
+        heading: 'Transit D’Car chở được bao nhiêu người?',
+        paragraphs: [
+          'Ford Transit D’Car chở 9 đến 11 khách, tùy cách xếp ghế trên từng xe. Khi đặt, bạn báo số khách để HTH xếp đúng xe còn đủ chỗ.',
+          'Nhóm 7 đến 10 người thường thấy dòng này vừa vặn nhất vì rộng hơn xe 7 chỗ mà cả đoàn vẫn đi chung một xe. Khoang sau xếp vừa 4 bộ gậy golf hoặc vali của cả nhóm cho chuyến ngắn ngày.',
+        ],
+      },
+      {
+        heading: 'Giá thuê limousine Transit D’Car',
+        paragraphs: [
+          'Đưa đón giữa sân bay Tân Sơn Nhất và trung tâm có giá 1.200.000đ một chiều. Trong nội thành, thuê nửa ngày là 1.900.000đ, còn trọn ngày 8 đến 10 giờ là 2.500.000đ.',
+          'Đi Vũng Tàu, giá xe là 2.600.000đ một chiều, 3.000.000đ đi về trong ngày và 5.500.000đ cho 2 ngày 1 đêm. Giá này tính trọn xe, chưa gồm VAT. Bạn xem thêm bài [giá thuê xe limousine 9 chỗ](/cam-nang/gia-thue-xe-limousine-9-cho-tphcm).',
+        ],
+      },
+      {
+        heading: 'Transit D’Car hay Solati D’Car?',
+        paragraphs: [
+          'Trên phần lớn các tuyến, Transit D’Car có giá thấp hơn, hợp với chuyến ngắn, đi họp hoặc đi golf. [Hyundai Solati D’Car](/doi-xe/hyundai-solati-dcar-limousine) có trần đứng được và khoang vali riêng nên hợp hơn khi đi đường dài hoặc mang nhiều hành lý.',
+          'Bài [so sánh Solati D’Car và Transit D’Car](/cam-nang/solati-dcar-hay-transit-dcar) phân tích rõ từng điểm khác nhau của hai dòng xe.',
+        ],
+      },
+      {
+        heading: 'Chuyến nào nên đi Transit D’Car?',
+        paragraphs: [
+          'Xe hợp với đoàn công ty đi họp trong ngày, nhóm bạn ra biển cuối tuần hay nhóm chơi golf xuất phát từ sáng sớm. Ghế da ngả được và có rèm che nên mọi người dễ chợp mắt trên đường.',
+          'Nếu đi tới 16 người và ưu tiên chi phí, bạn xem dòng [xe 16 chỗ](/doi-xe/ford-transit-16-cho).',
+        ],
+      },
+    ],
+    guideEn: [
+      {
+        heading: 'How many people fit in the Transit D’Car?',
+        paragraphs: [
+          'It seats 9 to 11, depending on the seat layout of each van. Tell us how many you are and we will send one with enough seats.',
+          'Groups of 7 to 10 find it the easiest fit: roomier than a seven-seat car, and everyone still travels together. The rear hold takes four golf bags, or luggage for a short trip.',
+        ],
+      },
+      {
+        heading: 'What does it cost with a driver?',
+        paragraphs: [
+          'A transfer between Tan Son Nhat airport and the city centre is 1,200,000 dong one way. In the city, a half day is 1,900,000 and a full day of 8 to 10 hours is 2,500,000.',
+          'Vung Tau is 2,600,000 one way, 3,000,000 for a day trip and 5,500,000 for two days and a night. You pay for the whole van. VAT is extra.',
+        ],
+      },
+      {
+        heading: 'Transit D’Car or Solati D’Car?',
+        paragraphs: [
+          'The Transit costs less on most routes and suits short trips, meetings and golf. The [Hyundai Solati D’Car](/en/fleet/hyundai-solati-dcar-limousine) has a roof high enough to stand under and a separate luggage hold, so it is better for long drives with a lot of bags.',
+        ],
+      },
+    ],
     hero: '/img/photos/v1/transitdcar/hero.webp',
     heroAlt: 'Ford Transit D’Car mở cửa trượt, thấy ghế da bên trong',
     gallery: [],
