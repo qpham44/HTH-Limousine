@@ -408,7 +408,7 @@ export const journal2027: Article[] = [
     category: 'Tuyến đường',
     minutes: 7,
     published: '2026-12-27',
-    lead: 'Khoảng cách từ TP.HCM bằng đường bộ: Vũng Tàu 125 km (ô tô chạy khoảng 2 giờ 15), La Gi 150 km, Cần Thơ 170 km (3 giờ 15), Bảo Lộc 190 km, Phan Thiết 205 km (4 giờ), Cà Mau 280 đến 300 km, Đà Lạt 305 km (7 giờ kể cả hai lần dừng) và Nha Trang 435 km (6 giờ, chưa tính lúc nghỉ).',
+    lead: 'Khoảng cách từ TP.HCM bằng đường bộ: Vũng Tàu 125 km (ô tô chạy khoảng 2 giờ 15), La Gi 150 km, Cần Thơ 170 km (3 giờ 15), Bảo Lộc 190 km, Phan Thiết 205 km (4 giờ), Cà Mau 300 km, Đà Lạt 305 km (7 giờ kể cả hai lần dừng) và Nha Trang 435 km (6 giờ, chưa tính lúc nghỉ).',
     image: '/img/photos/v1/pages/duong-ra-bien.webp',
     imageAlt: 'Đường nhựa hai làn men theo đồi đá khô, bên phải là biển',
     sections: [
@@ -451,14 +451,14 @@ export const journal2027: Article[] = [
             ],
             [
               'Địa đạo Củ Chi',
-              '45 đến 60 km',
+              '60 km',
               '1 giờ 30 đến 2 giờ',
               'Quốc lộ 22',
               'Được',
             ],
             [
               'Biển Cần Giờ',
-              '50 đến 60 km',
+              '60 km',
               '1 giờ 30 đến 2 giờ, chưa tính chờ phà',
               'Phà Bình Khánh, đường Rừng Sác',
               'Được',
@@ -507,7 +507,7 @@ export const journal2027: Article[] = [
           rows: [
             [
               'Long Hải',
-              '90 đến 110 km',
+              '110 km',
               'Hơn 2 giờ',
               'Cao tốc Long Thành, đường ven biển',
               'Được',
@@ -577,7 +577,7 @@ export const journal2027: Article[] = [
             ],
             [
               'Hồ Tà Đùng',
-              '260 đến 300 km',
+              '300 km',
               '6 giờ',
               'Tùy hướng: quốc lộ 14 hoặc 20',
               'Không nên',
@@ -591,7 +591,7 @@ export const journal2027: Article[] = [
             ],
             [
               'Buôn Ma Thuột',
-              '340 đến 360 km',
+              '360 km',
               '7 đến 8 giờ',
               'Quốc lộ 13, quốc lộ 14',
               'Không nên',
@@ -640,7 +640,7 @@ export const journal2027: Article[] = [
             ],
             [
               'Sa Đéc',
-              '130 đến 150 km',
+              '150 km',
               '3 giờ',
               'Cao tốc Mỹ Thuận, quốc lộ 80',
               'Được nếu đi sớm',
@@ -668,7 +668,7 @@ export const journal2027: Article[] = [
             ],
             [
               'Rạch Giá',
-              '235 đến 250 km',
+              '250 km',
               '5 giờ',
               'Cao tốc Lộ Tẻ - Rạch Sỏi',
               'Nên ngủ lại',
@@ -682,7 +682,7 @@ export const journal2027: Article[] = [
             ],
             [
               'Cà Mau',
-              '280 đến 300 km',
+              '300 km',
               '5 giờ',
               'Cao tốc Cần Thơ - Cà Mau',
               'Không nên',
@@ -696,7 +696,7 @@ export const journal2027: Article[] = [
             ],
             [
               'Đất Mũi',
-              '385 đến 410 km',
+              '410 km',
               '7 đến 7 giờ 30',
               'Qua Cà Mau, Năm Căn',
               'Không nên',
@@ -731,14 +731,14 @@ export const journal2027: Article[] = [
             ],
             [
               'Tuy Hòa (Phú Yên cũ)',
-              '500 đến 560 km',
+              '560 km',
               '7 đến 8 giờ',
               'Cao tốc Bắc Nam phía Đông',
               'Không nên',
             ],
             [
               'Quy Nhơn',
-              '600 đến 650 km',
+              '650 km',
               '9 đến 10 giờ',
               'Cao tốc, quốc lộ 1',
               'Không, nên chia hai ngày',
@@ -749,7 +749,7 @@ export const journal2027: Article[] = [
       {
         heading: 'Đi Phú Quốc, Côn Đảo thì chạy xe đến cảng nào?',
         paragraphs: [
-          'Muốn ra Phú Quốc bằng đường bộ, bạn chạy xe đến Hà Tiên khoảng 330 km hoặc xuống Rạch Giá khoảng 235 đến 250 km, rồi từ đó đón phà hoặc tàu ra đảo. Trường hợp muốn mang cả ô tô theo, bạn nhớ hỏi kỹ hãng phà xem họ có nhận loại xe của bạn không trước khi chốt cảng đi.',
+          'Muốn ra Phú Quốc bằng đường bộ, bạn chạy xe đến Hà Tiên khoảng 330 km hoặc xuống Rạch Giá khoảng 250 km, rồi từ đó đón phà hoặc tàu ra đảo. Trường hợp muốn mang cả ô tô theo, bạn nhớ hỏi kỹ hãng phà xem họ có nhận loại xe của bạn không trước khi chốt cảng đi.',
           'Còn nếu đi Côn Đảo, bạn chạy xe xuống cảng Trần Đề, nằm cách Sóc Trăng khoảng 30 km, tức là tính từ TP.HCM đi qua Cần Thơ sẽ vào khoảng 250 km. Từ cảng này, [tàu chạy khoảng 2 giờ 30 phút](https://www.vietnamtourism.com/vi/tau-canh-ngam-va-tau-cao-toc-o-viet-nam-tuyen-duong-thoi). Hướng Vũng Tàu thì khác: [tàu cao tốc Vũng Tàu - Côn Đảo tạm dừng từ 1/8/2026](https://baotintuc.vn/kinh-te/tam-dung-hoat-dong-tau-cao-toc-tuyen-vung-tau-di-con-dao-va-nguoc-lai-20260801113128537.htm), và tính đến 27/12/2026 chưa thấy hãng thông báo ngày chạy lại. Vào cuối năm biển hay động nên tàu có thể nghỉ chuyến, vì thế bạn cứ hỏi lại hãng tàu trước rồi mới đặt xe.',
         ],
       },
@@ -850,7 +850,7 @@ export const journal2027: Article[] = [
         heading: 'Khoảng cách từ TP.HCM đến Cần Thơ, Cà Mau là bao nhiêu?',
         level: 3,
         paragraphs: [
-          'Cần Thơ cách TP.HCM khoảng 170 km, xe chạy khoảng 3 giờ 15. Cà Mau cách TP.HCM khoảng 280 đến 300 km, xe chạy khoảng 5 giờ nếu theo cao tốc Cần Thơ - Cà Mau. Trường hợp muốn ra tận Đất Mũi, bạn cộng thêm 105 đến 110 km nữa.',
+          'Cần Thơ cách TP.HCM khoảng 170 km, xe chạy khoảng 3 giờ 15. Cà Mau cách TP.HCM khoảng 300 km, xe chạy khoảng 5 giờ nếu theo cao tốc Cần Thơ - Cà Mau. Trường hợp muốn ra tận Đất Mũi, bạn cộng thêm 110 km nữa.',
         ],
       },
       {
