@@ -168,11 +168,11 @@ const written: Article[] = [
     title: 'Từ Tân Sơn Nhất về trung tâm TP.HCM mất bao lâu?',
     metaTitle: 'Tân Sơn Nhất về trung tâm mất bao lâu?',
     description:
-      'Ước tính thời gian từ sân bay Tân Sơn Nhất về từng khu vực ở TP.HCM và chọn giờ bay phù hợp nếu có cuộc họp buổi sáng.',
+      'Tân Sơn Nhất về Quận 1 khoảng 8 km, 25 phút ngoài giờ cao điểm. Xem số km và số phút về Quận 2, Quận 7, Thủ Đức, khác biệt giữa ga T1, T2, T3 và giá xe riêng.',
     category: 'Sân bay',
-    minutes: 3,
+    minutes: 5,
     lead:
-      'Từ sân bay đến Quận 1 chỉ khoảng 8 km. Nếu có hẹn ngay sau chuyến bay, bạn còn cần tính thời gian lấy hành lý và chờ xe ra khỏi sân bay.',
+      'Từ Tân Sơn Nhất về Quận 1 khoảng 8 km, xe chạy chừng 25 phút ngoài giờ cao điểm. Đáp trong khoảng 16 đến 19 giờ thì có hôm mất gần gấp đôi. Nếu có hẹn ngay sau chuyến bay, bạn còn cần cộng thời gian lấy hành lý.',
     image: '/img/photos/v1/pages/bai-tan-son-nhat.webp',
     imageAlt: 'Ford Transit D’Car của HTH mở cửa đón khách ở sân bay, vali để cạnh xe',
     sections: [
@@ -182,13 +182,45 @@ const written: Article[] = [
         ],
       },
       {
-        heading: 'Từ Tân Sơn Nhất đến',
-        list: [
-          'Quận 1: 8 km, khoảng 25 phút',
-          'Bình Thạnh, khu Landmark 81: 10 km, khoảng 28 phút',
-          'Thảo Điền, Quận 2: 12 km, khoảng 30 phút',
-          'Quận 7, Phú Mỹ Hưng: 14 km, khoảng 35 phút',
-          'Thủ Đức: 18 km, khoảng 42 phút',
+        heading: 'Từ sân bay Tân Sơn Nhất đi các quận bao nhiêu km, mất bao lâu?',
+        table: {
+          head: [
+            'Nơi đến',
+            'Quãng đường',
+            'Xe chạy ngoài giờ cao điểm',
+          ],
+          rows: [
+            [
+              'Quận 1',
+              '8 km',
+              'Khoảng 25 phút',
+            ],
+            [
+              'Bình Thạnh, khu Landmark 81',
+              '10 km',
+              'Khoảng 28 phút',
+            ],
+            [
+              'Thảo Điền, Quận 2',
+              '12 km',
+              'Khoảng 30 phút',
+            ],
+            [
+              'Quận 7, Phú Mỹ Hưng',
+              '14 km',
+              'Khoảng 35 phút',
+            ],
+            [
+              'Thủ Đức',
+              '18 km',
+              'Khoảng 42 phút',
+            ],
+          ],
+        },
+      },
+      {
+        paragraphs: [
+          'Các mốc trên mới tính thời gian xe lăn bánh. Nếu bạn cần có mặt đúng giờ ở đâu đó, hãy cộng thêm khoảng thời gian xuống máy bay, lấy hành lý và đi bộ ra điểm hẹn.',
         ],
       },
       {
@@ -205,17 +237,80 @@ const written: Article[] = [
           'Khi có số hiệu chuyến bay, HTH có thể theo dõi giờ hạ cánh và điều chỉnh giờ đón để bạn đỡ phải chờ xe.',
         ],
       },
+      {
+        heading: 'Từ lúc hạ cánh đến lúc lên xe cần chừa bao lâu?',
+        paragraphs: [
+          'Khoảng thời gian này chênh lệch nhiều hơn cả quãng đường về trung tâm. Nếu bay nội địa và chỉ mang hành lý xách tay, bạn ra tới sảnh khá nhanh. Có hành lý ký gửi thì bạn phải chờ thêm ở băng chuyền. Với chuyến quốc tế, bạn còn qua quầy nhập cảnh rồi hải quan, gặp lúc nhiều chuyến đáp cùng lúc thì hàng chờ sẽ dài hơn.',
+          'Bởi vậy, người đón đừng canh cứng theo giờ in trên vé. Cách chắc ăn hơn là xem giờ hạ cánh thực tế theo số hiệu chuyến bay, và để khách nhắn khi đã cầm được vali.',
+        ],
+      },
+      {
+        heading: 'Đáp ở ga T1, T2 hay T3 thì có khác gì?',
+        table: {
+          head: [
+            'Ga',
+            'Chuyến bay',
+            'Điều cần nhớ khi hẹn xe',
+          ],
+          rows: [
+            [
+              'T1',
+              'Nội địa, trong đó có Vietjet',
+              'Nhắn rõ chữ T1 vì T3 cũng là ga nội địa',
+            ],
+            [
+              'T2',
+              'Quốc tế',
+              'Chừa thời gian nhập cảnh và hải quan',
+            ],
+            [
+              'T3',
+              'Nội địa của Vietnam Airlines, Bamboo Airways, Vietravel Airlines, Pacific Airlines, Vasco',
+              'Xe cá nhân đón ở tầng 2, taxi và xe hợp đồng đón ở tầng 1',
+            ],
+          ],
+        },
+      },
+      {
+        paragraphs: [
+          'Vì các hãng có thể thay đổi nhà ga, bạn nên mở lại vé trước ngày bay rồi mới gửi tên ga cho tài xế. Cách tìm cột đón và mẫu tin nhắn hẹn xe có trong bài [đón khách ở sân bay Tân Sơn Nhất](/cam-nang/don-khach-san-bay-tan-son-nhat).',
+        ],
+      },
+      {
+        heading: 'Câu hỏi thường gặp',
+      },
+      {
+        heading: 'Thuê xe riêng từ Tân Sơn Nhất về trung tâm giá bao nhiêu?',
+        level: 3,
+        paragraphs: [
+          'Năm 2027, HTH áp dụng mức giá 1.100.000đ cho Kia Carnival, 1.200.000đ cho Ford Transit D’Car, 1.300.000đ cho Hyundai Solati D’Car và 1.500.000đ cho BMW 5 Series. Giá này tính trọn xe cho một chiều, đã gồm tài xế, nhiên liệu và phí cầu đường, chưa gồm VAT. Bạn có thể xem thêm tại trang [xe đưa đón sân bay Tân Sơn Nhất](/dua-don-san-bay-tan-son-nhat).',
+        ],
+      },
+      {
+        heading: 'Đi một mình thì có nên đặt xe riêng không?',
+        level: 3,
+        paragraphs: [
+          'Nếu bạn chỉ mang một vali nhỏ và về thẳng khách sạn, taxi hoặc xe công nghệ thường rẻ hơn. Đặt xe trước sẽ đáng tiền khi bạn đi đông, nhiều hành lý, cần đón đối tác hoặc đáp chuyến khuya.',
+        ],
+      },
+      {
+        heading: 'Chuyến bay trễ thì xe có chờ không?',
+        level: 3,
+        paragraphs: [
+          'Bạn gửi số hiệu chuyến bay lúc đặt xe để HTH theo dõi giờ hạ cánh và dời giờ đón theo. Trường hợp đổi sang chuyến khác, bạn hãy nhắn lại số hiệu mới.',
+        ],
+      },
     ],
     related: ['chon-xe-theo-so-vali', 'doan-16-khach-nen-di-xe-gi'],
     en: {
       slug: 'how-long-from-tan-son-nhat-to-the-centre',
       imageAlt: 'HTH Ford Transit D’Car with its door open at the airport, suitcases beside it',
-      title: 'How long from Tan Son Nhat to the centre, honestly',
+      title: 'How long does it take from Tan Son Nhat to the centre?',
       metaTitle: 'How long from Tan Son Nhat to the centre?',
       description:
         'Real distances and drive times from Tan Son Nhat airport to District 1, District 2, District 7, Binh Thanh and Thu Duc, and the hours to avoid.',
       category: 'Airport',
-      lead: 'Eight kilometres from the airport to District 1. That figure is accurate and almost useless, because what decides the trip is what time you land.',
+      lead: 'Tan Son Nhat airport is 8 km from District 1, about 25 minutes by car outside rush hour. Between four and seven in the afternoon the same drive can take close to twice as long, so the hour you land matters more than the distance.',
       sections: [
         {
           paragraphs: [
@@ -223,13 +318,45 @@ const written: Article[] = [
           ],
         },
         {
-          heading: 'From Tan Son Nhat to',
-          list: [
-            'District 1: 8 km, about 25 minutes',
-            'Binh Thanh, around Landmark 81: 10 km, about 28 minutes',
-            'Thao Dien, District 2: 12 km, about 30 minutes',
-            'District 7, Phu My Hung: 14 km, about 35 minutes',
-            'Thu Duc: 18 km, about 42 minutes',
+          heading: 'How far is it from Tan Son Nhat to each district?',
+          table: {
+            head: [
+              'Destination',
+              'Distance',
+              'Drive outside rush hour',
+            ],
+            rows: [
+              [
+                'District 1',
+                '8 km',
+                'About 25 minutes',
+              ],
+              [
+                'Binh Thanh, around Landmark 81',
+                '10 km',
+                'About 28 minutes',
+              ],
+              [
+                'Thao Dien, District 2',
+                '12 km',
+                'About 30 minutes',
+              ],
+              [
+                'District 7, Phu My Hung',
+                '14 km',
+                'About 35 minutes',
+              ],
+              [
+                'Thu Duc',
+                '18 km',
+                'About 42 minutes',
+              ],
+            ],
+          },
+        },
+        {
+          paragraphs: [
+            'These figures cover the drive only. If you have to be somewhere at a set time, add getting off the aircraft, collecting your bags and walking to the pick-up point.',
           ],
         },
         {
@@ -246,6 +373,69 @@ const written: Article[] = [
             'This is also why we ask for the flight number rather than a pickup time. The chauffeur works from the actual landing time, so when the plane is late the schedule moves on its own and you do not have to call.',
           ],
         },
+        {
+          heading: 'How long from landing to getting into the car?',
+          paragraphs: [
+            'This part varies more than the drive. On a domestic flight with hand luggage you are outside quickly; with checked bags you wait at the belt. On an international flight you also clear immigration and customs, and the queues grow when several aircraft land together.',
+            'If someone is meeting you, give them the flight number, not the time on the ticket, and send a message once you have your suitcase.',
+          ],
+        },
+        {
+          heading: 'Does the terminal matter?',
+          table: {
+            head: [
+              'Terminal',
+              'Flights',
+              'When you arrange a car',
+            ],
+            rows: [
+              [
+                'T1',
+                'Domestic, including Vietjet',
+                'Write T1 clearly, because T3 is domestic too',
+              ],
+              [
+                'T2',
+                'International',
+                'Allow for immigration and customs',
+              ],
+              [
+                'T3',
+                'Domestic flights of Vietnam Airlines, Bamboo Airways, Vietravel Airlines, Pacific Airlines and VASCO',
+                'Friends and family collect on level 2, taxis and booked cars on level 1',
+              ],
+            ],
+          },
+        },
+        {
+          paragraphs: [
+            'Airlines can change terminal, so look at your ticket again before you fly.',
+          ],
+        },
+        {
+          heading: 'Questions people ask',
+        },
+        {
+          heading: 'How much is a private car from the airport to the centre?',
+          level: 3,
+          paragraphs: [
+            'In 2027 HTH charges 1,100,000 VND for the Kia Carnival, 1,200,000 for the Ford Transit D’Car, 1,300,000 for the Hyundai Solati D’Car and 1,500,000 for the BMW 5 Series. That is one way for the whole vehicle, with driver, fuel and tolls. VAT not included. The [airport transfer page](/en/airport-transfer-tan-son-nhat) explains how the pick-up works.',
+          ],
+        },
+        {
+          heading: 'Is a private car worth it for one person?',
+          level: 3,
+          paragraphs: [
+            'Often not. With one small case and a hotel in the centre, a taxi or Grab is usually cheaper. A booked car earns its price for a group, a lot of luggage, a visitor you want met, or a late arrival.',
+          ],
+        },
+        {
+          heading: 'What happens if my flight is late?',
+          level: 3,
+          paragraphs: [
+            'Give the flight number when you book. HTH follows the actual landing time and moves the pick-up with it. If you change to another flight, send the new number.',
+          ],
+        },
       ],
     },
   },
@@ -255,9 +445,9 @@ const written: Article[] = [
     title: 'Chọn xe thế nào để đủ chỗ cho cả người và hành lý?',
     metaTitle: 'Chọn xe theo số vali, không phải số ghế',
     description:
-      'Xem từng dòng xe HTH chở được bao nhiêu vali và cách chọn xe khi mang theo túi gậy golf hoặc xe đẩy trẻ em.',
+      'Kia Carnival chở 6 khách và 4 vali lớn, Solati D’Car 5 vali. Xem bảng số vali của từng loại xe, cách đếm hành lý và khi nào nên đi hai xe.',
     category: 'Chọn xe',
-    minutes: 3,
+    minutes: 5,
     lead:
       'Một chiếc xe có thể đủ ghế cho cả nhà nhưng vẫn thiếu chỗ cho vali. Hãy kiểm tra khoang hành lý trước khi đặt xe, nhất là khi có cả xe đẩy hoặc túi gậy golf.',
     image: '/img/photos/v1/pages/bai-so-vali.webp',
@@ -269,14 +459,57 @@ const written: Article[] = [
         ],
       },
       {
-        heading: 'Sức chứa thực tế',
-        list: [
-          'BMW 5 Series: 3 khách, 2 vali lớn',
-          'Kia Carnival: 6 khách, 4 vali lớn',
-          'Ford Transit D’Car: 9 đến 11 khách, cốp sâu, vừa bốn bộ gậy golf',
-          'Hyundai Solati D’Car: 9 đến 12 khách, khoang hành lý riêng, 5 vali lớn và túi xách',
-          'Ford Transit 16 chỗ: 16 khách, khoảng 10 vali cỡ vừa',
-          'Hyundai Universe 45 chỗ: 45 đến 47 khách, khoang hành lý dưới sàn',
+        heading: 'Mỗi loại xe chở được mấy vali?',
+        table: {
+          head: [
+            'Xe',
+            'Số khách',
+            'Hành lý',
+            'Hợp với',
+          ],
+          rows: [
+            [
+              'BMW 5 Series',
+              '3',
+              '2 vali lớn',
+              'Đi công tác, đón đối tác',
+            ],
+            [
+              'Kia Carnival',
+              '6',
+              '4 vali lớn',
+              'Gia đình đi sân bay',
+            ],
+            [
+              'Ford Transit D’Car',
+              '9 đến 11',
+              'Cốp sâu, vừa 4 bộ gậy golf',
+              'Nhóm đi golf, đoàn công ty nhỏ',
+            ],
+            [
+              'Hyundai Solati D’Car',
+              '9 đến 12',
+              '5 vali lớn và túi xách',
+              'Gia đình đông người đi vài ngày',
+            ],
+            [
+              'Ford Transit 16 chỗ',
+              'Theo xe 16 chỗ',
+              'Khoảng 10 vali cỡ vừa',
+              'Đoàn đi tour, về quê',
+            ],
+            [
+              'Hyundai Universe 45 chỗ',
+              '45 đến 47',
+              'Khoang dưới sàn xe',
+              'Đoàn lớn',
+            ],
+          ],
+        },
+      },
+      {
+        paragraphs: [
+          'Khi đọc bảng, bạn xem cột hành lý trước rồi mới nhìn sang số khách. Đoàn 6 người mang 6 vali lớn ngồi vừa Carnival nhưng không xếp hết đồ, lúc đó bạn cần lên Solati và chuyển bớt một chiếc sang túi mềm, hoặc đi hai xe.',
         ],
       },
       {
@@ -292,6 +525,50 @@ const written: Article[] = [
           'Khi hỏi giá, hãy gửi số người, số vali lớn, số túi nhỏ và những món đồ cần xếp riêng. HTH sẽ đối chiếu với khoang hành lý của từng xe.',
         ],
       },
+      {
+        heading: 'Đếm hành lý thế nào cho đúng?',
+        list: [
+          'Vali ký gửi loại lớn: đếm riêng từng chiếc, vì đây là yếu tố quyết định cỡ xe.',
+          'Vali xách tay và ba lô: ghi rõ số lượng, phần lớn đặt được dưới chân hoặc trên ghế trống.',
+          'Xe đẩy em bé, xe lăn, thùng các tông: ghi rõ có gấp lại được hay không.',
+          'Bộ gậy golf, nhạc cụ, ván lướt: ghi chiều dài của món dài nhất.',
+        ],
+      },
+      {
+        paragraphs: [
+          'Nếu không chắc chắn, bạn gom cả đống đồ chụp chung một tấm rồi gửi qua Zalo. Nhìn ảnh, điều phối viên sẽ ước lượng nhanh hơn đọc mô tả.',
+        ],
+      },
+      {
+        heading: 'Khi nào nên đi hai xe thay vì một xe lớn?',
+        paragraphs: [
+          'Thuê hai xe hợp hơn khi đoàn có hai điểm đón cách xa nhau, hoặc có người phải ra sân bay sớm hơn. Còn nếu cả đoàn đi chung một lịch trình, một xe lớn thường gọn hơn và đỡ phải chờ nhau dọc đường. Bạn có thể xem phép tính cụ thể trong bài [đoàn 16 người nên đi một xe hay hai xe](/cam-nang/doan-16-khach-nen-di-xe-gi).',
+        ],
+      },
+      {
+        heading: 'Câu hỏi thường gặp',
+      },
+      {
+        heading: 'Xe 7 chỗ chở được mấy vali lớn?',
+        level: 3,
+        paragraphs: [
+          'Kia Carnival của HTH chở được 6 khách và 4 vali lớn. Nếu đi đủ 6 người, vali xách tay sẽ để dưới chân.',
+        ],
+      },
+      {
+        heading: '9 người đi sân bay với 9 vali lớn thì chọn xe nào?',
+        level: 3,
+        paragraphs: [
+          'Limousine 9 đến 12 chỗ không đủ chỗ cho 9 vali lớn. Bạn nên hỏi HTH phương án xe 16 chỗ, hoặc một xe limousine kèm thêm một xe chở đồ.',
+        ],
+      },
+      {
+        heading: 'Có được để vali lên ghế trống không?',
+        level: 3,
+        paragraphs: [
+          'Túi mềm và ba lô thì được. Riêng vali cứng nên nằm trong khoang hành lý, phòng lúc xe phanh gấp có thể trượt trúng người ngồi gần.',
+        ],
+      },
     ],
     related: ['doan-16-khach-nen-di-xe-gi', 'tan-son-nhat-ve-trung-tam-mat-bao-lau'],
     en: {
@@ -302,7 +579,7 @@ const written: Article[] = [
       description:
         'Real luggage capacity for every HTH vehicle: BMW 5 Series, Kia Carnival, Transit D’Car, Solati D’Car, the 16-seat Transit and the 45-seat Universe.',
       category: 'Choosing a car',
-      lead: 'Nearly every last-minute change of car starts in the same place: enough seats, not enough boot.',
+      lead: 'A Kia Carnival takes 6 passengers and 4 large suitcases, a BMW 5 Series 3 passengers and 2, and a Hyundai Solati D’Car 9 to 12 passengers and 5. Count the bags before the seats: most last-minute changes of car start with enough seats and not enough boot.',
       sections: [
         {
           paragraphs: [
@@ -310,14 +587,57 @@ const written: Article[] = [
           ],
         },
         {
-          heading: 'What actually fits',
-          list: [
-            'BMW 5 Series: 3 passengers, 2 large cases',
-            'Kia Carnival: 6 passengers, 4 large cases',
-            'Ford Transit D’Car: 9 to 11 passengers, a deep hold that takes four golf bags',
-            'Hyundai Solati D’Car: 9 to 12 passengers, a separate rear hold for 5 large cases and soft bags',
-            'Ford Transit 16-seat: 16 passengers, roughly 10 medium cases',
-            'Hyundai Universe 45-seat: 45 to 47 passengers, under-floor luggage hold',
+          heading: 'How many suitcases fit in each car?',
+          table: {
+            head: [
+              'Vehicle',
+              'Passengers',
+              'Luggage',
+              'Suits',
+            ],
+            rows: [
+              [
+                'BMW 5 Series',
+                '3',
+                '2 large suitcases',
+                'Business trips, meeting a visitor',
+              ],
+              [
+                'Kia Carnival',
+                '6',
+                '4 large suitcases',
+                'A family going to the airport',
+              ],
+              [
+                'Ford Transit D’Car',
+                '9 to 11',
+                'Deep hold, 4 golf bags',
+                'Golf groups, small company groups',
+              ],
+              [
+                'Hyundai Solati D’Car',
+                '9 to 12',
+                '5 large suitcases and soft bags',
+                'Larger families away for a few days',
+              ],
+              [
+                'Ford Transit 16-seat',
+                'As a 16-seat van',
+                'About 10 medium suitcases',
+                'Tour groups',
+              ],
+              [
+                'Hyundai Universe 45-seat',
+                '45 to 47',
+                'Hold under the floor',
+                'Large groups',
+              ],
+            ],
+          },
+        },
+        {
+          paragraphs: [
+            'Read the luggage column first, then the passengers. Six people with six large suitcases have enough seats in a Carnival but not enough room for the bags. They need the Solati with one case swapped for a soft bag, or two cars.',
           ],
         },
         {
@@ -331,6 +651,50 @@ const written: Article[] = [
         {
           paragraphs: [
             'The fastest way to get this right is to give the passenger count and the case count together. If the numbers do not match the car you had in mind, the coordinator will say so straight away, including when the answer is a cheaper car.',
+          ],
+        },
+        {
+          heading: 'How should you count your luggage?',
+          list: [
+            'Large checked suitcases: count each one, because they decide the size of the car.',
+            'Cabin bags and backpacks: give the number. Most fit at your feet or on a spare seat.',
+            'Pushchairs, wheelchairs and boxes: say whether they fold.',
+            'Golf bags, instruments and surfboards: give the length of the longest item.',
+          ],
+        },
+        {
+          paragraphs: [
+            'Not sure? Put everything together, take one photo and send it on WhatsApp or Zalo.',
+          ],
+        },
+        {
+          heading: 'When are two cars better than one large one?',
+          paragraphs: [
+            'Take two when the group starts from two distant addresses, or when some of you must be at the airport earlier. If everyone follows the same plan, one larger vehicle is simpler. The guide on [one van or two limousines for sixteen](/en/guides/one-van-or-two-limousines-for-sixteen) works through the figures.',
+          ],
+        },
+        {
+          heading: 'Questions people ask',
+        },
+        {
+          heading: 'How many large suitcases fit in a seven-seater?',
+          level: 3,
+          paragraphs: [
+            'HTH’s Kia Carnival takes six passengers and four large suitcases. With all six seats taken, cabin bags go at your feet.',
+          ],
+        },
+        {
+          heading: 'Which car takes nine people and nine large suitcases?',
+          level: 3,
+          paragraphs: [
+            'Not a 9 to 12-seat limousine van: the hold is too small. Ask about the 16-seat van, or a limousine van with a second car for the bags.',
+          ],
+        },
+        {
+          heading: 'Can suitcases go on an empty seat?',
+          level: 3,
+          paragraphs: [
+            'Soft bags can. Hard cases belong in the luggage hold, because they can slide into someone when the driver brakes hard.',
           ],
         },
       ],
