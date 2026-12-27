@@ -908,6 +908,61 @@ export function bookingMetadata(locale: Locale): Metadata {
   };
 }
 
+const BOOKING_HELP = {
+  vi: {
+    h2: 'Câu hỏi khi đặt xe',
+    intro: 'Bạn xem thêm mức giá từng tuyến ở bảng giá, hoặc nhắn Zalo nếu lịch trình có nhiều điểm dừng.',
+    faq: [
+      {
+        q: 'Giá hiện trên bản đồ đã là giá cuối cùng chưa?',
+        a: 'Chưa. Đó là giá dự kiến tính theo quãng đường và loại xe bạn chọn. Điều phối viên xem lại điểm dừng, giờ đi và ngày lễ rồi mới gửi giá chính thức.',
+      },
+      {
+        q: 'Gửi yêu cầu rồi có bắt buộc phải thuê không?',
+        a: 'Không. Biểu mẫu này để nhận báo giá. Chuyến đi chỉ được xếp xe sau khi bạn đồng ý với mức giá và lịch trình HTH gửi lại.',
+      },
+      {
+        q: 'Giá thuê đã gồm những gì?',
+        a: 'Giá tính cho cả xe, đã có tài xế, nhiên liệu theo lịch trình và phí cầu đường, chưa gồm VAT. Với chuyến từ 2 ngày trở lên, tiền ăn ở của tài xế là khoản riêng và được ghi trong báo giá.',
+      },
+      {
+        q: 'Không tìm thấy địa chỉ trên bản đồ thì làm sao?',
+        a: 'Bạn nhập tên khu vực hoặc khách sạn gần nhất rồi ghi địa chỉ đúng vào ô yêu cầu khác. HTH vẫn nhận được yêu cầu và sẽ gọi lại để hỏi thêm.',
+      },
+      {
+        q: 'Cần đổi giờ đón sau khi đã chốt thì báo ai?',
+        a: 'Bạn gọi 0903 760 187, có người trực cả ngày lẫn đêm. Báo càng sớm thì càng dễ xếp lại xe, nhất là vào cuối tuần và dịp lễ.',
+      },
+    ],
+  },
+  en: {
+    h2: 'Questions about booking',
+    intro: 'Prices for each route are on the rates page. If your trip has several stops, a message on WhatsApp or Zalo is easier.',
+    faq: [
+      {
+        q: 'Is the price on the map final?',
+        a: 'No. It is an estimate based on the distance and the vehicle you choose. The dispatcher checks stops, departure time and public holidays, then sends the confirmed price.',
+      },
+      {
+        q: 'Does sending the form commit me to anything?',
+        a: 'No. The form asks for a quote. A car is assigned only after you agree to the price and the plan HTH sends back.',
+      },
+      {
+        q: 'What does the price include?',
+        a: 'The whole vehicle with its driver, fuel for the agreed route and road tolls. VAT is extra. On trips of two days or more, the driver’s meals and room are a separate line in the quote.',
+      },
+      {
+        q: 'What if the map cannot find my address?',
+        a: 'Enter the nearest area or hotel and write the exact address in the notes. HTH still receives the request and will contact you for the details.',
+      },
+      {
+        q: 'Who do I tell if the pick-up time changes?',
+        a: 'Call +84 903 760 187. The line is staffed day and night. The earlier you call, the easier it is to rearrange the car, especially at weekends and on public holidays.',
+      },
+    ],
+  },
+} as const;
+
 export function BookingPage({ locale = 'vi' }: { locale?: Locale }) {
   const copy = t(locale);
   const c = C[locale];
@@ -916,6 +971,7 @@ export function BookingPage({ locale = 'vi' }: { locale?: Locale }) {
   return (
     <>
       <JsonLd data={breadcrumbLd(trail)} />
+      <JsonLd data={faqLd([...BOOKING_HELP[locale].faq])} />
       <Breadcrumbs trail={trail} locale={locale} />
 
       <section className="section--tight">
@@ -959,6 +1015,18 @@ export function BookingPage({ locale = 'vi' }: { locale?: Locale }) {
       </section>
 
       <section className="section">
+        <div className="wrap">
+          <div className="head">
+            <div className="head-title">
+              <h2>{BOOKING_HELP[locale].h2}</h2>
+            </div>
+            <p className="u-lead">{BOOKING_HELP[locale].intro}</p>
+          </div>
+          <FaqList faq={[...BOOKING_HELP[locale].faq]} />
+        </div>
+      </section>
+
+      <section className="section section--rule-top">
         <div className="wrap">
           <div className="head">
             <div className="head-title">

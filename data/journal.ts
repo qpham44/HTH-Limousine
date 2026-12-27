@@ -1110,7 +1110,7 @@ const written: Article[] = [
       slug: 'the-bluffs-ho-tram-pickup-time-from-tee-time',
       imageAlt: 'Four golf bags in the back of a Ford Transit D’Car at night',
       title: 'Golf at The Bluffs Ho Tram: working out the pickup from your tee time',
-      metaTitle: 'The Bluffs Ho Tram: what time to leave Saigon for your tee time',
+      metaTitle: 'The Bluffs Ho Tram: when to leave Saigon for your tee time',
       description:
         'How to time a pickup from Ho Chi Minh City for a tee time at The Bluffs Ho Tram: 130 km, about 2 hours 30 minutes, and which car takes four golf bags.',
       category: 'Golf',
