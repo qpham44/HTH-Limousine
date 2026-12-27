@@ -264,7 +264,7 @@ export const journalDec2026d: Article[] = [
         heading: 'Một tài xế lái cả chặng có được không?',
         level: 3,
         paragraphs: [
-          'Một chiều thì được, miễn là tài xế không lái quá 4 giờ liên tục theo quy định, nên những chặng nghỉ xếp trong lịch trình là bắt buộc chứ không phải để cho vui. Đi rồi về ngay trong ngày là khoảng 800 km, quá sức một người lái, nên hãy hỏi trước nhà xe về phương án đổi tài xế.',
+          'Một chiều thì được, miễn là tài xế không lái quá 4 giờ liên tục theo quy định, nên những chặng nghỉ xếp trong lịch trình là bắt buộc chứ không phải để cho vui. Đi rồi về ngay trong ngày là khoảng 870 km, quá sức một người lái, nên hãy hỏi trước nhà xe về phương án đổi tài xế.',
         ],
       },
       {

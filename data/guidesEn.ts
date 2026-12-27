@@ -341,10 +341,10 @@ export const guidesEn: Record<string, ArticleCopy> = {
     slug: 'ho-chi-minh-city-to-nha-trang-car-train-or-flight',
     title: 'Ho Chi Minh City to Nha Trang: how far is it, and how should you go?',
     metaTitle: 'Ho Chi Minh City to Nha Trang: car, train or flight?',
-    description: 'Ho Chi Minh City to Nha Trang is just over 400 km, 7 to 8 hours by car with stops. Compare the drive with the train and flight, and where to break it.',
+    description: 'Ho Chi Minh City to Nha Trang is about 435 km, 7 to 8 hours by car with stops. Compare the drive with the train and flight, and where to break it.',
     category: 'Routes',
     imageAlt: 'Hyundai Solati D’Car on a road through red sand dunes',
-    lead: 'Ho Chi Minh City to Nha Trang is just over 400 km by expressway. The driving takes 5 to 6 hours on a clear day, so plan 7 to 8 hours door to door with meals and rest stops. The train takes a little over 7 hours at best. A flight lasts about an hour, but the whole journey still fills around half a day.',
+    lead: 'Ho Chi Minh City to Nha Trang is about 435 km by expressway. The driving takes 5 to 6 hours on a clear day, so plan 7 to 8 hours door to door with meals and rest stops. The train takes a little over 7 hours at best. A flight lasts about an hour, but the whole journey still fills around half a day.',
     sections: [
       {
         heading: 'Car, train or flight: which is best?',
@@ -520,7 +520,7 @@ export const guidesEn: Record<string, ArticleCopy> = {
         heading: 'Can you do Ho Chi Minh City to Nha Trang and back in a day?',
         level: 3,
         paragraphs: [
-          'Not sensibly. The round trip is more than 800 km. Stay at least two nights.',
+          'Not sensibly. The round trip is about 870 km. Stay at least two nights.',
         ],
       },
       {
