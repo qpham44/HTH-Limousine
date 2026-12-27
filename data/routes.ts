@@ -818,7 +818,7 @@ export const routes: Route[] = [
       },
       {
         title: 'Không nên đi về trong ngày',
-        body: 'Cả đi lẫn về dài khoảng 870 km, quá sức cho một ngày và vượt số giờ một tài xế được phép lái. Chuyến này bạn nên ở lại ít nhất hai đêm.',
+        body: 'Cả đi lẫn về dài khoảng 870 km, quá sức cho một tài xế trong một ngày. Chuyến này bạn nên ở lại ít nhất hai đêm.',
       },
       {
         title: 'Bay ra, đi xe về',
@@ -886,7 +886,7 @@ export const routes: Route[] = [
         },
         {
           title: 'Not a day trip',
-          body: 'There and back is about 870 km, more than one driver may legally drive in a day. Plan on at least two nights.',
+          body: 'There and back is about 870 km, too much for one driver in a day. Plan on at least two nights.',
         },
         {
           title: 'Fly one way',

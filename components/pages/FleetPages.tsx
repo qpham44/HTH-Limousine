@@ -96,10 +96,10 @@ const viMetaDescription: Record<string, (price: string) => string> = {
 
 const copyFor = {
   vi: {
-    indexTitle: 'Các dòng xe cho thuê từ 4 đến 45 chỗ',
+    indexTitle: 'Các dòng xe cho thuê có tài xế từ 4 đến 45 chỗ',
     indexDescription:
       'So sánh số ghế và khoang hành lý của BMW 5 Series, Kia Carnival, limousine D’Car và các dòng xe dành cho khách đoàn.',
-    indexH1: 'Chọn xe theo số người và hành lý',
+    indexH1: 'Thuê xe có tài xế từ 4 đến 45 chỗ tại TP.HCM',
     indexLead:
       'Số ghế hiếm khi là yếu tố quyết định. Hành lý mới là điều dễ khiến một chuyến đón sân bay gặp trục trặc, vì vậy mỗi dòng xe dưới đây đều ghi rõ sức chứa hành lý.',
     ctaTitle: 'Chưa chắc nên chọn xe nào?',
@@ -139,10 +139,10 @@ const copyFor = {
     metaTitle: (name: string) => `Thuê ${name} có tài xế`,
   },
   en: {
-    indexTitle: 'Fleet: D’Car limousines and coaches',
+    indexTitle: 'Cars, limousine vans and coaches with driver',
     indexDescription:
       'The HTH fleet: BMW 5 Series, Kia Carnival, D’Car limousines on the Ford Transit and Hyundai Solati, a 16-seat Transit, a 29-seat Thaco and 45-seat Universe coaches.',
-    indexH1: 'Seven classes, chosen on passengers and cases',
+    indexH1: 'Cars with driver in Ho Chi Minh City, 4 to 45 seats',
     indexLead:
       'Seats are rarely what decides it. Luggage is what ruins an airport pickup, so every car below says how many cases it actually takes.',
     ctaTitle: 'Not sure which car?',
@@ -275,6 +275,56 @@ export function LocalShowroom({ locale = 'vi' }: { locale?: Locale }) {
   );
 }
 
+/** Plain advice under the showroom: which size, how prices work, what to send. */
+const indexGuide: Record<Locale, { heading: string; paragraphs: string[] }[]> = {
+  vi: [
+    {
+      heading: 'Nên thuê xe mấy chỗ?',
+      paragraphs: [
+        'Nếu đi từ một đến ba người, bạn chọn [BMW 5 Series](/doi-xe/bmw-520i). Gia đình đến 6 người mà mang nhiều vali thì đi [Kia Carnival](/doi-xe/kia-carnival) sẽ rộng hơn hẳn xe 4 chỗ.',
+        'Nhóm 7 đến 12 người nên đi limousine, trong đó [Ford Transit D’Car](/doi-xe/ford-transit-dcar-limousine) hợp chuyến ngắn, còn [Hyundai Solati D’Car](/doi-xe/hyundai-solati-dcar-limousine) hợp đường dài. Đoàn đến 16 người muốn tiết kiệm chi phí cứ chọn [xe 16 chỗ](/doi-xe/ford-transit-16-cho).',
+        'Đoàn công ty và đoàn tham quan đi [xe 29 chỗ](/doi-xe/thaco-29-cho) hoặc [xe 45 chỗ](/doi-xe/hyundai-universe-45-cho). Khi số khách sát số ghế, bạn nên lấy xe lớn hơn một cỡ để còn chỗ xếp hành lý.',
+      ],
+    },
+    {
+      heading: 'Giá thuê xe tính thế nào?',
+      paragraphs: [
+        'HTH báo giá theo cả xe chứ không tính theo đầu người. Giá đã gồm tài xế, nhiên liệu, phí cầu đường và bảo hiểm hành khách, chưa gồm VAT. Bạn xem giá từng tuyến trong [bảng giá thuê xe](/bang-gia).',
+        'Cùng một chuyến, xe lớn hơn chưa chắc đã đắt hơn. Chẳng hạn đi Vũng Tàu trong ngày, Ford Transit D’Car giá 3.000.000đ, còn Kia Carnival là 3.200.000đ.',
+      ],
+    },
+    {
+      heading: 'Đặt xe cần gửi những gì?',
+      paragraphs: [
+        'Khi đặt xe, bạn gửi ngày đi, giờ đón, điểm đến cùng số khách và số vali. Nếu đón ở sân bay, bạn nhớ gửi thêm số hiệu chuyến bay để HTH theo dõi giờ hạ cánh.',
+      ],
+    },
+  ],
+  en: [
+    {
+      heading: 'How many seats do you need?',
+      paragraphs: [
+        'For one to three people, take the [BMW 5 Series](/en/fleet/bmw-520i). A family of up to six with several suitcases will be more comfortable in the [Kia Carnival](/en/fleet/kia-carnival).',
+        'For 7 to 12 people, choose a limousine van: the [Ford Transit D’Car](/en/fleet/ford-transit-dcar-limousine) for shorter trips, the [Hyundai Solati D’Car](/en/fleet/hyundai-solati-dcar-limousine) for long drives. If cost matters most, the [16-seat van](/en/fleet/ford-transit-16-cho) carries up to 16.',
+        'Company groups and tours can book a [29-seat bus](/en/fleet/thaco-29-cho) or a [45-seat coach](/en/fleet/hyundai-universe-45-cho). If your group nearly fills the seats, go one size up so there is room for luggage.',
+      ],
+    },
+    {
+      heading: 'How are prices worked out?',
+      paragraphs: [
+        'You pay for the whole vehicle, not per person. The price covers the driver, fuel, tolls and passenger insurance. VAT is extra. See every route in the [price table](/en/rates).',
+        'A bigger car is not always more expensive. A day trip to Vung Tau is 3,000,000 dong in a Ford Transit D’Car and 3,200,000 in a Kia Carnival.',
+      ],
+    },
+    {
+      heading: 'What to send when you book',
+      paragraphs: [
+        'Send the date, pick-up time, destination, number of passengers and number of suitcases. For an airport pick-up, add the flight number so we can follow the landing time.',
+      ],
+    },
+  ],
+};
+
 export function FleetIndexPage({ locale = 'vi' }: { locale?: Locale }) {
   const copy = t(locale);
   const c = copyFor[locale];
@@ -292,6 +342,19 @@ export function FleetIndexPage({ locale = 'vi' }: { locale?: Locale }) {
           <LocalShowroom locale={locale} />
         </div>
       </section>
+
+      {indexGuide[locale].map((block) => (
+        <section key={block.heading} className="section--tight">
+          <div className="wrap">
+            <div className={pageStyles.split}>
+              <h2>{block.heading}</h2>
+              <div className="stack stack-20">
+                {block.paragraphs.map((text) => <p key={text}>{rich(text)}</p>)}
+              </div>
+            </div>
+          </div>
+        </section>
+      ))}
     </>
   );
 }
