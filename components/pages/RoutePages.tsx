@@ -191,13 +191,18 @@ export function RouteDetailPage({ slug, locale = 'vi' }: { slug: string; locale?
   const rows = rateRows.filter(base.rateFilter);
   const vehicles = base.vehicles.map((s) => fleetBySlug[s]).filter(Boolean);
   const related = base.related.map((s) => routeBySlug[s]).filter(Boolean);
-  const cheapest = Math.min(
-    ...rows.flatMap((r) => Object.values(r.prices).filter((v): v is number => v !== null)),
-  );
 
-  // The table may also list a nearby stop. The answer is about this destination only.
-  const priceRows = rows.filter((r) => r.route.includes(base.nav.split(' – ')[1]));
-  const faq = [routePriceFaq(route.nav.replace(' – ', ' đi '), priceRows.length ? priceRows : rows, locale), ...route.faq];
+  // The table may also list a nearby stop. Prices quoted outside it are for this destination only.
+  const named = rows.filter((r) => r.route.includes(base.nav.split(' – ')[1]));
+  const priceRows = named.length ? named : rows;
+  const lowest = (prices: (number | null)[]) => Math.min(...prices.filter((v): v is number => v !== null));
+  const cheapest = lowest(priceRows.flatMap((r) => Object.values(r.prices)));
+  const faq = [routePriceFaq(route.nav.replace(' – ', ' đi '), priceRows, locale), ...route.faq];
+  const cardPrice = (vehicle: (typeof vehicles)[number]) => {
+    const { rateColumn } = vehicle;
+    const price = rateColumn ? lowest(priceRows.map((r) => r.prices[rateColumn])) : Infinity;
+    return Number.isFinite(price) ? `${formatVnd(price, locale)}₫` : priceText({ ...vehicle, from: undefined }, locale);
+  };
 
   const serviceLd = {
     '@context': 'https://schema.org',
@@ -205,7 +210,7 @@ export function RouteDetailPage({ slug, locale = 'vi' }: { slug: string; locale?
     name: route.h1,
     description: route.description,
     serviceType: c.serviceType,
-    provider: { '@type': 'AutoRental', name: site.name, telephone: site.phone.tel, url: site.url },
+    provider: { '@type': 'AutoRental', '@id': `${site.url}/#organization`, name: site.name, telephone: site.phone.tel, url: site.url },
     areaServed: { '@type': 'Country', name: locale === 'en' ? 'Vietnam' : 'Việt Nam' },
     url: `${site.url}${paths.route(locale, route.slug)}`,
   };
@@ -303,7 +308,7 @@ export function RouteDetailPage({ slug, locale = 'vi' }: { slug: string; locale?
               seats: locale === 'en' ? vehicle.seatsEn : vehicle.seats,
               hero: vehicle.hero,
               heroAlt: vehicle.heroAlt,
-              priceLabel: priceText(vehicle, locale),
+              priceLabel: cardPrice(vehicle),
             }))}
           />
         </div>

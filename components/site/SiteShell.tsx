@@ -44,7 +44,7 @@ export const cormorant = Cormorant_Garamond({
 export function localBusinessLd(locale: Locale) {
   return {
     '@context': 'https://schema.org',
-    '@type': 'AutoRental',
+    '@type': 'AutoRental', '@id': `${site.url}/#organization`,
     name: site.name,
     legalName: site.legalName,
     url: locale === 'en' ? `${site.url}/en` : site.url,

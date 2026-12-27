@@ -95,7 +95,7 @@ export default function ServicePage({ slug, locale = 'vi' }: { slug: string; loc
     name: service.h1,
     description: service.description,
     serviceType: service.nav,
-    provider: { '@type': 'AutoRental', name: site.name, telephone: site.phone.tel, url: site.url },
+    provider: { '@type': 'AutoRental', '@id': `${site.url}/#organization`, name: site.name, telephone: site.phone.tel, url: site.url },
     areaServed: [
       { '@type': 'City', name: locale === 'en' ? 'Ho Chi Minh City' : 'Thành phố Hồ Chí Minh' },
       { '@type': 'Country', name: locale === 'en' ? 'Vietnam' : 'Việt Nam' },

@@ -33,6 +33,7 @@ const copyFor = {
     ctaTitle: 'Vẫn chưa chắc chọn xe nào?',
     ctaBody: 'Cho HTH biết số khách, số vali và các điểm cần đến để được tư vấn chọn xe.',
     readTime: (m: number) => `${m} phút đọc`,
+    updated: (d: string) => `HTH Limousine, cập nhật ${d.split('-').reverse().join('/')}`,
     next: 'Đọc tiếp',
     seeAlso: 'Xem thêm',
     footNote: 'Bạn cần tư vấn cho chuyến đi của mình? Gọi HTH theo số',
@@ -48,6 +49,8 @@ const copyFor = {
     ctaTitle: 'Still not sure which car?',
     ctaBody: 'Give us the passengers, the cases and the plan. The coordinator suggests a class and quotes one price.',
     readTime: (m: number) => `${m} min read`,
+    updated: (d: string) =>
+      `HTH Limousine, updated ${new Date(`${d}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })}`,
     next: 'Read next',
     seeAlso: 'See also',
     footNote: 'If your question is not here, call',
@@ -195,10 +198,12 @@ export function ArticlePage({ slug, locale = 'vi' }: { slug: string; locale?: Lo
     description: article.description,
     image: `${site.url}${base.image}`,
     inLanguage: locale === 'en' ? 'en-US' : 'vi-VN',
-    author: { '@type': 'Organization', name: site.name, url: site.url },
+    author: { '@type': 'Organization', '@id': `${site.url}/#organization`, name: site.name, url: site.url },
     publisher: {
       '@type': 'Organization',
-      name: site.legalName,
+      '@id': `${site.url}/#organization`,
+      name: site.name,
+      legalName: site.legalName,
       logo: { '@type': 'ImageObject', url: `${site.url}/img/logo.png` },
     },
     ...(base.published ? { datePublished: base.published, dateModified: base.published } : {}),
@@ -217,6 +222,12 @@ export function ArticlePage({ slug, locale = 'vi' }: { slug: string; locale?: Lo
             <header className={styles.articleHead}>
               <div className={styles.meta}>
                 {article.category} · {c.readTime(base.minutes)}
+                {base.published && (
+                  <>
+                    {' · '}
+                    <time dateTime={base.published}>{c.updated(base.published)}</time>
+                  </>
+                )}
               </div>
               <h1>{article.title}</h1>
               <p className={styles.articleLead}>{rich(article.lead)}</p>
