@@ -739,7 +739,7 @@ export const routes: Route[] = [
         a: 'Đi về trong ngày, Ford Transit D’Car có giá 4.200.000đ và Hyundai Solati D’Car có giá 4.800.000đ. Gói 2 ngày 1 đêm lần lượt là 6.500.000đ và 7.000.000đ, tính cho cả xe chứ không thu theo ghế.',
       },
     ],
-    related: ['sai-gon-di-tay-ninh', 'sai-gon-di-vung-tau', 'sai-gon-di-phan-thiet'],
+    related: ['sai-gon-di-my-tho-ben-tre', 'sai-gon-di-tay-ninh', 'sai-gon-di-vung-tau', 'sai-gon-di-phan-thiet'],
     en: {
       slug: 'saigon-to-can-tho',
       nav: 'Saigon to Can Tho',
@@ -1003,7 +1003,7 @@ export const routes: Route[] = [
         a: 'Bảng giá trên trang chỉ áp dụng cho chuyến trong ngày. Nếu ở lại một đêm, bạn gửi lịch trình để HTH báo giá riêng.',
       },
     ],
-    related: ['sai-gon-di-vung-tau', 'sai-gon-di-can-tho'],
+    related: ['sai-gon-di-binh-duong', 'sai-gon-di-my-tho-ben-tre', 'sai-gon-di-can-tho'],
     en: {
       slug: 'saigon-to-tay-ninh',
       nav: 'Saigon to Tay Ninh',
@@ -1058,6 +1058,279 @@ export const routes: Route[] = [
         {
           q: 'Can we see the Cu Chi tunnels on the same day?',
           a: 'Yes, if you start early and keep one of the visits short. Tell us when you book so the driver can plan the route.',
+        },
+        {
+          q: 'Can we stay overnight?',
+          a: 'Yes. The table shows the day-trip price, so send us your plan for a two-day quote.',
+        },
+      ],
+    },
+  },
+  {
+    slug: 'sai-gon-di-binh-duong',
+    updated: '2026-12-27',
+    nav: 'Sài Gòn – Bình Dương, Biên Hòa',
+    h1: 'Thuê xe Sài Gòn đi Bình Dương, Biên Hòa',
+    title: 'Thuê xe đi Bình Dương, Biên Hòa từ 2,5 triệu',
+    description: 'Thuê xe có tài xế từ TP.HCM đi Bình Dương, Biên Hòa một ngày từ 2,5 triệu, đã gồm nhiên liệu và phí cầu đường. Xe 4 đến 45 chỗ, có hóa đơn. Gọi 0903 760 187.',
+    lead: 'Từ trung tâm TP.HCM đến Thủ Dầu Một hay Biên Hòa đều khoảng 31 km. Quãng đường gần nhưng xe thường chạy khoảng một giờ, nếu rơi vào giờ cao điểm thì còn lâu hơn.',
+    km: 31,
+    minutes: 60,
+    image: '/img/photos/v1/bus45/04-1600.webp',
+    imageAlt: 'Xe Hyundai Universe 45 chỗ trên đường trong khu công nghiệp',
+    body: [
+      'Người đặt tuyến này phần lớn để đi họp, đón chuyên gia, ghé nhà máy hoặc đưa đoàn đi chơi trong ngày. Vì tài xế chờ sẵn tại chỗ nên bạn cứ chuyển từ cuộc hẹn này sang cuộc hẹn khác mà không phải mất công gọi lại xe mới.',
+    ],
+    notes: [
+      {
+        title: 'Tránh giờ cao điểm',
+        body: 'Quốc lộ 13 hướng đi Bình Dương hay đông vào đầu giờ sáng lẫn cuối giờ chiều. Nếu có hẹn lúc 9 giờ, bạn nên rời trung tâm trước 7 giờ 30 cho chủ động.',
+      },
+      {
+        title: 'Gửi đủ các điểm dừng',
+        body: 'Trong ngày mà ghé hai hoặc ba khu công nghiệp, bạn cứ gửi trước địa chỉ từng nơi. Dựa vào đó, HTH sắp xếp lộ trình cho gọn rồi báo giá đúng theo lịch đi.',
+      },
+      {
+        title: 'Báo tên khách trước',
+        body: 'Nhiều nhà máy yêu cầu đăng ký biển số xe cùng tên khách. Bạn nên báo sớm để HTH chuyển thông tin xe và tài xế cho bộ phận bảo vệ.',
+      },
+    ],
+    rateFilter: (row) => /Bình Dương|Biên Hòa/.test(row.route),
+    vehicles: ['bmw-520i', 'kia-carnival', 'ford-transit-dcar-limousine', 'hyundai-universe-45-cho'],
+    guide: [
+      {
+        heading: 'Đi Bình Dương, Biên Hòa nên thuê xe nào?',
+        paragraphs: [
+          'Đi họp từ một đến ba người, bạn chọn [BMW 5 Series](/doi-xe/bmw-520i) với giá 3.000.000đ một ngày. Nếu nhóm đông đến 6 khách, dòng [Kia Carnival](/doi-xe/kia-carnival) có giá 3.000.000đ đi Bình Dương và 2.600.000đ đi Biên Hòa.',
+          'Nhóm từ 9 đến 11 người chọn [Ford Transit D’Car](/doi-xe/ford-transit-dcar-limousine), giá 2.600.000đ tuyến Bình Dương và 2.500.000đ tuyến Biên Hòa. Còn với đoàn tham quan nhà máy, bạn có thể lấy [xe 29 chỗ](/doi-xe/thaco-29-cho) hoặc [xe 45 chỗ](/doi-xe/hyundai-universe-45-cho).',
+        ],
+      },
+      {
+        heading: 'Giá thuê xe đi Bình Dương gồm những gì?',
+        paragraphs: [
+          'Mức giá một ngày được tính cho cả xe, đã gồm tài xế, nhiên liệu, phí cầu đường và bảo hiểm hành khách, chưa gồm VAT. Nếu công ty cần hóa đơn, bạn gửi thông tin xuất hóa đơn ngay khi đặt xe.',
+          'Trường hợp tuần nào cũng đi, bạn xem thêm [thuê xe theo tháng](/thue-xe-theo-thang) hoặc [thuê xe cho doanh nghiệp](/thue-xe-doanh-nghiep) để HTH báo giá theo lịch cố định.',
+        ],
+      },
+      {
+        heading: 'Đang ở Bình Dương hoặc Biên Hòa muốn đi tỉnh khác?',
+        paragraphs: [
+          'Nếu cần đi từ Bình Dương hoặc Biên Hòa tới Vũng Tàu, Đà Lạt, Phan Thiết hay ra sân bay Tân Sơn Nhất, HTH đều có xe đón. Do giá trong bảng tính xuất phát từ TP.HCM, bạn gửi điểm đón để HTH báo giá riêng cho chuyến đó.',
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: 'Sài Gòn đi Bình Dương bao nhiêu km?',
+        a: 'Từ trung tâm TP.HCM chạy đến Thủ Dầu Một khoảng 31 km, mất khoảng một giờ ngồi xe. Nếu ghé khu du lịch Đại Nam thì xa hơn một chút, khoảng 39 km.',
+      },
+      {
+        q: 'Thuê xe 16 chỗ đi Bình Dương được không?',
+        a: 'Được. HTH báo giá dòng Ford Transit 16 chỗ theo lịch trình, bạn chỉ cần gửi ngày đi, điểm đón và số khách cho HTH.',
+      },
+      {
+        q: 'Có xe đón chuyên gia từ sân bay về Bình Dương không?',
+        a: 'Có. Bạn gửi số hiệu chuyến bay, số khách, số vali cùng địa chỉ khách sạn hoặc nhà máy để HTH tính và báo giá.',
+      },
+      {
+        q: 'Chỉ cần xe nửa ngày thì tính thế nào?',
+        a: 'Bảng giá trên trang đang tính cho một ngày. Nếu bạn chỉ đi một buổi, cứ gửi giờ đón và giờ về để HTH báo giá riêng.',
+      },
+    ],
+    related: ['sai-gon-di-vung-tau', 'sai-gon-di-tay-ninh'],
+    en: {
+      slug: 'saigon-to-binh-duong',
+      nav: 'Saigon to Binh Duong, Bien Hoa',
+      h1: 'Car with driver, Saigon to Binh Duong and Bien Hoa',
+      title: 'Saigon to Binh Duong, Bien Hoa: car with driver',
+      description: 'Car and driver for a day from Ho Chi Minh City to Binh Duong or Bien Hoa: factory visits, meetings, industrial parks. From 2,500,000 dong, fuel and tolls included.',
+      lead: 'Thu Dau Mot in Binh Duong and Bien Hoa are each about 31 km from central Saigon. Allow around an hour, and longer at rush hour.',
+      body: [
+        'Most people book this route for meetings, factory visits or to bring visiting specialists to a plant. Your driver waits on site, so you can go from one appointment to the next without calling another car.',
+      ],
+      notes: [
+        {
+          title: 'Avoid rush hour',
+          body: 'National Highway 13 to Binh Duong is busy early in the morning and late in the afternoon. For a 9:00 meeting, leave the centre before 7:30.',
+        },
+        {
+          title: 'Send every stop',
+          body: 'If you are visiting two or three industrial parks, send all the addresses. We will put them in a sensible order and quote for the day.',
+        },
+        {
+          title: 'Give visitor names early',
+          body: 'Many factories register the number plate and visitor names in advance. Tell us early and we will send the car and driver details for the gate.',
+        },
+      ],
+      guide: [
+        {
+          heading: 'Which car should you take?',
+          paragraphs: [
+            'For one to three people, the [BMW 5 Series](/en/fleet/bmw-520i) is 3,000,000 dong a day. The [Kia Carnival](/en/fleet/kia-carnival) takes up to six for 3,000,000 to Binh Duong or 2,600,000 to Bien Hoa.',
+            'Groups of 9 to 11 can take the [Ford Transit D’Car](/en/fleet/ford-transit-dcar-limousine) for 2,600,000 to Binh Duong or 2,500,000 to Bien Hoa. For larger factory tours we have a [29-seat bus](/en/fleet/thaco-29-cho) and a [45-seat coach](/en/fleet/hyundai-universe-45-cho).',
+          ],
+        },
+        {
+          heading: 'What the price includes',
+          paragraphs: [
+            'The day price is for the whole vehicle and covers the driver, fuel, tolls and passenger insurance. VAT is extra. We can invoice your company.',
+            'If you go every week, ask about [monthly car hire](/en/monthly-car-hire) or [corporate transport](/en/corporate-transport).',
+          ],
+        },
+        {
+          heading: 'Starting from Binh Duong or Bien Hoa?',
+          paragraphs: [
+            'We also collect passengers there for Vung Tau, Da Lat, Phan Thiet or Tan Son Nhat airport. The table is priced from Ho Chi Minh City, so send your pick-up address for a quote.',
+          ],
+        },
+      ],
+      faq: [
+        {
+          q: 'How far is Binh Duong from Ho Chi Minh City?',
+          a: 'Thu Dau Mot is about 31 km from the centre, roughly an hour by car.',
+        },
+        {
+          q: 'Can you collect a visitor at the airport and drive to Binh Duong?',
+          a: 'Yes. Send the flight number, number of passengers and bags, and the hotel or factory address, and we will quote.',
+        },
+        {
+          q: 'Can I book the car for half a day?',
+          a: 'Yes. The table shows full-day prices, so send your start and finish times for a separate quote.',
+        },
+      ],
+    },
+  },
+  {
+    slug: 'sai-gon-di-my-tho-ben-tre',
+    updated: '2026-12-27',
+    nav: 'Sài Gòn – Mỹ Tho, Bến Tre',
+    h1: 'Thuê xe Sài Gòn đi Mỹ Tho, Bến Tre',
+    title: 'Thuê xe đi Mỹ Tho, Bến Tre từ 2,8 triệu',
+    description: 'Thuê xe riêng có tài xế từ TP.HCM đi Mỹ Tho, Bến Tre trong ngày từ 2,8 triệu, đã gồm nhiên liệu và phí cầu đường. Xe 4 đến 45 chỗ. Gọi 0903 760 187.',
+    lead: 'Nếu thuê xe từ Sài Gòn đi Mỹ Tho hay Bến Tre thì đây là chuyến miền Tây dễ đi về trong ngày nhất. Từ trung tâm TP.HCM xuống Mỹ Tho khoảng 72 km, tới Bến Tre khoảng 85 km và xe chạy mất từ một tiếng rưỡi đến hai tiếng.',
+    km: 85,
+    minutes: 120,
+    image: '/img/photos/v1/bus45/02-1600.webp',
+    imageAlt: 'Xe Hyundai Universe 45 chỗ đậu cạnh hàng dừa',
+    body: [
+      'Xe bám theo cao tốc TP.HCM - Trung Lương rồi rẽ vào Mỹ Tho; nếu sang Bến Tre thì đi tiếp qua cầu Rạch Miễu hoặc cầu Rạch Miễu 2.',
+    ],
+    notes: [
+      {
+        title: 'Đi ngày thường cho thoáng',
+        body: 'Cao tốc thường đông vào sáng thứ Bảy và chiều Chủ nhật, nên nếu chủ động được lịch thì bạn nên chọn ngày giữa tuần.',
+      },
+      {
+        title: 'Khởi hành khoảng 7 giờ',
+        body: 'Xuất phát giờ này giúp bạn tới bến thuyền trước lúc nắng gắt, sau đó vẫn đủ thời gian ăn trưa trong vườn rồi chạy về lại thành phố buổi chiều.',
+      },
+      {
+        title: 'Vé thuyền trả riêng',
+        body: 'Tiền thuê xe chưa gồm vé thuyền, vé tham quan và bữa ăn. Bạn có thể đặt thuyền trước hoặc mua thẳng tại bến, trong lúc đó tài xế chờ ở bãi xe.',
+      },
+    ],
+    rateFilter: (row) => row.route.includes('Bến Tre'),
+    vehicles: ['ford-transit-dcar-limousine', 'kia-carnival', 'hyundai-solati-dcar-limousine', 'ford-transit-16-cho'],
+    guide: [
+      {
+        heading: 'Đi Mỹ Tho, Bến Tre nên thuê xe nào?',
+        paragraphs: [
+          'Nếu đi gia đình tối đa 6 khách, bạn có thể chọn [Kia Carnival](/doi-xe/kia-carnival) giá 3.200.000đ một ngày, còn nhóm từ 9 đến 11 người sẽ hợp với [Ford Transit D’Car](/doi-xe/ford-transit-dcar-limousine) giá 2.800.000đ.',
+          'Với đoàn có ông bà đi cùng, bạn cân nhắc [Hyundai Solati D’Car](/doi-xe/hyundai-solati-dcar-limousine) giá 3.200.000đ nhờ trần xe cao. Trường hợp đoàn đông hơn, HTH có [xe 29 chỗ](/doi-xe/thaco-29-cho) giá 4.000.000đ hoặc [xe 45 chỗ](/doi-xe/hyundai-universe-45-cho) giá 5.000.000đ.',
+        ],
+      },
+      {
+        heading: 'Giá thuê xe đi Bến Tre gồm những gì?',
+        paragraphs: [
+          'Mức giá một ngày tính cho cả xe, đã gồm tài xế, nhiên liệu, phí cầu đường và bảo hiểm hành khách, chưa gồm VAT. Nếu nhóm 10 người đi Ford Transit D’Car thì mỗi người khoảng 280.000đ tiền xe.',
+        ],
+      },
+      {
+        heading: 'Một ngày ở Mỹ Tho và Bến Tre đi đâu?',
+        paragraphs: [
+          'Sáng tới nơi, bạn đi thuyền trên sông Tiền rồi ghé cồn Thới Sơn; đến trưa thì qua Bến Tre ăn trong vườn dừa, khoảng 15 giờ lên xe về lại TP.HCM.',
+          'Nếu muốn xem chợ nổi Cái Răng, vì chợ họp từ sáng sớm nên bạn nên ngủ lại một đêm và đi [tuyến Sài Gòn đi Cần Thơ](/tuyen-duong/sai-gon-di-can-tho).',
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: 'Sài Gòn đi Bến Tre bao nhiêu km?',
+        a: 'Từ trung tâm TP.HCM đi Bến Tre khoảng 85 km, xe chạy khoảng hai tiếng, còn Mỹ Tho gần hơn với khoảng 72 km.',
+      },
+      {
+        q: 'Đi cả Mỹ Tho và Bến Tre trong một ngày được không?',
+        a: 'Được, vì hai nơi chỉ cách nhau một cây cầu và bảng giá trên trang tính chung cho cả hai.',
+      },
+      {
+        q: 'Có xe 16 chỗ đi Bến Tre không?',
+        a: 'Có. Dòng Ford Transit 16 chỗ được báo giá theo lịch trình, bạn gửi ngày đi và số khách cho HTH.',
+      },
+      {
+        q: 'Muốn ở lại Bến Tre một đêm thì tính sao?',
+        a: 'Bảng giá chỉ áp dụng cho chuyến trong ngày, nên bạn gửi lịch trình hai ngày để HTH báo giá riêng.',
+      },
+    ],
+    related: ['sai-gon-di-can-tho', 'sai-gon-di-tay-ninh'],
+    en: {
+      slug: 'saigon-to-my-tho-ben-tre',
+      nav: 'Saigon to My Tho, Ben Tre',
+      h1: 'Mekong Delta day trip by private car: My Tho and Ben Tre',
+      title: 'Mekong Delta day trip by private car from Saigon',
+      description: 'Private car and driver from Ho Chi Minh City to My Tho and Ben Tre for a day in the Mekong Delta. Up to 2 hours each way, from 2,800,000 dong for the whole car.',
+      lead: 'My Tho is about 72 km from central Saigon and Ben Tre about 85 km. The drive takes an hour and a half to two hours, which makes this the easiest part of the Mekong Delta to see in a day.',
+      body: [
+        'You take the expressway to Trung Luong and turn off for My Tho. Ben Tre is on the other side of the river, across the Rach Mieu or Rach Mieu 2 bridge.',
+        'We provide the car and driver, not a guided tour, so you set the pace. Your driver waits while you are on the river.',
+      ],
+      notes: [
+        {
+          title: 'Pick a weekday',
+          body: 'The expressway is often busy on Saturday mornings and Sunday afternoons.',
+        },
+        {
+          title: 'Leave at about 7:00',
+          body: 'You reach the boats before the strongest sun, with time for lunch in a garden before driving back.',
+        },
+        {
+          title: 'Boats are paid separately',
+          body: 'The car price does not include boat tickets, entry fees or meals. Book a boat ahead or buy a ticket at the pier.',
+        },
+      ],
+      guide: [
+        {
+          heading: 'Which car should you take?',
+          paragraphs: [
+            'Families of up to six fit in the [Kia Carnival](/en/fleet/kia-carnival) for 3,200,000 dong a day. Groups of 9 to 11 pay 2,800,000 for the [Ford Transit D’Car](/en/fleet/ford-transit-dcar-limousine).',
+            'The [Hyundai Solati D’Car](/en/fleet/hyundai-solati-dcar-limousine) is 3,200,000 and has a high roof, which older passengers find easier. Larger groups can take a [29-seat bus](/en/fleet/thaco-29-cho) for 4,000,000 or a [45-seat coach](/en/fleet/hyundai-universe-45-cho) for 5,000,000.',
+          ],
+        },
+        {
+          heading: 'What the price includes',
+          paragraphs: [
+            'You pay for the whole vehicle, not per person. The price covers the driver, fuel, tolls and passenger insurance. VAT is extra.',
+          ],
+        },
+        {
+          heading: 'What to do in one day',
+          paragraphs: [
+            'Take a boat on the Tien River in the morning and stop at Thoi Son island. Cross to Ben Tre for lunch among the coconut palms, and start back at about 15:00.',
+            'The Cai Rang floating market is in Can Tho, much further south, and it is best early in the morning. For that, stay a night and see our [Saigon to Can Tho](/en/routes/saigon-to-can-tho) page.',
+          ],
+        },
+      ],
+      faq: [
+        {
+          q: 'How long is the drive from Saigon to the Mekong Delta?',
+          a: 'My Tho is about 72 km away and Ben Tre about 85 km. Allow an hour and a half to two hours each way.',
+        },
+        {
+          q: 'Can we visit My Tho and Ben Tre on the same day?',
+          a: 'Yes. They face each other across the river, and one price covers both.',
+        },
+        {
+          q: 'Is a guide included?',
+          a: 'No. The price is for the car and driver. You can book a boat or a local guide separately.',
         },
         {
           q: 'Can we stay overnight?',

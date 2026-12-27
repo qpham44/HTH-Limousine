@@ -187,6 +187,7 @@ export const destinations: Destination[] = [
     kind: 'ward',
     coordinateSource: 'GeoNames 1574023, “Mỹ Tho”',
     crossCheck: { source: 'NE populated places, “Mỹ Tho”', coordinates: [106.35004, 10.35041] },
+    routeSlug: { vi: 'sai-gon-di-my-tho-ben-tre', en: 'saigon-to-my-tho-ben-tre' },
   },
   {
     id: 'bao-loc',

@@ -131,6 +131,7 @@ export const journeys: Journey[] = [
         'Đền, vườn thú và hồ tắm biển nhân tạo trong một khuôn viên, hợp với gia đình có trẻ nhỏ.',
         'Temples, a zoo and a man-made beach in one park. Good with young children.'),
     ],
+    routeSlug: { vi: 'sai-gon-di-binh-duong', en: 'saigon-to-binh-duong' },
   },
   {
     id: 'bien-hoa',
@@ -157,6 +158,7 @@ export const journeys: Journey[] = [
         'Hồ nước giữa vách đá và chùa trên núi; người địa phương gọi là “Hạ Long thu nhỏ”.',
         'A lake between rock walls with a pagoda above. Locals call it a small Ha Long.'),
     ],
+    routeSlug: { vi: 'sai-gon-di-binh-duong', en: 'saigon-to-binh-duong' },
   },
   {
     id: 'nhon-trach',
@@ -602,6 +604,7 @@ export const journeys: Journey[] = [
         'Sợi dai, nước lèo ngọt xương. Ăn sáng trước khi xuống thuyền.',
         'Chewy noodles in a clear pork broth. Have it for breakfast before the boat.'),
     ],
+    routeSlug: { vi: 'sai-gon-di-my-tho-ben-tre', en: 'saigon-to-my-tho-ben-tre' },
   },
   {
     id: 'ben-tre',
@@ -628,6 +631,7 @@ export const journeys: Journey[] = [
         'Xứ cây giống và vườn trái cây, đẹp nhất vào mùa chôm chôm, sầu riêng.',
         'Nurseries and orchards, best in rambutan and durian season.'),
     ],
+    routeSlug: { vi: 'sai-gon-di-my-tho-ben-tre', en: 'saigon-to-my-tho-ben-tre' },
   },
   {
     id: 'vinh-long',
