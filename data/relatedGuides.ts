@@ -25,15 +25,15 @@ const first: Record<string, string[]> = {
   'hyundai-universe-45-cho': ['thue-xe-29-cho-hay-45-cho-tphcm', 'thue-xe-cho-hoi-nghi-su-kien'],
   // Services
   'thue-xe-limousine-tphcm': ['gia-thue-xe-limousine-9-cho-tphcm', 'solati-dcar-hay-transit-dcar', 'xe-limousine-dcar-la-gi', 'sai-gon-da-lat-xe-rieng-hay-xe-giuong-nam', 'doan-16-khach-nen-di-xe-gi', 'chon-xe-theo-so-vali'],
-  'dua-don-san-bay-tan-son-nhat': ['don-khach-san-bay-tan-son-nhat', 'san-bay-long-thanh-khi-nao-khai-thac', 'tan-son-nhat-ve-trung-tam-mat-bao-lau', 'chon-xe-theo-so-vali', 'don-doi-tac-nuoc-ngoai-can-chuan-bi'],
+  'dua-don-san-bay-tan-son-nhat': ['don-khach-san-bay-tan-son-nhat', 'gia-gui-xe-san-bay-tan-son-nhat', 'san-bay-long-thanh-khi-nao-khai-thac', 'tan-son-nhat-ve-trung-tam-mat-bao-lau', 'chon-xe-theo-so-vali', 'don-doi-tac-nuoc-ngoai-can-chuan-bi'],
   'thue-xe-theo-gio': ['thue-xe-theo-gio-theo-ngay-hay-theo-tuyen', 'don-doi-tac-nuoc-ngoai-can-chuan-bi', 'thue-xe-4-cho-co-tai-xe-tphcm', 'bao-gia-thue-xe-gom-nhung-gi', 'thue-xe-co-tai-xe-tphcm-can-biet-gi', 'tan-son-nhat-ve-trung-tam-mat-bao-lau'],
   'thue-xe-theo-ngay': ['di-nui-ba-den-tu-tphcm-trong-ngay', 'thue-xe-theo-gio-theo-ngay-hay-theo-tuyen', 'thue-xe-co-tai-xe-tphcm-can-biet-gi', 'thue-xe-tu-lai-hay-co-tai-xe', 'thue-xe-7-cho-co-tai-xe-tphcm', 'thue-xe-du-xuan-tet-2027-tu-tphcm', 'chon-xe-theo-so-vali'],
   'thue-xe-doanh-nghiep': ['thue-xe-theo-thang-cho-doanh-nghiep', 'thue-xe-cho-hoi-nghi-su-kien', 'don-doi-tac-nuoc-ngoai-can-chuan-bi', 'bao-gia-thue-xe-gom-nhung-gi', 'doan-16-khach-nen-di-xe-gi', 'tan-son-nhat-ve-trung-tam-mat-bao-lau'],
-  'tour-du-lich': ['cuoi-tuan-tu-tphcm-di-dau-bang-xe-rieng', 'sai-gon-di-nha-trang-bao-nhieu-km-may-tieng', 'di-nui-ba-den-tu-tphcm-trong-ngay', 'du-lich-vung-tau', 'du-lich-phan-thiet-mui-ne', 'du-lich-da-lat', 'du-lich-ho-tram', 'du-lich-can-tho-mien-tay', 'thue-xe-du-xuan-tet-2027-tu-tphcm'],
+  'tour-du-lich': ['cuoi-tuan-tu-tphcm-di-dau-bang-xe-rieng', 'khoang-cach-tu-tphcm-den-cac-noi', 'sai-gon-di-nha-trang-bao-nhieu-km-may-tieng', 'di-nui-ba-den-tu-tphcm-trong-ngay', 'du-lich-vung-tau', 'du-lich-phan-thiet-mui-ne', 'du-lich-da-lat', 'du-lich-ho-tram', 'du-lich-can-tho-mien-tay', 'thue-xe-du-xuan-tet-2027-tu-tphcm'],
   // Home page: the guides that answer the most searched questions
   'trang-chu': ['du-lich-vung-tau', 'thue-xe-co-tai-xe-tphcm-can-biet-gi', 'san-bay-long-thanh-khi-nao-khai-thac', 'thue-xe-du-xuan-tet-2027-tu-tphcm', 'du-lich-can-tho-mien-tay', 'du-lich-da-lat', 'du-lich-phan-thiet-mui-ne', 'chon-xe-theo-so-vali'],
   // Rates
-  'bang-gia': ['bao-gia-thue-xe-gom-nhung-gi', 'gia-thue-xe-limousine-9-cho-tphcm', 'thue-xe-di-vung-tau-1-chieu-hay-khu-hoi', 'thue-xe-7-cho-co-tai-xe-tphcm', 'thue-xe-16-cho-co-tai-xe-tphcm', 'thue-xe-29-cho-hay-45-cho-tphcm', 'thue-xe-co-tai-xe-tphcm-can-biet-gi', 'du-lich-vung-tau'],
+  'bang-gia': ['bao-gia-thue-xe-gom-nhung-gi', 'gia-thue-xe-limousine-9-cho-tphcm', 'thue-xe-di-vung-tau-1-chieu-hay-khu-hoi', 'thue-xe-7-cho-co-tai-xe-tphcm', 'thue-xe-16-cho-co-tai-xe-tphcm', 'thue-xe-29-cho-hay-45-cho-tphcm', 'thue-xe-co-tai-xe-tphcm-can-biet-gi', 'khoang-cach-tu-tphcm-den-cac-noi', 'du-lich-vung-tau'],
 };
 
 /** Links to the guides for one page, by the page's Vietnamese slug. */

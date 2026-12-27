@@ -314,6 +314,10 @@ export const routes: Route[] = [
         q: 'Từ Vũng Tàu sang Hồ Tràm có đi chung một chuyến được không?',
         a: 'Được. Bạn báo trước các điểm muốn ghé để HTH tính lại quãng đường rồi báo giá cho cả lịch đi.',
       },
+      {
+        q: 'HTH có đưa khách đến Hồ Cốc, Bình Châu hay Long Hải không?',
+        a: 'Có. Các nơi này nằm cùng dải biển với Hồ Tràm. Bạn gửi tên khách sạn hoặc khu nghỉ dưỡng, HTH sẽ tính lại quãng đường và xác nhận giá khi báo giá, vì bảng trên trang chỉ ghi giá đi Hồ Tràm.',
+      },
     ],
     related: ['sai-gon-di-vung-tau', 'sai-gon-di-phan-thiet'],
     en: {
@@ -467,6 +471,14 @@ export const routes: Route[] = [
       {
         q: 'Giá đi Đà Lạt đã gồm ăn nghỉ của tài xế chưa?',
         a: 'Chưa gồm với chuyến từ 2 ngày trở lên. Giá trong bảng đã tính xe, tài xế, nhiên liệu, phí cầu đường và bảo hiểm hành khách, còn ăn nghỉ của tài xế được ghi thành một dòng riêng trong báo giá để bạn biết trước tổng số tiền.',
+      },
+      {
+        q: 'Người dễ say xe nên ngồi đâu khi đi Đà Lạt?',
+        a: 'Nên ngồi gần phía trước và báo tài xế từ lúc đón để xe chạy chậm hơn ở đèo Bảo Lộc. Xe thường nghỉ một lần ở Dầu Giây và một lần trước khi lên đèo, bạn cần thêm điểm dừng thì nói với tài xế.',
+      },
+      {
+        q: 'Có đón tại sân bay Tân Sơn Nhất rồi đi thẳng Đà Lạt không?',
+        a: 'Có. Bạn gửi số hiệu chuyến bay, ngày đến và số vali để HTH sắp xếp tài xế đón tại ga đến rồi đi thẳng Đà Lạt. Đường đi mất khoảng 7 giờ, nên nếu máy bay đáp buổi chiều thì xe sẽ tới nơi vào ban đêm.',
       },
     ],
     related: ['sai-gon-di-nha-trang', 'sai-gon-di-phan-thiet', 'sai-gon-di-vung-tau'],

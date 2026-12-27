@@ -401,6 +401,766 @@ export const journal2027: Article[] = [
     ],
   },
   {
+    slug: 'khoang-cach-tu-tphcm-den-cac-noi',
+    title: 'Khoảng cách từ TP.HCM đến các nơi: bao nhiêu km, ô tô chạy mấy tiếng?',
+    metaTitle: 'Khoảng cách từ TP.HCM đến các nơi: bảng km và giờ xe',
+    description: 'Bảng khoảng cách từ TP.HCM đến Đà Lạt, Vũng Tàu, Cần Thơ, Cà Mau, Nha Trang và hơn 30 nơi khác: số km, giờ xe chạy, đi về trong ngày được không.',
+    category: 'Tuyến đường',
+    minutes: 7,
+    published: '2026-12-27',
+    lead: 'Khoảng cách từ TP.HCM bằng đường bộ: Vũng Tàu 125 km (ô tô chạy khoảng 2 giờ 15), La Gi 150 km, Cần Thơ 170 km (3 giờ 15), Bảo Lộc 190 km, Phan Thiết 205 km (4 giờ), Cà Mau 280 đến 300 km, Đà Lạt 305 km (7 giờ kể cả hai lần dừng) và Nha Trang 435 km (6 giờ, chưa tính lúc nghỉ).',
+    image: '/img/photos/v1/pages/duong-ra-bien.webp',
+    imageAlt: 'Đường nhựa hai làn men theo đồi đá khô, bên phải là biển',
+    sections: [
+      {
+        paragraphs: [
+          'Toàn bộ số km trong bài đều tính từ trung tâm Quận 1 cũ và đã được làm tròn cho dễ nhớ. Về thời gian di chuyển, đây là ước tính khi đường sá bình thường và chưa tính lúc nghỉ, trừ những nơi có ghi chú riêng. Khi đi thực tế, tùy điểm đón và cung đường tài xế chọn mà số km có thể chênh đi một chút.',
+        ],
+      },
+      {
+        heading: 'Các nơi gần Sài Gòn',
+        table: {
+          head: [
+            'Nơi đến',
+            'Quãng đường',
+            'Giờ xe chạy',
+            'Đường chính',
+            'Đi về trong ngày',
+          ],
+          rows: [
+            [
+              'Thủ Dầu Một',
+              '31 km',
+              '1 giờ',
+              'Quốc lộ 13',
+              'Được, nửa ngày cũng đủ',
+            ],
+            [
+              'Biên Hòa',
+              '31 km',
+              '1 giờ',
+              'Xa lộ Hà Nội, quốc lộ 1K',
+              'Được, nửa ngày cũng đủ',
+            ],
+            [
+              'Sân bay Long Thành (chưa mở)',
+              '40 km',
+              '1 giờ',
+              'Cao tốc Long Thành',
+              'Chưa đón khách',
+            ],
+            [
+              'Địa đạo Củ Chi',
+              '45 đến 60 km',
+              '1 giờ 30 đến 2 giờ',
+              'Quốc lộ 22',
+              'Được',
+            ],
+            [
+              'Biển Cần Giờ',
+              '50 đến 60 km',
+              '1 giờ 30 đến 2 giờ, chưa tính chờ phà',
+              'Phà Bình Khánh, đường Rừng Sác',
+              'Được',
+            ],
+            [
+              'Cửa khẩu Mộc Bài',
+              '70 km',
+              '2 giờ',
+              'Quốc lộ 22',
+              'Được',
+            ],
+            [
+              'Hồ Trị An',
+              '70 km',
+              '2 giờ',
+              'Qua Đồng Nai',
+              'Được',
+            ],
+            [
+              'Núi Bà Đen, Tây Ninh',
+              '100 km',
+              '2 giờ 10',
+              'Quốc lộ 22, đường tỉnh',
+              'Được',
+            ],
+            [
+              'Vườn quốc gia Nam Cát Tiên',
+              '170 km',
+              'Gần 4 giờ',
+              'Cao tốc Long Thành, quốc lộ 20',
+              'Gấp, nên ngủ lại',
+            ],
+          ],
+        },
+      },
+      {
+        heading: 'Các bãi biển phía Đông',
+        table: {
+          head: [
+            'Nơi đến',
+            'Quãng đường',
+            'Giờ xe chạy',
+            'Đường chính',
+            'Đi về trong ngày',
+          ],
+          rows: [
+            [
+              'Long Hải',
+              '90 đến 110 km',
+              'Hơn 2 giờ',
+              'Cao tốc Long Thành, đường ven biển',
+              'Được',
+            ],
+            [
+              'Vũng Tàu',
+              '125 km',
+              '2 giờ 15',
+              'Cao tốc Long Thành, quốc lộ 51',
+              'Được',
+            ],
+            [
+              'Hồ Tràm',
+              '130 km',
+              '2 giờ 30',
+              'Cao tốc Long Thành, quốc lộ 55',
+              'Được',
+            ],
+            [
+              'Bình Châu',
+              '145 km',
+              '3 giờ',
+              'Quốc lộ 55',
+              'Được nếu đi sớm',
+            ],
+            [
+              'La Gi',
+              '150 km',
+              '2 giờ 30',
+              'Cao tốc Dầu Giây - Phan Thiết, quốc lộ 55',
+              'Được, thong thả thì ngủ lại',
+            ],
+            [
+              'Phan Thiết',
+              '205 km',
+              '4 giờ',
+              'Cao tốc Dầu Giây - Phan Thiết',
+              'Rất gấp, nên ngủ lại',
+            ],
+            [
+              'Mũi Né',
+              '230 km',
+              '4 giờ 20',
+              'Như Phan Thiết, thêm đường ven biển',
+              'Nên ngủ lại',
+            ],
+          ],
+        },
+      },
+      {
+        heading: 'Cao nguyên',
+        table: {
+          head: [
+            'Nơi đến',
+            'Quãng đường',
+            'Giờ xe chạy',
+            'Đường chính',
+            'Đi về trong ngày',
+          ],
+          rows: [
+            [
+              'Bảo Lộc',
+              '190 km',
+              '4 giờ',
+              'Quốc lộ 20',
+              'Rất gấp, nên ngủ lại',
+            ],
+            [
+              'Hồ Tà Đùng',
+              '260 đến 300 km',
+              '6 giờ',
+              'Tùy hướng: quốc lộ 14 hoặc 20',
+              'Không nên',
+            ],
+            [
+              'Đà Lạt',
+              '305 km',
+              '7 giờ kể cả hai lần dừng',
+              'Cao tốc Long Thành, quốc lộ 20',
+              'Không nên',
+            ],
+            [
+              'Buôn Ma Thuột',
+              '340 đến 360 km',
+              '7 đến 8 giờ',
+              'Quốc lộ 13, quốc lộ 14',
+              'Không nên',
+            ],
+          ],
+        },
+      },
+      {
+        heading: 'Miền Tây',
+        table: {
+          head: [
+            'Nơi đến',
+            'Quãng đường',
+            'Giờ xe chạy',
+            'Đường chính',
+            'Đi về trong ngày',
+          ],
+          rows: [
+            [
+              'Mỹ Tho',
+              '72 km',
+              '1 giờ 30',
+              'Cao tốc Trung Lương',
+              'Được',
+            ],
+            [
+              'Bến Tre',
+              '85 km',
+              '2 giờ',
+              'Cao tốc Trung Lương, quốc lộ 60',
+              'Được',
+            ],
+            [
+              'Trà Vinh',
+              '130 km',
+              '3 giờ',
+              'Quốc lộ 60',
+              'Được nếu đi sớm',
+            ],
+            [
+              'Vĩnh Long',
+              '135 km',
+              '2 giờ 45',
+              'Cao tốc Trung Lương - Mỹ Thuận',
+              'Được',
+            ],
+            [
+              'Sa Đéc',
+              '130 đến 150 km',
+              '3 giờ',
+              'Cao tốc Mỹ Thuận, quốc lộ 80',
+              'Được nếu đi sớm',
+            ],
+            [
+              'Cần Thơ',
+              '170 km',
+              '3 giờ 15',
+              'Cao tốc Trung Lương - Mỹ Thuận - Cần Thơ',
+              'Được, ngày khá dài',
+            ],
+            [
+              'Sóc Trăng',
+              '220 km',
+              '4 giờ 30',
+              'Qua Cần Thơ',
+              'Nên ngủ lại',
+            ],
+            [
+              'Châu Đốc',
+              '240 km',
+              '5 giờ',
+              'Qua Đồng Tháp, quốc lộ 91',
+              'Nên ngủ lại',
+            ],
+            [
+              'Rạch Giá',
+              '235 đến 250 km',
+              '5 giờ',
+              'Cao tốc Lộ Tẻ - Rạch Sỏi',
+              'Nên ngủ lại',
+            ],
+            [
+              'Bạc Liêu',
+              '270 km',
+              '5 giờ',
+              'Qua Cần Thơ',
+              'Nên ngủ lại',
+            ],
+            [
+              'Cà Mau',
+              '280 đến 300 km',
+              '5 giờ',
+              'Cao tốc Cần Thơ - Cà Mau',
+              'Không nên',
+            ],
+            [
+              'Hà Tiên',
+              '330 km',
+              '6 giờ 30',
+              'Qua An Giang',
+              'Không nên',
+            ],
+            [
+              'Đất Mũi',
+              '385 đến 410 km',
+              '7 đến 7 giờ 30',
+              'Qua Cà Mau, Năm Căn',
+              'Không nên',
+            ],
+          ],
+        },
+      },
+      {
+        heading: 'Miền Trung',
+        table: {
+          head: [
+            'Nơi đến',
+            'Quãng đường',
+            'Giờ xe chạy',
+            'Đường chính',
+            'Đi về trong ngày',
+          ],
+          rows: [
+            [
+              'Phan Rang',
+              '320 km',
+              '5 giờ',
+              'Cao tốc Bắc Nam phía Đông',
+              'Không nên',
+            ],
+            [
+              'Nha Trang',
+              '435 km',
+              '6 giờ',
+              'Cao tốc Bắc Nam phía Đông',
+              'Không nên',
+            ],
+            [
+              'Tuy Hòa (Phú Yên cũ)',
+              '500 đến 560 km',
+              '7 đến 8 giờ',
+              'Cao tốc Bắc Nam phía Đông',
+              'Không nên',
+            ],
+            [
+              'Quy Nhơn',
+              '600 đến 650 km',
+              '9 đến 10 giờ',
+              'Cao tốc, quốc lộ 1',
+              'Không, nên chia hai ngày',
+            ],
+          ],
+        },
+      },
+      {
+        heading: 'Đi Phú Quốc, Côn Đảo thì chạy xe đến cảng nào?',
+        paragraphs: [
+          'Muốn ra Phú Quốc bằng đường bộ, bạn chạy xe đến Hà Tiên khoảng 330 km hoặc xuống Rạch Giá khoảng 235 đến 250 km, rồi từ đó đón phà hoặc tàu ra đảo. Trường hợp muốn mang cả ô tô theo, bạn nhớ hỏi kỹ hãng phà xem họ có nhận loại xe của bạn không trước khi chốt cảng đi.',
+          'Còn nếu đi Côn Đảo, bạn chạy xe xuống cảng Trần Đề, nằm cách Sóc Trăng khoảng 30 km, tức là tính từ TP.HCM đi qua Cần Thơ sẽ vào khoảng 250 km. Từ cảng này, [tàu chạy khoảng 2 giờ 30 phút](https://www.vietnamtourism.com/vi/tau-canh-ngam-va-tau-cao-toc-o-viet-nam-tuyen-duong-thoi). Hướng Vũng Tàu thì khác: [tàu cao tốc Vũng Tàu - Côn Đảo tạm dừng từ 1/8/2026](https://baotintuc.vn/kinh-te/tam-dung-hoat-dong-tau-cao-toc-tuyen-vung-tau-di-con-dao-va-nguoc-lai-20260801113128537.htm), và tính đến 27/12/2026 chưa thấy hãng thông báo ngày chạy lại. Vào cuối năm biển hay động nên tàu có thể nghỉ chuyến, vì thế bạn cứ hỏi lại hãng tàu trước rồi mới đặt xe.',
+        ],
+      },
+      {
+        heading: 'Giờ cao điểm làm chuyến đi lâu thêm bao nhiêu?',
+        paragraphs: [
+          'Khi đi đường, phần tốn thời gian nhất thường là đoạn thoát ra khỏi thành phố chứ không phải lúc đã lên cao tốc. Vì vậy, nếu lên xe vào khoảng 6 giờ 30 đến 9 giờ hoặc 16 đến 19 giờ, bạn nên cộng thêm từ 30 đến 60 phút. Riêng chiều thứ Sáu, chiều Chủ nhật và những ngày lễ thì cứ dự phòng thêm ít nhất một giờ.',
+          'Để biết chuyến nào nên đi về trong ngày, chuyến nào nên ở lại qua đêm, bạn có thể thử cách nhẩm nhanh này:',
+        ],
+        list: [
+          'Lấy giờ xe chạy một chiều nhân đôi lên.',
+          'Cứ mỗi chiều chạy trên 3 giờ thì cộng 30 phút dừng nghỉ, sau đó cộng thêm một giờ dự phòng kẹt xe.',
+          'Nếu tổng dưới 7 giờ thì đi về trong ngày vẫn ổn. Từ 7 đến 9 giờ thì chỉ hợp khi bạn có một việc chính cần làm. Còn trên 9 giờ thì bạn nên ngủ lại.',
+        ],
+        ordered: true,
+      },
+      {
+        paragraphs: [
+          'Thử tính với chuyến Cần Thơ cho dễ hình dung: 6 giờ 30 chạy xe, 1 giờ nghỉ dọc đường và 1 giờ dự phòng, tổng cộng là 8 giờ 30. Đi về trong ngày vẫn được, nhưng bạn chỉ nên chọn một hoặc hai điểm ghé. Ngoài ra, tài xế cũng không được lái liên tục quá 4 giờ, nên những chặng dài luôn phải có lúc dừng nghỉ.',
+        ],
+      },
+      {
+        heading: 'Tên tỉnh mới sau sáp nhập',
+        paragraphs: [
+          'Kể từ 1/7/2025, cả nước còn lại 34 tỉnh, thành. Khi xem bản đồ hoặc biển đường, bạn có thể thấy tên gọi mới, còn quãng đường thì vẫn không đổi. Bạn có thể xem lại các tên gọi thay đổi theo [danh sách của Báo Lâm Đồng](https://baolamdong.vn/danh-sach-34-tinh-thanh-cua-viet-nam-theo-vung-mien-394955.html):',
+        ],
+        table: {
+          head: [
+            'Nơi bạn quen gọi',
+            'Nay thuộc',
+          ],
+          rows: [
+            [
+              'Vũng Tàu, Hồ Tràm, Côn Đảo, Bình Dương',
+              'TP.HCM',
+            ],
+            [
+              'Phan Thiết, La Gi, Tà Đùng',
+              'Lâm Đồng',
+            ],
+            [
+              'Phan Rang',
+              'Khánh Hòa',
+            ],
+            [
+              'Tuy Hòa, Phú Yên',
+              'Đắk Lắk',
+            ],
+            [
+              'Quy Nhơn',
+              'Gia Lai',
+            ],
+            [
+              'Mỹ Tho',
+              'Đồng Tháp',
+            ],
+            [
+              'Bến Tre, Trà Vinh',
+              'Vĩnh Long',
+            ],
+            [
+              'Sóc Trăng',
+              'Cần Thơ',
+            ],
+            [
+              'Rạch Giá, Hà Tiên, Phú Quốc',
+              'An Giang',
+            ],
+            [
+              'Bạc Liêu',
+              'Cà Mau',
+            ],
+          ],
+        },
+      },
+      {
+        paragraphs: [
+          'Chính vì vậy, lúc gửi điểm đến cho nhà xe, bạn nên ghi kèm cả tên khu nghỉ, phường hoặc xã cụ thể. Nếu chỉ nhắn gọn “đi Lâm Đồng” thì khó biết rõ bạn muốn tới đâu, vì điểm đến có thể là Đà Lạt mà cũng có thể là Phan Thiết.',
+        ],
+      },
+      {
+        heading: 'Tính tiếp chi phí xe',
+        paragraphs: [
+          'Để bạn tiện tra cứu, HTH có sẵn trang riêng cho [các tuyến thường đi từ TP.HCM](/tuyen-duong), chẳng hạn như [Đà Lạt](/tuyen-duong/sai-gon-di-da-lat), [Vũng Tàu](/tuyen-duong/sai-gon-di-vung-tau), [Cần Thơ](/tuyen-duong/sai-gon-di-can-tho) và [Nha Trang](/tuyen-duong/sai-gon-di-nha-trang). Mức giá của từng tuyến được đăng trong [bảng giá thuê xe có tài xế](/bang-gia), còn với những nơi chưa có trong bảng thì HTH sẽ báo giá theo đúng lịch trình của bạn.',
+        ],
+      },
+      {
+        heading: 'Câu hỏi thường gặp',
+      },
+      {
+        heading: 'Khoảng cách từ TP.HCM đến Đà Lạt là bao nhiêu km?',
+        level: 3,
+        paragraphs: [
+          'Đường đi Đà Lạt dài khoảng 305 km theo hướng cao tốc Long Thành - Dầu Giây rồi nối vào quốc lộ 20. Tổng thời gian trên xe mất khoảng 7 giờ, đã gồm hai lần dừng nghỉ dọc đường. Bảo Lộc nằm ngay trên cùng cung đường này và cách TP.HCM khoảng 190 km.',
+        ],
+      },
+      {
+        heading: 'Khoảng cách từ TP.HCM đến Cần Thơ, Cà Mau là bao nhiêu?',
+        level: 3,
+        paragraphs: [
+          'Cần Thơ cách TP.HCM khoảng 170 km, xe chạy khoảng 3 giờ 15. Cà Mau cách TP.HCM khoảng 280 đến 300 km, xe chạy khoảng 5 giờ nếu theo cao tốc Cần Thơ - Cà Mau. Trường hợp muốn ra tận Đất Mũi, bạn cộng thêm 105 đến 110 km nữa.',
+        ],
+      },
+      {
+        heading: 'Khoảng cách từ TP.HCM đến Nha Trang bao nhiêu km?',
+        level: 3,
+        paragraphs: [
+          'TP.HCM cách Nha Trang khoảng 435 km, xe chạy chừng 6 giờ. Nếu tính thêm lúc ăn uống và nghỉ ngơi dọc đường, bạn nên dành khoảng 7 đến 8 giờ.',
+        ],
+      },
+      {
+        heading: 'Từ Sài Gòn đến La Gi bao nhiêu km?',
+        level: 3,
+        paragraphs: [
+          'La Gi cách Sài Gòn khoảng 150 km, xe chạy mất khoảng 2 giờ 30, còn có dừng nghỉ thì gần 3 giờ. Lộ trình chính đi qua cao tốc Dầu Giây - Phan Thiết, đến nút giao quốc lộ 55 thì rẽ ra để vào trung tâm La Gi.',
+        ],
+      },
+      {
+        heading: 'Khoảng cách từ TP.HCM đến Vũng Tàu là bao nhiêu?',
+        level: 3,
+        paragraphs: [
+          'Đi theo cao tốc Long Thành, quãng đường xuống Vũng Tàu khoảng 125 km và xe chạy khoảng 2 giờ 15. Chặng này khá hợp để đi về trong ngày, miễn là bạn tránh chiều Chủ nhật.',
+        ],
+      },
+      {
+        heading: 'Khoảng cách từ TP.HCM đến sân bay Long Thành là bao nhiêu?',
+        level: 3,
+        paragraphs: [
+          'Tính từ trung tâm TP.HCM ra sân bay Long Thành khoảng 40 km. Tính đến 27/12/2026, sân bay vẫn chưa đón hành khách, và Bộ Xây dựng đang [đề xuất khai thác từ tháng 10/2027](https://tuoitre.vn/ly-do-de-xuat-lui-khai-thac-san-bay-long-thanh-den-thang-10-nam-sau-100261218200707846.htm). Hiện tại bạn vẫn bay từ Tân Sơn Nhất như thường.',
+          'Khi đã chốt được điểm đến, bạn chỉ cần [gửi điểm đón, giờ đi và số người cho HTH](/dat-xe) để nhận báo giá khớp với đúng lịch của bạn.',
+        ],
+      },
+    ],
+    related: [
+      'cuoi-tuan-tu-tphcm-di-dau-bang-xe-rieng',
+      'cac-tuyen-cao-toc-quanh-tphcm-2027',
+    ],
+    routes: [
+      'sai-gon-di-da-lat',
+      'sai-gon-di-vung-tau',
+      'sai-gon-di-can-tho',
+      'sai-gon-di-nha-trang',
+    ],
+    vehicles: [
+      'kia-carnival',
+      'ford-transit-dcar-limousine',
+      'hyundai-solati-dcar-limousine',
+    ],
+  },
+  {
+    slug: 'gia-gui-xe-san-bay-tan-son-nhat',
+    title: 'Giá gửi xe ô tô sân bay Tân Sơn Nhất: theo giờ, qua đêm và nhiều ngày',
+    metaTitle: 'Giá gửi xe ô tô sân bay Tân Sơn Nhất T1, T2, T3',
+    description: 'Giá gửi ô tô ở sân bay Tân Sơn Nhất áp dụng từ 1/9/2026: theo giờ, qua đêm, 3 ngày và 5 ngày, chỗ gửi ở T1, T2, T3 và phí ô tô ra vào.',
+    category: 'Sân bay',
+    minutes: 7,
+    published: '2026-12-27',
+    lead: 'Giá gửi xe ô tô ở sân bay Tân Sơn Nhất, tại nhà xe ga T1, là 35.000 đồng cho 90 phút đầu với xe 4 đến 8 chỗ, sau đó tính tiếp 11.000 đồng mỗi giờ, áp dụng từ 1/9/2026. Trường hợp gửi tròn một ngày thì hết khoảng 288.000 đồng, 3 ngày là 608.000 đồng và 5 ngày là 928.000 đồng, tất cả đều đã gồm VAT.',
+    image: '/img/photos/v1/pages/nha-giu-xe.webp',
+    imageAlt: 'Hai vali cạnh ô tô và dãy xe máy trong nhà giữ xe',
+    sections: [
+      {
+        heading: 'Bảng giá gửi ô tô ở nhà xe ga T1',
+        paragraphs: [
+          'Bảng giá bên dưới lấy từ [thông báo giá của đơn vị vận hành nhà xe](https://tcppark.com/2026/08/31/1351/), đã xem lại vào ngày 27/12/2026 để bạn tiện đối chiếu trước khi ra sân bay. Toàn bộ các mức trong bảng đều đã gồm VAT.',
+        ],
+        table: {
+          head: [
+            'Loại xe',
+            '90 phút đầu',
+            'Sau 90 phút đến hết 24 giờ',
+            'Sau 24 giờ',
+          ],
+          rows: [
+            [
+              '4 đến 8 chỗ',
+              '35.000 đồng',
+              '11.000 đồng mỗi giờ',
+              '80.000 đồng mỗi 12 giờ',
+            ],
+            [
+              '9 đến 29 chỗ',
+              '50.000 đồng',
+              '15.000 đồng mỗi giờ',
+              '150.000 đồng mỗi 12 giờ',
+            ],
+            [
+              'Từ 30 chỗ',
+              '60.000 đồng',
+              '20.000 đồng mỗi giờ',
+              '20.000 đồng mỗi giờ',
+            ],
+          ],
+        },
+      },
+      {
+        paragraphs: [
+          'Dù bạn đi xe 4 chỗ, 5 chỗ hay 7 chỗ thì nhà xe vẫn tính chung một mức giá như nhau. Riêng xe vào qua làn D1, D2, thông báo ghi 30.000 đồng cho 90 phút đầu. Lúc tìm trên mạng, bạn xem kỹ ngày của bảng giá, bởi nhiều trang vẫn chép lại mức cũ 25.000 đồng.',
+          'Riêng với xe máy gửi tại nhà xe này, giá là 7.000 đồng cho 4 giờ đầu, thêm 7.000 đồng cho 4 giờ kế tiếp, sau đó tính 12.000 đồng mỗi 8 giờ.',
+        ],
+      },
+      {
+        heading: 'Gửi qua đêm, 3 ngày, 5 ngày hết bao nhiêu?',
+        paragraphs: [
+          'Do thông báo giá không nói rõ cách làm tròn giờ lẻ ra sao, bảng ước tính dưới đây được tính theo hướng an toàn, tức là phần giờ lẻ sẽ được làm tròn lên thành một giờ để bạn dễ dự trù kinh phí.',
+        ],
+        table: {
+          head: [
+            'Thời gian gửi',
+            '4 đến 8 chỗ',
+            '9 đến 29 chỗ',
+          ],
+          rows: [
+            [
+              '12 giờ, gửi tối lấy sáng',
+              '156.000 đồng',
+              '215.000 đồng',
+            ],
+            [
+              '1 ngày (24 giờ)',
+              '288.000 đồng',
+              '395.000 đồng',
+            ],
+            [
+              '3 ngày (72 giờ)',
+              '608.000 đồng',
+              '995.000 đồng',
+            ],
+            [
+              '5 ngày (120 giờ)',
+              '928.000 đồng',
+              '1.595.000 đồng',
+            ],
+          ],
+        },
+      },
+      {
+        paragraphs: [
+          'Cứ lấy ví dụ một chiếc xe 7 chỗ gửi trong 3 ngày cho bạn dễ hình dung: 90 phút đầu hết 35.000 đồng, 23 giờ tiếp theo là 253.000 đồng, còn 48 giờ lại được tính thành 4 lần 80.000 đồng. Cộng hết các khoản này lại thì tổng tiền là 608.000 đồng.',
+          'Nhìn chung, ngày gửi đầu tiên vẫn là ngày tốn nhiều nhất, còn từ ngày thứ hai trở đi thì mỗi ngày chỉ thêm 160.000 đồng với xe dưới 9 chỗ. Vậy nên bạn hãy tính theo giờ gửi và giờ lấy xe thật sự, vì thực tế nếu bay từ sáng thứ Sáu rồi về tối Chủ nhật thì tổng thời gian cũng chỉ khoảng 64 giờ, chưa đủ 72 giờ.',
+        ],
+      },
+      {
+        heading: 'Gửi xe ở đâu khi bay từ T1, T2, T3?',
+      },
+      {
+        heading: 'Ga T1, các chuyến nội địa',
+        level: 3,
+        paragraphs: [
+          'Nhà xe nằm ngay cạnh ga quốc nội và mở cửa suốt 24/7. Theo [hướng dẫn của nhà xe](https://tcppark.com/dich-vu/), ô tô được gửi từ tầng 3 lên đến tầng mái, còn xe máy thì để ở tầng lửng và tầng 2. Từ khu gửi xe đi bộ sang ga T1 chỉ mất khoảng 2 phút.',
+        ],
+      },
+      {
+        heading: 'Ga T2, các chuyến quốc tế',
+        level: 3,
+        paragraphs: [
+          'Nếu bay quốc tế, bạn có thể gửi ở nhà xe T1 rồi đi bộ qua ga T2 khoảng 10 phút, đúng như [phần hỏi đáp của nhà xe](https://tcppark.com/ho-tro/) đã hướng dẫn. Kinh nghiệm là khi mang theo nhiều vali hoặc đi cùng người lớn tuổi, bạn hãy cho mọi người xuống ở T2 trước rồi mới đánh xe đi gửi cho đỡ cực.',
+        ],
+      },
+      {
+        heading: 'Ga T3, các chuyến nội địa',
+        level: 3,
+        paragraphs: [
+          'Khu T3 có sẵn nhà xe riêng chứa gần 800 ô tô, nằm cách khu làm thủ tục vài phút đi bộ. Bài viết của [Tuổi Trẻ hướng dẫn](https://tuoitre.vn/cach-di-nha-ga-t3-tan-son-nhat-khong-bi-lac-loi-noi-gui-xe-don-taxi-20250523195504237.htm) bạn cứ chạy lên cầu vượt rồi rẽ phải là vào thẳng nhà xe, còn đường bên dưới cầu vượt chỉ dành cho ô tô đón tiễn mà không gửi lại.',
+          'Giá gửi xe ở T3 hiện cần hỏi lại cho chắc. Trước đó, [bảng áp dụng từ 1/6/2025](https://tcppark.com/2025/06/01/thong-bao-gia-dich-vu-trong-giu-xe-2/) ghi chung cho cả T1 lẫn T3: xe 4 đến 8 chỗ hết 30.000 đồng cho 90 phút đầu, 10.000 đồng mỗi giờ, và sau 24 giờ tính 75.000 đồng mỗi 12 giờ. Tuy nhiên, thông báo tăng giá từ 1/9/2026 lại chỉ nêu tên T1. Bạn nên xem bảng giá ngay ở cổng trước khi gửi.',
+        ],
+      },
+      {
+        heading: 'Phí ô tô ra vào sân bay Tân Sơn Nhất',
+        paragraphs: [
+          'Dù xe chỉ chạy vào đón hay trả khách xong rồi quay ra ngay thì bạn vẫn phải đóng phí. Theo mức phí được [Dân trí ghi nhận tháng 2/2024](https://dantri.com.vn/thoi-su/thu-phi-khong-dung-tai-san-bay-noi-bai-tan-son-nhat-tu-62-20240203160358768.htm), trong 10 phút đầu tiên, xe dưới 9 chỗ hết 10.000 đồng, xe 10 đến 30 chỗ hết 15.000 đồng, còn xe lớn hơn nữa là 25.000 đồng. Nếu bạn ở lại quá 10 phút thì phí sẽ tính theo giá đỗ xe.',
+          'Theo mức năm 2024 này thì không có phút nào miễn phí. Vì chưa thấy bảng phí mới hơn được công bố rộng rãi nên bạn hãy xem lại bảng đặt tại trạm khi đi qua. Thêm nữa, sân bay có thu phí không dừng, bạn nhớ kiểm tra số dư tài khoản trước khi chạy xe vào.',
+        ],
+      },
+      {
+        heading: 'Tự lái rồi gửi xe hay đi xe có tài xế?',
+        paragraphs: [
+          'Nếu chỉ so riêng về tiền, tự lái rồi gửi xe vẫn rẻ hơn trong cả ba trường hợp 1, 3 và 5 ngày. Để dễ cân đối, đây là giá của HTH cho một chiều di chuyển giữa sân bay và trung tâm TP.HCM:',
+        ],
+        table: {
+          head: [
+            'Loại xe',
+            '1 chiều',
+          ],
+          rows: [
+            [
+              'BMW 5 Series',
+              '1.500.000đ',
+            ],
+            [
+              'Kia Carnival',
+              '1.100.000đ',
+            ],
+            [
+              'Transit D’Car',
+              '1.200.000đ',
+            ],
+            [
+              'Solati D’Car',
+              '1.300.000đ',
+            ],
+          ],
+        },
+      },
+      {
+        paragraphs: [
+          'Mức giá này đã gồm xe, tài xế, nhiên liệu, phí cầu đường và bảo hiểm hành khách, chưa gồm VAT. Nếu bạn đi Kia Carnival cho cả lượt đi lẫn lượt về thì tổng cộng là 2.200.000 đồng.',
+        ],
+        table: {
+          head: [
+            'Thời gian vắng nhà',
+            'Gửi xe 7 chỗ ở T1',
+            'Kia Carnival hai lượt, chưa VAT',
+          ],
+          rows: [
+            [
+              '1 ngày',
+              '288.000 đồng',
+              '2.200.000 đồng',
+            ],
+            [
+              '3 ngày',
+              '608.000 đồng',
+              '2.200.000 đồng',
+            ],
+            [
+              '5 ngày',
+              '928.000 đồng',
+              '2.200.000 đồng',
+            ],
+          ],
+        },
+      },
+      {
+        paragraphs: [
+          'Phải đến khi bạn đi khoảng 13 ngày thì tiền gửi xe mới ngang bằng giá hai lượt xe có tài xế. Phép tính này chưa cộng tiền xăng và công tự lái của bạn, cũng chưa tính VAT của giá xe HTH.',
+          'Nên tự lái và gửi xe trong trường hợp bạn chỉ đi vài ngày, nhà có người lái khỏe, hành lý xếp gọn vừa cốp xe và giờ bay không rơi vào lúc quá sớm hoặc quá khuya.',
+          'Nên đi xe có tài xế khi bạn đi khoảng hai tuần, cả nhà 5 đến 6 người mang nhiều vali, lúc về tới nơi đã khuya mà không ai muốn cầm lái, hoặc khi cần đón khách của công ty. Bạn có thể xem thêm [xe đưa đón sân bay Tân Sơn Nhất](/dua-don-san-bay-tan-son-nhat) và bài [cách chọn xe theo số vali](/cam-nang/chon-xe-theo-so-vali) để chọn phương án vừa ý.',
+        ],
+      },
+      {
+        heading: 'Năm việc nên làm khi gửi xe nhiều ngày',
+        list: [
+          'Nhìn kỹ vé để biết chuyến bay đi từ T1, T2 hay T3, vì đường chạy vào T3 đi theo lối khác.',
+          'Gọi điện hỏi nhà xe trước ngày lễ xem còn chỗ hay không, số điện thoại của nhà xe T1 là 091 897 8668.',
+          'Gửi xe xong thì chụp lại số tầng, số cột lẫn tình trạng xe để tiện tìm lại lúc về.',
+          'Cất kỹ thẻ xe bên người và đừng để đồ có giá trị lại trong xe.',
+          'Mang theo giấy đăng ký xe và căn cước, bởi nhà xe sẽ yêu cầu hai giấy tờ này nếu bạn chẳng may làm mất thẻ.',
+        ],
+        ordered: true,
+      },
+      {
+        paragraphs: [
+          'Nếu có người nhà chạy xe ra đón, bạn đọc thêm [cách đón khách ở sân bay Tân Sơn Nhất](/cam-nang/don-khach-san-bay-tan-son-nhat) và [thời gian từ sân bay về trung tâm](/cam-nang/tan-son-nhat-ve-trung-tam-mat-bao-lau) để canh giờ cho tiện.',
+        ],
+      },
+      {
+        heading: 'Câu hỏi thường gặp',
+      },
+      {
+        heading: 'Giá gửi xe sân bay Tân Sơn Nhất qua đêm là bao nhiêu?',
+        level: 3,
+        paragraphs: [
+          'Ô tô từ 4 đến 8 chỗ gửi 12 giờ ở nhà xe T1 hết khoảng 156.000 đồng, còn gửi đủ 24 giờ thì hết khoảng 288.000 đồng. Nhà xe tính theo thời gian gửi, không có mức giá riêng cho một đêm.',
+        ],
+      },
+      {
+        heading: 'Giá gửi xe 7 chỗ ở sân bay Tân Sơn Nhất có khác xe 4 chỗ không?',
+        level: 3,
+        paragraphs: [
+          'Không. Các dòng xe từ 4 đến 8 chỗ dùng chung một mức tại T1 là 35.000 đồng cho 90 phút đầu, chỉ khi sang xe từ 9 chỗ thì mới áp dụng mức 50.000 đồng.',
+        ],
+      },
+      {
+        heading: 'Gửi xe ở ga T3 Tân Sơn Nhất qua đêm được không?',
+        level: 3,
+        paragraphs: [
+          'Được, vì bảng giá áp dụng cho T3 từ 1/6/2025 đã có mức riêng cho xe gửi trên 24 giờ. Riêng giá hiện tại thì bạn xem bảng ở cổng nhà xe, do thông báo tháng 9/2026 chỉ nêu T1.',
+        ],
+      },
+      {
+        heading: 'Ô tô vào sân bay Tân Sơn Nhất dưới 10 phút có mất phí không?',
+        level: 3,
+        paragraphs: [
+          'Có mất phí. Mức báo chí ghi nhận tháng 2/2024 là 10.000 đồng mỗi lượt cho xe dưới 9 chỗ, còn nếu ở quá 10 phút thì sẽ tính theo giá đỗ xe.',
+        ],
+      },
+      {
+        heading: 'Có gửi ô tô theo tháng ở sân bay Tân Sơn Nhất được không?',
+        level: 3,
+        paragraphs: [
+          'Khách cá nhân không làm được thẻ tháng, bởi nhà xe T1 chỉ làm thẻ tháng cho các doanh nghiệp đang hoạt động tại sân bay.',
+          'Trường hợp bạn muốn có người đưa ra sân bay và đón về, hãy gửi giờ bay, số người cùng số vali. [Gửi lịch trình cho HTH](/dat-xe).',
+        ],
+      },
+    ],
+    related: [
+      'tan-son-nhat-ve-trung-tam-mat-bao-lau',
+      'don-khach-san-bay-tan-son-nhat',
+      'chon-xe-theo-so-vali',
+    ],
+    routes: [
+      'sai-gon-di-vung-tau',
+    ],
+    vehicles: [
+      'kia-carnival',
+      'ford-transit-dcar-limousine',
+      'hyundai-solati-dcar-limousine',
+    ],
+  },
+  {
     slug: 'di-lang-hoa-sa-dec-tu-tphcm',
     title: 'Đi làng hoa Sa Đéc từ TP.HCM: tuần nào đẹp, đi một ngày có kịp?',
     metaTitle: 'Đi làng hoa Sa Đéc từ TP.HCM: ngày đẹp, lịch trình',
