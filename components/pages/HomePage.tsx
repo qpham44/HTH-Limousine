@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import { RelatedGuides } from '@/components/site/PageParts';
 import Link from 'next/link';
 import BookingModule from '@/components/booking/BookingModule';
 import GoogleMapEmbed from '@/components/site/GoogleMapEmbed';
@@ -267,6 +268,9 @@ export default function HomePage({ locale = 'vi' }: { locale?: Locale }) {
       <section className="section section--alt section--rule-top" id="diem-den">
         <JourneyMap locale={locale} />
       </section>
+
+      {/* Guides ------------------------------------------------------------- */}
+      <RelatedGuides page="trang-chu" locale={locale} />
 
       {/* Contact ----------------------------------------------------------------- */}
       <section className={`section section--alt section--rule-top ${styles.wide}`}>
