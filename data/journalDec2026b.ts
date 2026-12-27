@@ -1137,7 +1137,7 @@ export const guidesDec2026b: Article[] = [
       {
         heading: 'Khi nào doanh nghiệp nên ký hợp đồng tháng thay vì gọi từng chuyến?',
         paragraphs: [
-          'Hợp đồng tháng giúp giảm đơn giá bình quân mỗi ngày và khóa cố định xe lẫn tài xế quen tuyến khi lịch trình lặp lại đều đặn hàng tuần. Ngược lại, nếu mỗi tháng công ty chỉ phát sinh vài buổi đón đối tác đột xuất, trả tiền theo từng chuyến sẽ linh hoạt hơn nhiều.',
+          '[Hợp đồng thuê xe theo tháng](/thue-xe-theo-thang) giúp giảm đơn giá bình quân mỗi ngày và khóa cố định xe lẫn tài xế quen tuyến khi lịch trình lặp lại đều đặn hàng tuần. Ngược lại, nếu mỗi tháng công ty chỉ phát sinh vài buổi đón đối tác đột xuất, trả tiền theo từng chuyến sẽ linh hoạt hơn nhiều.',
         ],
         table: {
           head: [

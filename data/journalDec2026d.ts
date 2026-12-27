@@ -123,7 +123,7 @@ export const journalDec2026d: Article[] = [
       },
       {
         paragraphs: [
-          'Kể từ khi đoạn Vĩnh Hảo - Cam Lâm thông xe vào cuối tháng 4/2024, toàn bộ trục này đã được nối liền một mạch. Nhờ vậy mà bạn không phải leo một con đèo dài như khi đi đường lên Đà Lạt, nên những ai dễ say xe thường thấy đỡ mệt hơn hẳn.',
+          'Kể từ khi đoạn Vĩnh Hảo - Cam Lâm thông xe vào cuối tháng 4/2024, toàn bộ trục này đã được nối liền một mạch. Giá cả xe theo từng loại nằm ở trang [thuê xe Sài Gòn đi Nha Trang](/tuyen-duong/sai-gon-di-nha-trang). Nhờ vậy mà bạn không phải leo một con đèo dài như khi đi đường lên Đà Lạt, nên những ai dễ say xe thường thấy đỡ mệt hơn hẳn.',
         ],
       },
       {
@@ -264,7 +264,7 @@ export const journalDec2026d: Article[] = [
         heading: 'Một tài xế lái cả chặng có được không?',
         level: 3,
         paragraphs: [
-          'Luật giới hạn cả thời gian lái liên tục lẫn tổng giờ lái trong ngày, nên những chặng nghỉ xếp trong lịch trình là bắt buộc chứ không phải để cho vui. Nếu bạn có nhu cầu đi và về ngay trong ngày, hãy hỏi trước nhà xe về phương án đổi tài xế.',
+          'Một chiều thì được, miễn là tài xế không lái quá 4 giờ liên tục theo quy định, nên những chặng nghỉ xếp trong lịch trình là bắt buộc chứ không phải để cho vui. Đi rồi về ngay trong ngày là khoảng 800 km, quá sức một người lái, nên hãy hỏi trước nhà xe về phương án đổi tài xế.',
         ],
       },
       {
@@ -282,6 +282,7 @@ export const journalDec2026d: Article[] = [
       'thue-xe-16-cho-co-tai-xe-tphcm',
     ],
     routes: [
+      'sai-gon-di-nha-trang',
       'sai-gon-di-phan-thiet',
       'sai-gon-di-da-lat',
     ],
@@ -348,7 +349,7 @@ export const journalDec2026d: Article[] = [
       },
       {
         paragraphs: [
-          'Khung giờ này đã chừa sẵn một quãng nghỉ buổi sáng cùng thời gian xếp hàng ngắn nên đi khá thong thả. Tuy nhiên, nếu bạn chọn đi vào cuối tuần, ngày rằm hoặc dịp tháng Giêng thì hàng chờ cáp treo có thể kéo dài hơn nhiều so với ngày thường. Những hôm đông như vậy, bạn cứ để trống buổi tối hôm đó cho chắc ăn, tránh hẹn việc khác kẻo về muộn lại vội vàng.',
+          'Giá xe đi trong ngày có sẵn ở trang [thuê xe Sài Gòn đi Tây Ninh](/tuyen-duong/sai-gon-di-tay-ninh). Khung giờ này đã chừa sẵn một quãng nghỉ buổi sáng cùng thời gian xếp hàng ngắn nên đi khá thong thả. Tuy nhiên, nếu bạn chọn đi vào cuối tuần, ngày rằm hoặc dịp tháng Giêng thì hàng chờ cáp treo có thể kéo dài hơn nhiều so với ngày thường. Những hôm đông như vậy, bạn cứ để trống buổi tối hôm đó cho chắc ăn, tránh hẹn việc khác kẻo về muộn lại vội vàng.',
         ],
       },
       {
@@ -487,7 +488,7 @@ export const journalDec2026d: Article[] = [
       'gia-dinh-6-nguoi-carnival-hay-solati',
       'thue-xe-29-cho-hay-45-cho-tphcm',
     ],
-    routes: [],
+    routes: ['sai-gon-di-tay-ninh'],
     vehicles: [
       'kia-carnival',
       'ford-transit-dcar-limousine',

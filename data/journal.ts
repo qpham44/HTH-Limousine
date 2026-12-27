@@ -11,6 +11,7 @@ import { guidesDec2026c } from './journalDec2026c';
 import { journalTet2027 } from './journalTet2027';
 import { journalDec2026d } from './journalDec2026d';
 import { journal2027 } from './journal2027';
+import { guidesEn } from './guidesEn';
 
 export interface Section {
   heading?: string;
@@ -31,6 +32,8 @@ export interface ArticleCopy {
   metaTitle: string;
   description: string;
   category: string;
+  /** The main photo described in this language; the Vietnamese text is used without it. */
+  imageAlt?: string;
   lead: string;
   sections: Section[];
 }
@@ -58,7 +61,7 @@ export interface Article {
   en?: ArticleCopy;
 }
 
-export const articles: Article[] = [
+const written: Article[] = [
   ...journal2027,
   ...journalDec2026d,
   ...journalTet2027,
@@ -115,6 +118,7 @@ export const articles: Article[] = [
     related: ['chon-xe-theo-so-vali', 'tan-son-nhat-ve-trung-tam-mat-bao-lau'],
     en: {
       slug: 'one-van-or-two-limousines-for-sixteen',
+      imageAlt: 'Two HTH Hyundai Solati vans parked outside a convention centre',
       title: 'Sixteen guests: one 16-seat van, or two D’Cars?',
       metaTitle: 'Sixteen guests: a 16-seat van or two D’Cars?',
       description:
@@ -205,6 +209,7 @@ export const articles: Article[] = [
     related: ['chon-xe-theo-so-vali', 'doan-16-khach-nen-di-xe-gi'],
     en: {
       slug: 'how-long-from-tan-son-nhat-to-the-centre',
+      imageAlt: 'HTH Ford Transit D’Car with its door open at the airport, suitcases beside it',
       title: 'How long from Tan Son Nhat to the centre, honestly',
       metaTitle: 'How long from Tan Son Nhat to the centre?',
       description:
@@ -291,6 +296,7 @@ export const articles: Article[] = [
     related: ['doan-16-khach-nen-di-xe-gi', 'tan-son-nhat-ve-trung-tam-mat-bao-lau'],
     en: {
       slug: 'choose-a-car-by-luggage',
+      imageAlt: 'Kia Carnival with its sliding door open and two suitcases waiting beside it',
       title: 'Choose the car by luggage, not by seats',
       metaTitle: 'Choose the car by luggage, not by seats',
       description:
@@ -394,6 +400,7 @@ export const articles: Article[] = [
     vehicles: ['kia-carnival', 'hyundai-solati-dcar-limousine'],
     en: {
       slug: 'vung-tau-day-trip-sample-itinerary',
+      imageAlt: 'HTH Hyundai Solati D’Car on the coast road in Vung Tau',
       title: 'Vung Tau in a day: a sample itinerary from 6 a.m.',
       metaTitle: 'Vung Tau day trip by private car: a sample itinerary',
       description:
@@ -512,6 +519,7 @@ export const articles: Article[] = [
     vehicles: ['hyundai-solati-dcar-limousine', 'kia-carnival'],
     en: {
       slug: 'da-lat-with-grandparents-and-children',
+      imageAlt: 'Kia Carnival on a pine forest pass near Da Lat in early mist',
       title: 'Da Lat with grandparents and small children: making seven hours easier',
       metaTitle: 'Saigon to Da Lat by private car with elderly parents and kids',
       description:
@@ -627,6 +635,7 @@ export const articles: Article[] = [
     vehicles: ['kia-carnival', 'ford-transit-dcar-limousine'],
     en: {
       slug: 'saigon-to-da-lat-private-car-or-sleeper-bus',
+      imageAlt: 'HTH Ford Transit D’Car beside a tea hill in the mist',
       title: 'Saigon to Da Lat: private car or sleeper bus?',
       metaTitle: 'Saigon to Da Lat: private car with driver or sleeper bus?',
       description:
@@ -735,6 +744,7 @@ export const articles: Article[] = [
     vehicles: ['ford-transit-dcar-limousine', 'bmw-520i'],
     en: {
       slug: 'the-bluffs-ho-tram-pickup-time-from-tee-time',
+      imageAlt: 'Four golf bags in the back of a Ford Transit D’Car at night',
       title: 'Golf at The Bluffs Ho Tram: working out the pickup from your tee time',
       metaTitle: 'The Bluffs Ho Tram: what time to leave Saigon for your tee time',
       description:
@@ -844,6 +854,7 @@ export const articles: Article[] = [
     vehicles: ['kia-carnival', 'hyundai-solati-dcar-limousine', 'ford-transit-dcar-limousine'],
     en: {
       slug: 'family-of-six-carnival-or-solati',
+      imageAlt: 'Second-row business seats and the rear bench inside a seven-seat car',
       title: 'A family of six: Kia Carnival or Solati D’Car?',
       metaTitle: 'Family of six: hire a Kia Carnival or a Solati D’Car?',
       description:
@@ -898,5 +909,8 @@ export const articles: Article[] = [
     },
   },
 ];
+
+/** English copies kept in their own file (data/guidesEn.ts) join the Vietnamese guide they pair with. */
+export const articles: Article[] = written.map((a) => (guidesEn[a.slug] ? { ...a, en: guidesEn[a.slug] } : a));
 
 export const articleBySlug = Object.fromEntries(articles.map((a) => [a.slug, a]));

@@ -683,6 +683,78 @@ export function contactMetadata(locale: Locale): Metadata {
   };
 }
 
+/** What to send for a price, and the questions callers ask before they book. */
+const CONTACT_HELP = {
+  vi: {
+    h2: 'Nhắn gì để có giá ngay trong lần trả lời đầu?',
+    intro:
+      'Bạn chỉ cần một tin nhắn đủ sáu thông tin dưới đây. Thiếu một mục, điều phối viên sẽ phải hỏi lại rồi mới tính được giá.',
+    list: [
+      'Ngày đi, giờ cần có mặt tại nơi đến và ngày về nếu đi khứ hồi',
+      'Địa chỉ đón cụ thể, kèm số hiệu chuyến bay nếu đón ở Tân Sơn Nhất',
+      'Nơi đến và các điểm muốn ghé dọc đường',
+      'Số người lớn, số trẻ em',
+      'Số vali lớn, xe đẩy em bé, xe lăn hoặc bộ gậy golf',
+      'Có cần hóa đơn VAT cho công ty hay không',
+    ],
+    sampleLabel: 'Tin nhắn mẫu',
+    sample:
+      'Chào HTH, tôi cần xe thứ Bảy tuần này, đón 7 giờ tại Quận 7 đi Vũng Tàu, về trong ngày. Đoàn 6 người lớn, 2 trẻ em, 3 vali nhỏ. Nhờ báo giá Kia Carnival và Transit D’Car.',
+    faq: [
+      {
+        q: 'Gọi điện hay nhắn Zalo thì nhanh hơn?',
+        a: 'Đi trong ngày hoặc đang ở sân bay thì bạn gọi 0903 760 187. Chuyến đi từ hôm sau trở đi thì nhắn Zalo tiện hơn, vì địa chỉ, giờ đón và mức giá đều nằm lại trong tin nhắn để hai bên cùng xem.',
+      },
+      {
+        q: 'Ban đêm có người nghe máy không?',
+        a: 'Có. Số 0903 760 187 trực 24 giờ mỗi ngày, kể cả cuối tuần.',
+      },
+      {
+        q: 'Công ty cần báo giá bằng văn bản thì gửi về đâu?',
+        a: 'Bạn gửi lịch trình về sales4@hth.com.vn, ghi rõ tên công ty và mã số thuế nếu cần hóa đơn. Lịch chạy cố định hằng ngày được tính theo hợp đồng tháng.',
+      },
+      {
+        q: 'Có thể ghé văn phòng HTH không?',
+        a: 'Được. Văn phòng ở B3.21 và B3.22, tòa nhà Millennium, 132 Bến Vân Đồn, phường Khánh Hội, TP.HCM. Bạn gọi trước để có người chờ sẵn.',
+      },
+    ],
+  },
+  en: {
+    h2: 'What to send for a price in the first reply',
+    intro:
+      'One message with these six details is enough. If something is missing, the dispatcher has to come back with a question before working out the price.',
+    list: [
+      'The date, the time you need to arrive, and the return date for a round trip',
+      'The exact pick-up address, or the flight number if you land at Tan Son Nhat',
+      'The destination and any stops on the way',
+      'The number of adults and children',
+      'Large suitcases, pushchairs, wheelchairs or golf bags',
+      'Whether your company needs a VAT invoice',
+    ],
+    sampleLabel: 'Example message',
+    sample:
+      'Hello HTH, we need a car this Saturday: pick-up at 7:00 in District 7, Vung Tau and back the same day. Six adults, two children, three small suitcases. Please quote for the Kia Carnival and the Transit D’Car.',
+    faq: [
+      {
+        q: 'Is it faster to call or to send a message?',
+        a: 'For a trip today, or if you are already at the airport, call +84 903 760 187. From tomorrow onwards a WhatsApp or Zalo message works better, because the address, the time and the price stay in writing for both sides.',
+      },
+      {
+        q: 'Does anyone answer at night?',
+        a: 'Yes. The line is staffed 24 hours a day, weekends included.',
+      },
+      {
+        q: 'Where do companies send a request for a written quotation?',
+        a: 'Email the itinerary to sales4@hth.com.vn with the company name, and the tax code if you need an invoice. Fixed daily runs are priced as a monthly contract.',
+      },
+      {
+        q: 'Can I visit the office?',
+        a: 'Yes. It is at B3.21 and B3.22, Millennium building, 132 Ben Van Don, Khanh Hoi Ward, Ho Chi Minh City. Call first so that someone is there to meet you.',
+      },
+    ],
+  },
+} as const;
+
 export function ContactPage({ locale = 'vi' }: { locale?: Locale }) {
   const copy = t(locale);
   const c = C[locale];
@@ -691,6 +763,7 @@ export function ContactPage({ locale = 'vi' }: { locale?: Locale }) {
   return (
     <>
       <JsonLd data={breadcrumbLd(trail)} />
+      <JsonLd data={faqLd([...CONTACT_HELP[locale].faq])} />
       <Breadcrumbs trail={trail} locale={locale} />
 
       <section className="section--tight">
@@ -771,6 +844,47 @@ export function ContactPage({ locale = 'vi' }: { locale?: Locale }) {
                 </a>
               </div>
             </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="wrap">
+          <div className="head">
+            <div className="head-title">
+              <h2>{CONTACT_HELP[locale].h2}</h2>
+              <p>{CONTACT_HELP[locale].intro}</p>
+            </div>
+          </div>
+          <div style={{ maxWidth: '44rem', marginBottom: 40 }}>
+            <ol style={{ paddingLeft: '1.3em', display: 'grid', gap: 10, listStyle: 'decimal' }}>
+              {CONTACT_HELP[locale].list.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ol>
+            <p style={{ marginTop: 24 }}>
+              <strong>{CONTACT_HELP[locale].sampleLabel}:</strong> {CONTACT_HELP[locale].sample}
+            </p>
+          </div>
+          <FaqList faq={[...CONTACT_HELP[locale].faq]} />
+          <div style={{ marginTop: 28 }}>
+            <LinkList
+              items={
+                locale === 'en'
+                  ? [
+                      { href: paths.rates(locale), label: 'Prices by vehicle and route' },
+                      { href: paths.booking(locale), label: 'Send the booking form' },
+                      { href: '/en/monthly-car-hire', label: 'Monthly car hire for companies' },
+                      { href: paths.about(locale), label: 'About HTH Limousine' },
+                    ]
+                  : [
+                      { href: paths.rates(locale), label: 'Bảng giá theo dòng xe và theo tuyến' },
+                      { href: paths.booking(locale), label: 'Gửi biểu mẫu đặt xe' },
+                      { href: '/thue-xe-theo-thang', label: 'Thuê xe theo tháng cho công ty' },
+                      { href: paths.about(locale), label: 'Giới thiệu HTH Limousine' },
+                    ]
+              }
+            />
           </div>
         </div>
       </section>

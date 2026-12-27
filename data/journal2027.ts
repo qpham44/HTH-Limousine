@@ -1208,8 +1208,8 @@ export const journal2027: Article[] = [
     minutes: 4,
     published: '2026-12-26',
     lead: 'Đi được rồi, nhưng vẫn còn giới hạn loại xe. Cao tốc Biên Hòa Vũng Tàu đã thông xe khai thác tạm từ giữa tháng 5/2026, song tính đến 26/12/2026 tuyến này mới chỉ cho ô tô dưới 9 chỗ lưu thông, với tốc độ tối đa 80 km/h và tối thiểu 60 km/h. Ban Quản lý dự án 85 dự kiến khai thác đồng bộ, mở cho cả xe tải lẫn xe khách, trước Tết Dương lịch 2027. Dù vậy, đó vẫn chỉ là dự kiến chứ chưa phải tin tuyến đã mở hẳn.',
-    image: '/img/photos/v1/pages/vung-tau.webp',
-    imageAlt: 'Hyundai Solati D’Car của HTH chạy trên đường ven biển Vũng Tàu',
+    image: '/img/photos/v1/pages/cao-toc.webp',
+    imageAlt: 'Hyundai Solati màu đen chạy trên đường cao tốc giữa rừng cao su',
     sections: [
       {
         heading: 'Tình trạng từng phần tính đến 26/12/2026',
@@ -1492,8 +1492,8 @@ export const journal2027: Article[] = [
       },
       {
         image: {
-          src: '/img/photos/v1/pages/phan-thiet.webp',
-          alt: 'Hyundai Solati của HTH chạy qua đồi cát đỏ Mũi Né',
+          src: '/img/photos/v1/pages/cao-toc.webp',
+          alt: 'Hyundai Solati màu đen chạy trên đường cao tốc giữa rừng cao su',
         },
       },
       {

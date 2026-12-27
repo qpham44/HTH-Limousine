@@ -102,7 +102,7 @@ export function JournalIndexPage({ locale = 'vi' }: { locale?: Locale }) {
                   <Link href={paths.article(locale, article.slug)} className={styles.media}>
                     <Image
                       src={base.image}
-                      alt={base.imageAlt}
+                      alt={article.imageAlt ?? base.imageAlt}
                       width={1200}
                       height={750}
                       sizes="(max-width: 600px) 100vw, 33vw"
@@ -151,7 +151,7 @@ export function articleMetadata(slug: string, locale: Locale): Metadata {
         title: article.title,
         description: article.description,
         path: paths.article(locale, article.slug),
-        image: { url: base.image, alt: base.imageAlt },
+        image: { url: base.image, alt: article.imageAlt ?? base.imageAlt },
       }),
       type: 'article',
     },
@@ -224,7 +224,7 @@ export function ArticlePage({ slug, locale = 'vi' }: { slug: string; locale?: Lo
           </div>
 
           <div className={styles.hero}>
-            <Image src={base.image} alt={base.imageAlt} width={1600} height={900} priority fetchPriority="high" sizes="100vw" />
+            <Image src={base.image} alt={article.imageAlt ?? base.imageAlt} width={1600} height={900} priority fetchPriority="high" sizes="100vw" />
           </div>
 
           <div className={styles.article}>

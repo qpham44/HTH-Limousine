@@ -58,6 +58,14 @@ export function GET() {
     '',
     ...articles.map((a) => link(a.title, `/cam-nang/${a.slug}`, a.description)),
     '',
+    '## English pages',
+    '',
+    link('Rates by vehicle and route', '/en/rates', 'price of the whole vehicle in VND, VAT not included'),
+    link('Book a car with a driver', '/en/book'),
+    link('About HTH Limousine', '/en/about'),
+    ...routes.map((r) => link(r.en.nav, `/en/routes/${r.en.slug}`, `about ${r.km} km one way`)),
+    ...articles.flatMap((a) => (a.en ? [link(a.en.title, `/en/guides/${a.en.slug}`, a.en.description)] : [])),
+    '',
   ];
   return new Response(lines.join('\n'), { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
 }
