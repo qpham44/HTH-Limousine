@@ -721,6 +721,179 @@ export const guidesEn: Record<string, ArticleCopy> = {
       },
     ],
   },
+  'don-khach-ga-t3-tan-son-nhat-o-dau': {
+    slug: 'tan-son-nhat-terminal-3-pick-up',
+    title: 'Tan Son Nhat Terminal 3 pick-up: where do you meet your car?',
+    metaTitle: 'Tan Son Nhat Terminal 3 pick-up: where your car waits',
+    description: 'Tan Son Nhat Terminal 3 pick-up explained: which airlines use T1, T2 and T3, which level taxis, Grab and booked cars use, and what to send your driver.',
+    category: 'Airport',
+    lead: 'At Tan Son Nhat Terminal 3, friends and family collect passengers on level 2, while taxis, booked cars with a driver, ride-hailing cars and buses use level 1. T3 handles domestic flights only. If you are arriving from abroad you will come out at T2, and most Vietjet domestic flights use T1, so check the terminal first.',
+    sections: [
+      {
+        heading: 'Which terminal will you arrive at?',
+        table: {
+          head: [
+            'Your flight',
+            'Terminal',
+          ],
+          rows: [
+            [
+              'Any international flight',
+              'T2',
+            ],
+            [
+              'Domestic with Vietnam Airlines, Pacific Airlines, VASCO, Bamboo Airways or Sun PhuQuoc Airways',
+              'T3',
+            ],
+            [
+              'Domestic with Vietravel Airlines',
+              'T3',
+            ],
+            [
+              'Domestic with Vietjet',
+              'T1 for most flights',
+            ],
+          ],
+        },
+      },
+      {
+        paragraphs: [
+          'This split comes from a [July 2026 report by DTiNews](https://dtinews.dantri.com.vn/print/20260713125228369.htm) and, for Vietravel, from [VnExpress in August 2025](https://e.vnexpress.net/news/travel/5-carriers-move-domestic-flights-to-ho-chi-minh-city-airport-s-new-terminal-4928323.html). Airlines can move, so look at the terminal on your ticket or in the airline’s app the day before you fly.',
+          'The airline’s name alone is not enough. Vietnam Airlines from Hanoi arrives at T3, but Vietnam Airlines from Singapore arrives at T2.',
+        ],
+      },
+      {
+        heading: 'Where do cars wait at Terminal 3?',
+        paragraphs: [
+          'T3 separates vehicles by level, as [Tuoi Tre News described](https://news.tuoitre.vn/tan-son-nhats-t3-terminal-faces-pickup-woes-despite-modern-design-103250811140137444.htm) after the terminal opened. The column numbers below were [noted by Thanh Nien newspaper in March 2026](https://thanhnien.vn/tiep-dien-ma-tran-don-xe-tai-nha-ga-t3-san-bay-tan-son-nhat-tai-xe-van-bao-gia-tren-troi-18526031422595892.htm).',
+        ],
+        table: {
+          head: [
+            'You are leaving by',
+            'Where to go',
+          ],
+          rows: [
+            [
+              'A friend’s or family car',
+              'Level 2, or the car park',
+            ],
+            [
+              'Taxi',
+              'Level 1, columns 1 to 15',
+            ],
+            [
+              'Booked car with a driver',
+              'Level 1, around column 16',
+            ],
+            [
+              'Grab or another app',
+              'Level 1, around column 34, or where the app sends you',
+            ],
+          ],
+        },
+      },
+      {
+        paragraphs: [
+          'Treat the columns as a guide. The airport can rearrange them, and the signs on the day are right even when an article is not. Your driver’s own message comes first: HTH confirms the meeting point when you book, so do not go to a column because you read it here.',
+          'People also approach arriving passengers with offers of a ride at a high price. Get into the car whose number plate you were sent, and no other.',
+        ],
+      },
+      {
+        heading: 'Where do you meet a car at T1 and T2?',
+        paragraphs: [
+          'At T2, people waiting tend to gather by the arrivals exit. In August 2026 [airport staff were to direct drivers](https://news.tuoitre.vn/tan-son-nhat-airport-opens-new-exit-linking-international-and-domestic-terminals-10326082911364742.htm) collecting international passengers to less crowded areas on the left side of the terminal. Stay inside the hall until your driver says where the car is.',
+          'At T1, follow the signs for the type of car you are taking. Stops are short: Grab tells its own drivers [not to stop for more than three minutes](https://www.grab.com/vn/en/blog/driver/car/land1-tsn/). Call the car in once you have your bags.',
+        ],
+      },
+      {
+        heading: 'What if you are at the wrong terminal?',
+        paragraphs: [
+          'T3 stands apart from the older terminals, too far to walk with luggage. A free shuttle bus links T1, T2 and T3. In 2025 it was [reported to run every 10 to 15 minutes](https://news.tuoitre.vn/tan-son-nhats-t3-terminal-faces-pickup-woes-despite-modern-design-103250811140137444.htm), although passengers complained of longer waits. With heavy luggage, tell your driver which terminal you are at and let the car come to you.',
+        ],
+      },
+      {
+        heading: 'What should you send your driver?',
+        paragraphs: [
+          'Send this before you board, while you still have a connection:',
+        ],
+        list: [
+          'Flight number and the date you land. A flight that leaves on Friday night may land on Saturday.',
+          'Terminal: T1, T2 or T3.',
+          'Lead passenger’s name, as it should appear on the board.',
+          'A phone number or messaging app that will work in Vietnam.',
+          'Number of passengers and number of large cases.',
+          'Your destination, with the full address.',
+        ],
+      },
+      {
+        heading: 'How much is a private car to the centre?',
+        paragraphs: [
+          'These are HTH’s 2027 one-way prices between Tan Son Nhat and the city centre, for the whole vehicle. They include the driver, fuel, tolls and passenger insurance. VAT not included.',
+        ],
+        table: {
+          head: [
+            'Vehicle',
+            'Room for',
+            'One way',
+          ],
+          rows: [
+            [
+              'Kia Carnival',
+              '6 people, 4 large cases',
+              '1,100,000 VND',
+            ],
+            [
+              'Solati D’Car',
+              '9 to 12 people, 5 large cases',
+              '1,300,000 VND',
+            ],
+            [
+              'BMW 5 Series',
+              '3 people, 2 large cases',
+              '1,500,000 VND',
+            ],
+          ],
+        },
+      },
+      {
+        paragraphs: [
+          'Public holidays are priced in the quote. The [airport transfer page](/en/airport-transfer-tan-son-nhat) explains the service, and the guide to [choosing a car by luggage](/en/guides/choose-a-car-by-luggage) helps if you have more cases than usual.',
+          'For one or two people with light bags, a taxi or Grab usually costs less and does the job. A booked car makes more sense for a family with several cases, a late landing, or a guest you cannot meet yourself.',
+        ],
+      },
+      {
+        heading: 'Questions people ask',
+      },
+      {
+        heading: 'Does Terminal 3 handle international flights?',
+        level: 3,
+        paragraphs: [
+          'No. T3 is a domestic terminal. International flights arrive at and leave from T2.',
+        ],
+      },
+      {
+        heading: 'Where is the Grab pick-up at T3?',
+        level: 3,
+        paragraphs: [
+          'Grab lists its [T3 pick-up point](https://www.grab.com/vn/en/blog/huong-dan-don-tra-grabcar-tai-ga-quoc-noi-nha-ga-t3-san-bay-tan-son-nhat/) on level 1, the ground floor of the car park building at domestic arrivals. Go to the point shown in the app, as it can change.',
+        ],
+      },
+      {
+        heading: 'Can a friend park at T3 and wait?',
+        level: 3,
+        paragraphs: [
+          'Yes. The car park is beside the terminal, a few minutes on foot. In May 2025 [Tuoi Tre reported](https://tuoitre.vn/cach-di-nha-ga-t3-tan-son-nhat-khong-bi-lac-loi-noi-gui-xe-don-taxi-20250523195504237.htm) 25,000 VND for the first hour and 5,000 VND for each further 30 minutes for cars under 9 seats. Check the board at the gate.',
+        ],
+      },
+      {
+        heading: 'How long is the drive to District 1?',
+        level: 3,
+        paragraphs: [
+          'About 25 minutes for 8 km outside rush hour, and close to twice that between four and seven in the afternoon. The guide to [travel times from the airport](/en/guides/how-long-from-tan-son-nhat-to-the-centre) covers other districts.',
+        ],
+      },
+    ],
+  },
   'thue-xe-du-xuan-tet-2027-tu-tphcm': {
     slug: 'vietnam-tet-2027-travel',
     title: 'Vietnam Tet 2027 travel: dates, closures and busy roads',

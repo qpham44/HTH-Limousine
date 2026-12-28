@@ -220,6 +220,405 @@ export const journal2027: Article[] = [
     ],
   },
   {
+    slug: 'cao-toc-ben-luc-long-thanh-thong-xe-chua',
+    title: 'Cao tốc Bến Lức Long Thành đã thông xe chưa?',
+    metaTitle: 'Cao tốc Bến Lức Long Thành thông xe chưa? Phí và lối đi',
+    description: 'Cao tốc Bến Lức Long Thành đã thông toàn tuyến từ 1/10/2026, dài gần 58 km. Xem phí theo loại xe, tốc độ và cách từ miền Tây ra Vũng Tàu.',
+    category: 'Tuyến đường',
+    minutes: 5,
+    published: '2026-12-28',
+    lead: 'Có, cao tốc Bến Lức Long Thành đã thông xe toàn tuyến từ 0 giờ ngày 1/10/2026. Tuyến đường dài gần 58 km này chạy qua Tây Ninh (phần Long An cũ), TP.HCM và Đồng Nai, giúp xe đi từ miền Tây sang miền Đông không còn phải vòng xuyên qua nội thành nữa. Riêng nút giao Tân Hiệp ở cuối tuyến thì tính đến 26/12/2026 vẫn chưa thấy công bố thông xe.',
+    image: '/img/photos/v1/pages/cau-day-vang.webp',
+    imageAlt: 'Cầu dây văng hai tháp bắc qua sông rộng, bờ gần mọc dừa nước',
+    sections: [
+      {
+        heading: 'Đường dài hơn nhưng né được nội thành',
+        paragraphs: [
+          'Theo cách tính của Dân trí, đi tuyến mới xa hơn khoảng 20 km, nhưng đổi lại bạn né được cảnh kẹt xe trong phố. Khi so sánh lộ trình từ nút giao Mỹ Yên trên cao tốc TP.HCM - Trung Lương, [Dân trí tính quãng đường](https://dantri.com.vn/thoi-su/di-xa-hon-20km-vi-sao-tai-xe-van-chon-cao-toc-ben-luc-long-thanh-20261001220323201.htm) cụ thể như sau để bạn dễ cân nhắc.',
+        ],
+        table: {
+          head: [
+            'Cách đi',
+            'Đặc điểm',
+          ],
+          rows: [
+            [
+              'Qua Nguyễn Văn Linh, cầu Phú Mỹ hoặc Võ Văn Kiệt đến nút Long Thành',
+              'Hơn 51 km, dễ gặp kẹt xe nội đô',
+            ],
+            [
+              'Bến Lức Long Thành rồi nối sang cao tốc Biên Hòa Vũng Tàu đến nút Long Thành',
+              'Khoảng 71 km, cần nút Tân Hiệp',
+            ],
+            [
+              'Mỹ Yên đến quốc lộ 51 trên Bến Lức Long Thành',
+              'Đang đi được, tài xế được hỏi ước khoảng 45 đến 50 phút',
+            ],
+          ],
+        },
+      },
+      {
+        paragraphs: [
+          'Bạn lưu ý thêm là con số thời gian trên chỉ là ước tính của một tài xế chạy thử, chưa tính thêm trường hợp kẹt xe hay đông đúc vào giờ cao điểm.',
+        ],
+      },
+      {
+        heading: 'Từ miền Tây ra Vũng Tàu không qua thành phố',
+        paragraphs: [
+          'Nếu xuất phát từ miền Tây đi Vũng Tàu mà muốn tránh hẳn nội thành, bạn đi theo bốn chặng dưới đây.',
+        ],
+        table: {
+          head: [
+            'Chặng',
+            'Đi theo',
+          ],
+          rows: [
+            [
+              'Chặng 1',
+              'Từ miền Tây về cao tốc TP.HCM - Trung Lương',
+            ],
+            [
+              'Chặng 2',
+              'Rẽ vào Bến Lức Long Thành tại nút giao Mỹ Yên',
+            ],
+            [
+              'Chặng 3',
+              'Chạy qua cầu Bình Khánh, cầu Phước Khánh về phía Đồng Nai',
+            ],
+            [
+              'Chặng 4',
+              'Ra quốc lộ 51, rẽ hướng Vũng Tàu',
+            ],
+          ],
+        },
+      },
+      {
+        paragraphs: [
+          'Khi nút giao Tân Hiệp mở ra, xe sẽ có thêm một lối nữa để sang cao tốc Biên Hòa Vũng Tàu. Dù vậy, phương án đề xuất chưa mở ngay hai nhánh nối ra quốc lộ 51, và cao tốc Biên Hòa Vũng Tàu hiện cũng chỉ nhận ô tô dưới 9 chỗ. Theo [Dân trí ngày 19/12](https://dantri.com.vn/thoi-su/mo-nut-giao-tan-hiep-tren-cao-toc-bien-hoa-vung-tau-trong-thang-12-20261219111539881.htm), đơn vị quản lý dự án dự kiến mở nút giao này trong tháng 12/2026, nhưng đến 26/12 chưa thấy công bố thông xe. Bởi vậy khi chạy trên đường, bạn nên đi theo biển chỉ dẫn thực tế, đừng làm theo bản đồ điện thoại nếu nó chỉ vào nhánh còn đang rào chắn.',
+        ],
+      },
+      {
+        heading: 'Phí và tốc độ',
+        paragraphs: [
+          'Tuyến cao tốc này thu phí không dừng và tính tiền theo quãng đường xe thực chạy. [Theo Báo Xây Dựng](https://baoxaydung.vn/cao-toc-ben-luc-long-thanh-thong-xe-toan-tuyen-vao-dem-nay-se-thu-phi-the-nao-192260930082210056.htm), nếu bạn đi suốt từ cao tốc Trung Lương đến quốc lộ 51 thì mức phí công bố đã gồm thuế cho từng loại xe như sau.',
+        ],
+        table: {
+          head: [
+            'Loại xe',
+            'Phí một lượt',
+          ],
+          rows: [
+            [
+              'Dưới 12 chỗ',
+              '111.694 đồng',
+            ],
+            [
+              'Từ 12 đến 30 chỗ',
+              '167.540 đồng',
+            ],
+            [
+              'Từ 31 chỗ trở lên',
+              '223.387 đồng',
+            ],
+          ],
+        },
+      },
+      {
+        paragraphs: [
+          'Về tốc độ, tuyến chủ yếu cho chạy tối đa 90 km/h và tối thiểu 60 km/h, có đoạn giới hạn ở mức 80 km/h, riêng khu vực qua hai cây cầu lớn thì bạn cần xem kỹ biển báo trên đường. Lưu ý thêm là xe máy không được phép đi vào tuyến cao tốc này. Trước khi lên đường, bạn nhớ kiểm tra số dư tài khoản thu phí và đổ đủ nhiên liệu để chuyến đi thuận lợi hơn.',
+        ],
+      },
+      {
+        heading: 'Chuyến nào được lợi?',
+        paragraphs: [
+          'Không phải hành trình nào chạy qua Bến Lức Long Thành cũng hợp, mà còn tùy điểm đi và điểm đến của bạn. Bảng dưới đây liệt kê vài tuyến phổ biến để bạn dễ nhẩm nhanh trước khi chốt đường chạy.',
+        ],
+        table: {
+          head: [
+            'Chuyến đi',
+            'Nên tính tuyến này',
+          ],
+          rows: [
+            [
+              'Cần Thơ, Mỹ Tho ra Vũng Tàu hoặc Hồ Tràm',
+              'Có',
+            ],
+            [
+              'Miền Tây đến khu công nghiệp ở Nhơn Trạch, Long Thành, cảng Cái Mép',
+              'Có',
+            ],
+            [
+              'Từ quận trung tâm TP.HCM đi Vũng Tàu',
+              'Thường đi cao tốc TP.HCM - Long Thành - Dầu Giây hợp hơn',
+            ],
+            [
+              'Từ Nhà Bè, khu nam thành phố đi miền Đông',
+              'Đáng hỏi tài xế, tùy điểm lên xuống',
+            ],
+          ],
+        },
+      },
+      {
+        paragraphs: [
+          'Đoàn đi công tác từ miền Đông về miền Tây có thể xem thêm [tuyến Sài Gòn đi Cần Thơ](/tuyen-duong/sai-gon-di-can-tho) cùng bài [thuê xe đi miền Tây từ TP.HCM](/cam-nang/thue-xe-di-mien-tay-tu-tphcm). Nếu nhóm bạn định đi biển thì xem qua [tuyến đi Hồ Tràm](/tuyen-duong/sai-gon-di-ho-tram). Với hành trình không xuất phát từ TP.HCM, HTH sẽ báo giá theo đúng lịch trình; còn nếu chuyến đi có nhiều điểm dừng thì hình thức [thuê xe theo ngày](/thue-xe-theo-ngay) sẽ khá hợp. Trường hợp đi theo đoàn, bạn xem mục [đội xe HTH](/doi-xe) để nắm số chỗ ngồi của từng xe.',
+          'Ngoài ra, sân bay Long Thành hiện chưa khai thác thương mại, nên lúc này bạn đừng hẹn xe ra đó đón chuyến bay. Để cập nhật tình trạng mới, bạn theo dõi ở bài [sân bay Long Thành khi nào khai thác](/cam-nang/san-bay-long-thanh-khi-nao-khai-thac).',
+        ],
+      },
+      {
+        heading: 'Câu hỏi thường gặp',
+      },
+      {
+        heading: 'Cao tốc Bến Lức Long Thành thông xe chưa?',
+        level: 3,
+        paragraphs: [
+          'Tuyến đã thông xe toàn tuyến từ 0 giờ ngày 1/10/2026. Riêng nút giao Tân Hiệp nối sang cao tốc Biên Hòa Vũng Tàu vẫn chưa thấy công bố mở tính đến 26/12/2026.',
+        ],
+      },
+      {
+        heading: 'Đi miền Tây ra Vũng Tàu không qua thành phố bằng đường nào?',
+        level: 3,
+        paragraphs: [
+          'Bạn chạy trên cao tốc Trung Lương, đến Mỹ Yên thì rẽ vào cao tốc Bến Lức Long Thành, đi tiếp ra quốc lộ 51 rồi hướng về Vũng Tàu.',
+        ],
+      },
+      {
+        heading: 'Phí đi hết tuyến là bao nhiêu?',
+        level: 3,
+        paragraphs: [
+          'Xe dưới 12 chỗ trả 111.694 đồng cho một lượt đi hết tuyến. Nếu bạn chỉ chạy một đoạn ngắn hơn thì tiền phí được tính theo số km thực tế.',
+        ],
+      },
+      {
+        heading: 'Xe khách, xe tải có đi được không?',
+        level: 3,
+        paragraphs: [
+          'Đi được, miễn là xe đủ điều kiện chạy cao tốc theo quy định. Hạn chế chỉ nhận xe dưới 9 chỗ là của cao tốc Biên Hòa Vũng Tàu, chứ không phải áp dụng cho tuyến Bến Lức Long Thành này.',
+          'Bạn nhắn cho HTH điểm đón ở miền Tây, điểm đến và số lượng khách đi cùng. [Gửi lịch trình cho HTH](/dat-xe) để được báo giá và xác nhận lại đường chạy cho chuyến đi của bạn.',
+        ],
+      },
+    ],
+    related: [
+      'thue-xe-di-mien-tay-tu-tphcm',
+      'du-lich-vung-tau',
+      'san-bay-long-thanh-khi-nao-khai-thac',
+    ],
+    routes: [
+      'sai-gon-di-vung-tau',
+      'sai-gon-di-can-tho',
+    ],
+    vehicles: [
+      'kia-carnival',
+      'ford-transit-dcar-limousine',
+      'hyundai-solati-dcar-limousine',
+    ],
+  },
+  {
+    slug: 'di-ben-tre-tu-tphcm-choi-gi',
+    title: 'Đi Bến Tre chơi gì? Chọn đúng một hướng cho chuyến trong ngày',
+    metaTitle: 'Đi Bến Tre chơi gì? Lịch 1 ngày từ TP.HCM, Tết 2027',
+    description: 'Đi Bến Tre chơi gì trong một ngày: cách TP.HCM khoảng 85 km, gợi ý cồn Phụng, hoa Tết Chợ Lách, vườn trái cây, lịch trình và giá thuê xe.',
+    category: 'Đi đâu',
+    minutes: 4,
+    published: '2026-12-28',
+    lead: 'Đi Bến Tre chơi gì còn tùy bạn đi vào tháng nào trong năm: quanh năm có cồn Phụng với trải nghiệm đi thuyền giữa vườn dừa, cận Tết lại có hoa kiểng Chợ Lách, còn mùa hè thì hợp vào vườn trái cây. Quãng đường từ TP.HCM xuống Bến Tre dài khoảng 85 km, ngồi xe mất khoảng 2 giờ nên bạn đi về trong ngày vẫn khá thong thả. Tuy vậy, trong một ngày bạn chỉ nên chốt đúng một hướng thôi, bởi Chợ Lách hay Ba Tri đều nằm cách xa bến thuyền, cố đi nhiều nơi một lúc dễ hết thời gian trên đường.',
+    image: '/img/photos/v1/pages/rach-dua-ben-tre.webp',
+    imageAlt: 'Xuồng gỗ đậu trong con rạch rợp dừa nước',
+    sections: [
+      {
+        paragraphs: [
+          'Có thêm một lưu ý nhỏ là sau đợt sáp nhập năm 2025, Bến Tre đã thuộc tỉnh Vĩnh Long. Dù vậy, người đi chơi vẫn quen gọi tên Bến Tre như trước, và bạn cứ tìm trên bản đồ là vẫn ra ngay.',
+        ],
+      },
+      {
+        heading: 'Chọn hướng đi theo sở thích',
+        table: {
+          head: [
+            'Bạn thích',
+            'Đi đâu',
+            'Nên đi khi nào',
+            'Hợp với',
+          ],
+          rows: [
+            [
+              'Thuyền, dừa, kẹo dừa',
+              'Cồn Phụng, rạch dừa quanh Châu Thành',
+              'Quanh năm',
+              'Khách đi lần đầu, khách nước ngoài',
+            ],
+            [
+              'Hoa và cây kiểng',
+              'Chợ Lách, Vĩnh Thành',
+              'Nửa cuối tháng 1/2027',
+              'Người muốn chọn hoa Tết',
+            ],
+            [
+              'Trái cây tại vườn',
+              'Cái Mơn',
+              'Tháng 6 đến tháng 8',
+              'Gia đình có trẻ em nghỉ hè',
+            ],
+            [
+              'Di tích, làng nghề',
+              'Lăng Nguyễn Đình Chiểu (Ba Tri), bánh phồng Sơn Đốc',
+              'Quanh năm',
+              'Đoàn người lớn tuổi',
+            ],
+          ],
+        },
+      },
+      {
+        heading: 'Cồn Phụng có gì?',
+        paragraphs: [
+          'Nằm ngay trên sông Tiền, cồn Phụng là điểm đến quen mặt với di tích ông Đạo Dừa, xưởng làm đồ từ dừa, kẹo dừa và những đoạn ngồi xuồng len lỏi trong rạch. Vào cuối tháng 12/2026, tỉnh Vĩnh Long cũng chọn chính nơi đây làm chỗ tổng kết du lịch và công bố kỷ lục 77 cồn tự nhiên, theo thông tin từ [bnews của Thông tấn xã Việt Nam](https://bnews.vn/vinh-long-xac-lap-ky-luc-viet-nam-voi-77-con-tu-nhien/468616.html). Riêng giá vé cổng và vé thuyền sẽ thay đổi tùy gói cũng như số người đi cùng, nên trước khi xuống bến bạn cứ hỏi rõ tại chỗ cho chắc.',
+          'Ở phía đối diện bên bờ Mỹ Tho là cồn Thới Sơn. Nếu bạn nghiêng về hướng đó hơn thì có thể xem qua bài [thuê xe đi miền Tây từ TP.HCM](/cam-nang/thue-xe-di-mien-tay-tu-tphcm) để dễ canh giờ di chuyển.',
+        ],
+      },
+      {
+        heading: 'Cận Tết 2027: ghé làng hoa Chợ Lách',
+        paragraphs: [
+          'Mùng 1 Tết Đinh Mùi rơi vào ngày 6/2/2027. Theo ghi nhận của [Báo Nhân Dân](https://nhandan.vn/tat-bat-chuan-bi-vu-hoa-tet-post994035.html), Chợ Lách và Vĩnh Thành đang chuẩn bị mai vàng, hoa giấy cùng cúc mâm xôi cho vụ hoa này. Do thời điểm cúc nở còn phụ thuộc vào thời tiết, mà càng gần Tết thì hoa lại được chở đi bán dần, nên nửa cuối tháng 1 là khoảng hợp lý để bạn xuống xem và chọn hoa.',
+          'Có một điểm nhỏ cần dặn trước: nếu bạn định mua chậu lớn mang về thì nhớ báo sớm khi đặt xe. Xe chở người thường có khoang hành lý giới hạn, gặp một gốc mai dáng cao có thể không xếp vào được.',
+        ],
+      },
+      {
+        image: {
+          src: '/img/photos/v1/carnival/08-1600.webp',
+          alt: 'Kia Carnival trên con đường ven kênh ở miền Tây',
+        },
+      },
+      {
+        heading: 'Lịch trình Bến Tre 1 ngày (hướng cồn Phụng)',
+        table: {
+          head: [
+            'Giờ',
+            'Hoạt động',
+          ],
+          rows: [
+            [
+              '7:00',
+              'Đón khách ở TP.HCM',
+            ],
+            [
+              '9:00',
+              'Đến bến, xuống thuyền ra cồn Phụng',
+            ],
+            [
+              '9:30',
+              'Tham quan cồn, xem làm đồ dừa và kẹo dừa',
+            ],
+            [
+              '11:30',
+              'Đi xuồng trong rạch, ăn trưa nhà vườn',
+            ],
+            [
+              '13:30',
+              'Lên bờ, ghé mua đặc sản dừa',
+            ],
+            [
+              '14:30',
+              'Lên xe về TP.HCM',
+            ],
+            [
+              '17:00',
+              'Về đến thành phố nếu đường thuận lợi',
+            ],
+          ],
+        },
+      },
+      {
+        paragraphs: [
+          'Về đường sá, cầu Rạch Miễu 2 đã [khánh thành ngày 19/8/2025](https://tapchicongthuong.vn/khanh-thanh-cau-rach-mieu-2-noi-dong-thap-voi-vinh-long-188953.htm), mở thêm một lối qua sông Tiền bên cạnh cây cầu cũ. Dù đã có thêm cầu mới, vào dịp cuối tuần hay những ngày cận Tết, quốc lộ về miền Tây vẫn đông xe, nên khi tính giờ bạn nhớ chừa thêm khoảng 30 đến 60 phút cho đỡ gấp.',
+        ],
+      },
+      {
+        heading: 'Giá thuê xe đi Bến Tre trong ngày',
+        table: {
+          head: [
+            'Loại xe',
+            '1 ngày',
+          ],
+          rows: [
+            [
+              'BMW 5 Series',
+              '3.200.000đ',
+            ],
+            [
+              'Kia Carnival',
+              '3.200.000đ',
+            ],
+            [
+              'Transit D’Car',
+              '2.800.000đ',
+            ],
+            [
+              'Solati D’Car',
+              '3.200.000đ',
+            ],
+            [
+              'Thaco 29 chỗ',
+              '4.000.000đ',
+            ],
+            [
+              'Universe 45 chỗ',
+              '5.000.000đ',
+            ],
+          ],
+        },
+      },
+      {
+        paragraphs: [
+          'Đây là mức giá năm 2027 của HTH Limousine cho chuyến xuất phát từ TP.HCM, đã gồm xe, tài xế, nhiên liệu, phí cầu đường và bảo hiểm hành khách, nhưng chưa gồm VAT. Vé thuyền, vé tham quan và bữa ăn trưa sẽ tính riêng, còn vào ngày lễ thì giá được xác nhận lại trong báo giá gửi cho bạn.',
+          'Nếu đi Chợ Lách hoặc Ba Tri, xa hơn bến cồn Phụng, bạn cứ gửi đúng điểm đến để HTH xác nhận tổng tiền. Với nhà 4 đến 6 người thì chọn [Kia Carnival](/doi-xe/kia-carnival) ngồi khá vừa, nhóm khoảng 10 người có thể đi [Solati D’Car](/doi-xe/hyundai-solati-dcar-limousine), còn đoàn đông hơn thì bạn xem [đội xe 29 và 45 chỗ](/doi-xe). Với lịch trình kiểu này, hình thức hợp lý là [thuê xe theo ngày](/thue-xe-theo-ngay) để tài xế chờ bạn ngay tại bến.',
+        ],
+      },
+      {
+        heading: 'Câu hỏi thường gặp',
+      },
+      {
+        heading: 'Đi Bến Tre mấy tiếng?',
+        level: 3,
+        paragraphs: [
+          'Từ TP.HCM chạy ô tô mất khoảng 2 giờ mỗi chiều. Nếu rơi vào giờ cao điểm sáng hoặc trúng các ngày lễ thì thời gian trên đường có thể lâu hơn.',
+        ],
+      },
+      {
+        heading: 'Đi Bến Tre 1 ngày có đủ không?',
+        level: 3,
+        paragraphs: [
+          'Đủ nếu bạn đi gọn một hướng, ví dụ ra cồn Phụng chơi rồi dùng một bữa trưa miệt vườn. Còn nếu bạn muốn đi thêm Chợ Lách hoặc Ba Tri thì nên thu xếp đi hai ngày cho đỡ vội.',
+        ],
+      },
+      {
+        heading: 'Cồn Phụng và cồn Thới Sơn nên đi cồn nào?',
+        level: 3,
+        paragraphs: [
+          'Cả hai cồn đều có đi xuồng, kẹo dừa và trái cây, riêng cồn Phụng có thêm di tích Đạo Dừa. Với chuyến đi gói gọn một ngày, bạn chỉ cần chọn một cồn là đủ.',
+        ],
+      },
+      {
+        heading: 'Đi Bến Tre nên mua gì về?',
+        level: 3,
+        paragraphs: [
+          'Những món hay được mua mang về gồm kẹo dừa, bánh tráng Mỹ Lồng, bánh phồng Sơn Đốc và đồ thủ công từ dừa. Khi đặt xe, bạn nhớ báo số thùng quà định mang theo để HTH tính sẵn chỗ để đồ.',
+          'Khi đã chốt lịch, bạn có thể [gửi ngày đi, số khách và điểm muốn ghé](/dat-xe) để HTH xếp giờ đón phù hợp.',
+        ],
+      },
+    ],
+    related: [
+      'du-lich-can-tho-mien-tay',
+      'thue-xe-di-mien-tay-tu-tphcm',
+      'cuoi-tuan-tu-tphcm-di-dau-bang-xe-rieng',
+    ],
+    routes: [
+      'sai-gon-di-can-tho',
+    ],
+    vehicles: [
+      'kia-carnival',
+      'hyundai-solati-dcar-limousine',
+      'ford-transit-16-cho',
+    ],
+  },
+  {
     slug: 'di-can-gio-1-ngay-tu-tphcm',
     title: 'Đi Cần Giờ 1 ngày từ TP.HCM: đi đường nào và chơi gì cho đủ?',
     metaTitle: 'Đi Cần Giờ 1 ngày từ TP.HCM: lịch trình và giá thuê xe',
@@ -411,6 +810,334 @@ export const journal2027: Article[] = [
       'kia-carnival',
       'ford-transit-dcar-limousine',
       'hyundai-solati-dcar-limousine',
+    ],
+  },
+  {
+    slug: 'di-phu-yen-tu-tphcm-bang-xe-rieng',
+    title: 'Đi Phú Yên từ Sài Gòn: đường bộ có quá xa không, nên đi bằng gì?',
+    metaTitle: 'Đi Phú Yên từ Sài Gòn: bao nhiêu km, đi bằng gì?',
+    description: 'Đi Phú Yên từ Sài Gòn dài 500 đến 560 km tùy đường, nên tính 9 đến 10 giờ. So sánh máy bay, tàu, xe riêng và lịch 4 ngày, ghé Quy Nhơn.',
+    category: 'Đi đâu',
+    minutes: 4,
+    published: '2026-12-28',
+    lead: 'Đi đường bộ từ Sài Gòn đến Tuy Hòa (Phú Yên) dài 500 đến 560 km tùy cung đường, cả lúc nghỉ ăn nên dự trù 9 đến 10 giờ. Muốn đến nhanh thì bạn bay thẳng Tuy Hòa. Xe riêng hợp hơn khi đoàn đông, muốn ghé Nha Trang hay đi tiếp Quy Nhơn, và chấp nhận dành trọn một ngày cho mỗi chiều đi về.',
+    image: '/img/photos/v1/pages/duong-bien-phu-yen.webp',
+    imageAlt: 'Ford Transit D’Car màu đen dừng bên đường ven biển',
+    sections: [
+      {
+        paragraphs: [
+          'Lưu ý là Phú Yên nay thuộc tỉnh Đắk Lắk, còn Quy Nhơn thuộc tỉnh Gia Lai, nên vé, biển chỉ đường và bản đồ có thể dùng cả tên cũ lẫn tên mới.',
+        ],
+      },
+      {
+        heading: 'Đi Phú Yên bằng gì?',
+        table: {
+          head: [
+            'Cách đi',
+            'Hợp với',
+            'Điểm cần tính',
+          ],
+          rows: [
+            [
+              'Máy bay đến Tuy Hòa',
+              '1 đến 3 người, ít ngày nghỉ',
+              'Thêm thời gian ra sân bay, phải lo xe tại chỗ',
+            ],
+            [
+              'Tàu hỏa đến ga Tuy Hòa',
+              'Người thích nằm nghỉ, đi đêm',
+              'Giờ tàu cố định, từ ga về chỗ ở đi tiếp',
+            ],
+            [
+              'Xe giường nằm',
+              'Đi một mình, hành lý gọn',
+              'Đón trả theo điểm, khó dừng theo ý',
+            ],
+            [
+              'Xe riêng có tài xế',
+              'Gia đình, nhóm 6 người trở lên',
+              'Ngồi lâu, tính thêm đêm nghỉ dọc đường',
+            ],
+          ],
+        },
+      },
+      {
+        heading: 'Vì sao không nên cố chạy một mạch?',
+        paragraphs: [
+          'Nhờ cao tốc nên đoạn cuối đã dễ đi hơn, đoạn Chí Thạnh - Vân Phong qua Đắk Lắk [thông toàn tuyến từ tháng 5/2026](https://vov.vn/xa-hoi/cao-toc-chi-thanh-van-phong-qua-dak-lak-khai-thac-toan-tuyen-tu-ngay-185-post1292463.vov). Dù vậy, tài xế vẫn chỉ được lái liên tục tối đa 4 giờ và [cần được nghỉ đủ giữa các chặng](https://vovgiaothong.vn/newsaudio/tu-hom-nay-1-7-bo-gioi-han-thoi-gian-lai-xe-10-gio-ngay-d53557.html).',
+          'Với quãng đường này, khi đường thoáng xe cũng mất khoảng 7 đến 8 giờ lăn bánh. Chỉ cần đón nhiều điểm, kẹt đường ra khỏi thành phố hay chạy thẳng tới Quy Nhơn (khoảng 600 km) thì một ngày ngồi xe sẽ rất dài. Khi đó, bạn nên chia hai ngày, nghỉ đêm ở Nha Trang (cách TP.HCM khoảng 435 km theo cao tốc, còn khoảng 120 km nữa đến Tuy Hòa), hoặc hỏi nhà xe phương án đổi tài.',
+        ],
+      },
+      {
+        heading: 'Lịch 4 ngày 3 đêm bằng xe riêng',
+        table: {
+          head: [
+            'Ngày',
+            'Hành trình',
+            'Ngủ ở',
+          ],
+          rows: [
+            [
+              'Ngày 1',
+              '5:00 rời TP.HCM, nghỉ giữa đường, chiều đến Tuy Hòa, tối xem tháp Nghinh Phong',
+              'Tuy Hòa',
+            ],
+            [
+              'Ngày 2',
+              'Gành Đá Đĩa (phía bắc, khoảng 35 km), đầm Ô Loan, Bãi Xép',
+              'Tuy Hòa',
+            ],
+            [
+              'Ngày 3',
+              'Mũi Điện đón bình minh (phía nam, khoảng 30 km), Tháp Nhạn',
+              'Tuy Hòa',
+            ],
+            [
+              'Ngày 4',
+              '6:00 lên xe về TP.HCM, đến nơi chiều tối',
+              'Về nhà',
+            ],
+          ],
+        },
+      },
+      {
+        paragraphs: [
+          'Nếu đi được 5 ngày, bạn cứ chuyển đêm thứ ba ra ngủ ở Quy Nhơn, cách Tuy Hòa khoảng 90 đến 100 km, rồi trên đường về ngủ lại Nha Trang một đêm.',
+          'Ngày đầu ngồi xe đường dài, bạn chỉ nên nhận phòng, ăn tối rồi đi dạo nhẹ. Đừng vội đặt tour biển hay lịch ngắm hoàng hôn ở điểm xa ngay buổi chiều vừa tới. Nếu đi cùng người lớn tuổi hoặc trẻ nhỏ, cứ khoảng 2 đến 3 giờ bạn cho cả xe xuống nghỉ một lần sẽ dễ chịu hơn cố chạy đủ 4 giờ.',
+        ],
+      },
+      {
+        heading: 'Mùa nào nên đi?',
+        paragraphs: [
+          'Theo [VnExpress](https://vnexpress.net/cam-nang-du-lich-phu-yen-4465949.html), mùa khô kéo dài từ tháng 1 đến tháng 8, còn khoảng tháng 9 đến tháng 12 là mùa mưa. Kể cả khi đi dịp đầu năm, bạn vẫn nên xem dự báo thời tiết và hỏi xem điểm tham quan còn đón khách không, nhất là những đường dốc ra mũi đá. Giờ mở cửa cùng giá vé Gành Đá Đĩa và Mũi Điện cũng cần xem lại trước ngày đi.',
+        ],
+      },
+      {
+        heading: 'Đi xe gì và giá thế nào?',
+        paragraphs: [
+          'Đi xa nên bạn cứ chọn dư chỗ. Nhóm đến 6 người đi [Kia Carnival](/doi-xe/kia-carnival), còn 7 đến 12 người đi [Hyundai Solati D’Car](/doi-xe/hyundai-solati-dcar-limousine) có trần đứng được, ngồi lâu đỡ gò bó. Đoàn trên 12 người xem [xe 29 và 45 chỗ](/doi-xe).',
+          'Tuyến Phú Yên và Quy Nhơn chưa có giá công bố sẵn nên HTH báo giá riêng theo lịch trình. Giá năm 2027 đã gồm xe, tài xế, nhiên liệu, phí cầu đường và bảo hiểm hành khách, chưa gồm VAT. Tiền ăn nghỉ của tài xế tách thành một dòng riêng, còn ngày lễ giá sẽ xác nhận trong báo giá.',
+          'Lúc hỏi xe, bạn nhớ gửi đủ ngày đi và về, điểm đón, số người, số vali, cùng chuyện có ghé Nha Trang hay Quy Nhơn không. Bạn có thể xem thêm [đường và trạm dừng đi Nha Trang](/cam-nang/sai-gon-di-nha-trang-bao-nhieu-km-may-tieng) và hình thức [thuê xe theo ngày](/thue-xe-theo-ngay).',
+        ],
+      },
+      {
+        heading: 'Câu hỏi thường gặp',
+      },
+      {
+        heading: 'Đi Phú Yên bao nhiêu km?',
+        level: 3,
+        paragraphs: [
+          'Đường bộ từ TP.HCM đến Tuy Hòa dài 500 đến 560 km, tùy bạn đi quốc lộ hay cao tốc và tùy điểm đón. Ra tới Gành Đá Đĩa thì xa thêm khoảng 35 km nữa.',
+        ],
+      },
+      {
+        heading: 'Đi Quy Nhơn bằng ô tô mất bao lâu?',
+        level: 3,
+        paragraphs: [
+          'Quy Nhơn cách TP.HCM khoảng 600 km, cả nghỉ bạn nên tính từ 11 giờ. Nên chia làm hai ngày rồi ngủ lại Nha Trang hoặc Tuy Hòa cho đỡ mệt.',
+        ],
+      },
+      {
+        heading: 'Bay đến Tuy Hòa rồi thuê xe có được không?',
+        level: 3,
+        paragraphs: [
+          'Được bạn nhé, cách này đỡ mệt hơn. Lúc đặt xe, bạn hỏi HTH xem có phục vụ tại Tuy Hòa không, vì xe và giá đều xuất phát từ TP.HCM.',
+        ],
+      },
+      {
+        heading: 'Đi Phú Yên mấy ngày là đủ?',
+        level: 3,
+        paragraphs: [
+          'Đi đường bộ nên dành bốn ngày, còn bay thì ba ngày là đủ. Ít hơn thì thời gian ngồi xe chiếm phần lớn chuyến đi.',
+          'Bạn có thể [gửi lịch trình dự kiến](/dat-xe) để HTH tính ngày chạy rồi gửi báo giá cụ thể.',
+        ],
+      },
+    ],
+    related: [
+      'sai-gon-di-nha-trang-bao-nhieu-km-may-tieng',
+      'du-lich-phan-thiet-mui-ne',
+      'bao-gia-thue-xe-gom-nhung-gi',
+    ],
+    routes: [],
+    vehicles: [
+      'kia-carnival',
+      'ford-transit-dcar-limousine',
+      'hyundai-solati-dcar-limousine',
+    ],
+  },
+  {
+    slug: 'don-khach-ga-t3-tan-son-nhat-o-dau',
+    title: 'Ga T3 Tân Sơn Nhất đón khách ở đâu?',
+    metaTitle: 'Ga T3 Tân Sơn Nhất đón khách ở đâu? Tầng, cột, bãi xe',
+    description: 'Ga T3 có ga đến cho xe cá nhân ở tầng 2; taxi, xe hợp đồng đón ở tầng 1. Xem số cột, hãng bay đi ga này, phí gửi xe và mẫu tin nhắn hẹn.',
+    category: 'Sân bay',
+    minutes: 5,
+    published: '2026-12-28',
+    lead: 'Ga T3 Tân Sơn Nhất đón khách ở hai khu vực riêng biệt: xe cá nhân chạy lên ga đến tầng 2, còn taxi, xe hợp đồng, xe công nghệ và xe buýt thì gom về tầng 1. Theo ghi nhận hồi tháng 3/2026, xe hợp đồng đứng đón tại khu cột 16, taxi xếp từ cột 1 đến 15, riêng xe công nghệ tập trung ở khu cột 34. Tuy vậy, vị trí đón xe vẫn có thể được sắp xếp lại tùy thời điểm, nên khi ra tới sảnh bạn nhớ ngó kỹ biển chỉ dẫn trong ngày đi cho chắc.',
+    image: '/img/photos/v1/transitdcar/02-1600.webp',
+    imageAlt: 'Ford Transit D’Car mở cửa đón khách ở sân bay, vali để cạnh xe',
+    sections: [
+      {
+        heading: 'Chọn đúng điểm đón theo loại xe',
+        table: {
+          head: [
+            'Bạn đi về bằng',
+            'Điểm đón',
+            'Việc cần làm khi ra',
+          ],
+          rows: [
+            [
+              'Xe người nhà',
+              'Ga đến tầng 2 hoặc nhà xe',
+              'Ở trong sảnh đến khi xe báo đã tới',
+            ],
+            [
+              'Xe hợp đồng đã đặt',
+              'Tầng 1, khu cột 16',
+              'Xuống tầng 1, gọi tài xế đọc số cột',
+            ],
+            [
+              'Taxi',
+              'Tầng 1, cột 1 đến 15',
+              'Xếp hàng theo biển',
+            ],
+            [
+              'Xe công nghệ',
+              'Tầng 1, khu cột 34',
+              'Xem điểm đón hiện trên ứng dụng',
+            ],
+          ],
+        },
+      },
+      {
+        paragraphs: [
+          'Cách phân tầng của nhà ga từng được [Tuổi Trẻ mô tả](https://tuoitre.vn/nha-ga-t3-tan-son-nhat-hien-dai-tam-co-nhung-van-con-nhieu-cai-do-20250810223752528.htm), còn vị trí các số cột là theo [ghi nhận của Thanh Niên](https://thanhnien.vn/tiep-dien-ma-tran-don-xe-tai-nha-ga-t3-san-bay-tan-son-nhat-tai-xe-van-bao-gia-tren-troi-18526031422595892.htm). Ở khu vực này cũng có người đứng mời chào đi xe giá cao. Bạn chỉ nên bước lên đúng chiếc xe mang biển số đã được báo trước để yên tâm di chuyển.',
+        ],
+      },
+      {
+        heading: 'Ga T3 đi những hãng nào?',
+        paragraphs: [
+          'Ga T3 là nhà ga phục vụ các chuyến bay nội địa. Hiện Vietnam Airlines, Pacific Airlines, Vasco, Bamboo Airways và Vietravel Airlines đã [chuyển chuyến nội địa sang T3](https://www.sggp.org.vn/nhieu-hang-hang-khong-dong-loat-chuyen-khai-thac-sang-nha-ga-t3-san-bay-tan-son-nhat-post809582.html), trong khi Vietjet vẫn đang ở T1. Riêng các chuyến bay quốc tế thì đi và đến ở ga T2.',
+        ],
+        table: {
+          head: [
+            'Vé của bạn',
+            'Nhà ga thường gặp',
+          ],
+          rows: [
+            [
+              'Vietnam Airlines, Bamboo, Vietravel, Pacific, Vasco bay nội địa',
+              'T3',
+            ],
+            [
+              'Vietjet bay nội địa',
+              'T1',
+            ],
+            [
+              'Chuyến quốc tế',
+              'T2',
+            ],
+          ],
+        },
+      },
+      {
+        paragraphs: [
+          'Vì các hãng vẫn có thể đổi nhà ga khai thác, trước ngày bay bạn nhớ mở lại vé hoặc ứng dụng của hãng để xem lại rồi gửi đúng chữ T1, T2 hay T3 cho người đón khỏi nhầm chỗ.',
+        ],
+      },
+      {
+        heading: 'Ô tô vào đón thì đi lối nào, gửi xe ra sao?',
+        paragraphs: [
+          'Cổng ga T3 nằm trên đường nối Trần Quốc Hoàn. Trường hợp chỉ vào đón rồi đi ngay, bạn chạy theo lối dành riêng cho ô tô ở phần đường dưới cầu vượt. Nếu muốn gửi xe lại để đứng chờ thì đi lên cầu vượt rồi rẽ phải vào nhà xe bên trong khu T3. Khi ở trên cầu, nhớ canh đúng hướng vì lối rẽ trái dẫn vào ga đến tầng 2, còn đi thẳng lên tầng 3 là ga đi và bạn sẽ phải vòng lại.',
+          'Về mức phí, theo [hướng dẫn của Tuổi Trẻ từ tháng 5/2025](https://tuoitre.vn/cach-di-nha-ga-t3-tan-son-nhat-khong-bi-lac-loi-noi-gui-xe-don-taxi-20250523195504237.htm), ô tô dưới 9 chỗ gửi tại đây tính 25.000 đồng cho giờ đầu và 5.000 đồng mỗi 30 phút tiếp theo. Lúc chạy vào, bạn vẫn nên nhìn bảng giá niêm yết ở cổng vì mức thu có thể đã đổi.',
+          'Ước tính nhanh để bạn dễ tính chi phí: gửi 1 giờ là 25.000 đồng, 2 giờ là 35.000 đồng, còn 3 giờ là 45.000 đồng. Nếu chuyến bay bị trễ, người nhà cứ chờ ở ngoài khu sân bay rồi hãy chạy vào khi khách báo đã lấy xong hành lý cho đỡ tốn phí gửi xe.',
+        ],
+      },
+      {
+        heading: 'Mẫu tin nhắn hẹn đón ở T3',
+        paragraphs: [
+          'Bạn có thể gửi sẵn đoạn tin nhắn này trước khi khách lên máy bay để lúc hạ cánh hai bên dễ gặp nhau:',
+          '“Anh bay đến ga T3. Lấy vali xong anh xuống tầng 1, đến cột 16 rồi gọi số này. Xe màu đen, biển số tôi nhắn khi xe tới.”',
+          'Để tài xế dễ sắp xếp, bạn cần báo trước số hiệu chuyến bay, ngày giờ đến, tên khách, số điện thoại liên lạc được tại Việt Nam và số lượng vali. Khách di chuyển từ tầng 2 xuống tầng 1 bằng thang cuốn hoặc thang máy, mà vào giờ đông có thể phải đứng chờ, nên đừng hẹn sát từng phút.',
+          'Trường hợp người đi là ông bà lớn tuổi hoặc mang theo nhiều vali, bạn cứ hỏi trước xem tài xế có thể vào đến khu vực nào để hỗ trợ. Cách chuẩn bị bảng tên và theo dõi giờ hạ cánh cũng đã có trong bài [đón khách sân bay Tân Sơn Nhất](/cam-nang/don-khach-san-bay-tan-son-nhat).',
+        ],
+      },
+      {
+        heading: 'Giá xe HTH đón sân bay về trung tâm',
+        table: {
+          head: [
+            'Loại xe',
+            '1 chiều',
+          ],
+          rows: [
+            [
+              'BMW 5 Series',
+              '1.500.000đ',
+            ],
+            [
+              'Kia Carnival',
+              '1.100.000đ',
+            ],
+            [
+              'Solati D’Car',
+              '1.300.000đ',
+            ],
+            [
+              'Thaco 29 chỗ',
+              '1.500.000đ',
+            ],
+          ],
+        },
+      },
+      {
+        paragraphs: [
+          'Mức giá năm 2027 của HTH đã gồm xe, tài xế, nhiên liệu, phí cầu đường và bảo hiểm hành khách, nhưng chưa gồm VAT. Riêng vào ngày lễ, giá sẽ được xác nhận cụ thể trong báo giá. Còn điểm hẹn cũng như phí phát sinh trong sân bay, bạn cứ hỏi HTH ngay khi đặt xe.',
+          'Về sức chứa, [BMW 5 Series](/doi-xe/bmw-520i) chở vừa 3 khách cùng 2 vali lớn, trong khi [Kia Carnival](/doi-xe/kia-carnival) đi được 6 khách kèm 4 vali lớn. Nếu đoàn đông hơn, bạn tham khảo [cách chọn xe theo số vali](/cam-nang/chon-xe-theo-so-vali) để dễ tính. Khi cần ước lượng thời gian di chuyển vào phố, bạn xem thêm bài [từ Tân Sơn Nhất về trung tâm mất bao lâu](/cam-nang/tan-son-nhat-ve-trung-tam-mat-bao-lau).',
+        ],
+      },
+      {
+        heading: 'Câu hỏi thường gặp',
+      },
+      {
+        heading: 'Nhà ga T3 đón xe công nghệ ở đâu?',
+        level: 3,
+        paragraphs: [
+          'Điểm đón nằm ở tầng 1, theo ghi nhận gần nhất là khu cột 34. Khi đặt xe, bạn cứ làm theo đúng điểm đón đang hiện trên ứng dụng vì vị trí này vẫn có thể đổi.',
+        ],
+      },
+      {
+        heading: 'Ga T3 có đón chuyến quốc tế không?',
+        level: 3,
+        paragraphs: [
+          'Không, ga T3 chỉ phục vụ các chuyến bay nội địa. Khách bay quốc tế đều đi và đến qua ga T2.',
+        ],
+      },
+      {
+        heading: 'Vietjet đi ga T3 hay T1?',
+        level: 3,
+        paragraphs: [
+          'Các chuyến bay nội địa của Vietjet hiện dùng ga T1. Bạn vẫn cần kiểm tra lại trên vé vì phía sân bay có nghiên cứu chuyển một phần chuyến sang T3.',
+        ],
+      },
+      {
+        heading: 'Bãi đậu xe ga T3 ở đâu?',
+        level: 3,
+        paragraphs: [
+          'Nhà xe nằm ngay trong khu T3, phía bên trái sảnh, đi bộ vài phút là vào tới ga. Nếu đi ô tô, bạn cứ chạy lên cầu vượt rồi rẽ phải là có lối vào bãi.',
+          'Bạn gửi số hiệu chuyến bay, số khách và số vali rồi [đặt xe đón tại T3](/dat-xe) để HTH xác nhận điểm hẹn cho thuận tiện.',
+        ],
+      },
+    ],
+    related: [
+      'don-khach-san-bay-tan-son-nhat',
+      'tan-son-nhat-ve-trung-tam-mat-bao-lau',
+      'chon-xe-theo-so-vali',
+    ],
+    routes: [],
+    vehicles: [
+      'kia-carnival',
+      'ford-transit-dcar-limousine',
+      'bmw-520i',
     ],
   },
   {
@@ -672,6 +1399,352 @@ export const journal2027: Article[] = [
     vehicles: [
       'kia-carnival',
       'ford-transit-16-cho',
+      'thaco-29-cho',
+    ],
+  },
+  {
+    slug: 'phi-cao-toc-tu-tphcm-theo-tuyen-va-loai-xe',
+    title: 'Phí cao tốc từ TP.HCM theo từng tuyến và loại xe',
+    metaTitle: 'Phí cao tốc từ TP.HCM 2027: xe 4, 7, 16, 29, 45 chỗ',
+    description: 'Phí cao tốc từ TP.HCM đi Vũng Tàu, Phan Thiết, Đà Lạt, Nha Trang, Cần Thơ cho xe 4 đến 45 chỗ, có bảng cộng sẵn từng chuyến và đoạn chưa thu phí.',
+    category: 'Tuyến đường',
+    minutes: 6,
+    published: '2026-12-28',
+    lead: 'Nếu bạn chạy xe 4 đến 7 chỗ một chiều từ TP.HCM, tiền phí cao tốc rơi vào khoảng 45.000 đồng khi đi Vũng Tàu, 114.000 đồng nếu đi Đà Lạt, 115.000 đồng đi Cần Thơ, 216.000 đồng đi Phan Thiết và lên tới 519.000 đồng cho chặng đi Nha Trang.',
+    image: '/img/photos/v1/pages/cao-toc-dong-lua.webp',
+    imageAlt: 'Cao tốc bốn làn chạy giữa ruộng lúa và hàng dừa vào sáng sớm',
+    sections: [
+      {
+        paragraphs: [
+          'Toàn bộ con số dưới đây được kiểm tra vào ngày 27/12/2026. Bạn cũng lưu ý là từ 1/1/2027 thuế VAT trở lại mức 10%, nên mức phí ở vài tuyến có thể nhích lên. Ví dụ đoạn Trung Lương - Mỹ Thuận đang tính VAT 8%, nếu đổi sang 10% thì xe 4 đến 7 chỗ trả khoảng 117.000 đồng (ước tính).',
+        ],
+      },
+      {
+        heading: 'Xe của bạn thuộc nhóm phí nào?',
+        paragraphs: [
+          'Trên các tuyến có trong bài này, xe chở khách được chia thành ba nhóm tính phí dựa theo số chỗ ngồi. Xe 4 chỗ và xe 7 chỗ trả bằng nhau, còn xe 16 chỗ cũng đóng ngang với xe 29 chỗ.',
+        ],
+        table: {
+          head: [
+            'Nhóm phí',
+            'Số chỗ',
+            'Xe thường gặp',
+          ],
+          rows: [
+            [
+              'Nhóm 1',
+              'Dưới 12 chỗ',
+              'Xe 4, 5, 7 chỗ, Kia Carnival',
+            ],
+            [
+              'Nhóm 2',
+              'Từ 12 đến 30 chỗ',
+              'Xe 16 chỗ, xe 29 chỗ',
+            ],
+            [
+              'Nhóm 3',
+              'Từ 31 chỗ trở lên',
+              'Xe 45 chỗ',
+            ],
+          ],
+        },
+      },
+      {
+        paragraphs: [
+          'Riêng với xe limousine được cải tạo từ xe 16 chỗ, bạn cần xem số người được phép chở ghi trên giấy đăng kiểm để biết chính xác xe thuộc nhóm nào.',
+        ],
+      },
+      {
+        heading: 'Bảng phí từng đoạn cao tốc',
+        paragraphs: [
+          'Đơn vị trong bảng tính bằng đồng cho một lượt đi hết đoạn. Vì các tuyến thu phí theo quãng đường thực đi, nên nếu bạn tách ra sớm hơn thì số tiền phải trả cũng ít hơn.',
+        ],
+        table: {
+          head: [
+            'Đoạn cao tốc',
+            '4 đến 7 chỗ',
+            '16 và 29 chỗ',
+            '45 chỗ',
+            'Áp dụng',
+          ],
+          rows: [
+            [
+              'TP.HCM (Long Phước) đến quốc lộ 51',
+              '43.766',
+              '65.648',
+              '87.531',
+              'Từ 5/5/2025, VAT 8%',
+            ],
+            [
+              'Như trên, biểu VAT 10%',
+              '44.576',
+              '66.864',
+              '89.152',
+              'Khi hết giảm thuế',
+            ],
+            [
+              'TP.HCM (Long Phước) đến cao tốc Phan Thiết',
+              '86.047',
+              '129.070',
+              '172.093',
+              'Từ 5/5/2025, VAT 8%',
+            ],
+            [
+              'Như trên, biểu VAT 10%',
+              '87.640',
+              '131.460',
+              '175.280',
+              'Khi hết giảm thuế',
+            ],
+            [
+              'TP.HCM (Long Phước) đến Dầu Giây',
+              '112.126',
+              '168.188',
+              '224.251',
+              'Từ 5/5/2025, VAT 8%',
+            ],
+            [
+              'Như trên, biểu VAT 10%',
+              '114.202',
+              '171.303',
+              '228.404',
+              'Khi hết giảm thuế',
+            ],
+            [
+              'Dầu Giây đến Phan Thiết',
+              '128.700',
+              '193.050',
+              '257.400',
+              'Từ 2/3/2026',
+            ],
+            [
+              'Phan Thiết đến Vĩnh Hảo',
+              '90.556',
+              '135.834',
+              '181.112',
+              'Từ 2/3/2026',
+            ],
+            [
+              'Vĩnh Hảo đến Cam Lâm',
+              '130.000',
+              '170.000',
+              '222.000',
+              'Từ 28/5/2024',
+            ],
+            [
+              'Cam Lâm đến Nha Trang',
+              '81.904',
+              '106.475',
+              '139.236',
+              'Từ 26/4/2024',
+            ],
+            [
+              'Trung Lương đến Mỹ Thuận',
+              '115.172',
+              '172.731',
+              '189.255',
+              'Từ 1/11/2025, VAT 8%',
+            ],
+            [
+              'Bến Lức đến Long Thành',
+              '111.694',
+              '167.540',
+              '223.387',
+              'Toàn tuyến từ 1/10/2026, VAT 8%',
+            ],
+          ],
+        },
+      },
+      {
+        paragraphs: [
+          'Về nguồn số liệu, ba chặng trên tuyến Long Thành - Dầu Giây được lấy từ [biểu phí của VEC đăng trên Báo Quân đội nhân dân](https://www.qdnd.vn/kinh-te/tin-tuc/dieu-chinh-phi-su-dung-duong-bo-tren-cao-toc-tp-ho-chi-minh-long-thanh-dau-giay-822657), trong đó có sẵn cả hai mức thuế để bạn tiện đối chiếu. Còn hai đoạn Dầu Giây - Phan Thiết và Phan Thiết - Vĩnh Hảo được tính theo [đơn giá 1.300 và 900 đồng mỗi km cho xe con](https://plo.vn/chi-tiet-ve-muc-thu-phi-tren-5-tuyen-cao-toc-bac-nam-tu-1-3-2026-post896940.html), sau đó nhóm 2 nhân 1,5 và nhóm 3 nhân 2.',
+          'Riêng hai đoạn Vĩnh Hảo - Cam Lâm và Cam Lâm - Nha Trang trước đây từng dự kiến tăng giá từ ngày 1/1/2027. Tuy nhiên, theo [tin ngày 17/12/2026](https://cafef.vn/4-tuyen-cao-toc-lui-thoi-diem-tang-gia-dich-vu-su-dung-duong-bo-188261217100835321.chn), cả hai đoạn này đã lùi sang ngày 1/6/2027.',
+        ],
+      },
+      {
+        heading: 'Cộng sẵn phí cho từng chuyến đi',
+        paragraphs: [
+          'Để bạn khỏi mất công tự cộng từng đoạn, bảng dưới đây tính sẵn phí một chiều và làm tròn đến nghìn đồng. Phần Long Thành - Dầu Giây đang dùng biểu VAT 10%, còn các đoạn khác tính theo mức đang công bố. Nếu bạn đi và về cùng một đường thì cứ nhân đôi con số lên.',
+        ],
+        table: {
+          head: [
+            'Chuyến từ TP.HCM',
+            'Các đoạn phải trả',
+            '4 đến 7 chỗ',
+            '16 và 29 chỗ',
+            '45 chỗ',
+          ],
+          rows: [
+            [
+              'Vũng Tàu',
+              'Long Phước đến quốc lộ 51',
+              '45.000',
+              '67.000',
+              '89.000',
+            ],
+            [
+              'Phan Thiết',
+              'Long Thành, Dầu Giây - Phan Thiết',
+              '216.000',
+              '325.000',
+              '433.000',
+            ],
+            [
+              'Đà Lạt',
+              'Long Phước đến Dầu Giây, rồi quốc lộ 20',
+              '114.000',
+              '171.000',
+              '228.000',
+            ],
+            [
+              'Nha Trang',
+              'Đi suốt cao tốc đến Nha Trang',
+              '519.000',
+              '737.000',
+              '975.000',
+            ],
+            [
+              'Cần Thơ',
+              'Trung Lương - Mỹ Thuận',
+              '115.000',
+              '173.000',
+              '189.000',
+            ],
+          ],
+        },
+      },
+      {
+        paragraphs: [
+          'Lưu ý là bảng trên chỉ tính riêng phần cao tốc, chưa gồm các trạm thu phí trên quốc lộ nếu chuyến đi có đi qua.',
+          'Khi chia tiền theo đầu người thì đi xe đông khách có lợi hơn khá rõ. Chẳng hạn với chuyến đi Phan Thiết, một xe 7 chỗ chở 6 khách tốn khoảng 36.000 đồng tiền cao tốc mỗi người cho một chiều. Trong khi đó, xe 45 chỗ chở 40 khách chỉ rơi vào khoảng 11.000 đồng mỗi người.',
+        ],
+      },
+      {
+        heading: 'Đoạn nào hiện chưa thu phí?',
+        list: [
+          'TP.HCM - Trung Lương: tuyến này đã dừng thu phí từ năm 2019. Hiện đường đang được mở rộng, dự kiến làm xong vào năm 2028 rồi mới thu phí hoàn vốn.',
+          'Mỹ Thuận - Cần Thơ: tính đến 27/12/2026 chưa thu phí. Theo [VietnamPlus ngày 2/12/2026](https://www.vietnamplus.vn/thong-nhat-mo-rong-cao-toc-my-thuan-can-tho-len-6-lan-xe-theo-hinh-thuc-ppp-post1151796.vnp), đoạn này chưa có trạm thu phí; phương án mở rộng lên 6 làn đang được xem xét, dự kiến thu phí từ tháng 4/2029.',
+          'Cần Thơ - Cà Mau: từng dự định thu từ ngày 15/9/2026 rồi hoãn lại, đến giờ vẫn chưa thấy công bố ngày mới.',
+          'Biên Hòa - Vũng Tàu: trên chính tuyến này hiện chưa thu tiền, nhưng phần chạy qua cao tốc Long Thành vẫn tính phí. Tính đến 27/12/2026 mới chỉ có xe dưới 9 chỗ được vào, [dự kiến mở cho mọi ô tô từ 31/12](https://www.sggp.org.vn/san-sang-dua-vao-khai-thac-thong-suot-cac-du-an-thanh-phan-cao-toc-bien-hoa-vung-tau-post888778.html). Bạn có thể xem thêm [điều kiện đi cao tốc Biên Hòa - Vũng Tàu](/cam-nang/cao-toc-bien-hoa-vung-tau-di-duoc-chua).',
+        ],
+      },
+      {
+        paragraphs: [
+          'Nếu muốn biết tuyến nào đã thông và tuyến nào vẫn còn thi công, bạn mở [bản đồ các tuyến cao tốc quanh TP.HCM](/cam-nang/cac-tuyen-cao-toc-quanh-tphcm-2027) để xem cho tiện.',
+        ],
+      },
+      {
+        heading: 'Trả phí bằng cách nào?',
+        paragraphs: [
+          'Các đoạn có thu phí đều thu phí điện tử không dừng (ETC), nên xe phải dán thẻ và trong tài khoản phải có đủ tiền trước khi chạy vào cao tốc. Nếu bạn tự lái xe 7 chỗ đi Nha Trang rồi quay về, bạn nên nạp sẵn khoảng 1.050.000 đồng trong tài khoản cho riêng phần cao tốc.',
+        ],
+      },
+      {
+        heading: 'Thuê xe có tài xế thì có trả thêm phí cao tốc không?',
+        paragraphs: [
+          'Với HTH thì bạn không phải trả thêm khoản này. Giá báo đã gồm xe, tài xế, nhiên liệu, phí cầu đường và bảo hiểm hành khách, nhưng chưa gồm VAT. Riêng những chuyến đi từ 2 ngày trở lên sẽ có thêm một dòng riêng cho chi phí ăn nghỉ của tài xế.',
+        ],
+        table: {
+          head: [
+            'Loại xe',
+            'Vũng Tàu (1 ngày)',
+            'Phan Thiết (1 ngày)',
+            'Cần Thơ (1 ngày)',
+          ],
+          rows: [
+            [
+              'Kia Carnival',
+              '3.200.000đ',
+              '4.500.000đ',
+              '4.500.000đ',
+            ],
+            [
+              'Solati D’Car',
+              '3.500.000đ',
+              '5.000.000đ',
+              '4.800.000đ',
+            ],
+            [
+              'Thaco 29 chỗ',
+              '4.200.000đ',
+              '7.500.000đ',
+              '6.000.000đ',
+            ],
+            [
+              'Universe 45 chỗ',
+              '5.500.000đ',
+              '8.500.000đ',
+              '7.500.000đ',
+            ],
+          ],
+        },
+      },
+      {
+        paragraphs: [
+          'Một điều bạn nhớ làm khi so báo giá của nhiều nơi là hỏi xem phí cầu đường đã nằm trong giá hay chưa. Với xe 45 chỗ đi Phan Thiết cả đi lẫn về, riêng khoản này đã khoảng 865.000 đồng. Những mục khác bạn nên hỏi thêm có trong bài [báo giá thuê xe gồm những gì](/cam-nang/bao-gia-thue-xe-gom-nhung-gi), còn giá các tuyến đường khác nằm ở [bảng giá HTH](/bang-gia).',
+        ],
+      },
+      {
+        heading: 'Câu hỏi thường gặp',
+      },
+      {
+        heading: 'Phí cao tốc TP.HCM đi Vũng Tàu bao nhiêu?',
+        level: 3,
+        paragraphs: [
+          'Chạy từ Long Phước đến quốc lộ 51, xe 4 đến 7 chỗ trả khoảng 45.000 đồng một chiều. Với xe 16 và 29 chỗ thì mức phí khoảng 67.000 đồng, còn xe 45 chỗ khoảng 89.000 đồng khi tính theo biểu VAT 10%.',
+        ],
+      },
+      {
+        heading: 'Phí cao tốc Long Thành Dầu Giây xe 16 chỗ là bao nhiêu?',
+        level: 3,
+        paragraphs: [
+          'Xe 16 chỗ đi suốt từ Long Phước đến Dầu Giây trả 168.188 đồng với VAT 8% và 171.303 đồng với VAT 10%. Trường hợp xe rẽ sang cao tốc Phan Thiết, phần đi qua tuyến Long Thành là 129.070 hoặc 131.460 đồng.',
+        ],
+      },
+      {
+        heading: 'Phí cao tốc từ TP.HCM đi Đà Lạt hết bao nhiêu?',
+        level: 3,
+        paragraphs: [
+          'Từ TP.HCM đi Đà Lạt, xe 4 đến 7 chỗ trả khoảng 114.000 đồng phí cao tốc một chiều. Sau đó xe chạy tiếp theo quốc lộ 20 vì chưa có cao tốc đi suốt. Lộ trình có trong trang [xe từ Sài Gòn đi Đà Lạt](/tuyen-duong/sai-gon-di-da-lat).',
+        ],
+      },
+      {
+        heading: 'Phí cao tốc Trung Lương Mỹ Thuận xe 7 chỗ bao nhiêu?',
+        level: 3,
+        paragraphs: [
+          'Đi toàn tuyến từ Trung Lương đến Mỹ Thuận, xe 7 chỗ trả 115.172 đồng cho một lượt. Mức phí này áp dụng từ ngày 1/11/2025 và đã gồm VAT 8%.',
+        ],
+      },
+      {
+        heading: 'Phí cao tốc Sài Gòn Nha Trang tổng cộng bao nhiêu?',
+        level: 3,
+        paragraphs: [
+          'Nếu bạn đi cao tốc suốt đến Nha Trang, xe 4 đến 7 chỗ tốn khoảng 519.000 đồng một chiều. Ở nhóm xe lớn hơn, xe 16 và 29 chỗ khoảng 737.000 đồng, còn xe 45 chỗ khoảng 975.000 đồng.',
+        ],
+      },
+      {
+        heading: 'Phí cao tốc Bến Lức Long Thành là bao nhiêu?',
+        level: 3,
+        paragraphs: [
+          'Đi suốt cao tốc Bến Lức - Long Thành, xe dưới 12 chỗ trả 111.694 đồng, xe từ 12 đến 30 chỗ trả 167.540 đồng và xe từ 31 chỗ trả 223.387 đồng. Các mức phí này đều đã gồm VAT 8%.',
+          'Nếu không muốn tự cộng từng trạm, bạn cứ [gửi điểm đón, điểm đến và số khách cho HTH](/dat-xe) để nhận một mức giá đã gồm phí cầu đường.',
+        ],
+      },
+    ],
+    related: [
+      'cac-tuyen-cao-toc-quanh-tphcm-2027',
+      'cao-toc-bien-hoa-vung-tau-di-duoc-chua',
+      'khoang-cach-tu-tphcm-den-cac-noi',
+    ],
+    routes: [
+      'sai-gon-di-vung-tau',
+      'sai-gon-di-phan-thiet',
+      'sai-gon-di-da-lat',
+      'sai-gon-di-nha-trang',
+    ],
+    vehicles: [
+      'kia-carnival',
+      'hyundai-solati-dcar-limousine',
       'thaco-29-cho',
     ],
   },
@@ -1559,6 +2632,7 @@ export const journal2027: Article[] = [
     related: [
       'cuoi-tuan-tu-tphcm-di-dau-bang-xe-rieng',
       'cac-tuyen-cao-toc-quanh-tphcm-2027',
+      'phi-cao-toc-tu-tphcm-theo-tuyen-va-loai-xe',
     ],
     routes: [
       'sai-gon-di-da-lat',
