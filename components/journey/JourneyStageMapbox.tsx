@@ -1,5 +1,8 @@
 'use client';
 
+import { intlLocale, type Translate } from '@/lib/translate';
+import { useTranslations } from '@/components/site/Translations';
+
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { preconnect } from 'react-dom';
 import Image from 'next/image';
@@ -436,7 +439,7 @@ const labelColor = '#FFF6E8';
 const labelHalo = 'rgba(40, 28, 36, 0.75)';
 
 /** Our own sources and layers on top of the basemap. */
-function overlayLayers(locale: Locale): LayerSpecification[] {
+function overlayLayers(locale: Locale, text: Translate): LayerSpecification[] {
   const font = ['DIN Pro Bold', 'Arial Unicode MS Bold'];
   return [
     {
@@ -620,7 +623,7 @@ function overlayLayers(locale: Locale): LayerSpecification[] {
       id: 'jm-origin', type: 'symbol', source: 'jm-origin',
       layout: {
         'icon-image': 'jm-origin', 'icon-anchor': 'bottom', 'icon-allow-overlap': true, 'icon-size': 1,
-        'text-field': locale === 'en' ? originInfo.name.en : originInfo.name.vi,
+        'text-field': locale !== 'vi' ? text(originInfo.name.en) : originInfo.name.vi,
         'text-font': font, 'text-size': 13.5, 'text-anchor': 'top', 'text-offset': [0, 0.3], 'text-optional': true,
       },
       paint: { 'text-color': labelColor, 'text-halo-color': labelHalo, 'text-halo-width': 1.6 },
@@ -639,10 +642,12 @@ function overlayLayers(locale: Locale): LayerSpecification[] {
 const emptyFC = (): GeoJSON.FeatureCollection => ({ type: 'FeatureCollection', features: [] });
 
 export default function JourneyStageMapbox({ locale = 'vi' }: { locale?: Locale }) {
-  const c = C[locale];
-  const en = locale === 'en';
-  const t = useCallback((x: { vi: string; en: string }) => (en ? x.en : x.vi), [en]);
-  const name = useCallback((p: MapPoint) => (en ? p.j.name.en : p.j.name.vi), [en]);
+  const { text, data } = useTranslations(locale);
+  // The map effect depends on a stable copy object.
+  const c = useMemo(() => data(C[locale === 'vi' ? 'vi' : 'en']), [data, locale]);
+  const en = locale !== 'vi';
+  const t = useCallback((x: { vi: string; en: string }) => (en ? text(x.en) : x.vi), [en, text]);
+  const name = useCallback((p: MapPoint) => (en ? text(p.j.name.en) : p.j.name.vi), [en, text]);
   const reduced = usePrefersReducedMotion();
 
   const frameRef = useRef<HTMLDivElement | null>(null);
@@ -724,7 +729,7 @@ export default function JourneyStageMapbox({ locale = 'vi' }: { locale?: Locale 
     const map = mapRef.current;
     if (!map) return;
     const st = stateRef.current;
-    for (const layer of overlayLayers(locale)) {
+    for (const layer of overlayLayers(locale, text)) {
       if (!map.getLayer(layer.id)) continue;
       const l = layer as unknown as { filter?: unknown; paint?: Record<string, unknown>; layout?: Record<string, unknown> };
       if (usesState(l.filter)) map.setFilter(layer.id, bindState(l.filter, st) as never);
@@ -1193,7 +1198,7 @@ export default function JourneyStageMapbox({ locale = 'vi' }: { locale?: Locale 
       type: 'FeatureCollection',
       features: PLACES.map((pl) => ({
         type: 'Feature',
-        properties: { name: en ? pl.en : pl.vi, kind: pl.kind },
+        properties: { name: en ? text(pl.en) : pl.vi, kind: pl.kind },
         geometry: { type: 'Point', coordinates: pl.at },
       })),
     });
@@ -1205,7 +1210,7 @@ export default function JourneyStageMapbox({ locale = 'vi' }: { locale?: Locale 
       features: points.map((p) => ({
         type: 'Feature',
         properties: {
-          id: p.j.id, region: p.j.region, name: en ? p.j.name.en : p.j.name.vi,
+          id: p.j.id, region: p.j.region, name: en ? text(p.j.name.en) : p.j.name.vi,
           icon: `jm-d-${p.j.id}`, iconActive: `jm-da-${p.j.id}`, sort: p.j.tier * 10 + p.rank / 10,
         },
         geometry: { type: 'Point', coordinates: coordsOf(p) },
@@ -1216,7 +1221,7 @@ export default function JourneyStageMapbox({ locale = 'vi' }: { locale?: Locale 
       type: 'FeatureCollection',
       features: sights.map((s) => ({
         type: 'Feature',
-        properties: { id: s.id, dest: s.destination, name: en ? s.en : s.vi, photo: `jm-s-${s.id}`, glyph: `jm-k-${s.kind}` },
+        properties: { id: s.id, dest: s.destination, name: en ? text(s.en) : s.vi, photo: `jm-s-${s.id}`, glyph: `jm-k-${s.kind}` },
         geometry: { type: 'Point', coordinates: [s.lon, s.lat] },
       })),
     });
@@ -1225,12 +1230,12 @@ export default function JourneyStageMapbox({ locale = 'vi' }: { locale?: Locale 
       type: 'FeatureCollection',
       features: geo.peaks.map((pk) => ({
         type: 'Feature',
-        properties: { id: pk.id, name: en ? pk.en : pk.vi, h: `${pk.height.toLocaleString(en ? 'en-US' : 'vi-VN')} m` },
+        properties: { id: pk.id, name: en ? text(pk.en) : pk.vi, h: `${text('{height} m', { height: pk.height.toLocaleString(intlLocale(locale)) })}` },
         geometry: { type: 'Point', coordinates: [pk.lon, pk.lat] },
       })),
     });
     const before = map.getLayer(MB_BEFORE) ? MB_BEFORE : undefined;
-    for (const layer of overlayLayers(locale)) {
+    for (const layer of overlayLayers(locale, text)) {
       if (map.getLayer(layer.id)) continue;
       map.addLayer(withEmissive(bindState(layer, stateRef.current)) as never, layer.type === 'symbol' ? undefined : before);
     }
@@ -1608,7 +1613,7 @@ export default function JourneyStageMapbox({ locale = 'vi' }: { locale?: Locale 
         const isPeak = pin.startsWith('peak:');
         const s = isPeak ? null : sightById[pin];
         const pk = isPeak ? geoRef.current?.peaks.find((x) => x.id === pin.slice(5)) : null;
-        const label = s ? (en ? s.en : s.vi) : pk ? `${en ? pk.en : pk.vi} · ${pk.height.toLocaleString(en ? 'en-US' : 'vi-VN')} m` : '';
+        const label = s ? (en ? text(s.en) : s.vi) : pk ? `${en ? text(pk.en) : pk.vi} · ${text('{height} m', { height: pk.height.toLocaleString(intlLocale(locale)) })}` : '';
         const kind: LandmarkKind = s?.kind ?? 'nature';
         const icon = `jm-p-${pin}-${n}`;
         const glyph = n ? `jm-g-${kind}-${n}` : `jm-k-${kind}`;
@@ -1800,7 +1805,7 @@ export default function JourneyStageMapbox({ locale = 'vi' }: { locale?: Locale 
     const x = p.extra;
     const regionName = regions.find((r) => r.id === j.region)!.name;
     const displayName = name(p);
-    const placeName = f.place ? (en ? f.place.en : f.place.vi) : displayName;
+    const placeName = f.place ? (en ? text(f.place.en) : f.place.vi) : displayName;
     const options = vehiclesFor(group);
     const primary = options[0];
     const primaryPrice = primary ? priceFor(f, primary, roundTrip, x.nights) : null;
@@ -1854,23 +1859,23 @@ export default function JourneyStageMapbox({ locale = 'vi' }: { locale?: Locale 
             </span>
             <span>
               <strong>{flying ? c.flyStop : c.fly}</strong>
-              <small>{c.flyHint(f.km)}</small>
+              <small>{en ? text('Follow the car for {km} km from District 1', { km: f.km.toLocaleString(locale) }) : c.flyHint(f.km)}</small>
             </span>
           </button>
 
           <dl className={`${styles.stats3} ${styles.in}`} style={{ ['--i' as string]: 2 }}>
             <div>
               <dt>{c.distance}</dt>
-              <dd className="u-num">{f.km} <small>km</small></dd>
+              <dd className="u-num">{f.km.toLocaleString(locale)} <small>{text('km')}</small></dd>
             </div>
             <div>
               <dt>{c.time}</dt>
-              <dd className="u-num">{formatDuration(f.minutes, locale)}</dd>
+              <dd className="u-num">{formatDuration(f.minutes, locale, text)}</dd>
               <dd className={styles.statNote}>{f.measured ? c.measured : c.estimate}</dd>
             </div>
             <div>
               <dt>{c.days}</dt>
-              <dd className={styles.statText}>{daysLabel(x.nights, locale)}</dd>
+              <dd className={styles.statText}>{daysLabel(x.nights, locale, text)}</dd>
             </div>
           </dl>
 
@@ -1944,9 +1949,9 @@ export default function JourneyStageMapbox({ locale = 'vi' }: { locale?: Locale 
 
           {tab === 'plan' ? (
             <div className={styles.tabBody} role="tabpanel" key="plan">
-              {itinerary(p).map((d) => (
+              {itinerary(p, text).map((d) => (
                 <div key={d.day} className={`${styles.day} ${styles.in}`} style={{ ['--i' as string]: d.day }}>
-                  <div className={styles.dayHead}>{c.day(d.day)}</div>
+                  <div className={styles.dayHead}>{en ? text('Day {n}', { n: d.day }) : c.day(d.day)}</div>
                   <ol className={styles.timeline}>
                     {d.steps.map((s, i) => (
                       <li key={i} data-kind={s.kind}>
@@ -1974,7 +1979,7 @@ export default function JourneyStageMapbox({ locale = 'vi' }: { locale?: Locale 
                 <span className={styles.groupLabel}>{c.howMany}</span>
                 <div className={styles.stepper}>
                   <button type="button" onClick={() => setGroup((n) => Math.max(1, n - 1))} aria-label={c.fewer}>−</button>
-                  <output className="u-num" aria-live="polite">{group} <small>{c.people}</small></output>
+                  <output className="u-num" aria-live="polite">{en ? text(group === 1 ? '{count} person' : '{count} people', { count: group }) : <>{group} <small>{c.people}</small></>}</output>
                   <button type="button" onClick={() => setGroup((n) => Math.min(120, n + 1))} aria-label={c.more}>+</button>
                 </div>
               </div>
@@ -2000,7 +2005,7 @@ export default function JourneyStageMapbox({ locale = 'vi' }: { locale?: Locale 
                     </div>
                     <div className={styles.vehicleBody}>
                       <span className={styles.vehicleTag}>{i === 0 ? c.recommended : c.alt}</span>
-                      <h4>{o.count > 1 ? `${o.count} × ` : ''}{en ? v.nameEn : v.name}</h4>
+                      <h4>{o.count > 1 ? `${o.count} × ` : ''}{en ? text(v.nameEn) : v.name}</h4>
                       <p>{t(o.why)}</p>
                       <div className={styles.vehiclePrice}>
                         {price ? (
@@ -2014,7 +2019,7 @@ export default function JourneyStageMapbox({ locale = 'vi' }: { locale?: Locale 
                   </div>
                 );
               }) : <p className={styles.note}>{c.tooMany}</p>}
-              {x.nights > 0 && roundTrip ? <p className={styles.planNote}>{c.multiDay(daysLabel(x.nights, locale))}</p> : null}
+              {x.nights > 0 && roundTrip ? <p className={styles.planNote}>{en ? text('The return price covers {stay}, with the car and chauffeur staying with you. The chauffeur’s meals and lodging are listed separately in the quote.', { stay: daysLabel(x.nights, locale, text) }) : c.multiDay(daysLabel(x.nights, locale, text))}</p> : null}
             </div>
           ) : null}
 
@@ -2027,12 +2032,12 @@ export default function JourneyStageMapbox({ locale = 'vi' }: { locale?: Locale 
 
         <div className={styles.cta}>
           <button type="button" className="btn btn--gold" onClick={() => book(placeName, j.id, primary?.key, x.nights)}>
-            {c.book(displayName)}
+            {en ? text('Book a car to {name}', { name: displayName }) : c.book(displayName)}
           </button>
           {primary ? (
             <span className={styles.ctaMeta}>
-              {group} {c.people} · {en ? fleetByKey[primary.key].nameEn : fleetByKey[primary.key].name}
-              {primary.count > 1 ? ` ×${primary.count}` : ''} · {primaryPrice ? `${(roundTrip ? c.roundTrip : c.oneWay).toLowerCase()} ${c.from} ${formatVnd(primaryPrice.low, locale)}₫` : c.onRequest}
+              {en ? text(group === 1 ? '{count} person' : '{count} people', { count: group }) : `${group} ${c.people}`} · {en ? text(fleetByKey[primary.key].nameEn) : fleetByKey[primary.key].name}
+              {primary.count > 1 ? ` ×${primary.count}` : ''} · {primaryPrice ? en ? text(roundTrip ? 'return from {price}₫' : 'one way from {price}₫', { price: formatVnd(primaryPrice.low, locale) }) : `${(roundTrip ? c.roundTrip : c.oneWay).toLowerCase()} ${c.from} ${formatVnd(primaryPrice.low, locale)}₫` : c.onRequest}
             </span>
           ) : null}
         </div>
@@ -2238,7 +2243,7 @@ export default function JourneyStageMapbox({ locale = 'vi' }: { locale?: Locale 
           >
             <span className={styles.peekName}>{name(activePoint)}</span>
             <span className={styles.peekMeta}>
-              {figures[activePoint.j.id].km} km · {formatDuration(figures[activePoint.j.id].minutes, locale)} · {c.details} ↓
+              {text('{km} km', { km: figures[activePoint.j.id].km.toLocaleString(locale) })} · {formatDuration(figures[activePoint.j.id].minutes, locale, text)} · {c.details} ↓
             </span>
           </button>
         ) : null}

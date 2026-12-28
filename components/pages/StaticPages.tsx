@@ -1,10 +1,12 @@
+import { server, displayItem, copyForLocale, seoOverride } from '@/lib/translations.server';
+import { isTranslated } from '@/lib/translate';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { rateRows } from '@/data/rates';
 import { routes } from '@/data/routes';
 import { services } from '@/data/services';
 import { site } from '@/lib/site';
-import { localised, paths, t, type Locale } from '@/lib/i18n';
+import { localised, paths, type Locale } from '@/lib/i18n';
 import { alternates } from '@/lib/routeMap';
 import { pageOpenGraph } from '@/lib/seo';
 import BookingModule from '@/components/booking/BookingModule';
@@ -27,7 +29,7 @@ import clientStyles from '@/app/(vi)/khach-hang/clients.module.css';
 import contactStyles from '@/app/(vi)/lien-he/contact.module.css';
 import bookingStyles from '@/app/(vi)/dat-xe/booking.module.css';
 
-const C = {
+const C = (locale: Locale) => ({
   vi: {
     servicesTitle: 'Dịch vụ thuê xe có tài xế tại TP.HCM',
     servicesDescription:
@@ -220,7 +222,7 @@ const C = {
     byRoute: 'Look at a route in detail',
     byRouteLead: 'Every route has its own page with the distance, the real drive time and what is worth knowing before you go.',
     ratesFaqH2: 'About the prices',
-    ratesFaqLead: (phone: string) => `If something is still unclear, call ${phone}.`,
+    ratesFaqLead: (phone: string) => server(locale).text('If something is still unclear, call {phone}.', { phone }),
     ratesFaq: [
       {
         q: 'Is the table price the final price?',
@@ -282,8 +284,7 @@ const C = {
     aboutDescription:
       'HTH has run in Ho Chi Minh City since 2011 and was first to bring the D’Car limousine to Vietnam. Over 6,000 trips, 4 to 47 seats, dispatch 24/7.',
     aboutH1: 'Fifteen years, mostly work nobody sees',
-    aboutLead: (year: number) =>
-      `HTH started in ${year} in Saigon with a handful of cars and one phone number. Today that is over 6,000 trips, a fleet from 4 to 47 seats, and a dispatch desk staffed through the night.`,
+    aboutLead: (year: number) => server(locale).text('HTH started in {year} in Saigon with a handful of cars and one phone number. Today that is over 6,000 trips, a fleet from 4 to 47 seats, and a dispatch desk staffed through the night.', { year }),
     dcarH2: 'The first D’Car in Vietnam was ours',
     dcar: [
       'When nobody in Vietnam was running the D’Car, HTH brought the first one in. That decision shaped everything after it: a wide cabin, deep-reclining seats, a separate luggage hold, and a standard of service that had to keep up with the car.',
@@ -343,41 +344,42 @@ const C = {
     whichServiceH2: 'Not sure which service you need',
     whichServiceLead: 'Each service page sets out what it covers and what it costs. Or just send the plan and we will suggest one.',
   },
-} as const;
+} as const);
 
 /* Rates --------------------------------------------------------------------- */
 
 export function ratesMetadata(locale: Locale): Metadata {
+  const c = server(locale).data(C(locale)[locale === 'vi' ? 'vi' : 'en']);
   return {
-    title: C[locale].ratesTitle,
-    description: C[locale].ratesDescription,
+    title: c.ratesTitle,
+    description: c.ratesDescription,
     alternates: { canonical: paths.rates(locale), languages: alternates('/bang-gia') },
     openGraph: pageOpenGraph({
       locale,
-      title: C[locale].ratesTitle,
-      description: C[locale].ratesDescription,
+      title: c.ratesTitle,
+      description: c.ratesDescription,
       path: paths.rates(locale),
     }),
   };
 }
 
 export function RatesPage({ locale = 'vi' }: { locale?: Locale }) {
-  const copy = t(locale);
-  const c = C[locale];
+  const copy = copyForLocale(locale);
+  const c = server(locale).data(C(locale)[locale === 'vi' ? 'vi' : 'en']);
   const trail = [{ name: copy.nav.rates, href: paths.rates(locale) }];
 
   return (
     <>
-      <JsonLd data={breadcrumbLd(trail)} />
-      <JsonLd data={faqLd([...c.ratesFaq])} />
+      <JsonLd locale={locale} data={breadcrumbLd(trail)} />
+      <JsonLd locale={locale} data={faqLd([...c.ratesFaq])} />
       <Breadcrumbs trail={trail} locale={locale} />
 
       <PageHero
         eyebrow={copy.eyebrow.rates}
-        title={c.ratesH1}
+        title={seoOverride(locale, trail[0].href).h1 ?? c.ratesH1}
         lead={c.ratesLead}
         image="/img/photos/v1/pages/bang-gia.webp"
-        imageAlt="BMW màu đen chạy qua trung tâm Sài Gòn lúc chập tối"
+        imageAlt={isTranslated(locale) ? server(locale).text('A black BMW in central Saigon at dusk') : 'BMW màu đen chạy qua trung tâm Sài Gòn lúc chập tối'}
         locale={locale}
       />
 
@@ -409,8 +411,8 @@ export function RatesPage({ locale = 'vi' }: { locale?: Locale }) {
           </div>
           <LinkList
             items={routes.map((base) => {
-              const route = localised(base, locale);
-              return { href: paths.route(locale, route.slug), label: `${route.h1} · ${base.km} km` };
+              const route = displayItem(base, locale);
+              return { href: paths.route(locale, route.slug), label: server(locale).text('{name} · {km} km', { name: route.h1, km: base.km }) };
             })}
           />
         </div>
@@ -442,27 +444,28 @@ export function RatesPage({ locale = 'vi' }: { locale?: Locale }) {
 /* Clients ------------------------------------------------------------------- */
 
 export function clientsMetadata(locale: Locale): Metadata {
+  const c = server(locale).data(C(locale)[locale === 'vi' ? 'vi' : 'en']);
   return {
-    title: C[locale].clientsTitle,
-    description: C[locale].clientsDescription,
+    title: c.clientsTitle,
+    description: c.clientsDescription,
     alternates: { canonical: paths.clients(locale), languages: alternates('/khach-hang') },
     openGraph: pageOpenGraph({
       locale,
-      title: C[locale].clientsTitle,
-      description: C[locale].clientsDescription,
+      title: c.clientsTitle,
+      description: c.clientsDescription,
       path: paths.clients(locale),
     }),
   };
 }
 
 export function ClientsPage({ locale = 'vi' }: { locale?: Locale }) {
-  const copy = t(locale);
-  const c = C[locale];
+  const copy = copyForLocale(locale);
+  const c = server(locale).data(C(locale)[locale === 'vi' ? 'vi' : 'en']);
   const trail = [{ name: copy.eyebrow.clients, href: paths.clients(locale) }];
 
   return (
     <>
-      <JsonLd data={breadcrumbLd(trail)} />
+      <JsonLd locale={locale} data={breadcrumbLd(trail)} />
       <Breadcrumbs trail={trail} locale={locale} />
 
       <PageHero
@@ -470,7 +473,7 @@ export function ClientsPage({ locale = 'vi' }: { locale?: Locale }) {
         title={c.clientsH1}
         lead={c.clientsLead}
         image="/img/photos/v1/pages/bai-doan-16-khach.webp"
-        imageAlt="Hai xe Hyundai Solati của HTH đỗ trước trung tâm hội nghị"
+        imageAlt={isTranslated(locale) ? server(locale).text('Two HTH Hyundai Solatis outside a conference centre') : 'Hai xe Hyundai Solati của HTH đỗ trước trung tâm hội nghị'}
         locale={locale}
       />
 
@@ -538,14 +541,15 @@ export function ClientsPage({ locale = 'vi' }: { locale?: Locale }) {
 /* About --------------------------------------------------------------------- */
 
 export function aboutMetadata(locale: Locale): Metadata {
+  const c = server(locale).data(C(locale)[locale === 'vi' ? 'vi' : 'en']);
   return {
-    title: locale === 'vi' ? { absolute: C[locale].aboutTitle } : C[locale].aboutTitle,
-    description: C[locale].aboutDescription,
+    title: locale === 'vi' ? { absolute: c.aboutTitle } : c.aboutTitle,
+    description: c.aboutDescription,
     alternates: { canonical: paths.about(locale), languages: alternates('/ve-chung-toi') },
     openGraph: pageOpenGraph({
       locale,
-      title: C[locale].aboutTitle,
-      description: C[locale].aboutDescription,
+      title: c.aboutTitle,
+      description: c.aboutDescription,
       path: paths.about(locale),
     }),
   };
@@ -622,31 +626,31 @@ const ABOUT_FAQ = {
 } as const;
 
 export function AboutPage({ locale = 'vi' }: { locale?: Locale }) {
-  const copy = t(locale);
+  const copy = copyForLocale(locale);
   const trail = [{ name: copy.nav.about, href: paths.about(locale) }];
 
   return (
     <>
-      <JsonLd data={breadcrumbLd(trail)} />
-      <JsonLd data={faqLd([...ABOUT_FAQ[locale].faq])} />
-      <AboutFilm locale={locale} />
+      <JsonLd locale={locale} data={breadcrumbLd(trail)} />
+      <JsonLd locale={locale} data={faqLd([...server(locale).data(ABOUT_FAQ[locale === 'vi' ? 'vi' : 'en']).faq])} />
+      <AboutFilm locale={locale} heading={seoOverride(locale, '/about').h1} />
       <section className="section">
         <div className="wrap">
           <div className="head">
             <div className="head-title">
-              <h2>{ABOUT_FAQ[locale].h2}</h2>
-              <p>{ABOUT_FAQ[locale].intro}</p>
+              <h2>{server(locale).data(ABOUT_FAQ[locale === 'vi' ? 'vi' : 'en']).h2}</h2>
+              <p>{server(locale).data(ABOUT_FAQ[locale === 'vi' ? 'vi' : 'en']).intro}</p>
             </div>
           </div>
-          <FaqList faq={[...ABOUT_FAQ[locale].faq]} />
+          <FaqList faq={[...server(locale).data(ABOUT_FAQ[locale === 'vi' ? 'vi' : 'en']).faq]} />
           <div style={{ marginTop: 28 }}>
             <LinkList
               items={
-                locale === 'en'
+                locale !== 'vi'
                   ? [
-                      { href: paths.rates(locale), label: 'Prices by vehicle and route' },
-                      { href: paths.fleet(locale), label: 'All vehicles, with photos' },
-                      { href: paths.contact(locale), label: 'Office address and map' },
+                      { href: paths.rates(locale), label: server(locale).text('Prices by vehicle and route') },
+                      { href: paths.fleet(locale), label: server(locale).text('All vehicles, with photos') },
+                      { href: paths.contact(locale), label: server(locale).text('Office address and map') },
                     ]
                   : [
                       { href: paths.rates(locale), label: 'Bảng giá theo dòng xe và theo tuyến' },
@@ -670,14 +674,15 @@ export function AboutPage({ locale = 'vi' }: { locale?: Locale }) {
 /* Contact ------------------------------------------------------------------- */
 
 export function contactMetadata(locale: Locale): Metadata {
+  const c = server(locale).data(C(locale)[locale === 'vi' ? 'vi' : 'en']);
   return {
-    title: C[locale].contactTitle,
-    description: C[locale].contactDescription,
+    title: c.contactTitle,
+    description: c.contactDescription,
     alternates: { canonical: paths.contact(locale), languages: alternates('/lien-he') },
     openGraph: pageOpenGraph({
       locale,
-      title: C[locale].contactTitle,
-      description: C[locale].contactDescription,
+      title: c.contactTitle,
+      description: c.contactDescription,
       path: paths.contact(locale),
     }),
   };
@@ -728,14 +733,14 @@ const CONTACT_HELP = {
 } as const;
 
 export function ContactPage({ locale = 'vi' }: { locale?: Locale }) {
-  const copy = t(locale);
-  const c = C[locale];
+  const copy = copyForLocale(locale);
+  const c = server(locale).data(C(locale)[locale === 'vi' ? 'vi' : 'en']);
   const trail = [{ name: copy.nav.contact, href: paths.contact(locale) }];
 
   return (
     <>
-      <JsonLd data={breadcrumbLd(trail)} />
-      <JsonLd data={faqLd([...CONTACT_HELP[locale].faq])} />
+      <JsonLd locale={locale} data={breadcrumbLd(trail)} />
+      <JsonLd locale={locale} data={faqLd([...server(locale).data(CONTACT_HELP[locale === 'vi' ? 'vi' : 'en']).faq])} />
       <Breadcrumbs trail={trail} locale={locale} />
 
       <section className="section--tight">
@@ -743,7 +748,7 @@ export function ContactPage({ locale = 'vi' }: { locale?: Locale }) {
           {/* Only the ways to reach the desk: hotline, Zalo, WhatsApp, Messenger. */}
           <div className={contactStyles.top} style={{ gridTemplateColumns: 'minmax(0, 44rem)' }}>
             <h1 style={{ position: 'absolute', width: 1, height: 1, overflow: 'hidden', clip: 'rect(0 0 0 0)', whiteSpace: 'nowrap' }}>
-              {c.contactH1}
+              {seoOverride(locale, trail[0].href).h1 ?? c.contactH1}
             </h1>
             <div className={contactStyles.callCard}>
               <span className="label">{c.urgent}</span>
@@ -827,16 +832,16 @@ export function ContactPage({ locale = 'vi' }: { locale?: Locale }) {
               <h2>{copy.eyebrow.faq}</h2>
             </div>
           </div>
-          <FaqList faq={[...CONTACT_HELP[locale].faq]} />
+          <FaqList faq={[...server(locale).data(CONTACT_HELP[locale === 'vi' ? 'vi' : 'en']).faq]} />
           <div style={{ marginTop: 28 }}>
             <LinkList
               items={
-                locale === 'en'
+                locale !== 'vi'
                   ? [
-                      { href: paths.rates(locale), label: 'Prices by vehicle and route' },
-                      { href: paths.booking(locale), label: 'Send the booking form' },
-                      { href: '/en/monthly-car-hire', label: 'Monthly car hire for companies' },
-                      { href: paths.about(locale), label: 'About HTH Limousine' },
+                      { href: paths.rates(locale), label: server(locale).text('Prices by vehicle and route') },
+                      { href: paths.booking(locale), label: server(locale).text('Send the booking form') },
+                      { href: paths.service(locale, 'monthly-car-hire'), label: server(locale).text('Monthly car hire for companies') },
+                      { href: paths.about(locale), label: server(locale).text('About HTH Limousine') },
                     ]
                   : [
                       { href: paths.rates(locale), label: 'Bảng giá theo dòng xe và theo tuyến' },
@@ -856,14 +861,15 @@ export function ContactPage({ locale = 'vi' }: { locale?: Locale }) {
 /* Booking ------------------------------------------------------------------- */
 
 export function bookingMetadata(locale: Locale): Metadata {
+  const c = server(locale).data(C(locale)[locale === 'vi' ? 'vi' : 'en']);
   return {
-    title: C[locale].bookingTitle,
-    description: C[locale].bookingDescription,
+    title: c.bookingTitle,
+    description: c.bookingDescription,
     alternates: { canonical: paths.booking(locale), languages: alternates('/dat-xe') },
     openGraph: pageOpenGraph({
       locale,
-      title: C[locale].bookingTitle,
-      description: C[locale].bookingDescription,
+      title: c.bookingTitle,
+      description: c.bookingDescription,
       path: paths.booking(locale),
     }),
   };
@@ -925,14 +931,14 @@ const BOOKING_HELP = {
 } as const;
 
 export function BookingPage({ locale = 'vi' }: { locale?: Locale }) {
-  const copy = t(locale);
-  const c = C[locale];
+  const copy = copyForLocale(locale);
+  const c = server(locale).data(C(locale)[locale === 'vi' ? 'vi' : 'en']);
   const trail = [{ name: copy.eyebrow.booking, href: paths.booking(locale) }];
 
   return (
     <>
-      <JsonLd data={breadcrumbLd(trail)} />
-      <JsonLd data={faqLd([...BOOKING_HELP[locale].faq])} />
+      <JsonLd locale={locale} data={breadcrumbLd(trail)} />
+      <JsonLd locale={locale} data={faqLd([...server(locale).data(BOOKING_HELP[locale === 'vi' ? 'vi' : 'en']).faq])} />
       <Breadcrumbs trail={trail} locale={locale} />
 
       <section className="section--tight">
@@ -940,7 +946,7 @@ export function BookingPage({ locale = 'vi' }: { locale?: Locale }) {
           <div className={bookingStyles.intro}>
             <div className="stack stack-20">
               <div className="eyebrow">{copy.eyebrow.booking}</div>
-              <h1>{c.bookingH1}</h1>
+              <h1>{seoOverride(locale, trail[0].href).h1 ?? c.bookingH1}</h1>
               <p className="u-lead" style={{ maxWidth: '36rem' }}>{c.bookingLead}</p>
             </div>
             <div className={bookingStyles.callout}>
@@ -979,11 +985,11 @@ export function BookingPage({ locale = 'vi' }: { locale?: Locale }) {
         <div className="wrap">
           <div className="head">
             <div className="head-title">
-              <h2>{BOOKING_HELP[locale].h2}</h2>
+              <h2>{server(locale).data(BOOKING_HELP[locale === 'vi' ? 'vi' : 'en']).h2}</h2>
             </div>
-            <p className="u-lead">{BOOKING_HELP[locale].intro}</p>
+            <p className="u-lead">{server(locale).data(BOOKING_HELP[locale === 'vi' ? 'vi' : 'en']).intro}</p>
           </div>
-          <FaqList faq={[...BOOKING_HELP[locale].faq]} />
+          <FaqList faq={[...server(locale).data(BOOKING_HELP[locale === 'vi' ? 'vi' : 'en']).faq]} />
         </div>
       </section>
 
@@ -997,7 +1003,7 @@ export function BookingPage({ locale = 'vi' }: { locale?: Locale }) {
           </div>
           <LinkList
             items={services.map((base) => {
-              const service = localised(base, locale);
+              const service = displayItem(base, locale);
               return { href: paths.service(locale, service.slug), label: service.h1 };
             })}
           />

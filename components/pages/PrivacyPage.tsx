@@ -1,3 +1,4 @@
+import { server, seoOverride } from '@/lib/translations.server';
 import type { Metadata } from 'next';
 import { site } from '@/lib/site';
 import { paths, type Locale } from '@/lib/i18n';
@@ -21,7 +22,7 @@ const EFFECTIVE = '01/12/2026';
 
 type Section = { h: string; p?: string[]; list?: string[] };
 
-const C: Record<Locale, { title: string; description: string; h1: string; lead: string; effective: string; sections: Section[] }> = {
+const C = (locale: Locale): Record<'vi' | 'en', { title: string; description: string; h1: string; lead: string; effective: string; sections: Section[] }> => ({
   vi: {
     title: 'Chính sách bảo mật',
     description:
@@ -99,12 +100,12 @@ const C: Record<Locale, { title: string; description: string; h1: string; lead: 
       'What HTH Limousine collects when you book, what it is used for, how long it is kept, and how to withdraw consent or ask for deletion.',
     h1: 'Privacy policy',
     lead: 'HTH uses what you send through this website only to quote, confirm and run your trip. This page sets out what is collected, who receives it, how long it is kept, and how to withdraw your consent.',
-    effective: `Effective from ${EFFECTIVE}`,
+    effective: server(locale).text('Effective from {date}', { date: locale === 'en' ? EFFECTIVE : new Date('2026-12-01T00:00Z').toLocaleDateString(locale, { timeZone: 'UTC' }) }),
     sections: [
       {
         h: '1. Who processes your data',
         p: [
-          `HTH Development Investment JSC (${site.legalName}), ${site.address.line}, ${site.address.ward}, ${site.address.city}. Phone ${site.phone.displayIntl}, email ${site.email}.`,
+          server(locale).text('HTH Development Investment JSC ({legalName}), {line}, {ward}, {city}. Phone {displayIntl}, email {email}.', { legalName: site.legalName, ...site.address, displayIntl: site.phone.displayIntl, email: site.email }),
           'This policy covers personal data collected through the HTH Limousine website, under Vietnam’s Decree 13/2023/ND-CP on personal data protection.',
         ],
       },
@@ -150,7 +151,7 @@ const C: Record<Locale, { title: string; description: string; h1: string; lead: 
           'To ask for deletion. HTH deletes within 72 hours, except what the law requires us to keep.',
           'To complain to HTH or to the competent authority if you believe your data was mishandled.',
         ],
-        p: [`To use any of these rights, email ${site.email} or call ${site.phone.displayIntl}, giving the phone number you booked with so we can find your request.`],
+        p: [server(locale).text('To use any of these rights, email {email} or call {displayIntl}, giving the phone number you booked with so we can find your request.', { legalName: site.legalName, ...site.address, displayIntl: site.phone.displayIntl, email: site.email })],
       },
       {
         h: '7. Keeping it safe',
@@ -164,10 +165,10 @@ const C: Record<Locale, { title: string; description: string; h1: string; lead: 
       },
     ],
   },
-};
+});
 
 export function privacyMetadata(locale: Locale): Metadata {
-  const c = C[locale];
+  const c = server(locale).data(C(locale)[locale === 'vi' ? 'vi' : 'en']);
   return {
     title: c.title,
     description: c.description,
@@ -177,18 +178,18 @@ export function privacyMetadata(locale: Locale): Metadata {
 }
 
 export function PrivacyPage({ locale = 'vi' }: { locale?: Locale }) {
-  const c = C[locale];
+  const c = server(locale).data(C(locale)[locale === 'vi' ? 'vi' : 'en']);
   const trail = [{ name: c.title, href: paths.privacy(locale) }];
 
   return (
     <>
-      <JsonLd data={breadcrumbLd(trail)} />
+      <JsonLd locale={locale} data={breadcrumbLd(trail)} />
       <Breadcrumbs trail={trail} locale={locale} />
       <section className="section--tight">
         <div className="wrap">
           <article className="stack stack-28" style={{ maxWidth: '46rem' }}>
             <header className="stack stack-20">
-              <h1>{c.h1}</h1>
+              <h1>{seoOverride(locale, trail[0].href).h1 ?? c.h1}</h1>
               <p className="u-lead">{c.lead}</p>
               <p className="label">{c.effective}</p>
             </header>

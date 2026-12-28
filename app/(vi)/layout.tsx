@@ -1,3 +1,4 @@
+import { alternates } from '@/lib/routeMap';
 import type { Metadata, Viewport } from 'next';
 import '../globals.css';
 import { site, indexable } from '@/lib/site';
@@ -13,7 +14,7 @@ export const metadata: Metadata = {
     'HTH cho thuê xe từ 4 đến 45 chỗ tại Sài Gòn, TP.HCM, gồm cả dòng limousine D’Car. Đặt xe đưa đón sân bay, đi tỉnh, thuê theo giờ, theo ngày hoặc theo hợp đồng.',
   alternates: {
     canonical: '/',
-    languages: { 'vi-VN': '/', en: '/en', 'x-default': '/' },
+    languages: alternates('/'),
   },
   openGraph: {
     type: 'website',

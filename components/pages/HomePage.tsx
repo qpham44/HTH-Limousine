@@ -1,3 +1,4 @@
+import { server, copyForLocale, seoOverride } from '@/lib/translations.server';
 import Image from 'next/image';
 import Link from 'next/link';
 import BookingModule from '@/components/booking/BookingModule';
@@ -14,7 +15,7 @@ import { LocalShowroom } from '@/components/pages/FleetPages';
 import { featuredRates } from '@/data/rates';
 import { formatVnd } from '@/lib/quote';
 import { site } from '@/lib/site';
-import { paths, t, type Locale } from '@/lib/i18n';
+import { paths, type Locale } from '@/lib/i18n';
 import styles from '@/app/(vi)/home.module.css';
 
 const C = {
@@ -105,26 +106,26 @@ const PASSES = 2;
 const SECONDS_PER_LOGO = 5.75;
 
 export default function HomePage({ locale = 'vi' }: { locale?: Locale }) {
-  const copy = t(locale);
-  const c = C[locale];
-  const en = locale === 'en';
+  const copy = copyForLocale(locale);
+  const c = server(locale).data(C[locale === 'vi' ? 'vi' : 'en']);
+  const en = locale !== 'vi';
 
   return (
     <>
       {/* Hero: the depot from dusk to daylight as the page scrolls ---------- */}
       <NightDayHero
-        label={en ? 'HTH Limousine' : 'Giới thiệu HTH Limousine'}
+        label={en ? server(locale).text('HTH Limousine') : 'Giới thiệu HTH Limousine'}
         imageAlt={
           en
-            ? 'The HTH Limousine fleet outside the depot in the afternoon: BMW 5 Series, Kia Carnival, Ford Transit, Hyundai Solati D’Car and a 45-seat Hyundai Universe coach'
+            ? server(locale).data('The HTH Limousine fleet outside the depot in the afternoon: BMW 5 Series, Kia Carnival, Ford Transit, Hyundai Solati D’Car and a 45-seat Hyundai Universe coach')
             : 'Đội xe HTH Limousine xếp hàng trước xưởng vào buổi chiều: BMW 5 Series, Kia Carnival, Ford Transit, Hyundai Solati D’Car và xe khách Hyundai Universe 45 chỗ'
         }
-        clockLabel={en ? 'Dispatch on duty 24/7' : 'Hỗ trợ đặt xe 24/7'}
+        clockLabel={en ? server(locale).text('Dispatch on duty 24/7') : 'Hỗ trợ đặt xe 24/7'}
         cueHref="#dat-xe"
-        actionLabel={en ? 'Book and get a quote' : 'Nhận báo giá chuyến đi'}
+        actionLabel={en ? server(locale).text('Book and get a quote') : 'Nhận báo giá chuyến đi'}
         phoneIntro={
           en
-            ? { line: 'HTH Limousine\nCars with a driver in Saigon', hint: 'Scroll to open the door', alt: 'A black Hyundai Solati D’Car limousine arrives at a hotel and opens its side door' }
+            ? server(locale).data({ line: 'HTH Limousine\nCars with a driver in Saigon', hint: 'Scroll to open the door', alt: 'A black Hyundai Solati D’Car limousine arrives at a hotel and opens its side door' })
             : { line: 'HTH Limousine\nThuê xe có tài xế tại TP.HCM', hint: 'Kéo xuống để mở cửa xe', alt: 'Xe Hyundai Solati D’Car Limousine màu đen vào sảnh khách sạn và mở cửa hông' }
         }
         after={<BookingModule locale={locale} variant="overlay" />}
@@ -132,7 +133,7 @@ export default function HomePage({ locale = 'vi' }: { locale?: Locale }) {
         <div className={`wrap ${styles.heroCopy}`}>
           <div className={styles.heroText}>
             <h1 className={styles.heroTitle}>
-              <span className={styles.heroLine}>{c.h1[0]}</span> <span className={styles.heroLine}>{c.h1[1]}</span>
+              {seoOverride(locale, '/').h1 ?? <><span className={styles.heroLine}>{c.h1[0]}</span> <span className={styles.heroLine}>{c.h1[1]}</span></>}
             </h1>
           </div>
           <div className={styles.heroFacts}>
@@ -223,7 +224,7 @@ export default function HomePage({ locale = 'vi' }: { locale?: Locale }) {
                 {Array.from({ length: PASSES }, (_, rep) => rep).flatMap((rep) =>
                   partners.map((p) => (
                     <li key={`${rep}-${p.id}`} data-dup={rep > 0 ? '' : undefined}>
-                      <Image src={`/img/partners/${p.id}.png`} alt={copyIndex === 0 && rep === 0 ? p.name : ''} width={p.w} height={p.h} style={{ height: p.display, width: 'auto' }} />
+                      <Image src={`/img/partners/${p.id}.png`} alt={copyIndex === 0 && rep === 0 ? server(locale).text(p.name) : ''} width={p.w} height={p.h} style={{ height: p.display, width: 'auto' }} />
                     </li>
                   )),
                 )}
@@ -251,7 +252,7 @@ export default function HomePage({ locale = 'vi' }: { locale?: Locale }) {
               routeLabel={copy.rates.route}
               onRequest={copy.rates.onRequest}
               caption={c.ratesCaption}
-              pickLabel={en ? 'Choose a vehicle' : 'Chọn dòng xe'}
+              pickLabel={en ? server(locale).text('Choose a vehicle') : 'Chọn dòng xe'}
             />
           </div>
           <p className={styles.rateNote}>{c.ratesNote}</p>

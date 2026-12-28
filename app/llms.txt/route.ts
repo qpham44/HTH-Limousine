@@ -1,3 +1,4 @@
+import { addedLocales, nativeNames } from '@/lib/i18n';
 import { site } from '@/lib/site';
 import { fleet } from '@/data/fleet';
 import { services } from '@/data/services';
@@ -66,6 +67,13 @@ export function GET() {
     ...routes.map((r) => link(r.en.nav, `/en/routes/${r.en.slug}`, `about ${r.km} km one way`)),
     ...articles.flatMap((a) => (a.en ? [link(a.en.title, `/en/guides/${a.en.slug}`, a.en.description)] : [])),
     '',
+    ...addedLocales.flatMap((l) => [
+      '## ' + nativeNames[l],
+      '',
+      ...['', 'fleet', 'routes', 'rates', 'guides', 'book', 'about', 'contact', 'privacy', ...services.map((s) => s.en.slug)]
+        .map((path) => link(path || nativeNames[l], '/' + l + (path ? '/' + path : ''))),
+      '',
+    ]),
   ];
   return new Response(lines.join('\n'), { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
 }

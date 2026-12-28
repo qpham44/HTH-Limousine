@@ -1,3 +1,4 @@
+import { alternates } from '@/lib/routeMap';
 import type { Metadata, Viewport } from 'next';
 import '../globals.css';
 import { site, indexable } from '@/lib/site';
@@ -13,7 +14,7 @@ export const metadata: Metadata = {
     'Chauffeured D’Car limousines and 4 to 45-seat vehicles in Ho Chi Minh City. Airport transfers, hourly and daily hire, corporate contracts, intercity trips.',
   alternates: {
     canonical: '/en',
-    languages: { 'vi-VN': '/', en: '/en', 'x-default': '/' },
+    languages: alternates('/'),
   },
   openGraph: {
     type: 'website',

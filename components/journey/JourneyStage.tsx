@@ -1,5 +1,8 @@
 'use client';
 
+import { intlLocale, type Translate } from '@/lib/translate';
+import { useTranslations } from '@/components/site/Translations';
+
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -253,8 +256,10 @@ export default function JourneyStage({
   shields: Shield[];
   children: React.ReactNode;
 }) {
-  const c = C[locale];
-  const en = locale === 'en';
+  const { text, data } = useTranslations(locale);
+  // The map effect depends on a stable copy object.
+  const c = useMemo(() => data(C[locale === 'vi' ? 'vi' : 'en']), [data, locale]);
+  const en = locale !== 'vi';
   const reduced = usePrefersReducedMotion();
 
   const frameRef = useRef<HTMLDivElement | null>(null);
@@ -694,8 +699,8 @@ export default function JourneyStage({
 
   /* ---------------------------------------------------------------- panel */
 
-  const name = (p: MapPoint) => (en ? p.j.name.en : p.j.name.vi);
-  const t = (x: { vi: string; en: string }) => (en ? x.en : x.vi);
+  const name = (p: MapPoint) => (en ? text(p.j.name.en) : p.j.name.vi);
+  const t = (x: { vi: string; en: string }) => (en ? text(x.en) : x.vi);
 
   const originCard = () => (
     <div className={styles.card} key="origin">
@@ -752,7 +757,7 @@ export default function JourneyStage({
     const x = p.extra;
     const regionName = regions.find((r) => r.id === j.region)!.name;
     const displayName = name(p);
-    const placeName = f.place ? (en ? f.place.en : f.place.vi) : displayName;
+    const placeName = f.place ? (en ? text(f.place.en) : f.place.vi) : displayName;
     const options = vehiclesFor(group);
     const primary = options[0];
     const primaryPrice = primary ? priceFor(f, primary, roundTrip, x.nights) : null;
@@ -785,16 +790,16 @@ export default function JourneyStage({
           <dl className={`${styles.stats3} ${styles.in}`} style={{ ['--i' as string]: 2 }}>
             <div>
               <dt>{c.distance}</dt>
-              <dd className="u-num">{f.km} <small>km</small></dd>
+              <dd className="u-num">{f.km.toLocaleString(locale)} <small>{text('km')}</small></dd>
             </div>
             <div>
               <dt>{c.time}</dt>
-              <dd className="u-num">{formatDuration(f.minutes, locale)}</dd>
+              <dd className="u-num">{formatDuration(f.minutes, locale, text)}</dd>
               <dd className={styles.statNote}>{f.measured ? c.measured : c.estimate}</dd>
             </div>
             <div>
               <dt>{c.days}</dt>
-              <dd className={styles.statText}>{daysLabel(x.nights, locale)}</dd>
+              <dd className={styles.statText}>{daysLabel(x.nights, locale, text)}</dd>
             </div>
           </dl>
 
@@ -863,9 +868,9 @@ export default function JourneyStage({
 
           {tab === 'plan' ? (
             <div className={styles.tabBody} role="tabpanel" key="plan">
-              {itinerary(p).map((d) => (
+              {itinerary(p, text).map((d) => (
                 <div key={d.day} className={`${styles.day} ${styles.in}`} style={{ ['--i' as string]: d.day }}>
-                  <div className={styles.dayHead}>{c.day(d.day)}</div>
+                  <div className={styles.dayHead}>{en ? text('Day {n}', { n: d.day }) : c.day(d.day)}</div>
                   <ol className={styles.timeline}>
                     {d.steps.map((s, i) => (
                       <li key={i} data-kind={s.kind}>
@@ -893,7 +898,7 @@ export default function JourneyStage({
                 <span className={styles.groupLabel}>{c.howMany}</span>
                 <div className={styles.stepper}>
                   <button type="button" onClick={() => setGroup((n) => Math.max(1, n - 1))} aria-label={c.fewer}>−</button>
-                  <output className="u-num" aria-live="polite">{group} <small>{c.people}</small></output>
+                  <output className="u-num" aria-live="polite">{en ? text(group === 1 ? '{count} person' : '{count} people', { count: group }) : <>{group} <small>{c.people}</small></>}</output>
                   <button type="button" onClick={() => setGroup((n) => Math.min(120, n + 1))} aria-label={c.more}>+</button>
                 </div>
               </div>
@@ -919,7 +924,7 @@ export default function JourneyStage({
                     </div>
                     <div className={styles.vehicleBody}>
                       <span className={styles.vehicleTag}>{i === 0 ? c.recommended : c.alt}</span>
-                      <h4>{o.count > 1 ? `${o.count} × ` : ''}{en ? v.nameEn : v.name}</h4>
+                      <h4>{o.count > 1 ? `${o.count} × ` : ''}{en ? text(v.nameEn) : v.name}</h4>
                       <p>{t(o.why)}</p>
                       <div className={styles.vehiclePrice}>
                         {price ? (
@@ -933,7 +938,7 @@ export default function JourneyStage({
                   </div>
                 );
               }) : <p className={styles.note}>{c.tooMany}</p>}
-              {x.nights > 0 && roundTrip ? <p className={styles.planNote}>{c.multiDay(daysLabel(x.nights, locale))}</p> : null}
+              {x.nights > 0 && roundTrip ? <p className={styles.planNote}>{en ? text('The return price covers {stay}, with the car and chauffeur staying with you. The chauffeur’s meals and lodging are listed separately in the quote.', { stay: daysLabel(x.nights, locale, text) }) : c.multiDay(daysLabel(x.nights, locale, text))}</p> : null}
             </div>
           ) : null}
 
@@ -946,12 +951,12 @@ export default function JourneyStage({
 
         <div className={styles.cta}>
           <button type="button" className="btn btn--gold" onClick={() => book(placeName, j.id, primary?.key, x.nights)}>
-            {c.book(displayName)}
+            {en ? text('Book a car to {name}', { name: displayName }) : c.book(displayName)}
           </button>
           {primary ? (
             <span className={styles.ctaMeta}>
-              {group} {c.people} · {en ? fleetByKey[primary.key].nameEn : fleetByKey[primary.key].name}
-              {primary.count > 1 ? ` ×${primary.count}` : ''} · {primaryPrice ? `${(roundTrip ? c.roundTrip : c.oneWay).toLowerCase()} ${c.from} ${formatVnd(primaryPrice.low, locale)}₫` : c.onRequest}
+              {en ? text(group === 1 ? '{count} person' : '{count} people', { count: group }) : `${group} ${c.people}`} · {en ? text(fleetByKey[primary.key].nameEn) : fleetByKey[primary.key].name}
+              {primary.count > 1 ? ` ×${primary.count}` : ''} · {primaryPrice ? en ? text(roundTrip ? 'return from {price}₫' : 'one way from {price}₫', { price: formatVnd(primaryPrice.low, locale) }) : `${(roundTrip ? c.roundTrip : c.oneWay).toLowerCase()} ${c.from} ${formatVnd(primaryPrice.low, locale)}₫` : c.onRequest}
             </span>
           ) : null}
         </div>
@@ -1038,7 +1043,7 @@ export default function JourneyStage({
           <g aria-hidden="true">
             {islands.map((i) => (
               <text key={i.vi} x={i.x} y={i.y + 16 * u} fontSize={10.5 * u} className={styles.island} textAnchor="middle" strokeWidth={3 * u}>
-                {en ? i.en : i.vi}
+                {en ? text(i.en) : i.vi}
               </text>
             ))}
           </g>
@@ -1063,7 +1068,7 @@ export default function JourneyStage({
               {towns.map((tw) => (
                 <g key={tw.vi} transform={`translate(${tw.x} ${tw.y})`}>
                   <circle r={1.8 * u} />
-                  <text x={5 * u} y={3.5 * u} fontSize={10 * u} strokeWidth={3 * u}>{en ? tw.en : tw.vi}</text>
+                  <text x={5 * u} y={3.5 * u} fontSize={10 * u} strokeWidth={3 * u}>{en ? text(tw.en) : tw.vi}</text>
                 </g>
               ))}
             </g>
@@ -1077,8 +1082,8 @@ export default function JourneyStage({
                   <path d={`M0 ${-5.5 * u}L${5 * u} ${3 * u}H${-5 * u}Z`} strokeWidth={0.9 * u} />
                   {zoom >= 1.25 || pinned ? (
                     <text y={15 * u} fontSize={10 * u} textAnchor="middle" strokeWidth={3 * u}>
-                      {en ? pk.en : pk.vi}{' '}
-                      <tspan className={styles.peakHeight}>{pk.height.toLocaleString(en ? 'en-US' : 'vi-VN')} m</tspan>
+                      {en ? text(pk.en) : pk.vi}{' '}
+                      <tspan className={styles.peakHeight}>{pk.height.toLocaleString(intlLocale(locale))} m</tspan>
                     </text>
                   ) : null}
                 </g>
@@ -1182,7 +1187,7 @@ export default function JourneyStage({
                     )}
                     {showLabel ? (
                       <text x={13 * u} y={4 * u} fontSize={(mine ? 11.5 : 10.5) * u} className={styles.sightLabel} strokeWidth={3.2 * u}>
-                        {en ? l.en : l.vi}
+                        {en ? text(l.en) : l.vi}
                       </text>
                     ) : null}
                   </g>
@@ -1202,7 +1207,7 @@ export default function JourneyStage({
             <circle cy={-18 * u} r={3.8 * u} className={styles.originDot} />
             {zoom < 4 ? (
               <text x={13 * u} y={-16 * u} fontSize={14 * u} className={styles.originLabel} strokeWidth={4.5 * u}>
-                {en ? originInfo.name.en : originInfo.name.vi}
+                {en ? text(originInfo.name.en) : originInfo.name.vi}
               </text>
             ) : null}
           </g>
@@ -1324,7 +1329,7 @@ export default function JourneyStage({
         <div className={styles.mapControls}>
           <div className={styles.scale} aria-hidden="true" hidden={is3d}>
             <span className={styles.scaleBar} style={{ width: bar.px }} />
-            <span>{bar.km} km</span>
+            <span>{text('{km} km', { km: bar.km })}</span>
           </div>
           <div className={styles.zoomControls}>
             <button type="button" onClick={() => zoomAt(1.6)} aria-label={c.zoomIn}>
@@ -1352,7 +1357,7 @@ export default function JourneyStage({
           >
             <span className={styles.peekName}>{name(activePoint)}</span>
             <span className={styles.peekMeta}>
-              {figures[activePoint.j.id].km} km · {formatDuration(figures[activePoint.j.id].minutes, locale)} · {c.details} ↓
+              {text('{km} km', { km: figures[activePoint.j.id].km.toLocaleString(locale) })} · {formatDuration(figures[activePoint.j.id].minutes, locale, text)} · {c.details} ↓
             </span>
           </button>
         ) : null}

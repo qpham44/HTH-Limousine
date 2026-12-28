@@ -35,7 +35,7 @@ export default function HeritageAtlas({
   locale?: Locale;
   headingLevel?: 'h2' | 'h3';
 }) {
-  const c = C[locale];
+  const c = C[locale === 'vi' ? 'vi' : 'en'];
   const Heading = headingLevel;
   return (
     <div className={styles.atlas}>

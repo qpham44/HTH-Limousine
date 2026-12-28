@@ -1,10 +1,11 @@
+import type { Locale } from '@/lib/i18n';
 import { site } from '@/lib/site';
 
 /**
  * The head office on Google Maps. A keyless embed: no API key, no script on
  * the page, and the iframe only loads when it is about to scroll into view.
  */
-export default function GoogleMapEmbed({ locale = 'vi', title }: { locale?: 'vi' | 'en'; title: string }) {
+export default function GoogleMapEmbed({ locale = 'vi', title }: { locale?: Locale; title: string }) {
   const q = encodeURIComponent(site.address.mapsQuery);
   return (
     <iframe

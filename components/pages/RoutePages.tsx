@@ -1,3 +1,5 @@
+import { server, displayItem, copyForLocale, seoOverride } from '@/lib/translations.server';
+import { isTranslated } from '@/lib/translate';
 import JourneyMap from '@/components/journey/JourneyMap';
 import type { Metadata } from 'next';
 import Link from 'next/link';
@@ -8,7 +10,7 @@ import { fleetBySlug, priceText } from '@/data/fleet';
 import { formatDuration, formatVnd } from '@/lib/quote';
 import { routePriceFaq } from '@/lib/rateFaq';
 import { site } from '@/lib/site';
-import { localised, paths, t, type Locale } from '@/lib/i18n';
+import { localised, paths, type Locale } from '@/lib/i18n';
 import { alternates } from '@/lib/routeMap';
 import { pageOpenGraph } from '@/lib/seo';
 import JsonLd, { breadcrumbLd, faqLd } from '@/components/site/JsonLd';
@@ -27,7 +29,7 @@ import { rich } from '@/components/pages/JournalPages';
 import RateTable from '@/components/rates/RateTable';
 import styles from '@/app/(vi)/tuyen-duong/routes.module.css';
 
-const copyFor = {
+const copyFor = (locale: Locale) => ({
   vi: {
     indexTitle: 'Đi tỉnh từ TP.HCM | Thời gian di chuyển và giá thuê xe HTH',
     indexDescription:
@@ -64,28 +66,28 @@ const copyFor = {
     indexCtaTitle: 'Your route is not listed?',
     indexCtaBody:
       'We cover the whole south and go further when guests need it. Send a start, a destination and a date, and we quote one all-in price.',
-    oneWay: (km: number) => `${km} km one way`,
-    vehicleCount: (n: number) => `${n} classes`,
+    oneWay: (km: number) => server(locale).text('{km} km one way', { km }),
+    vehicleCount: (n: number) => server(locale).text('{n} classes', { n }),
     theDrive: 'What this drive is actually like',
     notes: 'Three things worth knowing',
-    ratesFor: (nav: string) => `All-in prices, ${nav}`,
+    ratesFor: (nav: string) => server(locale).text('All-in prices, {nav}', { nav }),
     ratesLead: 'Covering the car, chauffeur, fuel, tolls and passenger insurance.',
     ratesNote:
       'If the plan adds stops or runs longer than the table above, call the hotline for a price against the real itinerary.',
     unit: 'In Vietnamese dong.',
     vehicles: 'Cars people usually take on this route',
-    faq: (nav: string) => `Questions we get about ${nav}`,
-    faqLead: (phone: string) => `If your question is not here, call ${phone}. Whoever answers knows this route.`,
+    faq: (nav: string) => server(locale).text('Questions we get about {nav}', { nav }),
+    faqLead: (phone: string) => server(locale).text('If your question is not here, call {phone}. Whoever answers knows this route.', { phone }),
     ctaBody: 'Send the date, the number of passengers and the number of cases. The coordinator confirms the car and the price before you set off.',
     related: 'People on this route also ask about',
     serviceType: 'Chauffeured car hire by route',
   },
-} as const;
+} as const);
 
 /* Index -------------------------------------------------------------------- */
 
 export function routesIndexMetadata(locale: Locale): Metadata {
-  const c = copyFor[locale];
+  const c = server(locale).data(copyFor(locale)[locale === 'vi' ? 'vi' : 'en']);
   return {
     title: locale === 'vi' ? { absolute: c.indexTitle } : c.indexTitle,
     description: c.indexDescription,
@@ -100,21 +102,21 @@ export function routesIndexMetadata(locale: Locale): Metadata {
 }
 
 export function RoutesIndexPage({ locale = 'vi' }: { locale?: Locale }) {
-  const copy = t(locale);
-  const c = copyFor[locale];
+  const copy = copyForLocale(locale);
+  const c = server(locale).data(copyFor(locale)[locale === 'vi' ? 'vi' : 'en']);
   const trail = [{ name: copy.eyebrow.routes, href: paths.routes(locale) }];
 
   return (
     <>
-      <JsonLd data={breadcrumbLd(trail)} />
+      <JsonLd locale={locale} data={breadcrumbLd(trail)} />
       <Breadcrumbs trail={trail} locale={locale} />
 
       <PageHero
         eyebrow={copy.eyebrow.routes}
-        title={c.indexH1}
+        title={seoOverride(locale, trail[0].href).h1 ?? c.indexH1}
         lead={c.indexLead}
         image="/img/photos/v1/pages/tuyen-duong.webp"
-        imageAlt="Hyundai Solati của HTH chạy ven hồ Dầu Tiếng lúc bình minh"
+        imageAlt={isTranslated(locale) ? server(locale).text('An HTH Hyundai Solati by Dau Tieng Lake at sunrise') : 'Hyundai Solati của HTH chạy ven hồ Dầu Tiếng lúc bình minh'}
         locale={locale}
       />
 
@@ -122,14 +124,14 @@ export function RoutesIndexPage({ locale = 'vi' }: { locale?: Locale }) {
         <div className="wrap">
           <div className={styles.list}>
             {routes.map((base) => {
-              const route = localised(base, locale);
+              const route = displayItem(base, locale);
               return (
                 <Link key={base.slug} href={paths.route(locale, route.slug)} className={styles.item}>
                   <h2 className={styles.itemName}>{route.nav}</h2>
                   <p className={styles.itemLead}>{route.lead}</p>
                   <div className={styles.itemMeta}>
-                    <span>{base.km} km</span>
-                    <span>{formatDuration(base.minutes, locale)}</span>
+                    <span>{server(locale).text('{km} km', { km: base.km })}</span>
+                    <span>{formatDuration(base.minutes, locale, server(locale).text)}</span>
                     <span className="tlink">{copy.cta.details}</span>
                   </div>
                 </Link>
@@ -157,7 +159,7 @@ export function RoutesIndexPage({ locale = 'vi' }: { locale?: Locale }) {
 export function routeMetadata(slug: string, locale: Locale): Metadata {
   const base = routeBySlug[slug];
   if (!base) return {};
-  const route = localised(base, locale);
+  const route = displayItem(base, locale);
   return {
     title: route.title,
     description: route.description,
@@ -170,7 +172,7 @@ export function routeMetadata(slug: string, locale: Locale): Metadata {
       title: route.title,
       description: route.description,
       path: paths.route(locale, route.slug),
-      image: { url: base.image, alt: base.imageAlt },
+      image: { url: base.image, alt: isTranslated(locale) ? route.h1 : base.imageAlt },
     }),
   };
 }
@@ -179,9 +181,9 @@ export function RouteDetailPage({ slug, locale = 'vi' }: { slug: string; locale?
   const base = routeBySlug[slug];
   if (!base) notFound();
 
-  const route = localised(base, locale);
-  const copy = t(locale);
-  const c = copyFor[locale];
+  const route = displayItem(base, locale);
+  const copy = copyForLocale(locale);
+  const c = server(locale).data(copyFor(locale)[locale === 'vi' ? 'vi' : 'en']);
 
   const trail = [
     { name: copy.eyebrow.routes, href: paths.routes(locale) },
@@ -197,11 +199,11 @@ export function RouteDetailPage({ slug, locale = 'vi' }: { slug: string; locale?
   const priceRows = named.length ? named : rows;
   const lowest = (prices: (number | null)[]) => Math.min(...prices.filter((v): v is number => v !== null));
   const cheapest = lowest(priceRows.flatMap((r) => Object.values(r.prices)));
-  const faq = [routePriceFaq(route.nav.replace(' – ', ' đi '), priceRows, locale), ...route.faq];
+  const faq = [routePriceFaq(isTranslated(locale) ? route.nav : route.nav.replace(' – ', ' đi '), priceRows, locale), ...route.faq];
   const cardPrice = (vehicle: (typeof vehicles)[number]) => {
     const { rateColumn } = vehicle;
     const price = rateColumn ? lowest(priceRows.map((r) => r.prices[rateColumn])) : Infinity;
-    return Number.isFinite(price) ? `${formatVnd(price, locale)}₫` : priceText({ ...vehicle, from: undefined }, locale);
+    return Number.isFinite(price) ? `${formatVnd(price, locale)}₫` : server(locale).text(priceText({ ...vehicle, from: undefined }, locale));
   };
 
   const serviceLd = {
@@ -211,23 +213,23 @@ export function RouteDetailPage({ slug, locale = 'vi' }: { slug: string; locale?
     description: route.description,
     serviceType: c.serviceType,
     provider: { '@type': 'AutoRental', '@id': `${site.url}/#organization`, name: site.name, telephone: site.phone.tel, url: site.url },
-    areaServed: { '@type': 'Country', name: locale === 'en' ? 'Vietnam' : 'Việt Nam' },
+    areaServed: { '@type': 'Country', name: locale !== 'vi' ? server(locale).text('Vietnam') : 'Việt Nam' },
     url: `${site.url}${paths.route(locale, route.slug)}`,
   };
 
   return (
     <>
-      <JsonLd data={breadcrumbLd(trail)} />
-      <JsonLd data={serviceLd} />
-      <JsonLd data={faqLd(faq)} />
+      <JsonLd locale={locale} data={breadcrumbLd(trail)} />
+      <JsonLd locale={locale} data={serviceLd} />
+      <JsonLd locale={locale} data={faqLd(faq)} />
       <Breadcrumbs trail={trail} locale={locale} />
 
       <PageHero
         eyebrow={copy.eyebrow.routes}
-        title={route.h1}
+        title={seoOverride(locale, trail[1].href).h1 ?? route.h1}
         lead={route.lead}
         image={base.image}
-        imageAlt={base.imageAlt}
+        imageAlt={isTranslated(locale) ? route.h1 : base.imageAlt}
         locale={locale}
       />
 
@@ -236,7 +238,7 @@ export function RouteDetailPage({ slug, locale = 'vi' }: { slug: string; locale?
           <Facts
             facts={[
               { key: copy.facts.distance, value: c.oneWay(base.km) },
-              { key: copy.facts.driveTime, value: formatDuration(base.minutes, locale) },
+              { key: copy.facts.driveTime, value: formatDuration(base.minutes, locale, server(locale).text) },
               { key: copy.facts.vehiclesSuited, value: c.vehicleCount(vehicles.length) },
               { key: copy.facts.from, value: `${formatVnd(cheapest, locale)}₫` },
             ]}
@@ -303,18 +305,18 @@ export function RouteDetailPage({ slug, locale = 'vi' }: { slug: string; locale?
             locale={locale}
             vehicles={vehicles.map((vehicle) => ({
               slug: vehicle.slug,
-              name: locale === 'en' ? vehicle.nameEn : vehicle.name,
-              category: locale === 'en' ? vehicle.categoryEn : vehicle.category,
-              seats: locale === 'en' ? vehicle.seatsEn : vehicle.seats,
+              name: locale !== 'vi' ? server(locale).data(vehicle.nameEn) : vehicle.name,
+              category: locale !== 'vi' ? server(locale).data(vehicle.categoryEn) : vehicle.category,
+              seats: locale !== 'vi' ? server(locale).data(vehicle.seatsEn) : vehicle.seats,
               hero: vehicle.hero,
-              heroAlt: vehicle.heroAlt,
+              heroAlt: isTranslated(locale) ? server(locale).text(vehicle.nameEn) : vehicle.heroAlt,
               priceLabel: cardPrice(vehicle),
             }))}
           />
         </div>
       </section>
 
-      {(locale === 'vi' ? base : base.en).guide?.map((block) => (
+      {route.guide?.map((block) => (
         <section key={block.heading} className="section--tight">
           <div className="wrap">
             <div className={pageStyles.split}>
@@ -357,10 +359,10 @@ export function RouteDetailPage({ slug, locale = 'vi' }: { slug: string; locale?
             </div>
             <LinkList
               items={related.map((other) => {
-                const o = localised(other, locale);
+                const o = displayItem(other, locale);
                 return {
                   href: paths.route(locale, o.slug),
-                  label: `${o.h1} · ${other.km} km`,
+                  label: server(locale).text('{name} · {km} km', { name: o.h1, km: other.km }),
                 };
               })}
             />

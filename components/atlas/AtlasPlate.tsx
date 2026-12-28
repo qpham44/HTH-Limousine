@@ -70,7 +70,7 @@ export default function AtlasPlate({
   /** The static engraved layers, rendered on the server. */
   children: React.ReactNode;
 }) {
-  const c = C[locale];
+  const c = C[locale === 'vi' ? 'vi' : 'en'];
   const holder = useRef<HTMLDivElement | null>(null);
   const [selected, setSelected] = useState<string | null>(null);
   const [hovered, setHovered] = useState<string | null>(null);
@@ -122,7 +122,7 @@ export default function AtlasPlate({
   const routeState = (id: string) =>
     id === selected ? 'selected' : id === hovered ? 'hover' : active ? 'dim' : 'rest';
 
-  const name = (p: AtlasPoint) => p.d.name[locale];
+  const name = (p: AtlasPoint) => p.d.name[locale === 'vi' ? 'vi' : 'en'];
 
   return (
     <div className={styles.body}>
@@ -238,7 +238,7 @@ export default function AtlasPlate({
                 y={-19 * u}
                 style={{ fontSize: 15 * u }}
               >
-                {originPoint.d.name[locale]}
+                {originPoint.d.name[locale === 'vi' ? 'vi' : 'en']}
               </text>}
             </g>
           </svg>
@@ -259,13 +259,13 @@ export default function AtlasPlate({
                   {c.clear}
                 </button>
               </div>
-              <h3 className={styles.detailName}>{chosen.d.name[locale]}</h3>
-              <p className={styles.detailRegion}>{chosen.d.region[locale]}</p>
+              <h3 className={styles.detailName}>{chosen.d.name[locale === 'vi' ? 'vi' : 'en']}</h3>
+              <p className={styles.detailRegion}>{chosen.d.region[locale === 'vi' ? 'vi' : 'en']}</p>
               <dl className={styles.facts}>
                 {chosen.d.represents ? (
                   <div>
                     <dt>{c.represents}</dt>
-                    <dd>{chosen.d.represents[locale]}</dd>
+                    <dd>{chosen.d.represents[locale === 'vi' ? 'vi' : 'en']}</dd>
                   </div>
                 ) : null}
                 <div>
@@ -283,19 +283,19 @@ export default function AtlasPlate({
               </dl>
               <div className={styles.actions}>
                 {chosen.d.routeSlug ? (
-                  <Link className="tlink" href={paths.route(locale, chosen.d.routeSlug[locale])}>
+                  <Link className="tlink" href={paths.route(locale, chosen.d.routeSlug[locale === 'vi' ? 'vi' : 'en'])}>
                     {c.guide}
                   </Link>
                 ) : null}
                 <Link className="tlink" href={paths.booking(locale)}>
-                  {c.book} {chosen.d.name[locale]}
+                  {c.book} {chosen.d.name[locale === 'vi' ? 'vi' : 'en']}
                 </Link>
               </div>
             </>
           ) : (
             <>
               <span className={styles.detailNum}>{c.origin}</span>
-              <h3 className={styles.detailName}>{originPoint.d.name[locale]}</h3>
+              <h3 className={styles.detailName}>{originPoint.d.name[locale === 'vi' ? 'vi' : 'en']}</h3>
               <p className={`${styles.detailRegion} u-num`}>{dms(originPoint.d.coordinates)}</p>
               <p className={styles.prompt}>{c.summary(destinations.length)}. {c.prompt}</p>
             </>

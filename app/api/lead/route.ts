@@ -84,6 +84,15 @@ const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
  * phone number as a tap-to-call link. Falls back to the plain message when the
  * structured fields are missing.
  */
+function languageLine(code: string) {
+  const names: Record<string, string> = {
+    vi: 'Tiếng Việt', en: 'Tiếng Anh', ko: 'Tiếng Hàn', zh: 'Tiếng Trung giản thể',
+    ja: 'Tiếng Nhật', ru: 'Tiếng Nga', th: 'Tiếng Thái',
+  };
+  const locale = Object.hasOwn(names, code) ? code : 'vi';
+  return 'Ngôn ngữ khách: ' + names[locale] + ' (' + locale + ')';
+}
+
 function telegramHtml(message: string, f: Record<string, string>): string {
   if (!f.name && !f.phone) return esc(message);
   const row = (label: string, value?: string) => (value ? `<b>${label}:</b> ${esc(value)}` : null);
@@ -97,7 +106,8 @@ function telegramHtml(message: string, f: Record<string, string>): string {
   const when = [dmy(f.date), f.time].filter(Boolean).join(' ');
   const zalo = digits ? `<a href="https://zalo.me/${esc(digits.replace(/^\+84/, '0'))}">Zalo</a>` : '';
   return [
-    `🚘 <b>YÊU CẦU ĐẶT XE MỚI</b>${f.locale === 'en' ? ' (EN)' : ''}`,
+    '🚘 <b>YÊU CẦU ĐẶT XE MỚI</b>',
+    languageLine(f.locale),
     '',
     row('Khách', f.name),
     phone ? `<b>Điện thoại:</b> ${phone}${zalo ? ` · ${zalo}` : ''}` : null,
@@ -223,7 +233,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ delivered: false, reason: 'rate-limited' }, { status: 429 });
   }
 
-  const configured = channels(summary, message, fields);
+  const configured = channels(summary, message + '\n' + languageLine(fields.locale), fields);
   if (configured.length === 0) {
     console.warn('[lead] no delivery channel configured, falling back to direct messaging');
     return NextResponse.json({ delivered: false, reason: 'not-configured' });

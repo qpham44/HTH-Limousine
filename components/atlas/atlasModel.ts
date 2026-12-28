@@ -109,7 +109,7 @@ export function directionFromOrigin(d: Destination, locale: Locale): string {
   const y = Math.sin((lon2 - lon1) * r) * Math.cos(lat2 * r);
   const x = Math.cos(lat1 * r) * Math.sin(lat2 * r) - Math.sin(lat1 * r) * Math.cos(lat2 * r) * Math.cos((lon2 - lon1) * r);
   const deg = (Math.atan2(y, x) / r + 360) % 360;
-  return compass[locale][Math.round(deg / 45) % 8];
+  return compass[locale === 'vi' ? 'vi' : 'en'][Math.round(deg / 45) % 8];
 }
 
 export const pad2 = (n: number) => String(n).padStart(2, '0');

@@ -1,3 +1,5 @@
+import { server, displayItem, copyForLocale, seoOverride } from '@/lib/translations.server';
+import { isTranslated } from '@/lib/translate';
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -10,7 +12,7 @@ import { serviceBySlug } from '@/data/services';
 import { formatVnd } from '@/lib/quote';
 import { vehicleFaq } from '@/lib/rateFaq';
 import { site } from '@/lib/site';
-import { localised, paths, t, type Locale } from '@/lib/i18n';
+import { localised, paths, type Locale } from '@/lib/i18n';
 import { alternates } from '@/lib/routeMap';
 import { pageOpenGraph } from '@/lib/seo';
 import JsonLd, { breadcrumbLd, faqLd } from '@/components/site/JsonLd';
@@ -55,7 +57,7 @@ const enMetaTitle: Record<string, string> = {
 };
 
 /** Main headings say what is on offer, not only the model name. */
-const pageHeading: Record<Locale, Record<string, string>> = {
+const pageHeading: Record<'vi' | 'en', Record<string, string>> = {
   vi: {
     'bmw-520i': 'Thuê xe BMW 5 Series có tài xế',
     'kia-carnival': 'Thuê xe Kia Carnival có tài xế',
@@ -94,7 +96,7 @@ const viMetaDescription: Record<string, (price: string) => string> = {
     `Thuê Hyundai Universe 45 chỗ có tài xế cho khách đoàn tại TP.HCM. Giá thuê cả ngày trong nội thành từ ${price} đồng.`,
 };
 
-const copyFor = {
+const copyFor = (locale: Locale) => ({
   vi: {
     indexTitle: 'Các dòng xe cho thuê có tài xế từ 4 đến 45 chỗ',
     indexDescription:
@@ -150,9 +152,9 @@ const copyFor = {
       'Give us the passenger count, the case count and the plan. The coordinator suggests a class and quotes one price, including when the answer is a cheaper car.',
     seats: 'Seats',
     luggage: 'Luggage',
-    ratesFor: (name: string) => `All-in prices for the ${name}`,
+    ratesFor: (name: string) => server(locale).text('All-in prices for the {name}', { name }),
     ratesLead: 'Covering the car, chauffeur, fuel, tolls and passenger insurance, agreed before the car sets off.',
-    ratesCaption: (name: string) => `In Vietnamese dong. Reference prices for the ${name}.`,
+    ratesCaption: (name: string) => server(locale).text('In Vietnamese dong. Reference prices for the {name}.', { name }),
     ratesNote:
       'For a route outside the table, use the quote tool on the home page or call the hotline for a price against your actual plan.',
     selectorLabel: 'Choose a car',
@@ -165,28 +167,24 @@ const copyFor = {
     photosInside: 'Interior',
     prevPhoto: 'Previous photo',
     nextPhoto: 'Next photo',
-    filmAlt: (name: string) => `The ${name} drives into frame and parks`,
+    filmAlt: (name: string) => server(locale).text('The {name} drives into frame and parks', { name }),
     noRates: 'Priced against your schedule',
-    noRatesLead: (name: string) =>
-      `The ${name} mostly runs fixed routes and monthly contracts, so the price depends on the number of runs and the hours. Send the route and we survey it before quoting.`,
+    noRatesLead: (name: string) => server(locale).text('The {name} mostly runs fixed routes and monthly contracts, so the price depends on the number of runs and the hours. Send the route and we survey it before quoting.', { name }),
     bookThis: 'Book this car',
-    suits: (name: string) => `People usually book the ${name} for`,
-    faq: (name: string) => `Questions about the ${name}`,
+    suits: (name: string) => server(locale).text('People usually book the {name} for', { name }),
+    faq: (name: string) => server(locale).text('Questions about the {name}', { name }),
     otherVehicles: 'Other classes',
-    quoteLead: (name: string) =>
-      `The ${name} is priced on the schedule, the days and the distance. Send the plan and the coordinator quotes one all-in price before the car sets off.`,
-    metaDescriptionQuote: (name: string, seats: string) =>
-      `Chauffeured ${name} hire in Ho Chi Minh City. ${seats}. One all-in quote for your schedule.`,
-    metaDescription: (name: string, seats: string, _luggage: string, price: string, label: string) =>
-      `Chauffeured ${name} hire in Ho Chi Minh City. ${seats}. All-in from ${price}₫ (${label.toLowerCase()}).`,
-    metaTitle: (name: string) => `Chauffeured ${name} hire`,
+    quoteLead: (name: string) => server(locale).text('The {name} is priced on the schedule, the days and the distance. Send the plan and the coordinator quotes one all-in price before the car sets off.', { name }),
+    metaDescriptionQuote: (name: string, seats: string) => server(locale).text('Chauffeured {name} hire in Ho Chi Minh City. {seats}. One all-in quote for your schedule.', { name, seats }),
+    metaDescription: (name: string, seats: string, _luggage: string, price: string, label: string) => server(locale).text('Chauffeured {name} hire in Ho Chi Minh City. {seats}. All-in from {price}₫ ({label}).', { name, seats, price, label: label.toLowerCase() }),
+    metaTitle: (name: string) => server(locale).text('Chauffeured {name} hire', { name }),
   },
-} as const;
+} as const);
 
 /* Index -------------------------------------------------------------------- */
 
 export function fleetIndexMetadata(locale: Locale): Metadata {
-  const c = copyFor[locale];
+  const c = server(locale).data(copyFor(locale)[locale === 'vi' ? 'vi' : 'en']);
   return {
     title: c.indexTitle,
     description: c.indexDescription,
@@ -207,29 +205,29 @@ type GalleryPhoto = { src: string; alt: string; altEn: string; width: number; he
 const gallery = showroomGallery as Record<string, GalleryPhoto[]>;
 
 function showroomCars(locale: Locale): ShowroomCar[] {
-  const c = copyFor[locale];
-  const en = locale === 'en';
+  const c = server(locale).data(copyFor(locale)[locale === 'vi' ? 'vi' : 'en']);
+  const en = locale !== 'vi';
   const cars: ShowroomCar[] = [...fleet]
     .sort((a, b) => Number(b.slug === SHOWROOM_FIRST) - Number(a.slug === SHOWROOM_FIRST))
     .map((v) => {
-      const name = en ? v.nameEn : v.name;
+      const name = en ? server(locale).data(v.nameEn) : v.name;
       return {
         key: v.key,
         label: name,
         name,
-        category: en ? v.categoryEn : v.category,
-        seats: en ? v.seatsEn : v.seats,
-        luggage: en ? v.luggageEn : v.luggage,
+        category: en ? server(locale).data(v.categoryEn) : v.category,
+        seats: en ? server(locale).data(v.seatsEn) : v.seats,
+        luggage: en ? server(locale).data(v.luggageEn) : v.luggage,
         price: v.from ? formatVnd(v.from.amount, locale) : null,
-        priceLabel: v.from ? (en ? v.from.labelEn : v.from.label) : '',
+        priceLabel: v.from ? (en ? server(locale).data(v.from.labelEn) : v.from.label) : '',
         href: paths.vehicle(locale, v.slug),
         alt: c.filmAlt(name),
-        photos: (gallery[v.key] ?? []).map((p) => ({ src: p.src, alt: en ? p.altEn : p.alt, width: p.width, height: p.height, inside: p.inside })),
+        photos: (gallery[v.key] ?? []).map((p) => ({ src: p.src, alt: en ? server(locale).data(p.altEn) : p.alt, width: p.width, height: p.height, inside: p.inside })),
       };
     });
 
   // The 7-seat class sits right after the Kia Carnival, the other 7-seater.
-  const s = sevenCopy[locale];
+  const s = server(locale).data(sevenCopy[locale === 'vi' ? 'vi' : 'en']);
   const seven: ShowroomCar = {
     key: 'suv7',
     label: s.label,
@@ -240,7 +238,7 @@ function showroomCars(locale: Locale): ShowroomCar[] {
     price: null,
     priceLabel: '',
     alt: s.label,
-    models: sevenSeaters.map((m) => ({ key: m.key, name: m.name, still: `${SEVEN_DIR}/${m.key}`, alt: s.alt(m.name) })),
+    models: sevenSeaters.map((m) => ({ key: m.key, name: m.name, still: `${SEVEN_DIR}/${m.key}`, alt: isTranslated(locale) ? server(locale).text('{name} side view against a Vietnamese landscape', { name: m.name }) : s.alt(m.name) })),
   };
   const at = cars.findIndex((c) => c.key === 'carnival');
   cars.splice(at === -1 ? cars.length : at + 1, 0, seven);
@@ -249,14 +247,14 @@ function showroomCars(locale: Locale): ShowroomCar[] {
 
 /** The fleet film showroom, wired to the fleet data. Used on /doi-xe and the home page. */
 export function LocalShowroom({ locale = 'vi' }: { locale?: Locale }) {
-  const copy = t(locale);
-  const c = copyFor[locale];
+  const copy = copyForLocale(locale);
+  const c = server(locale).data(copyFor(locale)[locale === 'vi' ? 'vi' : 'en']);
   return (
     <FleetShowroom
       cars={showroomCars(locale)}
       copy={{
         selectorLabel: c.selectorLabel,
-        modelLabel: sevenCopy[locale].modelLabel,
+        modelLabel: server(locale).data(sevenCopy[locale === 'vi' ? 'vi' : 'en']).modelLabel,
         seats: c.seats,
         luggage: c.luggage,
         from: c.from,
@@ -276,7 +274,7 @@ export function LocalShowroom({ locale = 'vi' }: { locale?: Locale }) {
 }
 
 /** Plain advice under the showroom: which size, how prices work, what to send. */
-const indexGuide: Record<Locale, { heading: string; paragraphs: string[] }[]> = {
+const indexGuide: Record<'vi' | 'en', { heading: string; paragraphs: string[] }[]> = {
   vi: [
     {
       heading: 'Nên thuê xe mấy chỗ?',
@@ -326,24 +324,24 @@ const indexGuide: Record<Locale, { heading: string; paragraphs: string[] }[]> = 
 };
 
 export function FleetIndexPage({ locale = 'vi' }: { locale?: Locale }) {
-  const copy = t(locale);
-  const c = copyFor[locale];
+  const copy = copyForLocale(locale);
+  const c = server(locale).data(copyFor(locale)[locale === 'vi' ? 'vi' : 'en']);
   const trail = [{ name: copy.nav.fleet, href: paths.fleet(locale) }];
 
   return (
     <>
-      <JsonLd data={breadcrumbLd(trail)} />
+      <JsonLd locale={locale} data={breadcrumbLd(trail)} />
       <Breadcrumbs trail={trail} locale={locale} />
 
       <section className={styles.showSection} aria-labelledby="fleet-h1">
         {/* The heading stays for search engines and screen readers; the films carry the page. */}
-        <h1 id="fleet-h1" className={styles.srOnly}>{c.indexH1}</h1>
+        <h1 id="fleet-h1" className={styles.srOnly}>{seoOverride(locale, trail[0].href).h1 ?? c.indexH1}</h1>
         <div className={styles.showWrap}>
           <LocalShowroom locale={locale} />
         </div>
       </section>
 
-      {indexGuide[locale].map((block) => (
+      {server(locale).data(indexGuide[locale === 'vi' ? 'vi' : 'en']).map((block) => (
         <section key={block.heading} className="section--tight">
           <div className="wrap">
             <div className={pageStyles.split}>
@@ -364,22 +362,22 @@ export function FleetIndexPage({ locale = 'vi' }: { locale?: Locale }) {
 export function vehicleMetadata(slug: string, locale: Locale): Metadata {
   const vehicle = fleetBySlug[slug];
   if (!vehicle) return {};
-  const c = copyFor[locale];
-  const name = locale === 'en' ? vehicle.nameEn : vehicle.name;
-  const seats = locale === 'en' ? vehicle.seatsEn : vehicle.seats;
-  const luggage = locale === 'en' ? vehicle.luggageEn : vehicle.luggage;
+  const c = server(locale).data(copyFor(locale)[locale === 'vi' ? 'vi' : 'en']);
+  const name = locale !== 'vi' ? server(locale).data(vehicle.nameEn) : vehicle.name;
+  const seats = locale !== 'vi' ? server(locale).data(vehicle.seatsEn) : vehicle.seats;
+  const luggage = locale !== 'vi' ? server(locale).data(vehicle.luggageEn) : vehicle.luggage;
 
   return {
     title: locale === 'vi' && viMetaTitle[slug]
       ? { absolute: viMetaTitle[slug](vehicle.from ? inMillions(vehicle.from.amount) : '') }
-      : locale === 'en' && enMetaTitle[slug]
-      ? { absolute: `${enMetaTitle[slug]} | HTH` }
+      : locale !== 'vi' && enMetaTitle[slug]
+      ? { absolute: server(locale).text('{title} | HTH', { title: server(locale).text(enMetaTitle[slug]) }) }
       : c.metaTitle(name),
     description: locale === 'vi' && viMetaDescription[slug]
       ? viMetaDescription[slug](vehicle.from ? formatVnd(vehicle.from.amount, locale) : '')
       : vehicle.from
       ? c.metaDescription(name, seats, luggage, formatVnd(vehicle.from.amount, locale),
-          locale === 'en' ? vehicle.from.labelEn : vehicle.from.label)
+          locale !== 'vi' ? server(locale).data(vehicle.from.labelEn) : vehicle.from.label)
       : c.metaDescriptionQuote(name, seats),
     alternates: {
       canonical: paths.vehicle(locale, vehicle.slug),
@@ -387,10 +385,10 @@ export function vehicleMetadata(slug: string, locale: Locale): Metadata {
     },
     openGraph: pageOpenGraph({
       locale,
-      title: `${name} · HTH Limousine`,
-      description: locale === 'en' ? vehicle.blurbEn : vehicle.blurb,
+      title: server(locale).text('{name} · HTH Limousine', { name }),
+      description: locale !== 'vi' ? server(locale).data(vehicle.blurbEn) : vehicle.blurb,
       path: paths.vehicle(locale, vehicle.slug),
-      image: { url: vehicle.hero, alt: vehicle.heroAlt },
+      image: { url: vehicle.hero, alt: isTranslated(locale) ? server(locale).text(vehicle.nameEn) : vehicle.heroAlt },
     }),
   };
 }
@@ -399,10 +397,10 @@ export function VehiclePage({ slug, locale = 'vi' }: { slug: string; locale?: Lo
   const vehicle = fleetBySlug[slug];
   if (!vehicle) notFound();
 
-  const copy = t(locale);
-  const c = copyFor[locale];
-  const en = locale === 'en';
-  const name = en ? vehicle.nameEn : vehicle.name;
+  const copy = copyForLocale(locale);
+  const c = server(locale).data(copyFor(locale)[locale === 'vi' ? 'vi' : 'en']);
+  const en = locale !== 'vi';
+  const name = en ? server(locale).data(vehicle.nameEn) : vehicle.name;
 
   const trail = [
     { name: copy.nav.fleet, href: paths.fleet(locale) },
@@ -416,10 +414,10 @@ export function VehiclePage({ slug, locale = 'vi' }: { slug: string; locale?: Lo
   const relatedServices = vehicle.services
     .map((s) => serviceBySlug[s])
     .filter(Boolean)
-    .map((s) => localised(s, locale));
+    .map((s) => displayItem(s, locale));
 
   const faq = vehicleFaq(
-    { name, seats: en ? vehicle.seatsEn : vehicle.seats, luggage: en ? vehicle.luggageEn : vehicle.luggage, column: vehicle.rateColumn },
+    { name, seats: en ? server(locale).data(vehicle.seatsEn) : vehicle.seats, luggage: en ? server(locale).data(vehicle.luggageEn) : vehicle.luggage, column: vehicle.rateColumn },
     rows,
     locale,
   );
@@ -428,7 +426,7 @@ export function VehiclePage({ slug, locale = 'vi' }: { slug: string; locale?: Lo
     '@context': 'https://schema.org',
     '@type': 'Product',
     name,
-    description: en ? vehicle.introEn : vehicle.intro,
+    description: en ? server(locale).data(vehicle.introEn) : vehicle.intro,
     image: `${site.url}${vehicle.hero}`,
     brand: { '@type': 'Brand', name: 'HTH Limousine' },
     ...(vehicle.from && {
@@ -445,14 +443,14 @@ export function VehiclePage({ slug, locale = 'vi' }: { slug: string; locale?: Lo
 
   return (
     <>
-      <JsonLd data={breadcrumbLd(trail)} />
-      <JsonLd data={productLd} />
-      <JsonLd data={faqLd(faq)} />
+      <JsonLd locale={locale} data={breadcrumbLd(trail)} />
+      <JsonLd locale={locale} data={productLd} />
+      <JsonLd locale={locale} data={faqLd(faq)} />
       <Breadcrumbs trail={trail} locale={locale} />
 
       <div className="wrap" style={{ paddingTop: 22 }}>
         <div className={styles.detailHero}>
-          <Image src={vehicle.hero} alt={vehicle.heroAlt} width={1672} height={716} priority fetchPriority="high" sizes="100vw" />
+          <Image src={vehicle.hero} alt={isTranslated(locale) ? server(locale).text(vehicle.nameEn) : vehicle.heroAlt} width={1672} height={716} priority fetchPriority="high" sizes="100vw" />
         </div>
       </div>
 
@@ -460,19 +458,19 @@ export function VehiclePage({ slug, locale = 'vi' }: { slug: string; locale?: Lo
         <div className="wrap">
           <div className={pageStyles.split}>
             <div className={styles.detailIntro}>
-              <div className="eyebrow">{en ? vehicle.categoryEn : vehicle.category}</div>
-              <h1>{pageHeading[locale][slug] ?? name}</h1>
-              <p>{en ? vehicle.introEn : vehicle.intro}</p>
+              <div className="eyebrow">{en ? server(locale).data(vehicle.categoryEn) : vehicle.category}</div>
+              <h1>{seoOverride(locale, trail[1].href).h1 ?? server(locale).data(pageHeading[locale === 'vi' ? 'vi' : 'en'])[slug] ?? name}</h1>
+              <p>{en ? server(locale).data(vehicle.introEn) : vehicle.intro}</p>
             </div>
 
             <div className={styles.sidebar}>
               <Facts
                 facts={[
-                  { key: copy.facts.seats, value: en ? vehicle.seatsEn : vehicle.seats },
-                  { key: copy.facts.luggage, value: en ? vehicle.luggageEn : vehicle.luggage },
+                  { key: copy.facts.seats, value: en ? server(locale).data(vehicle.seatsEn) : vehicle.seats },
+                  { key: copy.facts.luggage, value: en ? server(locale).data(vehicle.luggageEn) : vehicle.luggage },
                   {
-                    key: vehicle.from ? (en ? vehicle.from.labelEn : vehicle.from.label) : c.price,
-                    value: priceText(vehicle, locale),
+                    key: vehicle.from ? (en ? server(locale).data(vehicle.from.labelEn) : vehicle.from.label) : c.price,
+                    value: server(locale).text(priceText(vehicle, locale)),
                   },
                 ]}
               />
@@ -491,7 +489,7 @@ export function VehiclePage({ slug, locale = 'vi' }: { slug: string; locale?: Lo
             <Gallery
               images={vehicle.gallery.map((image) => ({
                 src: image.src,
-                alt: en ? image.altEn : image.alt,
+                alt: en ? server(locale).data(image.altEn) : image.alt,
               }))}
             />
           </div>
@@ -518,7 +516,7 @@ export function VehiclePage({ slug, locale = 'vi' }: { slug: string; locale?: Lo
         </div>
       </section>
 
-      {(en ? vehicle.guideEn : vehicle.guide)?.map((block) => (
+      {(en ? server(locale).data(vehicle.guideEn) : vehicle.guide)?.map((block) => (
         <section key={block.heading} className="section--tight">
           <div className="wrap">
             <div className={pageStyles.split}>
@@ -582,17 +580,17 @@ export function VehiclePage({ slug, locale = 'vi' }: { slug: string; locale?: Lo
                 <div className={pageStyles.cardMedia}>
                   <Image
                     src={other.hero}
-                    alt={other.heroAlt}
+                    alt={isTranslated(locale) ? server(locale).text(other.nameEn) : other.heroAlt}
                     width={1200}
                     height={900}
                     sizes="(max-width: 620px) 100vw, 33vw"
                   />
                 </div>
-                <span className="label">{en ? other.categoryEn : other.category}</span>
-                <h3 className={pageStyles.cardName}>{en ? other.nameEn : other.name}</h3>
-                <p className={pageStyles.cardMeta}>{en ? other.seatsEn : other.seats}</p>
+                <span className="label">{en ? server(locale).data(other.categoryEn) : other.category}</span>
+                <h3 className={pageStyles.cardName}>{en ? server(locale).data(other.nameEn) : other.name}</h3>
+                <p className={pageStyles.cardMeta}>{en ? server(locale).data(other.seatsEn) : other.seats}</p>
                 <div className={pageStyles.cardFoot}>
-                  <span>{priceText(other, locale)}</span>
+                  <span>{server(locale).text(priceText(other, locale))}</span>
                   <span className="tlink">{copy.cta.details}</span>
                 </div>
               </Link>

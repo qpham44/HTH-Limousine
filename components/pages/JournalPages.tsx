@@ -1,3 +1,6 @@
+import { photoAlt, server, displayItem, copyForLocale, seoOverride } from '@/lib/translations.server';
+import { isTranslated } from '@/lib/translate';
+import { intlLocale } from '@/lib/translate';
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -7,7 +10,7 @@ import { articles, articleBySlug } from '@/data/journal';
 import { fleetBySlug } from '@/data/fleet';
 import { routeBySlug } from '@/data/routes';
 import { site } from '@/lib/site';
-import { localised, paths, t, type Locale } from '@/lib/i18n';
+import { hasGuide, localised, paths, type Locale } from '@/lib/i18n';
 import { alternates } from '@/lib/routeMap';
 import { pageOpenGraph } from '@/lib/seo';
 import { guideTopics } from '@/data/guideTopics';
@@ -30,7 +33,7 @@ export function rich(text: string): ReactNode {
   });
 }
 
-const copyFor = {
+const copyFor = (locale: Locale) => ({
   vi: {
     indexTitle: 'Cẩm nang du lịch và thuê xe từ TP.HCM',
     topicsLabel: 'Chủ đề cẩm nang',
@@ -58,22 +61,22 @@ const copyFor = {
       'Written up so you can read them before you call. Every figure here is our own measurement, not an estimate.',
     ctaTitle: 'Still not sure which car?',
     ctaBody: 'Give us the passengers, the cases and the plan. The coordinator suggests a class and quotes one price.',
-    readTime: (m: number) => `${m} min read`,
+    readTime: (m: number) => server(locale).text('{m} min read', { m }),
     updated: (d: string) =>
-      `HTH Limousine, updated ${new Date(`${d}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })}`,
+      server(locale).text('HTH Limousine, updated {date}', { date: new Date(d + 'T00:00:00Z').toLocaleDateString(locale === 'en' ? 'en-GB' : locale, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }) }),
     next: 'Read next',
     seeAlso: 'See also',
     footNote: 'If your question is not here, call',
     footNoteEnd: '. A coordinator can answer straight away.',
   },
-} as const;
+} as const);
 
 /* Index -------------------------------------------------------------------- */
 
 export function journalIndexMetadata(locale: Locale): Metadata {
-  const c = copyFor[locale];
+  const c = server(locale).data(copyFor(locale)[locale === 'vi' ? 'vi' : 'en']);
   return {
-    title: locale === 'en' ? 'Guides to hiring a car with a driver' : c.indexTitle,
+    title: locale !== 'vi' ? server(locale).text('Guides to hiring a car with a driver') : c.indexTitle,
     description: c.indexDescription,
     alternates: { canonical: paths.journal(locale), languages: alternates('/cam-nang') },
     openGraph: pageOpenGraph({
@@ -86,22 +89,22 @@ export function journalIndexMetadata(locale: Locale): Metadata {
 }
 
 export function JournalIndexPage({ locale = 'vi' }: { locale?: Locale }) {
-  const copy = t(locale);
-  const c = copyFor[locale];
+  const copy = copyForLocale(locale);
+  const c = server(locale).data(copyFor(locale)[locale === 'vi' ? 'vi' : 'en']);
   const trail = [{ name: copy.nav.journal, href: paths.journal(locale) }];
   const topics = guideTopics(locale);
 
   return (
     <>
-      <JsonLd data={breadcrumbLd(trail)} />
+      <JsonLd locale={locale} data={breadcrumbLd(trail)} />
       <Breadcrumbs trail={trail} locale={locale} />
 
       <PageHero
         eyebrow={copy.eyebrow.journal}
-        title={c.indexH1}
+        title={seoOverride(locale, trail[0].href).h1 ?? c.indexH1}
         lead={c.indexLead}
         image="/img/photos/v1/pages/cam-nang.webp"
-        imageAlt="Hai ghế da màu kem trong khoang xe limousine, ngoài cửa sổ là phố"
+        imageAlt={isTranslated(locale) ? server(locale).text('Two cream leather seats in a limousine overlooking the street') : 'Hai ghế da màu kem trong khoang xe limousine, ngoài cửa sổ là phố'}
         actions={false}
         locale={locale}
       />
@@ -111,22 +114,22 @@ export function JournalIndexPage({ locale = 'vi' }: { locale?: Locale }) {
           <nav className={styles.topics} aria-label={c.topicsLabel}>
             {topics.map((topic) => (
               <a key={topic.id} href={`#${topic.id}`}>
-                {topic.title} <span>{topic.items.length}</span>
+                {server(locale).text(topic.title)} <span>{topic.items.length}</span>
               </a>
             ))}
           </nav>
           {topics.map((topic) => (
             <section key={topic.id} id={topic.id} className={styles.shelf}>
-              <h2 className={styles.shelfTitle}>{topic.title}</h2>
+              <h2 className={styles.shelfTitle}>{server(locale).text(topic.title)}</h2>
               <div className={styles.list}>
                 {topic.items.map((base) => {
-                  const article = localised(base, locale);
+                  const article = displayItem(base, locale);
                   return (
                     <article key={base.slug} className={`${styles.item} reveal`}>
                       <Link href={paths.article(locale, article.slug)} className={styles.media}>
                         <Image
                           src={base.image}
-                          alt={article.imageAlt ?? base.imageAlt}
+                          alt={photoAlt(article.imageAlt ?? base.imageAlt, locale)}
                           width={1200}
                           height={750}
                           sizes="(max-width: 600px) 100vw, 33vw"
@@ -161,8 +164,8 @@ export function JournalIndexPage({ locale = 'vi' }: { locale?: Locale }) {
 
 export function articleMetadata(slug: string, locale: Locale): Metadata {
   const base = articleBySlug[slug];
-  if (!base || (locale === 'en' && !base.en)) return {};
-  const article = localised(base, locale);
+  if (!base || !hasGuide(locale, base)) return {};
+  const article = displayItem(base, locale);
   return {
     // The brand suffix is dropped when it would push the title past what Google shows.
     title: `${article.metaTitle} | ${site.name}`.length > 60 ? { absolute: article.metaTitle } : article.metaTitle,
@@ -177,7 +180,7 @@ export function articleMetadata(slug: string, locale: Locale): Metadata {
         title: article.title,
         description: article.description,
         path: paths.article(locale, article.slug),
-        image: { url: base.image, alt: article.imageAlt ?? base.imageAlt },
+        image: { url: base.image, alt: photoAlt(article.imageAlt ?? base.imageAlt, locale) },
       }),
       type: 'article',
     },
@@ -204,9 +207,10 @@ function groupSections(sections: Section[]): Group[] {
   return groups;
 }
 
-function SectionView({ section }: { section: Section }) {
+function SectionView({ section: raw, locale }: { section: Section; locale: Locale }) {
+  const section = server(locale).data(raw);
   const List = section.ordered ? 'ol' : 'ul';
-  const chart = section.table ? tableChart(section.table) : null;
+  const chart = raw.table ? server(locale).data(tableChart(raw.table)) : null;
   // Two columns without links say nothing the bars do not already print.
   const barsOnly = chart && section.table?.head.length === 2 && !section.table.rows.flat().some((c) => c.includes(']('));
   return (
@@ -254,37 +258,37 @@ function SectionView({ section }: { section: Section }) {
 
 export function ArticlePage({ slug, locale = 'vi' }: { slug: string; locale?: Locale }) {
   const base = articleBySlug[slug];
-  if (!base || (locale === 'en' && !base.en)) notFound();
+  if (!base || !hasGuide(locale, base)) notFound();
 
-  const article = localised(base, locale);
-  const copy = t(locale);
-  const c = copyFor[locale];
+  const article = displayItem(base, locale);
+  const copy = copyForLocale(locale);
+  const c = server(locale).data(copyFor(locale)[locale === 'vi' ? 'vi' : 'en']);
 
   const trail = [
     { name: copy.nav.journal, href: paths.journal(locale) },
     { name: article.title, href: paths.article(locale, article.slug) },
   ];
 
-  const groups = groupSections(article.sections);
+  const groups = groupSections(localised(base, locale).sections);
   const offset = groups[0]?.title ? 0 : 1;
-  const parts = groups.filter((g) => g.title).map((g) => ({ id: g.id, title: g.title as string }));
+  const parts = groups.filter((g) => g.title).map((g) => ({ id: g.id, title: server(locale).text(g.title as string) }));
   const extra = locale === 'vi' ? readerExtras[base.slug] : undefined;
 
   const related = base.related
     .map((s) => articleBySlug[s])
-    .filter((a) => a && (locale === 'vi' || a.en));
+    .filter((a) => a && hasGuide(locale, a));
   const seeAlso = [
     ...(base.routes ?? [])
       .map((s) => routeBySlug[s])
       .filter(Boolean)
       .map((r) => {
-        const lr = localised(r, locale);
+        const lr = displayItem(r, locale);
         return { href: paths.route(locale, lr.slug), label: lr.nav };
       }),
     ...(base.vehicles ?? [])
       .map((s) => fleetBySlug[s])
       .filter(Boolean)
-      .map((v) => ({ href: paths.vehicle(locale, v.slug), label: v.name })),
+      .map((v) => ({ href: paths.vehicle(locale, v.slug), label: isTranslated(locale) ? server(locale).text(v.nameEn) : v.name })),
   ];
 
   const articleLd = {
@@ -293,7 +297,7 @@ export function ArticlePage({ slug, locale = 'vi' }: { slug: string; locale?: Lo
     headline: article.title,
     description: article.description,
     image: `${site.url}${base.image}`,
-    inLanguage: locale === 'en' ? 'en-US' : 'vi-VN',
+    inLanguage: intlLocale(locale),
     author: { '@type': 'Organization', '@id': `${site.url}/#organization`, name: site.name, url: site.url },
     publisher: {
       '@type': 'Organization',
@@ -308,8 +312,8 @@ export function ArticlePage({ slug, locale = 'vi' }: { slug: string; locale?: Lo
 
   return (
     <>
-      <JsonLd data={breadcrumbLd(trail)} />
-      <JsonLd data={articleLd} />
+      <JsonLd locale={locale} data={breadcrumbLd(trail)} />
+      <JsonLd locale={locale} data={articleLd} />
       <Breadcrumbs trail={trail} locale={locale} />
       {parts.length > 2 ? <ReadingBar parts={parts} minutes={base.minutes} target="noi-dung" locale={locale} /> : null}
 
@@ -326,13 +330,13 @@ export function ArticlePage({ slug, locale = 'vi' }: { slug: string; locale?: Lo
                   </>
                 )}
               </div>
-              <h1>{article.title}</h1>
+              <h1>{seoOverride(locale, trail[1].href).h1 ?? article.title}</h1>
               <p className={styles.articleLead}>{rich(article.lead)}</p>
             </header>
           </div>
 
           <div className={styles.hero}>
-            <Image src={base.image} alt={article.imageAlt ?? base.imageAlt} width={1600} height={900} priority fetchPriority="high" sizes="100vw" />
+            <Image src={base.image} alt={photoAlt(article.imageAlt ?? base.imageAlt, locale)} width={1600} height={900} priority fetchPriority="high" sizes="100vw" />
           </div>
 
           <div className={styles.article}>
@@ -350,16 +354,16 @@ export function ArticlePage({ slug, locale = 'vi' }: { slug: string; locale?: Lo
               {groups.map((group, g) => (
                 <Fragment key={group.id}>
                   <div id={group.id} className={`${styles.section} ${reading.anchor}`}>
-                    {group.sections.map((section, i) => <SectionView key={i} section={section} />)}
+                    {group.sections.map((section, i) => <SectionView locale={locale} key={i} section={section} />)}
                     {group.questions.length > 0 ? (
                       <div className={reading.questions}>
                         {group.questions.map((q) => (
                           <details key={q.heading} className={reading.question}>
                             <summary>
-                              <h3>{q.heading}</h3>
+                              <h3>{server(locale).data(q.heading)}</h3>
                               <span className={reading.chevron} aria-hidden="true" />
                             </summary>
-                            <div><SectionView section={{ ...q, heading: undefined }} /></div>
+                            <div><SectionView locale={locale} section={{ ...q, heading: undefined }} /></div>
                           </details>
                         ))}
                       </div>
@@ -402,11 +406,13 @@ export function ArticlePage({ slug, locale = 'vi' }: { slug: string; locale?: Lo
 
             <div className={styles.footNote}>
               <p className="u-quiet" style={{ fontSize: 14.5 }}>
-                {c.footNote}{' '}
+                {isTranslated(locale) ? server(locale).text('If your question is not here, call {phone}. A coordinator can answer straight away.').split('{phone}').map((part, i) => (
+                  <Fragment key={i}>{i > 0 && <a href={`tel:${site.phone.tel}`}>{site.phone.display}</a>}{part}</Fragment>
+                )) : <>{c.footNote}{' '}
                 <a href={`tel:${site.phone.tel}`} style={{ color: 'var(--gold-deep)' }}>
                   {site.phone.display}
                 </a>
-                {c.footNoteEnd}
+                {c.footNoteEnd}</>}
               </p>
             </div>
           </div>
@@ -432,13 +438,13 @@ export function ArticlePage({ slug, locale = 'vi' }: { slug: string; locale?: Lo
             </div>
             <div className={pageStyles.cards}>
               {related.map((other) => {
-                const o = localised(other, locale);
+                const o = displayItem(other, locale);
                 return (
                   <Link key={other.slug} href={paths.article(locale, o.slug)} className={pageStyles.card}>
                     <div className={pageStyles.cardMedia}>
                       <Image
                         src={other.image}
-                        alt={other.imageAlt}
+                        alt={photoAlt(other.imageAlt, locale)}
                         width={1200}
                         height={900}
                         sizes="(max-width: 620px) 100vw, 33vw"

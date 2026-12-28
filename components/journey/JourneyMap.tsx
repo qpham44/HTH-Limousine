@@ -1,3 +1,4 @@
+import { server } from '@/lib/translations.server';
 import photosData from '@/data/journey/photos.json';
 import type { Locale } from '@/lib/i18n';
 import JourneyStage3D from './JourneyStage3D';
@@ -27,7 +28,7 @@ const photos = (photosData as unknown as { photos: Record<string, Photo> }).phot
 
 /** Journey map: a full-bleed 3D map with the planner panel docked beside it. */
 export default function JourneyMap({ locale = 'vi' }: { locale?: Locale }) {
-  const c = C[locale];
+  const c = server(locale).data(C[locale === 'vi' ? 'vi' : 'en']);
   const credits = Object.entries(photos);
 
   return (

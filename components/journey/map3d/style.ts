@@ -52,7 +52,8 @@ const ATTR = {
 
 /** Label text in the page language, falling back to the local (Vietnamese) name. */
 export function nameField(locale: Locale): ExpressionSpecification {
-  return locale === 'en'
+  if (locale !== 'vi' && locale !== 'en') return ['coalesce', ['get', 'name:' + locale], ['get', 'name_' + locale], nameField('en')];
+  return locale !== 'vi'
     ? ['coalesce', ['get', 'name:en'], ['get', 'name_en'], ['get', 'name:latin'], ['get', 'name']]
     : ['coalesce', ['get', 'name:vi'], ['get', 'name']];
 }

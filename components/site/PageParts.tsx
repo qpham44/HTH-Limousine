@@ -1,8 +1,9 @@
+import { server, copyForLocale } from '@/lib/translations.server';
 import Image from 'next/image';
 import Link from 'next/link';
 import { guideLinks } from '@/data/relatedGuides';
 import { site } from '@/lib/site';
-import { paths, t, type Locale } from '@/lib/i18n';
+import { paths, type Locale } from '@/lib/i18n';
 import styles from './Page.module.css';
 
 /* Breadcrumbs -------------------------------------------------------------- */
@@ -14,7 +15,7 @@ export function Breadcrumbs({
   trail: { name: string; href: string }[];
   locale?: Locale;
 }) {
-  const copy = t(locale);
+  const copy = copyForLocale(locale);
   const last = trail.length - 1;
   return (
     <nav className={`wrap ${styles.crumbs}`} aria-label={copy.breadcrumbLabel}>
@@ -54,7 +55,7 @@ export function PageHero({
   actions?: boolean;
   locale?: Locale;
 }) {
-  const copy = t(locale);
+  const copy = copyForLocale(locale);
   return (
     <div className={`wrap ${styles.hero}`}>
       <div className={styles.heroCopy}>
@@ -140,14 +141,14 @@ export function LinkList({ items }: { items: { href: string; label: string }[] }
 
 /** Guides that answer the questions this page raises. Renders nothing when there are none. */
 export function RelatedGuides({ page, locale = 'vi' }: { page: string; locale?: Locale }) {
-  const items = guideLinks(page, locale);
+  const items = server(locale).data(guideLinks(page, locale));
   if (items.length === 0) return null;
   return (
     <section className="section">
       <div className="wrap">
         <div className="head">
           <div className="head-title">
-            <h2>{locale === 'en' ? 'Guides worth reading first' : 'Cẩm nang nên đọc trước khi đi'}</h2>
+            <h2>{locale !== 'vi' ? server(locale).text('Guides worth reading first') : 'Cẩm nang nên đọc trước khi đi'}</h2>
           </div>
         </div>
         <LinkList items={items} />
@@ -182,7 +183,7 @@ export function CtaBand({
   body?: string;
   locale?: Locale;
 }) {
-  const copy = t(locale);
+  const copy = copyForLocale(locale);
   return (
     <div className={styles.cta}>
       <div className={styles.ctaCopy}>
@@ -251,7 +252,7 @@ export function VehicleCards({
   }[];
   locale?: Locale;
 }) {
-  const copy = t(locale);
+  const copy = copyForLocale(locale);
   return (
     <div className={styles.cards}>
       {vehicles.map((vehicle) => (

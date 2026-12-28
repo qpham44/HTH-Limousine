@@ -324,3 +324,22 @@ button.tlink { background: none; border: 0; padding-inline: 0; cursor: pointer; 
 
 /* GSAP SplitText masks: room for stacked Vietnamese diacritics */
 .gs-line-mask { padding-block: 0.14em; margin-block: -0.14em; }
+
+/* Keep Latin and numerals in Montserrat. Native scripts use local system faces. */
+html:lang(ko) { --font-sans: var(--font-montserrat), "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif; word-break: keep-all; overflow-wrap: anywhere; }
+html:lang(zh) { --font-sans: var(--font-montserrat), "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif; }
+html:lang(ja) { --font-sans: var(--font-montserrat), "Hiragino Sans", "Yu Gothic", Meiryo, "Noto Sans JP", sans-serif; }
+html:lang(th) { --font-sans: var(--font-montserrat), Thonburi, "Leelawadee UI", "Noto Sans Thai", sans-serif; }
+:is(:lang(ko), :lang(zh), :lang(ja), :lang(th)) {
+  text-transform: none !important;
+  letter-spacing: normal !important;
+}
+:is(:lang(zh), :lang(ja)) { line-break: strict; text-wrap: pretty; }
+body:lang(th), body :lang(th) { line-height: 1.7 !important; }
+html:lang(ru) { overflow-wrap: anywhere; hyphens: auto; }
+html:lang(ru) :is(button, .btn, [role="tab"], nav a, td, th) {
+  min-width: 0;
+  max-width: 100%;
+  white-space: normal !important;
+  overflow-wrap: anywhere;
+}

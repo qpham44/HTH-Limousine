@@ -138,7 +138,7 @@ function NorthMark({ letter }: { letter: string }) {
 }
 
 function Locator({ locale }: { locale: Locale }) {
-  const l = L[locale];
+  const l = L[locale === 'vi' ? 'vi' : 'en'];
   // Placed in the open sea, south-east of Côn Đảo.
   const [ox, oy] = P(108.55, 10.42);
   const lw = locator.width;
@@ -186,7 +186,7 @@ export const plate = { width: W, height: H };
 
 /** Everything beneath the network. Must be placed inside the atlas <svg>. */
 export default function AtlasLayers({ locale }: { locale: Locale }) {
-  const l = L[locale];
+  const l = L[locale === 'vi' ? 'vi' : 'en'];
   const coastal = `${main.neighbours}${main.vietnam}`;
   const [cbx, cby] = P(104.75, 12.35);
   const [pqx, pqy] = P(103.96, 10.03);

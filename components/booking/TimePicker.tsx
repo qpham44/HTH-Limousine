@@ -1,5 +1,8 @@
 'use client';
 
+import type { Locale } from '@/lib/i18n';
+import { isTranslated } from '@/lib/translate';
+
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import styles from './BookingModule.module.css';
 import { usePopover } from './usePopover';
@@ -17,6 +20,7 @@ const TIMES = Array.from({ length: 48 }, (_, i) => `${String(Math.floor(i / 2)).
 const minutes = (t: string) => Number(t.slice(0, 2)) * 60 + Number(t.slice(3));
 
 type Props = {
+  locale: Locale;
   name: string;
   value: string;
   onChange: (time: string) => void;
@@ -27,7 +31,10 @@ type Props = {
   label: string;
 };
 
-export default function TimePicker({ name, value, onChange, min, placeholder, labelId, label }: Props) {
+export default function TimePicker({ locale, name, value, onChange, min, placeholder, labelId, label }: Props) {
+  const display = (time: string) => isTranslated(locale)
+    ? new Date('2000-01-01T' + time).toLocaleTimeString(locale, { hour: '2-digit', minute: '2-digit' })
+    : time;
   const id = useId();
   const listId = `${id}-list`;
   const btnRef = useRef<HTMLButtonElement>(null);
@@ -125,7 +132,7 @@ export default function TimePicker({ name, value, onChange, min, placeholder, la
           }
         }}
       >
-        <span className={value ? undefined : styles.pickerEmpty}>{value || placeholder}</span>
+        <span className={value ? undefined : styles.pickerEmpty}>{value ? display(value) : placeholder}</span>
         <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" className={styles.pickerIcon}>
           <circle cx="8" cy="8" r="6" stroke="currentColor" strokeWidth="1.2" />
           <path d="M8 4.8V8l2.2 1.4" stroke="currentColor" strokeWidth="1.2" />
@@ -158,7 +165,7 @@ export default function TimePicker({ name, value, onChange, min, placeholder, la
                 onPointerMove={() => !isBlocked && setActive(i)}
                 onClick={() => pick(i)}
               >
-                {t}
+                {display(t)}
               </li>
             );
           })}

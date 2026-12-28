@@ -1,5 +1,8 @@
 'use client';
 
+import { useTranslations } from '@/components/site/Translations';
+import type { Locale } from '@/lib/i18n';
+
 import { useEffect, useRef } from 'react';
 import type { Map as LeafletMap, Marker, Polyline } from 'leaflet';
 import type { Place } from '@/lib/quote';
@@ -11,7 +14,7 @@ interface Props {
   to: Place | null;
   /** Road geometry from OSRM when we have it; straight line is the fallback. */
   path: [number, number][] | null;
-  locale?: 'vi' | 'en';
+  locale?: Locale;
 }
 
 /**
@@ -19,6 +22,7 @@ interface Props {
  * once the booking module is on screen — Leaflet never reaches the server bundle.
  */
 export default function QuoteMap({ from, to, path, locale = 'vi' }: Props) {
+  const { text } = useTranslations(locale);
   const holder = useRef<HTMLDivElement | null>(null);
   const map = useRef<LeafletMap | null>(null);
   const layers = useRef<(Marker | Polyline)[]>([]);
@@ -66,7 +70,7 @@ export default function QuoteMap({ from, to, path, locale = 'vi' }: Props) {
       const pin = (place: Place, origin: boolean) => {
         // Geocoded labels come from OpenStreetMap, so they are escaped before
         // going into Leaflet's HTML icon.
-        const label = (locale === 'en' ? place.en : place.vi).replace(
+        const label = (locale !== 'vi' ? text(place.en) : place.vi).replace(
           /[&<>"']/g,
           (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c] as string,
         );
@@ -105,7 +109,7 @@ export default function QuoteMap({ from, to, path, locale = 'vi' }: Props) {
     })();
 
     return () => { cancelled = true; };
-  }, [from, to, path, locale]);
+  }, [from, to, path, locale, text]);
 
   return <div ref={holder} style={{ position: 'absolute', inset: 0 }} />;
 }

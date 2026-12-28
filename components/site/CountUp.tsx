@@ -1,4 +1,6 @@
 'use client';
+import type { Locale } from '@/lib/i18n';
+import { intlLocale } from '@/lib/translate';
 
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 
@@ -19,7 +21,7 @@ export default function CountUp({
   delay = 0,
 }: {
   value: number;
-  locale?: 'vi' | 'en';
+  locale?: Locale;
   duration?: number;
   delay?: number;
 }) {
@@ -72,7 +74,7 @@ export default function CountUp({
 
   return (
     <span ref={ref} className="u-num">
-      {shown.toLocaleString(locale === 'en' ? 'en-US' : 'vi-VN')}
+      {shown.toLocaleString(intlLocale(locale))}
     </span>
   );
 }

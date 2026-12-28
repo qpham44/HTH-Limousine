@@ -1,3 +1,4 @@
+import { server } from '@/lib/translations.server';
 import Image from 'next/image';
 import type { Locale } from '@/lib/i18n';
 import styles from './ClientShowcase.module.css';
@@ -119,7 +120,7 @@ const C = {
 } as const;
 
 export default function ClientShowcase({ locale = 'vi', more }: { locale?: Locale; more?: React.ReactNode }) {
-  const c = C[locale];
+  const c = server(locale).data(C[locale === 'vi' ? 'vi' : 'en']);
   return (
     <section className={styles.section} id="khach-hang" aria-labelledby="clients-title">
       <div className="wrap">
@@ -134,7 +135,7 @@ export default function ClientShowcase({ locale = 'vi', more }: { locale?: Local
               <div className={styles.photo}>
                 <Image
                   src={v.src}
-                  alt={v.alt[locale]}
+                  alt={server(locale).data(v.alt[locale === 'vi' ? 'vi' : 'en'])}
                   width={v.w}
                   height={v.h}
                   sizes="(max-width: 640px) 86vw, (max-width: 1100px) 45vw, 20vw"
@@ -142,12 +143,12 @@ export default function ClientShowcase({ locale = 'vi', more }: { locale?: Local
                 />
               </div>
               <div className={styles.body}>
-                <h3 className={styles.name}>{v.name[locale]}</h3>
-                <p className={styles.role}>{v.role[locale]}</p>
+                <h3 className={styles.name}>{server(locale).data(v.name[locale === 'vi' ? 'vi' : 'en'])}</h3>
+                <p className={styles.role}>{server(locale).data(v.role[locale === 'vi' ? 'vi' : 'en'])}</p>
                 {v.quote ? (
                   <blockquote className={styles.quote}>
-                    <p>“{v.quote[locale]}”</p>
-                    {v.by ? <footer>{v.by[locale]}</footer> : null}
+                    <p>“{server(locale).data(v.quote[locale === 'vi' ? 'vi' : 'en'])}”</p>
+                    {v.by ? <footer>{server(locale).data(v.by[locale === 'vi' ? 'vi' : 'en'])}</footer> : null}
                   </blockquote>
                 ) : null}
               </div>

@@ -1,5 +1,7 @@
 'use client';
 
+import { useTranslations } from '@/components/site/Translations';
+
 import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -116,8 +118,10 @@ function Words({ text }: { text: string }) {
   );
 }
 
-export default function AboutFilm({ locale = 'vi' }: { locale?: Locale }) {
-  const c = COPY[locale];
+export default function AboutFilm({ locale = 'vi', heading }: { locale?: Locale; heading?: string }) {
+  const { data, text } = useTranslations(locale);
+  const lang = locale === 'vi' ? 'vi' : 'en';
+  const c = data(COPY[lang]);
   const story = useRef<HTMLElement>(null);
   const video = useRef<HTMLVideoElement>(null);
   const [playing, setPlaying] = useState(false);
@@ -245,7 +249,7 @@ export default function AboutFilm({ locale = 'vi' }: { locale?: Locale }) {
             <div className={styles.text}>
               <header data-head>
                 <p className={styles.eyebrow}>{c.eyebrow}</p>
-                <h1 id="about-title" className={styles.h1}><Words text={c.h1} /></h1>
+                <h1 id="about-title" className={styles.h1}><Words text={heading ?? c.h1} /></h1>
               </header>
               <div className={styles.beats}>
                 {c.beats.map((b) => (
@@ -265,11 +269,11 @@ export default function AboutFilm({ locale = 'vi' }: { locale?: Locale }) {
                   <li key={f.src} className={styles.frame}>
                     <figure>
                       <div className={styles.shot}>
-                        <Image src={f.src} alt={f.alt[locale]} width={f.w} height={f.h} sizes="(max-width: 1000px) 80vw, 30vw" />
+                        <Image src={f.src} alt={text(f.alt[lang])} width={f.w} height={f.h} sizes="(max-width: 1000px) 80vw, 30vw" />
                       </div>
                       <figcaption>
-                        <strong>{f.title[locale]}</strong>
-                        <span>{f.note[locale]}</span>
+                        <strong>{text(f.title[lang])}</strong>
+                        <span>{text(f.note[lang])}</span>
                       </figcaption>
                     </figure>
                   </li>

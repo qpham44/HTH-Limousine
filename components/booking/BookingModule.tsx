@@ -1,5 +1,7 @@
 'use client';
 
+import { useTranslations } from '@/components/site/Translations';
+
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import DatePicker, { formatDmy } from './DatePicker';
 import TimePicker from './TimePicker';
@@ -10,6 +12,7 @@ import {
   formatVnd,
   legFor,
   matchPlace,
+  places,
   quote,
   typicalMinutes,
   vehicleForGroup,
@@ -19,6 +22,7 @@ import {
 import { fleet } from '@/data/fleet';
 import { site } from '@/lib/site';
 import Link from 'next/link';
+import { isTranslated, type Translate } from '@/lib/translate';
 import { paths, t, type Locale } from '@/lib/i18n';
 import { track } from '@/lib/analytics';
 import InView from '@/components/site/InView';
@@ -54,9 +58,9 @@ function phoneDigits(value: string): number {
  * fails — against the map geocoder, debounced so it runs once the customer
  * pauses rather than on every keystroke.
  */
-function useResolvedPlace(text: string) {
+function useResolvedPlace(text: string, translate: Translate) {
   const q = text.trim();
-  const local = useMemo(() => matchPlace(q), [q]);
+  const local = useMemo(() => places.find((p) => translate(p.en) === q) ?? matchPlace(q), [q, translate]);
   const [found, setFound] = useState<Record<string, (Place & { full: string }) | null>>({});
   const known = q in found;
 
@@ -203,8 +207,9 @@ export default function BookingModule({
   /** 'overlay' sits the module as glass over a photograph, e.g. the homepage hero. */
   variant?: 'panel' | 'overlay';
 }) {
-  const copy = t(locale).booking;
-  const en = locale === 'en';
+  const { messages, text } = useTranslations(locale);
+  const copy = useMemo(() => t(locale, messages).booking, [locale, messages]);
+  const en = locale !== 'vi';
 
   const [service, setService] = useState<string>('daily');
   const [pickup, setPickup] = useState('');
@@ -281,8 +286,8 @@ export default function BookingModule({
     return `${String(Math.floor(next / 60)).padStart(2, '0')}:${String(next % 60).padStart(2, '0')}`;
   }, [date, minDate]);
 
-  const origin = useResolvedPlace(pickup);
-  const destination = useResolvedPlace(dropoff);
+  const origin = useResolvedPlace(pickup, text);
+  const destination = useResolvedPlace(dropoff, text);
   const from = origin.place;
   const to = destination.place;
   const searching = origin.searching || destination.searching;
@@ -374,11 +379,11 @@ export default function BookingModule({
   const vehicleName = useCallback(
     (key: VehicleKey) => {
       const found = fleet.find((v) => v.key === (key === 'auto' ? priced : key));
-      const name = found ? (en ? found.nameEn : found.name) : '';
+      const name = found ? (en ? text(found.nameEn) : found.name) : '';
       if (key !== 'auto') return name;
-      return en ? `${name} (our suggestion)` : `${name} (HTH đề xuất)`;
+      return en ? text('{name} (our suggestion)', { name }) : `${name} (HTH đề xuất)`;
     },
-    [en, priced],
+    [en, priced, text],
   );
 
   const onSubmit = useCallback(
@@ -407,7 +412,7 @@ export default function BookingModule({
         return;
       }
       const digits = phoneDigits(get('phone'));
-      if (digits < 9 || digits > 15) {
+      if (!/^\+?[\d\s().-]+$/.test(get('phone')) || digits < (get('phone').startsWith('+') ? 7 : 9) || digits > 15) {
         setError(copy.invalidPhone);
         return;
       }
@@ -418,43 +423,55 @@ export default function BookingModule({
       }
       const consentAt = new Date().toISOString();
 
-      const L = copy.messageLabels;
-      const serviceLabel = copy.services.find((s) => s.id === service)?.label ?? '';
-      const located = (typed: string, place: typeof from) =>
-        place?.approx && place.full ? `${typed} (${L.located}: ${place.full})` : typed;
-      const leg = `${get('pickup')}${get('dropoff') ? ` → ${get('dropoff')}` : ''}`;
-      const when = `${String(d).padStart(2, '0')}/${String(m).padStart(2, '0')}/${y} ${time}`;
-      const trip = roundTrip ? L.roundTrip : L.oneWay;
-      const back = roundTrip && returnDate ? formatDmy(returnDate) : '';
       const pax = get('pax');
-      const estimateText = estimate
-        ? [
-            estimate.km !== null ? `${estimate.km} km` : '',
-            days > 1 ? `${days} ${en ? 'days' : 'ngày'}` : '',
-            estimate.band
-              ? `${formatVnd(estimate.band.low, locale)} – ${formatVnd(estimate.band.high, locale)}₫`
-              : copy.quoteOnRequest,
-          ].filter(Boolean).join(' · ')
-        : '';
+      // Customer fallback channels use their language. Dispatch always receives Vietnamese.
+      const compose = (lang: Locale) => {
+        const en = lang !== 'vi';
+        const copy = t(lang, messages).booking;
+        const model = fleet.find((v) => v.key === (vehicle === 'auto' ? priced : vehicle))?.name ?? '';
+        const car = en ? vehicleName(vehicle) : vehicle === 'auto' ? model + ' (HTH đề xuất)' : model;
+        const L = copy.messageLabels;
+        const serviceLabel = copy.services.find((s) => s.id === service)?.label ?? '';
+        const located = (typed: string, place: typeof from) =>
+          place?.approx && place.full ? `${typed} (${L.located}: ${place.full})` : typed;
+        const leg = `${get('pickup')}${get('dropoff') ? ` → ${get('dropoff')}` : ''}`;
+        const when = isTranslated(lang) ? new Date(y, m - 1, d, hh, mm).toLocaleString(lang, { dateStyle: 'short', timeStyle: 'short' }) : `${String(d).padStart(2, '0')}/${String(m).padStart(2, '0')}/${y} ${time}`;
+        const trip = roundTrip ? L.roundTrip : L.oneWay;
+        const back = roundTrip && returnDate ? isTranslated(lang) ? new Date(returnDate + 'T00:00').toLocaleDateString(lang) : formatDmy(returnDate) : '';
 
-      const summary = `${serviceLabel} · ${leg} · ${when} · ${pax} ${en ? 'pax' : 'khách'} · ${trip.toLowerCase()}${back ? ` (${en ? 'back' : 'về'} ${back})` : ''}`;
+        const estimateText = estimate
+          ? [
+              estimate.km !== null ? en ? text('{km} km', { km: estimate.km.toLocaleString(lang) }) : `${estimate.km} km` : '',
+              days > 1 ? en ? text('{days} days', { days }) : `${days} ngày` : '',
+              estimate.band
+                ? `${formatVnd(estimate.band.low, lang)} – ${formatVnd(estimate.band.high, lang)}₫`
+                : copy.quoteOnRequest,
+            ].filter(Boolean).join(' · ')
+          : '';
 
-      const lines = [
-        copy.messageHeading,
-        `${L.service}: ${serviceLabel}`,
-        `${L.pickup}: ${located(get('pickup'), from)}`,
-        get('dropoff') ? `${L.dropoff}: ${located(get('dropoff'), to)}` : '',
-        `${L.when}: ${when}`,
-        back ? `${L.returnDate}: ${back}` : '',
-        `${L.passengers}: ${pax} · ${trip}`,
-        `${L.vehicle}: ${vehicleName(vehicle)}`,
-        estimateText ? `${L.estimate}: ${estimateText}` : '',
-        `${L.customer}: ${get('name')} · ${get('phone')}`,
-        get('note') ? `${L.note}: ${get('note')}` : '',
-        `${en ? 'Consent to data processing' : 'Đồng ý xử lý dữ liệu'}: ${consentAt}`,
-      ].filter(Boolean);
+        const summary = isTranslated(lang)
+          ? text(back ? '{service} · {leg} · {when} · {pax} pax · {trip} (back {back})' : '{service} · {leg} · {when} · {pax} pax · {trip}', { service: serviceLabel, leg, when, pax, trip, back })
+          : `${serviceLabel} · ${leg} · ${when} · ${pax} ${en ? 'pax' : 'khách'} · ${trip.toLowerCase()}${back ? ` (${en ? 'back' : 'về'} ${back})` : ''}`;
 
-      const message = lines.join('\n');
+        const lines = [
+          copy.messageHeading,
+          `${L.service}: ${serviceLabel}`,
+          `${L.pickup}: ${located(get('pickup'), from)}`,
+          get('dropoff') ? `${L.dropoff}: ${located(get('dropoff'), to)}` : '',
+          `${L.when}: ${when}`,
+          back ? `${L.returnDate}: ${back}` : '',
+          `${L.passengers}: ${pax} · ${trip}`,
+          `${L.vehicle}: ${car}`,
+          estimateText ? `${L.estimate}: ${estimateText}` : '',
+          `${L.customer}: ${get('name')} · ${get('phone')}`,
+          get('note') ? `${L.note}: ${get('note')}` : '',
+          `${en ? text('Consent to data processing') : 'Đồng ý xử lý dữ liệu'}: ${consentAt}`,
+        ].filter(Boolean);
+
+        return { summary, message: lines.join('\n'), serviceLabel, trip, estimateText, car };
+      };
+      const { summary, message } = compose(locale);
+      const staff = compose('vi');
 
       setSending(true);
       setError('');
@@ -464,22 +481,22 @@ export default function BookingModule({
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
-            summary,
-            message,
+            summary: staff.summary,
+            message: staff.message,
             company: get('company'),
             elapsed: Date.now() - mountedAt.current,
             fields: {
               locale,
-              service: serviceLabel,
+              service: staff.serviceLabel,
               pickup: get('pickup'),
               dropoff: get('dropoff'),
               date,
               time,
               returnDate: roundTrip ? returnDate : '',
               passengers: pax,
-              trip,
-              vehicle: vehicleName(vehicle),
-              estimate: estimateText,
+              trip: staff.trip,
+              vehicle: staff.car,
+              estimate: staff.estimateText,
               name: get('name'),
               phone: get('phone'),
               note: get('note'),
@@ -498,7 +515,7 @@ export default function BookingModule({
       setSending(false);
       setSent({ summary, message, delivered });
     },
-    [sending, service, roundTrip, date, time, returnDate, vehicle, estimate, days, vehicleName, copy, en, locale, from, to],
+    [sending, service, roundTrip, date, time, returnDate, vehicle, estimate, days, vehicleName, copy, locale, from, to, text, messages, priced],
   );
 
   const waHref = sent ? `${site.phone.whatsapp}?text=${encodeURIComponent(sent.message)}` : site.phone.whatsapp;
@@ -544,7 +561,7 @@ export default function BookingModule({
                 <a href={waHref} target="_blank" rel="noopener" className="btn btn--outline">WhatsApp</a>
                 <a href={mailHref} className="btn btn--outline">{copy.email}</a>
                 <a href={`tel:${site.phone.tel}`} className="btn btn--outline">
-                  {t(locale).callAction} {site.phone.display}
+                  {t(locale, messages).callAction} {site.phone.display}
                 </a>
               </div>
 
@@ -591,7 +608,7 @@ export default function BookingModule({
                     <PlaceInput
                       name="pickup"
                       required
-                      en={en}
+                      locale={locale}
                       labelId={`${listId}-pickup`}
                       placeholder={copy.pickupPlaceholder}
                       value={pickup}
@@ -602,7 +619,7 @@ export default function BookingModule({
                     <span className="label" id={`${listId}-dropoff`}>{copy.dropoff}</span>
                     <PlaceInput
                       name="dropoff"
-                      en={en}
+                      locale={locale}
                       labelId={`${listId}-dropoff`}
                       placeholder={copy.dropoffPlaceholder}
                       value={dropoff}
@@ -635,13 +652,14 @@ export default function BookingModule({
                       min={minDate}
                       placeholder={copy.datePlaceholder}
                       labelId={`${listId}-date`}
-                      locale={en ? 'en' : 'vi'}
+                      locale={locale}
                       labels={{ prevMonth: copy.prevMonth, nextMonth: copy.nextMonth, choose: copy.chooseDate }}
                     />
                   </div>
                   <div className={`${styles.field} ${styles.c2}`}>
                     <span className="label" id={`${listId}-time`}>{copy.time}</span>
                     <TimePicker
+                      locale={locale}
                       name="time"
                       value={time}
                       onChange={setTime}
@@ -664,7 +682,7 @@ export default function BookingModule({
                       disabled={!roundTrip}
                       placeholder={roundTrip ? copy.datePlaceholder : copy.returnNotNeeded}
                       labelId={`${listId}-return`}
-                      locale={en ? 'en' : 'vi'}
+                      locale={locale}
                       labels={{ prevMonth: copy.prevMonth, nextMonth: copy.nextMonth, choose: copy.chooseDate }}
                     />
                   </div>
@@ -681,7 +699,7 @@ export default function BookingModule({
                       <option value="auto">{copy.vehicleAuto}</option>
                       {fleet.map((v) => (
                         <option key={v.key} value={v.key}>
-                          {en ? v.nameEn : v.name}
+                          {en ? text(v.nameEn) : v.name}
                         </option>
                       ))}
                     </select>
@@ -714,9 +732,13 @@ export default function BookingModule({
                 <label className={styles.consent}>
                   <input type="checkbox" name="consent" value="yes" required />
                   <span>
-                    {copy.consent.before}
-                    <Link href={paths.privacy(locale)} target="_blank">{copy.consent.link}</Link>
-                    {copy.consent.after}
+                    {isTranslated(locale) ? text('I agree that HTH Limousine may use my name and phone number to quote, confirm and contact me about this trip, as set out in the {policy}. I can withdraw this consent at any time.').split('{policy}').map((part, i) => (
+                      <span key={i}>{i > 0 && <Link href={paths.privacy(locale)} target="_blank">{copy.consent.link}</Link>}{part}</span>
+                    )) : <>
+                      {copy.consent.before}
+                      <Link href={paths.privacy(locale)} target="_blank">{copy.consent.link}</Link>
+                      {copy.consent.after}
+                    </>}
                   </span>
                 </label>
                 <div className={`${styles.row} ${styles.rowLast}`}>
@@ -763,13 +785,13 @@ export default function BookingModule({
             <div className={styles.metric}>
               <div className={styles.metricLabel}>{copy.distance}</div>
               <div className={styles.metricValue}>
-                {estimate ? (estimate.km !== null ? `${estimate.km} km` : copy.sameAreaShort) : '—'}
+                {estimate ? (estimate.km !== null ? text('{km} km', { km: estimate.km.toLocaleString(locale) }) : copy.sameAreaShort) : '—'}
               </div>
             </div>
             <div className={styles.metric}>
               <div className={styles.metricLabel}>{copy.driveTime}</div>
               <div className={styles.metricValue}>
-                {estimate?.minutes != null ? formatDuration(estimate.minutes, locale) : '—'}
+                {estimate?.minutes != null ? formatDuration(estimate.minutes, locale, text) : '—'}
               </div>
             </div>
           </div>

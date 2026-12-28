@@ -1,3 +1,5 @@
+import { isTranslated, type Translate } from '@/lib/translate';
+import type { Locale } from '@/lib/i18n';
 import { journeys, originInfo, type Journey, type JourneyRegion } from '@/data/journeys';
 import { extras, type JourneyExtra } from '@/data/journeyExtras';
 import drivesData from '@/data/journey/drives.json';
@@ -281,24 +283,26 @@ export interface Day { day: number; steps: Step[] }
 
 const round5 = (m: number) => Math.round(m / 5) * 5;
 
-export function clock(minutes: number, locale: 'vi' | 'en'): string {
+export function clock(minutes: number, locale: Locale): string {
   const m = ((Math.round(minutes) % 1440) + 1440) % 1440;
   const h = Math.floor(m / 60);
+  if (isTranslated(locale)) return new Date(2000, 0, 1, h, m % 60).toLocaleTimeString(locale, { hour: '2-digit', minute: '2-digit' });
   const mm = String(m % 60).padStart(2, '0');
-  return locale === 'en' ? `${h}:${mm}` : `${String(h).padStart(2, '0')}:${mm}`;
+  return locale !== 'vi' ? `${h}:${mm}` : `${String(h).padStart(2, '0')}:${mm}`;
 }
 
-export function daysLabel(nights: number, locale: 'vi' | 'en'): string {
-  if (nights === 0) return locale === 'en' ? 'Day trip' : 'Đi về trong ngày';
-  return locale === 'en'
-    ? `${nights + 1} days, ${nights} night${nights > 1 ? 's' : ''}`
-    : `${nights + 1} ngày ${nights} đêm`;
+export function daysLabel(nights: number, locale: Locale, text: Translate): string {
+  if (locale !== 'vi') return nights === 0 ? text('Day trip') : text(
+    nights === 1 ? '{days} days, {nights} night' : '{days} days, {nights} nights',
+    { days: nights + 1, nights },
+  );
+  return nights === 0 ? 'Đi về trong ngày' : `${nights + 1} ngày ${nights} đêm`;
 }
 
 const lower = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
 
 /** A sensible plan from the drive time and the three highlights. A suggestion, not a timetable. */
-export function itinerary(p: MapPoint): Day[] {
+export function itinerary(p: MapPoint, text: Translate): Day[] {
   const j = p.j;
   const f = figures[j.id];
   const x = p.extra;
@@ -307,13 +311,13 @@ export function itinerary(p: MapPoint): Day[] {
   const stopName = x.stops?.length ? pointById[x.stops[0]]?.j.name : undefined;
   const see = (i: number, at: number): Step => ({ at: round5(at), kind: 'see', text: h[i].title, pin: x.pins[i] });
   const lunch: Text = x.eat
-    ? { vi: `Ăn trưa: ${lower(x.eat.vi)}`, en: `Lunch: ${lower(x.eat.en)}` }
+    ? { vi: `Ăn trưa: ${lower(x.eat.vi)}`, en: text('Lunch: {dish}', { dish: lower(text(x.eat.en)) }) }
     : { vi: 'Ăn trưa', en: 'Lunch' };
   const dinner: Text = x.eat
-    ? { vi: `Ăn tối: ${lower(x.eat.vi)}`, en: `Dinner: ${lower(x.eat.en)}` }
+    ? { vi: `Ăn tối: ${lower(x.eat.vi)}`, en: text('Dinner: {dish}', { dish: lower(text(x.eat.en)) }) }
     : { vi: 'Ăn tối, nghỉ đêm', en: 'Dinner, and the night' };
   const pause: Text = stopName
-    ? { vi: `Dừng nghỉ ở ${stopName.vi}`, en: `Break at ${stopName.en}` }
+    ? { vi: `Dừng nghỉ ở ${stopName.vi}`, en: text('Break at {place}', { place: text(stopName.en) }) }
     : { vi: 'Dừng nghỉ, cà phê', en: 'Coffee stop' };
 
   if (j.trip === 'long') {
@@ -333,13 +337,13 @@ export function itinerary(p: MapPoint): Day[] {
         { at: round5(s + leg / 2), kind: 'eat', text: { vi: 'Dừng ăn trưa, nghỉ chân', en: 'Lunch and a break' } },
       ];
       if (last) {
-        steps.push({ at: round5(s + leg + 60), kind: 'arrive', text: { vi: `Đến ${name.vi}`, en: `Arrive in ${name.en}` } });
+        steps.push({ at: round5(s + leg + 60), kind: 'arrive', text: { vi: `Đến ${name.vi}`, en: text('Arrive in {place}', { place: text(name.en) }) } });
       } else {
         steps.push({
           at: round5(s + leg + 60),
           kind: 'rest',
           text: stop
-            ? { vi: `Nghỉ đêm ở ${stop.vi}`, en: `Overnight in ${stop.en}` }
+            ? { vi: `Nghỉ đêm ở ${stop.vi}`, en: text('Overnight in {place}', { place: text(stop.en) }) }
             : { vi: 'Nghỉ đêm dọc đường', en: 'Overnight on the way' },
         });
       }
@@ -362,7 +366,7 @@ export function itinerary(p: MapPoint): Day[] {
         kind: 'depart',
         text: {
           vi: `Về theo chặng như chiều đi (${days} ngày), hoặc xe đưa ra sân bay`,
-          en: `Back by the same stages (${days} days), or to the airport`,
+          en: text('Back by the same stages ({days} days), or to the airport', { days }),
         },
       }],
     });
@@ -375,7 +379,7 @@ export function itinerary(p: MapPoint): Day[] {
       day: 1,
       steps: [
         { at: s, kind: 'pickup', text: { vi: 'Đón tại địa chỉ của bạn', en: 'Collected from your address' } },
-        { at: round5(s + f.minutes), kind: 'arrive', text: { vi: `Đến ${name.vi}`, en: `Arrive at ${name.en}` } },
+        { at: round5(s + f.minutes), kind: 'arrive', text: { vi: `Đến ${name.vi}`, en: text('Arrive at {place}', { place: text(name.en) }) } },
       ],
     }];
   }
@@ -385,7 +389,7 @@ export function itinerary(p: MapPoint): Day[] {
   const arriveAt = round5(s + f.minutes + (needsBreak ? 25 : 0));
   const day1: Step[] = [{ at: s, kind: 'pickup', text: { vi: 'Xe đón tại khách sạn hoặc nhà riêng', en: 'Pickup at your hotel or home' } }];
   if (needsBreak) day1.push({ at: round5(s + f.minutes / 2), kind: 'break', text: pause });
-  day1.push({ at: arriveAt, kind: 'arrive', text: { vi: `Đến ${name.vi}`, en: `Arrive in ${name.en}` } });
+  day1.push({ at: arriveAt, kind: 'arrive', text: { vi: `Đến ${name.vi}`, en: text('Arrive in {place}', { place: text(name.en) }) } });
 
   if (x.nights === 0) {
     const half = j.trip === 'half';

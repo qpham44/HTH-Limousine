@@ -1,5 +1,5 @@
 import { articles, articleBySlug } from '@/data/journal';
-import { localised, paths, type Locale } from '@/lib/i18n';
+import { hasGuide, localised, paths, type Locale } from '@/lib/i18n';
 
 /**
  * Guides shown on route, vehicle, service and rate pages.
@@ -44,7 +44,7 @@ export function guideLinks(page: string, locale: Locale, limit = 6): { href: str
   ]);
   return [...slugs]
     .map((slug) => articleBySlug[slug])
-    .filter((a) => a && (locale === 'vi' || a.en))
+    .filter((a) => a && hasGuide(locale, a))
     .slice(0, Math.max(limit, first[page]?.length ?? 0))
     .map((a) => {
       const copy = localised(a, locale);

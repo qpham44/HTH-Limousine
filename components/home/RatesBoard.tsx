@@ -1,5 +1,7 @@
 'use client';
 
+import { useTranslations } from '@/components/site/Translations';
+
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { rateColumns, type RateColumn, type RateRow } from '@/data/rates';
 import { formatVnd } from '@/lib/quote';
@@ -26,7 +28,8 @@ export default function RatesBoard({
   caption: string;
   pickLabel: string;
 }) {
-  const en = locale === 'en';
+  const { text } = useTranslations(locale);
+  const en = locale !== 'vi';
   const [col, setCol] = useState<RateColumn>('carnival');
   const [tick, setTick] = useState(0);
 
@@ -76,7 +79,7 @@ export default function RatesBoard({
             aria-pressed={col === c.key}
             onClick={() => choose(c.key)}
           >
-            {c.short}
+            {text(c.short)}
           </button>
         ))}
       </div>
@@ -95,7 +98,7 @@ export default function RatesBoard({
                   aria-current={c.key === col ? 'true' : undefined}
                 >
                   <button type="button" className={styles.colBtn} onClick={() => choose(c.key)} tabIndex={-1}>
-                    {c.short}
+                    {text(c.short)}
                   </button>
                 </th>
               ))}
@@ -105,8 +108,8 @@ export default function RatesBoard({
             {rows.map((row) => (
               <tr key={`${row.route}-${row.duration}`}>
                 <th scope="row">
-                  <span className={styles.route}>{en ? row.routeEn : row.route}</span>
-                  <span className={styles.dur}>{(en ? row.durationEn : row.duration).replace(' · ', ', ')}</span>
+                  <span className={styles.route}>{en ? text(row.routeEn) : row.route}</span>
+                  <span className={styles.dur}>{(en ? text(row.durationEn) : row.duration).replace(' · ', ', ')}</span>
                 </th>
                 {rateColumns.map((c) => (
                   <td key={c.key} className={c.key === col ? styles.on : styles.off}>

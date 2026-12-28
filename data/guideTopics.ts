@@ -1,5 +1,5 @@
 import { articles, type Article } from '@/data/journal';
-import type { Locale } from '@/lib/i18n';
+import { hasGuide, type Locale } from '@/lib/i18n';
 
 /** The shelves of the travel guides page. `id` is the anchor, e.g. /cam-nang#diem-den. */
 const shelves: { id: string; vi: string; en: string; categories: string[] }[] = [
@@ -18,12 +18,12 @@ export interface GuideTopic {
 
 /** Guides sorted onto shelves; a guide with an unlisted category goes under choosing a car. */
 export function guideTopics(locale: Locale): GuideTopic[] {
-  const readable = articles.filter((a) => locale === 'vi' || a.en);
+  const readable = articles.filter((a) => hasGuide(locale, a));
   const known = new Set(shelves.flatMap((s) => s.categories));
   return shelves
     .map((s) => ({
       id: s.id,
-      title: s[locale],
+      title: s[locale === 'vi' ? 'vi' : 'en'],
       items: readable.filter((a) => s.categories.includes(a.category) || (s.id === 'chon-xe' && !known.has(a.category))),
     }))
     .filter((topic) => topic.items.length > 0);

@@ -20,7 +20,7 @@ const C = {
 } as const;
 
 export default function NotFound({ locale = 'vi' }: { locale?: Locale }) {
-  const c = C[locale];
+  const c = C[locale === 'vi' ? 'vi' : 'en'];
   const copy = t(locale);
   return (
     <section className="section">

@@ -101,7 +101,6 @@
   transition: border-color 0.2s ease, color 0.2s ease;
 }
 .lang:hover { color: var(--ink); border-bottom-color: var(--gold); }
-.langShort { display: none; }
 
 .call {
   display: inline-flex;
@@ -218,8 +217,35 @@
   .top { gap: 8px; }
   .brand img { height: 50px; }
   .menuText { display: none; }
-  .langFull { display: none; }
-  .langShort { display: inline; }
   .right { gap: 12px; }
   .panelInner { grid-template-columns: 1fr; }
+}
+
+.picker { position: relative; flex: none; }
+.picker summary { cursor: pointer; list-style: none; white-space: nowrap; }
+.picker summary::-webkit-details-marker { display: none; }
+.languages {
+  position: absolute;
+  inset: calc(100% + 8px) 0 auto auto;
+  width: 156px;
+  max-height: 70dvh;
+  overflow-y: auto;
+  padding: 6px;
+  background: var(--ground-alt);
+  border: 1px solid var(--rule);
+  box-shadow: 0 10px 28px #24190c20;
+}
+.languages a, .panelLang a { display: block; padding: 9px 12px; font-size: 14px; color: var(--ink); }
+.languages a:hover, .languages a:focus-visible, .panelLang a:hover { background: var(--ground); }
+.languages a[aria-current], .panelLang a[aria-current] { color: var(--gold-deep); font-weight: 600; }
+.panelLang { grid-column: 1 / -1; display: flex; flex-wrap: wrap; }
+
+@media (max-width: 1360px) {
+  .bar:lang(ru) { gap: 14px; }
+  .right:lang(ru) { gap: 16px; }
+  .navLink:lang(ru) { font-size: 13px; }
+}
+@media (max-width: 400px) {
+  .right { gap: 6px; }
+  .right .call { padding: 10px; min-height: 40px; }
 }

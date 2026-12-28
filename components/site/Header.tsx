@@ -6,8 +6,9 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { site } from '@/lib/site';
 import { track } from '@/lib/analytics';
-import { paths, t, type Locale } from '@/lib/i18n';
-import { counterpart } from '@/lib/routeMap';
+import { useTranslations } from './Translations';
+import { locales, hrefLang, htmlLang, nativeNames, paths, t, type Locale } from '@/lib/i18n';
+import { switchPath, type SwitchPair } from '@/lib/switchPath';
 import styles from './Header.module.css';
 
 export interface MenuGroup {
@@ -34,11 +35,14 @@ function PhoneIcon() {
  * bar is clear over the hero photograph until the page scrolls, then it turns
  * into a slim solid bar. Below 1000px: Menu, mark, language and hotline.
  */
-export default function Header({ locale = 'vi', groups = [] }: { locale?: Locale; groups?: MenuGroup[] }) {
+export default function Header({ locale = 'vi', groups = [], pairs }: { locale?: Locale; groups?: MenuGroup[]; pairs: SwitchPair[] }) {
   const [open, setOpen] = useState(false);
   const [compact, setCompact] = useState(false);
   const topRef = useRef<HTMLSpanElement | null>(null);
-  const copy = t(locale);
+  const { messages, text } = useTranslations(locale);
+  const copy = t(locale, messages);
+  const picker = useRef<HTMLDetailsElement>(null);
+  const toggle = useRef<HTMLButtonElement>(null);
   const pathname = usePathname() ?? '/';
 
   const nav = [
@@ -69,13 +73,36 @@ export default function Header({ locale = 'vi', groups = [] }: { locale?: Locale
   useEffect(() => {
     if (!open) return;
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setOpen(false);
+      if (event.key === 'Escape') {
+        setOpen(false);
+        toggle.current?.focus();
+      }
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, [open]);
 
   useEffect(() => setOpen(false), [pathname]);
+
+  useEffect(() => {
+    const dismiss = (event: Event) => {
+      const menu = picker.current;
+      if (menu && !menu.contains(event.target as Node)) menu.open = false;
+    };
+    document.addEventListener('pointerdown', dismiss);
+    document.addEventListener('focusin', dismiss);
+    return () => {
+      document.removeEventListener('pointerdown', dismiss);
+      document.removeEventListener('focusin', dismiss);
+    };
+  }, []);
+
+  const languages = locales.map((to) => (
+    <a key={to} href={switchPath(pathname, locale, to, pairs)} hrefLang={hrefLang(to)} lang={htmlLang(to)}
+      aria-current={to === locale ? 'page' : undefined}>
+      {nativeNames[to]}
+    </a>
+  ));
 
   const close = () => setOpen(false);
   const isCurrent = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
@@ -95,6 +122,7 @@ export default function Header({ locale = 'vi', groups = [] }: { locale?: Locale
           </nav>
           <button
             type="button"
+            ref={toggle}
             className={styles.menuBtn}
             aria-expanded={open}
             aria-controls="menu-panel"
@@ -120,19 +148,30 @@ export default function Header({ locale = 'vi', groups = [] }: { locale?: Locale
               </Link>
             ))}
           </nav>
-          <Link
-            href={counterpart(pathname, locale)}
-            className={styles.lang}
-            hrefLang={locale === 'vi' ? 'en' : 'vi'}
-            aria-label={locale === 'vi' ? 'Switch to English' : 'Chuyển sang tiếng Việt'}
-          >
-            <span className={styles.langFull}>{copy.otherLanguageName}</span>
-            <span className={styles.langShort}>{copy.otherLanguage}</span>
-          </Link>
+          <details className={styles.picker} ref={picker} onKeyDown={(event) => {
+            const menu = event.currentTarget;
+            if (event.key === 'Escape' && menu.open) {
+              event.stopPropagation();
+              menu.open = false;
+              menu.querySelector('summary')?.focus();
+            }
+            if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+              event.preventDefault();
+              menu.open = true;
+              const links = Array.from(menu.querySelectorAll('a'));
+              const i = links.indexOf(document.activeElement as HTMLAnchorElement);
+              links[event.key === 'ArrowDown' ? (i + 1) % links.length : i <= 0 ? links.length - 1 : i - 1]?.focus();
+            }
+          }}>
+            <summary className={styles.lang} aria-label={text('Language · {language}', { language: nativeNames[locale] })}>
+              {locale.toUpperCase()} ▾
+            </summary>
+            <nav className={styles.languages} aria-label={text('Language')}>{languages}</nav>
+          </details>
           <a
             href={`tel:${site.phone.tel}`}
             className={styles.call}
-            aria-label={`${copy.callAction} ${site.phone.display}`}
+            aria-label={locale === 'vi' ? `${copy.callAction} ${site.phone.display}` : text('Call {phone}', { phone: site.phone.display })}
             onClick={() => track('hotline_tapped', { placement: 'header' })}
           >
             <PhoneIcon />
@@ -167,6 +206,7 @@ export default function Header({ locale = 'vi', groups = [] }: { locale?: Locale
             </div>
           ))}
 
+          <nav className={styles.panelLang} aria-label={text('Language')}>{languages}</nav>
           <div className={styles.panelFoot}>
             <Link href={paths.booking(locale)} className="btn btn--gold" onClick={close}>
               {copy.book}

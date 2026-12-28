@@ -1,5 +1,8 @@
 'use client';
 
+import { useTranslations } from '@/components/site/Translations';
+import type { Locale } from '@/lib/i18n';
+
 import { useEffect, useRef, useState } from 'react';
 import { track } from '@/lib/analytics';
 import styles from './reading.module.css';
@@ -11,7 +14,7 @@ export interface Part { id: string; title: string }
  * how far along the reader is, and the minutes left. Tapping it lists the parts.
  */
 export default function ReadingBar({ parts, minutes, target, locale }: {
-  parts: Part[]; minutes: number; target: string; locale: 'vi' | 'en';
+  parts: Part[]; minutes: number; target: string; locale: Locale;
 }) {
   const [progress, setProgress] = useState(0);
   const [shown, setShown] = useState(false);
@@ -58,9 +61,10 @@ export default function ReadingBar({ parts, minutes, target, locale }: {
 
   const percent = Math.round(progress * 100);
   const left = Math.max(1, Math.ceil(minutes * (1 - progress)));
+  const { text } = useTranslations(locale);
   const status = locale === 'vi'
     ? percent >= 97 ? 'Đã đọc xong' : `${percent}%, còn ${left} phút`
-    : percent >= 97 ? 'Finished' : `${percent}%, ${left} min left`;
+    : percent >= 97 ? text('Finished') : text('{percent}%, {left} min left', { percent, left });
 
   return (
     <div className={`${styles.bar} ${shown ? styles.barOn : ''}`} inert={!shown}>

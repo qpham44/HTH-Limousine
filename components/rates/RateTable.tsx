@@ -1,6 +1,7 @@
+import { server, copyForLocale } from '@/lib/translations.server';
 import { rateColumns, type RateColumn, type RateRow } from '@/data/rates';
 import { formatVnd } from '@/lib/quote';
-import { t, type Locale } from '@/lib/i18n';
+import { type Locale } from '@/lib/i18n';
 import styles from './RateTable.module.css';
 
 interface Props {
@@ -14,7 +15,7 @@ interface Props {
 
 export default function RateTable({ rows, only, note, caption, locale = 'vi' }: Props) {
   if (rows.length === 0) return null;
-  const copy = t(locale);
+  const copy = copyForLocale(locale);
   const columns = only ? rateColumns.filter((column) => [only].flat().includes(column.key)) : rateColumns;
 
   return (
@@ -38,7 +39,7 @@ export default function RateTable({ rows, only, note, caption, locale = 'vi' }: 
             <tr>
               <th scope="col" style={{ textAlign: 'left' }}>{copy.rates.route}</th>
               {columns.map((column) => (
-                <th key={column.key} scope="col">{column.short}</th>
+                <th key={column.key} scope="col">{server(locale).text(column.short)}</th>
               ))}
             </tr>
           </thead>
@@ -46,9 +47,9 @@ export default function RateTable({ rows, only, note, caption, locale = 'vi' }: 
             {rows.map((row) => (
               <tr key={`${row.route}-${row.duration}`}>
                 <th scope="row" className={styles.route}>
-                  {locale === 'en' ? row.routeEn : row.route}
+                  {locale !== 'vi' ? server(locale).data(row.routeEn) : row.route}
                   <div className={styles.duration}>
-                    {locale === 'en' ? row.durationEn : row.duration}
+                    {locale !== 'vi' ? server(locale).data(row.durationEn) : row.duration}
                   </div>
                 </th>
                 {columns.map((column) => {

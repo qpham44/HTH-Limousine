@@ -1,12 +1,14 @@
 'use client';
 
+import { useTranslations } from '@/components/site/Translations';
+
 import { site } from '@/lib/site';
 import { track } from '@/lib/analytics';
 import { t, type Locale } from '@/lib/i18n';
 import styles from './MobileBar.module.css';
 
 export default function MobileBar({ locale = 'vi' }: { locale?: Locale }) {
-  const copy = t(locale);
+  const copy = t(locale, useTranslations(locale).messages);
   return (
     <div className={styles.bar}>
       <a

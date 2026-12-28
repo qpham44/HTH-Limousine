@@ -1,3 +1,5 @@
+import { photoAlt, server, displayItem, copyForLocale, seoOverride } from '@/lib/translations.server';
+import { isTranslated } from '@/lib/translate';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -6,7 +8,7 @@ import { fleetBySlug, priceText } from '@/data/fleet';
 import { serviceBySlug, services } from '@/data/services';
 import { formatVnd } from '@/lib/quote';
 import { site } from '@/lib/site';
-import { localised, paths, t, type Locale } from '@/lib/i18n';
+import { localised, paths, type Locale } from '@/lib/i18n';
 import { alternates } from '@/lib/routeMap';
 import { pageOpenGraph } from '@/lib/seo';
 import JsonLd, { breadcrumbLd, faqLd } from '@/components/site/JsonLd';
@@ -26,7 +28,7 @@ import {
 import { rich } from '@/components/pages/JournalPages';
 import RateTable from '@/components/rates/RateTable';
 
-const headings = {
+const headings = (locale: Locale) => ({
   vi: {
     steps: 'Cách đặt xe',
     included: 'Giá đã bao gồm những gì',
@@ -49,16 +51,16 @@ const headings = {
     ratesNone: 'Priced against your route',
     ratesLead: 'Covering the car, the chauffeur, fuel, tolls and passenger insurance.',
     faq: 'What people ask before booking',
-    faqLead: (phone: string) => `If something is still unclear, call ${phone}. Whoever answers can tell you straight away, with no transfers.`,
+    faqLead: (phone: string) => server(locale).text('If something is still unclear, call {phone}. Whoever answers can tell you straight away, with no transfers.', { phone }),
     others: 'What else HTH does',
     unit: 'In Vietnamese dong.',
   },
-} as const;
+} as const);
 
 export function serviceMetadata(slug: string, locale: Locale): Metadata {
   const base = serviceBySlug[slug];
   if (!base) return {};
-  const service = localised(base, locale);
+  const service = displayItem(base, locale);
   return {
     title: service.title,
     description: service.description,
@@ -71,7 +73,7 @@ export function serviceMetadata(slug: string, locale: Locale): Metadata {
       title: service.title,
       description: service.description,
       path: paths.service(locale, service.slug),
-      image: { url: service.image, alt: service.imageAlt },
+      image: { url: service.image, alt: photoAlt(service.imageAlt, locale) },
     }),
   };
 }
@@ -80,14 +82,14 @@ export default function ServicePage({ slug, locale = 'vi' }: { slug: string; loc
   const base = serviceBySlug[slug];
   if (!base) notFound();
 
-  const service = localised(base, locale);
-  const copy = t(locale);
-  const h = headings[locale];
+  const service = displayItem(base, locale);
+  const copy = copyForLocale(locale);
+  const h = server(locale).data(headings(locale)[locale === 'vi' ? 'vi' : 'en']);
 
   const trail = [{ name: service.nav, href: paths.service(locale, service.slug) }];
   const rows = base.rateFilter ? rateRows.filter(base.rateFilter) : [];
   const vehicles = base.vehicles.map((s) => fleetBySlug[s]).filter(Boolean);
-  const others = services.filter((other) => other.slug !== base.slug).map((o) => localised(o, locale));
+  const others = services.filter((other) => other.slug !== base.slug).map((o) => displayItem(o, locale));
 
   const serviceLd = {
     '@context': 'https://schema.org',
@@ -97,25 +99,25 @@ export default function ServicePage({ slug, locale = 'vi' }: { slug: string; loc
     serviceType: service.nav,
     provider: { '@type': 'AutoRental', '@id': `${site.url}/#organization`, name: site.name, telephone: site.phone.tel, url: site.url },
     areaServed: [
-      { '@type': 'City', name: locale === 'en' ? 'Ho Chi Minh City' : 'Thành phố Hồ Chí Minh' },
-      { '@type': 'Country', name: locale === 'en' ? 'Vietnam' : 'Việt Nam' },
+      { '@type': 'City', name: locale !== 'vi' ? server(locale).text('Ho Chi Minh City') : 'Thành phố Hồ Chí Minh' },
+      { '@type': 'Country', name: locale !== 'vi' ? server(locale).text('Vietnam') : 'Việt Nam' },
     ],
     url: `${site.url}${paths.service(locale, service.slug)}`,
   };
 
   return (
     <>
-      <JsonLd data={breadcrumbLd(trail)} />
-      <JsonLd data={serviceLd} />
-      <JsonLd data={faqLd(service.faq)} />
+      <JsonLd locale={locale} data={breadcrumbLd(trail)} />
+      <JsonLd locale={locale} data={serviceLd} />
+      <JsonLd locale={locale} data={faqLd(service.faq)} />
       <Breadcrumbs trail={trail} locale={locale} />
 
       <PageHero
         eyebrow={service.eyebrow}
-        title={service.h1}
+        title={seoOverride(locale, trail[0].href).h1 ?? service.h1}
         lead={service.lead}
         image={service.image}
-        imageAlt={service.imageAlt}
+        imageAlt={photoAlt(service.imageAlt, locale)}
         locale={locale}
       />
 
@@ -157,12 +159,12 @@ export default function ServicePage({ slug, locale = 'vi' }: { slug: string; loc
               locale={locale}
               vehicles={vehicles.map((vehicle) => ({
                 slug: vehicle.slug,
-                name: locale === 'en' ? vehicle.nameEn : vehicle.name,
-                category: locale === 'en' ? vehicle.categoryEn : vehicle.category,
-                seats: locale === 'en' ? vehicle.seatsEn : vehicle.seats,
+                name: locale !== 'vi' ? server(locale).data(vehicle.nameEn) : vehicle.name,
+                category: locale !== 'vi' ? server(locale).data(vehicle.categoryEn) : vehicle.category,
+                seats: locale !== 'vi' ? server(locale).data(vehicle.seatsEn) : vehicle.seats,
                 hero: vehicle.hero,
-                heroAlt: vehicle.heroAlt,
-                priceLabel: base.quoteOnly ? (locale === 'en' ? 'Price on request' : 'Liên hệ báo giá') : priceText(vehicle, locale),
+                heroAlt: isTranslated(locale) ? server(locale).text(vehicle.nameEn) : vehicle.heroAlt,
+                priceLabel: base.quoteOnly ? (locale !== 'vi' ? server(locale).text('Price on request') : 'Liên hệ báo giá') : server(locale).text(priceText(vehicle, locale)),
               }))}
             />
           </div>
@@ -188,7 +190,7 @@ export default function ServicePage({ slug, locale = 'vi' }: { slug: string; loc
       {base.photos ? (
         <section className="section--tight">
           <div className="wrap">
-            <Gallery images={base.photos.map((p) => ({ src: p.src, alt: locale === 'en' ? p.altEn : p.alt }))} />
+            <Gallery images={base.photos.map((p) => ({ src: p.src, alt: locale !== 'vi' ? server(locale).data(p.altEn) : p.alt }))} />
           </div>
         </section>
       ) : null}

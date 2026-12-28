@@ -1,5 +1,8 @@
 'use client';
 
+import { useTranslations } from '@/components/site/Translations';
+
+import type { Locale } from '@/lib/i18n';
 import Image from 'next/image';
 import { site } from '@/lib/site';
 import { track } from '@/lib/analytics';
@@ -18,12 +21,13 @@ function PhoneIcon() {
   );
 }
 
-export default function Dock() {
+export default function Dock({ locale = 'vi' }: { locale?: Locale }) {
+  const { text } = useTranslations(locale);
   return (
     <div className={styles.dock} aria-hidden="true" data-dock="">
       <a
         href={`tel:${site.phone.tel}`}
-        title="Hotline"
+        title={text('Hotline')}
         className={`${styles.item} ${styles.call}`}
         onClick={() => track('hotline_tapped', { placement: 'dock' })}
         tabIndex={-1}

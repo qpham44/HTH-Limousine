@@ -1,6 +1,8 @@
+import { server, displayItem, copyForLocale } from '@/lib/translations.server';
 import { Cormorant_Garamond, Montserrat } from 'next/font/google';
 import { site } from '@/lib/site';
-import { localised, paths, t, type Locale } from '@/lib/i18n';
+import { htmlLang, paths, type Locale } from '@/lib/i18n';
+import { switchPairs } from '@/lib/routeMap';
 import { services } from '@/data/services';
 import { fleet } from '@/data/fleet';
 import { routes } from '@/data/routes';
@@ -43,11 +45,12 @@ export const cormorant = Cormorant_Garamond({
 
 export function localBusinessLd(locale: Locale) {
   return {
+    inLanguage: locale === 'vi' || locale === 'en' ? undefined : htmlLang(locale),
     '@context': 'https://schema.org',
     '@type': 'AutoRental', '@id': `${site.url}/#organization`,
     name: site.name,
     legalName: site.legalName,
-    url: locale === 'en' ? `${site.url}/en` : site.url,
+    url: locale !== 'vi' ? site.url + paths.home(locale) : site.url,
     telephone: site.phone.tel,
     email: site.email,
     image: `${site.url}/img/photos/v1/share.webp`,
@@ -71,8 +74,8 @@ export function localBusinessLd(locale: Locale) {
       closes: '23:59',
     },
     areaServed: [
-      { '@type': 'City', name: locale === 'en' ? 'Ho Chi Minh City' : 'Thành phố Hồ Chí Minh' },
-      { '@type': 'Country', name: locale === 'en' ? 'Vietnam' : 'Việt Nam' },
+      { '@type': 'City', name: locale !== 'vi' ? server(locale).text('Ho Chi Minh City') : 'Thành phố Hồ Chí Minh' },
+      { '@type': 'Country', name: locale !== 'vi' ? server(locale).text('Vietnam') : 'Việt Nam' },
     ],
   };
 }
@@ -85,24 +88,24 @@ export default function SiteShell({
   locale: Locale;
   children: React.ReactNode;
 }) {
-  const copy = t(locale);
+  const copy = copyForLocale(locale);
   // Built here on the server so the client header never ships the page copy.
   const groups = [
     {
       heading: copy.footer.servicesHead,
       links: services.map((s) => {
-        const item = localised(s, locale);
+        const item = displayItem(s, locale);
         return { href: paths.service(locale, item.slug), label: item.nav };
       }),
     },
     {
       heading: copy.footer.fleetHead,
-      links: fleet.map((v) => ({ href: paths.vehicle(locale, v.slug), label: locale === 'en' ? v.nameEn : v.name })),
+      links: fleet.map((v) => ({ href: paths.vehicle(locale, v.slug), label: locale !== 'vi' ? server(locale).data(v.nameEn) : v.name })),
     },
     {
       heading: copy.footer.routesHead,
       links: routes.map((r) => {
-        const item = localised(r, locale);
+        const item = displayItem(r, locale);
         return { href: paths.route(locale, item.slug), label: item.nav };
       }),
     },
@@ -111,18 +114,18 @@ export default function SiteShell({
     <>
       <a className="skip" href="#main">{copy.skipToContent}</a>
       <Splash />
-      <Header locale={locale} groups={groups} />
+      <Header locale={locale} groups={groups} pairs={switchPairs} />
       <main id="main">{children}</main>
       <Footer locale={locale} />
       <MobileBar locale={locale} />
-      <Dock />
+      <Dock locale={locale} />
       <Reveal />
       <Motion />
       <Analytics />
       <script
         type="application/ld+json"
         // Static, author-controlled object: no user input reaches this string.
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessLd(locale)) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessLd(locale)).replace(/</g, '\\u003c') }}
       />
     </>
   );

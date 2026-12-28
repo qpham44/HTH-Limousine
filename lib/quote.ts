@@ -1,3 +1,5 @@
+import type { Locale } from '@/lib/i18n';
+import { intlLocale, isTranslated, type Translate } from '@/lib/translate';
 /**
  * Quote engine — ported from the approved prototype, with the placeholder
  * tariff replaced by HTH's published price list (data/rates.ts, 2027).
@@ -388,14 +390,18 @@ function band(total: number) {
   return { low: to50k(total * (1 - BAND)), high: to50k(total * (1 + BAND)) };
 }
 
-export function formatVnd(value: number, locale: 'vi' | 'en' = 'vi'): string {
-  return value.toLocaleString(locale === 'en' ? 'en-US' : 'vi-VN');
+export function formatVnd(value: number, locale: Locale = 'vi'): string {
+  return value.toLocaleString(intlLocale(locale));
 }
 
-export function formatDuration(minutes: number, locale: 'vi' | 'en' = 'vi'): string {
+export function formatDuration(minutes: number, locale: Locale = 'vi', text?: Translate): string {
   const hours = Math.floor(minutes / 60);
   const rest = Math.round((minutes % 60) / 5) * 5;
-  if (!hours) return locale === 'en' ? `${rest || 15} min` : `${rest || 15} phút`;
-  if (locale === 'en') return `${hours} h${rest ? ` ${rest} min` : ''}`;
+  if (isTranslated(locale) && text) {
+    const values = { hours, minutes: rest || 15 };
+    return text(!hours ? '{minutes} min' : rest ? '{hours} h {minutes} min' : '{hours} h', values);
+  }
+  if (!hours) return locale !== 'vi' ? `${rest || 15} min` : `${rest || 15} phút`;
+  if (locale !== 'vi') return `${hours} h${rest ? ` ${rest} min` : ''}`;
   return `${hours} giờ${rest ? ` ${rest} phút` : ''}`;
 }

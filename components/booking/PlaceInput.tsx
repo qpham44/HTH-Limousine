@@ -1,5 +1,8 @@
 'use client';
 
+import type { Locale } from '@/lib/i18n';
+import { useTranslations } from '@/components/site/Translations';
+
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { normalise, places, type Place } from '@/lib/quote';
 import styles from './BookingModule.module.css';
@@ -20,11 +23,13 @@ type Props = {
   onChange: (value: string) => void;
   placeholder: string;
   labelId: string;
-  en: boolean;
+  locale: Locale;
   required?: boolean;
 };
 
-export default function PlaceInput({ name, value, onChange, placeholder, labelId, en, required }: Props) {
+export default function PlaceInput({ name, value, onChange, placeholder, labelId, locale, required }: Props) {
+  const { text } = useTranslations(locale);
+  const en = locale !== 'vi';
   const id = useId();
   const listId = `${id}-list`;
   const rootRef = useRef<HTMLDivElement>(null);
@@ -34,7 +39,7 @@ export default function PlaceInput({ name, value, onChange, placeholder, labelId
   const [showAll, setShowAll] = useState(false);
   const [active, setActive] = useState(-1);
 
-  const nameOf = (p: Place) => (en ? p.en : p.vi);
+  const nameOf = (p: Place) => (en ? text(p.en) : p.vi);
 
   const options = useMemo(() => {
     const q = normalise(value);
@@ -42,9 +47,9 @@ export default function PlaceInput({ name, value, onChange, placeholder, labelId
     // Names that start with what was typed first, then names containing it,
     // then places matched only through a landmark or hotel keyword.
     const rank = (p: Place) => {
-      const n = normalise(en ? p.en : p.vi);
+      const n = normalise(nameOf(p));
       if (n.startsWith(q)) return 0;
-      if (n.includes(q)) return 1;
+      if (n.includes(q) || normalise(p.vi).includes(q) || normalise(p.en).includes(q)) return 1;
       return p.kw.some((k) => k.includes(q)) ? 2 : -1;
     };
     return places
@@ -52,7 +57,7 @@ export default function PlaceInput({ name, value, onChange, placeholder, labelId
       .filter((x) => x.r >= 0)
       .sort((a, b) => a.r - b.r || a.i - b.i)
       .map((x) => x.p);
-  }, [value, showAll, en]);
+  }, [value, showAll, en, text]);
 
   const expanded = open && options.length > 0;
 
@@ -146,7 +151,7 @@ export default function PlaceInput({ name, value, onChange, placeholder, labelId
         type="button"
         className={styles.placeToggle}
         tabIndex={-1}
-        aria-label={en ? 'Show places' : 'Xem danh sách địa điểm'}
+        aria-label={en ? text('Show places') : 'Xem danh sách địa điểm'}
         aria-expanded={expanded && showAll}
         onPointerDown={(e) => e.preventDefault()}
         onClick={toggleAll}

@@ -1,3 +1,4 @@
+import type { Locale } from '@/lib/i18n';
 /**
  * The homepage timeline as a 3D scene: a night map of Việt Nam, one elevated
  * road out of Sài Gòn, and a model D'Car that drives it as the page scrolls.
@@ -63,13 +64,13 @@ type Pose = { x: number; z: number; D: number; pitch: number; dir: [number, numb
 type Beat = { kind: 'intro' | 'dwell' | 'travel' | 'finale' | 'outro'; len: number; b0: number; b1: number; i?: number; s0?: number; s1?: number; d?: number };
 
 /** Mounts the scene; resolves to a cleanup function. Rejects if WebGL is unavailable. */
-export async function mountTimelineScene(dom: TimelineDom, opts: { locale: 'vi' | 'en'; reduced: boolean; signal: AbortSignal }): Promise<() => void> {
+export async function mountTimelineScene(dom: TimelineDom, opts: { locale: Locale; text: (s: string) => string; reduced: boolean; signal: AbortSignal }): Promise<() => void> {
   const { section, canvas, intro, outro, cards, railBtns, fill, snapClass } = dom;
   const { locale, reduced, signal } = opts;
   const isPhone = () => window.innerWidth <= PHONE_MAX;
   const root = getComputedStyle(document.documentElement);
   const serif = root.getPropertyValue('--font-serif').trim() || '"Cormorant Garamond", serif';
-  const sans = root.getPropertyValue('--font-montserrat').trim() || 'Montserrat, sans-serif';
+  const sans = root.getPropertyValue(locale === 'vi' || locale === 'en' ? '--font-montserrat' : '--font-sans').trim() || 'Montserrat, sans-serif';
 
   /* ---------------------------------------------------------------- data */
 
@@ -267,7 +268,7 @@ export async function mountTimelineScene(dom: TimelineDom, opts: { locale: 'vi' 
   const labels = D.labels.map((lb) => {
     const [font, color, sp, size] = LABEL_STYLE[lb.k];
     const point = lb.k === 'city' || lb.k === 'town';
-    const { tex, aspect } = textCanvas(locale === 'en' ? lb.en : lb.t, font, color, sp, 24, point ? 14 : 0);
+    const { tex, aspect } = textCanvas(locale !== 'vi' ? opts.text(lb.en) : lb.t, font, color, ['vi', 'en', 'ru'].includes(locale) ? sp : 0, 24, point ? 14 : 0);
     const geo = new THREE.PlaneGeometry(aspect, 1);
     if (point) geo.translate(aspect / 2 + 0.1, 0, 0);
     geo.rotateX(-Math.PI / 2);

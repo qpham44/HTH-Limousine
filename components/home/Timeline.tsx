@@ -1,5 +1,7 @@
 'use client';
 
+import { useTranslations } from '@/components/site/Translations';
+
 import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -161,7 +163,9 @@ function skipPast(e: React.MouseEvent<HTMLAnchorElement>) {
 type Mode = 'live' | 'still' | 'list';
 
 export default function Timeline({ locale = 'vi' }: { locale?: Locale }) {
-  const t = COPY[locale];
+  const { data, text } = useTranslations(locale);
+  const lang = locale === 'vi' ? 'vi' : 'en';
+  const t = data(COPY[lang]);
   const root = useRef<HTMLDivElement>(null);
   const [mode, setMode] = useState<Mode>('live');
   const [ready, setReady] = useState(false);
@@ -193,7 +197,7 @@ export default function Timeline({ locale = 'vi' }: { locale?: Locale }) {
               fill: q<HTMLElement>('[data-fill]'),
               snapClass: styles.snap,
             },
-            { locale, reduced, signal: ac.signal },
+            { locale, text, reduced, signal: ac.signal },
           ),
         )
         .then((c) => {
@@ -211,7 +215,7 @@ export default function Timeline({ locale = 'vi' }: { locale?: Locale }) {
     );
     io.observe(el);
     return () => { ac.abort(); io.disconnect(); cleanup?.(); };
-  }, [locale]);
+  }, [locale, text]);
 
   // The list layouts are shorter than the drive: measure the page again.
   useEffect(() => { if (mode !== 'live') ScrollTrigger.refresh(); }, [mode]);
@@ -244,7 +248,7 @@ export default function Timeline({ locale = 'vi' }: { locale?: Locale }) {
                 <figure className={styles.photo} data-photo>
                   <Image
                     src={s.img.src}
-                    alt={s.img.alt[locale]}
+                    alt={text(s.img.alt[lang])}
                     width={s.img.w}
                     height={s.img.h}
                     sizes="(max-width: 767px) 92vw, 600px"
@@ -252,11 +256,11 @@ export default function Timeline({ locale = 'vi' }: { locale?: Locale }) {
                 </figure>
                 <div className={styles.text}>
                   <span className={styles.year} data-part>{s.year}</span>
-                  <h3 className={styles.title} data-part>{s.title[locale]}</h3>
-                  <p className={styles.body} data-part>{s.body[locale]}</p>
+                  <h3 className={styles.title} data-part>{text(s.title[lang])}</h3>
+                  <p className={styles.body} data-part>{text(s.body[lang])}</p>
                   {s.link ? (
                     <a className={styles.link} href={s.link.href} target="_blank" rel="noopener" data-part>
-                      {s.link.label[locale]} <span aria-hidden="true">→</span>
+                      {text(s.link.label[lang])} <span aria-hidden="true">→</span>
                     </a>
                   ) : null}
                 </div>
@@ -279,7 +283,7 @@ export default function Timeline({ locale = 'vi' }: { locale?: Locale }) {
             <ol>
               {STOPS.map((s) => (
                 <li key={s.year}>
-                  <button type="button" aria-label={`${t.year} ${s.year}`}>{s.short ?? s.year}</button>
+                  <button type="button" aria-label={lang === 'vi' ? `${t.year} ${s.year}` : text('Year {year}', { year: s.year })}>{s.short ?? s.year}</button>
                 </li>
               ))}
             </ol>

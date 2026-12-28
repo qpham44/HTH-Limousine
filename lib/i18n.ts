@@ -1,21 +1,17 @@
-/**
- * Two languages, one set of components.
- *
- * Vietnamese sits at the root; English is mirrored under /en/ with its own
- * slugs, because an English reader searching for "airport transfer Ho Chi Minh
- * City" should not land on a Vietnamese URL. hreflang pairs the two.
- *
- * The English is written, not translated. Where a literal rendering of the
- * Vietnamese would read stiffly, the English says the same thing the way an
- * English speaker would say it.
- */
+import ready from '@/i18n/ready.json';
+import { translator, type Messages } from './translate';
 
-export type Locale = 'vi' | 'en';
-
-export const locales: Locale[] = ['vi', 'en'];
-
-/** Root paths. English pages are all prefixed. */
-export const localePrefix: Record<Locale, string> = { vi: '', en: '/en' };
+export type Locale = 'vi' | 'en' | 'ko' | 'zh' | 'ja' | 'ru' | 'th';
+type Added = 'ko' | 'zh' | 'ja' | 'ru' | 'th';
+/** Languages listed in i18n/ready.json, each with its translated guides. Nothing else is published. */
+export const addedLocales = (['ko', 'zh', 'ja', 'ru', 'th'] as const).filter((l) => l in ready);
+export const hasGuide = (locale: Locale, guide: { en?: { slug: string } }): boolean =>
+  locale === 'vi' || Boolean(guide.en && (locale === 'en' || (ready as Partial<Record<Added, string[]>>)[locale]?.includes(guide.en.slug)));
+export const locales: Locale[] = ['vi', 'en', ...addedLocales];
+export const nativeNames = { vi: 'Tiếng Việt', en: 'English', ko: '한국어', zh: '中文', ja: '日本語', ru: 'Русский', th: 'ไทย' };
+export const htmlLang = (l: Locale) => l === 'zh' ? 'zh-Hans' : l;
+export const hrefLang = (l: Locale) => l === 'vi' ? 'vi-VN' : htmlLang(l);
+export const localePrefix = { vi: '', en: '/en', ko: '/ko', zh: '/zh', ja: '/ja', ru: '/ru', th: '/th' };
 
 export function localeHref(locale: Locale, path: string): string {
   const clean = path === '/' ? '' : path;
@@ -477,10 +473,23 @@ const en: Dictionary = {
   },
 };
 
-const dictionaries: Record<Locale, Dictionary> = { vi, en };
-
-export function t(locale: Locale): Dictionary {
-  return dictionaries[locale];
+export function t(locale: Locale, messages?: Messages): Dictionary {
+  if (locale === 'vi') return vi;
+  if (locale === 'en') return en;
+  const { data, text } = translator(locale, messages);
+  const copy = data(en);
+  copy.htmlLang = htmlLang(locale);
+  copy.booking.quoteNoteSuffix = (vehicle, roundTrip, days) => text(
+    !roundTrip
+      ? '{vehicle}, one way. Covers the car, the chauffeur, fuel and tolls. A coordinator confirms the final price before the car sets off.'
+      : days > 1
+        ? '{vehicle}, return, {days} days. Covers the car, the chauffeur, fuel and tolls. The chauffeur’s meals and lodging are listed separately in the quote. A coordinator confirms the final price before the car sets off.'
+        : '{vehicle}, same-day return. Covers the car, the chauffeur, fuel and tolls. A coordinator confirms the final price before the car sets off.',
+    { vehicle, days },
+  );
+  copy.booking.quoteOnRequestNote = (vehicle) => text('Send the request and we will call back with a price for the {vehicle}.', { vehicle });
+  copy.footer.blurb = (year) => text('Chauffeured limousines and passenger vehicles in Ho Chi Minh City since {year}.', { year });
+  return copy;
 }
 
 /* -------------------------------------------------------------------------- */
@@ -492,25 +501,25 @@ export function t(locale: Locale): Dictionary {
  * one shape regardless of language. Vietnamese entries pass straight through.
  */
 export function localised<T extends { en?: Partial<T> }>(item: T, locale: Locale): T {
-  return locale === 'en' ? ({ ...item, ...item.en } as T) : item;
+  return locale !== 'vi' ? ({ ...item, ...item.en } as T) : item;
 }
 
 /** Path builders, so a link is written once and resolves per language. */
 export const paths = {
   home: (l: Locale) => localeHref(l, '/'),
   service: (l: Locale, slug: string) => localeHref(l, `/${slug}`),
-  fleet: (l: Locale) => localeHref(l, l === 'en' ? '/fleet' : '/doi-xe'),
-  vehicle: (l: Locale, slug: string) => localeHref(l, `${l === 'en' ? '/fleet' : '/doi-xe'}/${slug}`),
-  routes: (l: Locale) => localeHref(l, l === 'en' ? '/routes' : '/tuyen-duong'),
-  route: (l: Locale, slug: string) => localeHref(l, `${l === 'en' ? '/routes' : '/tuyen-duong'}/${slug}`),
-  rates: (l: Locale) => localeHref(l, l === 'en' ? '/rates' : '/bang-gia'),
-  clients: (l: Locale) => localeHref(l, l === 'en' ? '/clients' : '/khach-hang'),
-  about: (l: Locale) => localeHref(l, l === 'en' ? '/about' : '/ve-chung-toi'),
-  contact: (l: Locale) => localeHref(l, l === 'en' ? '/contact' : '/lien-he'),
-  booking: (l: Locale) => localeHref(l, l === 'en' ? '/book' : '/dat-xe'),
-  journal: (l: Locale) => localeHref(l, l === 'en' ? '/guides' : '/cam-nang'),
-  privacy: (l: Locale) => localeHref(l, l === 'en' ? '/privacy' : '/chinh-sach-bao-mat'),
-  article: (l: Locale, slug: string) => localeHref(l, `${l === 'en' ? '/guides' : '/cam-nang'}/${slug}`),
+  fleet: (l: Locale) => localeHref(l, l !== 'vi' ? '/fleet' : '/doi-xe'),
+  vehicle: (l: Locale, slug: string) => localeHref(l, `${l !== 'vi' ? '/fleet' : '/doi-xe'}/${slug}`),
+  routes: (l: Locale) => localeHref(l, l !== 'vi' ? '/routes' : '/tuyen-duong'),
+  route: (l: Locale, slug: string) => localeHref(l, `${l !== 'vi' ? '/routes' : '/tuyen-duong'}/${slug}`),
+  rates: (l: Locale) => localeHref(l, l !== 'vi' ? '/rates' : '/bang-gia'),
+  clients: (l: Locale) => l !== 'vi' && l !== 'en' ? localeHref(l, '/#khach-hang') : localeHref(l, l !== 'vi' ? '/clients' : '/khach-hang'),
+  about: (l: Locale) => localeHref(l, l !== 'vi' ? '/about' : '/ve-chung-toi'),
+  contact: (l: Locale) => localeHref(l, l !== 'vi' ? '/contact' : '/lien-he'),
+  booking: (l: Locale) => localeHref(l, l !== 'vi' ? '/book' : '/dat-xe'),
+  journal: (l: Locale) => localeHref(l, l !== 'vi' ? '/guides' : '/cam-nang'),
+  privacy: (l: Locale) => localeHref(l, l !== 'vi' ? '/privacy' : '/chinh-sach-bao-mat'),
+  article: (l: Locale, slug: string) => localeHref(l, `${l !== 'vi' ? '/guides' : '/cam-nang'}/${slug}`),
 };
 
 export const otherLocale = (l: Locale): Locale => (l === 'vi' ? 'en' : 'vi');

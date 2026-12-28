@@ -1,14 +1,15 @@
+import { server, displayItem, copyForLocale } from '@/lib/translations.server';
 import Image from 'next/image';
 import Link from 'next/link';
 import { site } from '@/lib/site';
 import { fleet } from '@/data/fleet';
 import { services } from '@/data/services';
 import { routes } from '@/data/routes';
-import { localised, paths, t, type Locale } from '@/lib/i18n';
+import { localised, paths, type Locale } from '@/lib/i18n';
 import styles from './Footer.module.css';
 
 export default function Footer({ locale = 'vi' }: { locale?: Locale }) {
-  const copy = t(locale);
+  const copy = copyForLocale(locale);
 
   return (
     <footer className={styles.footer}>
@@ -22,7 +23,7 @@ export default function Footer({ locale = 'vi' }: { locale?: Locale }) {
           <div className={`label ${styles.colHead}`}>{copy.footer.servicesHead}</div>
           <div className={styles.col}>
             {services.map((service) => {
-              const s = localised(service, locale);
+              const s = displayItem(service, locale);
               return <Link key={service.slug} href={paths.service(locale, s.slug)}>{s.nav}</Link>;
             })}
           </div>
@@ -33,7 +34,7 @@ export default function Footer({ locale = 'vi' }: { locale?: Locale }) {
           <div className={styles.col}>
             {fleet.map((vehicle) => (
               <Link key={vehicle.slug} href={paths.vehicle(locale, vehicle.slug)}>
-                {locale === 'en' ? vehicle.nameEn : vehicle.name}
+                {locale !== 'vi' ? server(locale).data(vehicle.nameEn) : vehicle.name}
               </Link>
             ))}
           </div>
@@ -43,7 +44,7 @@ export default function Footer({ locale = 'vi' }: { locale?: Locale }) {
           <div className={`label ${styles.colHead}`}>{copy.footer.routesHead}</div>
           <div className={styles.col}>
             {routes.map((route) => {
-              const r = localised(route, locale);
+              const r = displayItem(route, locale);
               return <Link key={route.slug} href={paths.route(locale, r.slug)}>{r.nav}</Link>;
             })}
           </div>
@@ -65,7 +66,7 @@ export default function Footer({ locale = 'vi' }: { locale?: Locale }) {
       <div className={`wrap ${styles.legal}`}>
         <span>© {new Date().getFullYear()} {site.legalName}</span>
         <span>{copy.footer.operating}</span>
-        <Link href={paths.privacy(locale)}>{locale === 'en' ? 'Privacy policy' : 'Chính sách bảo mật'}</Link>
+        <Link href={paths.privacy(locale)}>{locale !== 'vi' ? server(locale).text('Privacy policy') : 'Chính sách bảo mật'}</Link>
       </div>
     </footer>
   );

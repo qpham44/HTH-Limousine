@@ -1,3 +1,4 @@
+import type { Locale } from '@/lib/i18n';
 import { formatVnd, type NamedVehicle } from '@/lib/quote';
 import type { RateColumn } from '@/data/rates';
 import fleetPhotos from '@/data/fleetPhotos.json';
@@ -572,9 +573,9 @@ const baseFleet: Vehicle[] = [
 ];
 
 /** Price line for a card: "1.200.000₫", or "price on request" where HTH has not set one. */
-export function priceText(v: Vehicle, locale: 'vi' | 'en' = 'vi'): string {
+export function priceText(v: Vehicle, locale: Locale = 'vi'): string {
   if (v.from) return `${formatVnd(v.from.amount, locale)}₫`;
-  return locale === 'en' ? 'Price on request' : 'Liên hệ báo giá';
+  return locale !== 'vi' ? 'Price on request' : 'Liên hệ báo giá';
 }
 
 /**

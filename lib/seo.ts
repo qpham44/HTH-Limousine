@@ -1,5 +1,8 @@
+import { server } from './translations.server';
 import type { Metadata } from 'next';
 import type { Locale } from '@/lib/i18n';
+
+export const ogLocale = { vi: 'vi_VN', en: 'en_US', ko: 'ko_KR', zh: 'zh_CN', ja: 'ja_JP', ru: 'ru_RU', th: 'th_TH' };
 
 /**
  * Open Graph for one page.
@@ -24,8 +27,8 @@ export function pageOpenGraph(opts: {
 
   return {
     type: 'website',
-    locale: locale === 'en' ? 'en_US' : 'vi_VN',
-    alternateLocale: locale === 'en' ? 'vi_VN' : 'en_US',
+    locale: ogLocale[locale],
+    alternateLocale: locale !== 'vi' ? 'vi_VN' : 'en_US',
     url: path,
     title,
     description,
@@ -36,7 +39,7 @@ export function pageOpenGraph(opts: {
             url: '/img/photos/v1/share.webp',
             width: 1200,
             height: 630,
-            alt: locale === 'en' ? 'Two HTH Limousine Hyundai Solatis in Ho Chi Minh City' : 'Hai xe Hyundai Solati của HTH Limousine tại TP.HCM',
+            alt: locale !== 'vi' ? server(locale).text('Two HTH Limousine Hyundai Solatis in Ho Chi Minh City') : 'Hai xe Hyundai Solati của HTH Limousine tại TP.HCM',
           },
         ],
   };
