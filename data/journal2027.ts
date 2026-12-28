@@ -208,7 +208,7 @@ export const journal2027: Article[] = [
     related: [
       'du-lich-da-lat',
       'sai-gon-da-lat-xe-rieng-hay-xe-giuong-nam',
-      'di-da-lat-cung-ong-ba-va-tre-nho',
+      'mai-anh-dao-da-lat-no-khi-nao',
     ],
     routes: [
       'sai-gon-di-da-lat',
@@ -607,7 +607,7 @@ export const journal2027: Article[] = [
     related: [
       'du-lich-can-tho-mien-tay',
       'thue-xe-di-mien-tay-tu-tphcm',
-      'cuoi-tuan-tu-tphcm-di-dau-bang-xe-rieng',
+      'di-lang-hoa-sa-dec-tu-tphcm',
     ],
     routes: [
       'sai-gon-di-can-tho',
@@ -2380,7 +2380,7 @@ export const journal2027: Article[] = [
     related: [
       'xe-7-16-29-45-cho-cho-duoc-bao-nhieu-nguoi',
       'thoi-gian-lai-xe-lien-tuc',
-      'thue-xe-29-cho-hay-45-cho-tphcm',
+      'xe-limousine-bao-nhieu-cho',
     ],
     routes: [],
     vehicles: [
@@ -2624,7 +2624,7 @@ export const journal2027: Article[] = [
     related: [
       'khoang-cach-tu-tphcm-den-cac-noi',
       'xe-16-29-45-cho-can-bang-lai-gi',
-      'di-da-lat-duong-nao-nhanh-va-an-toan',
+      'mai-anh-dao-da-lat-no-khi-nao',
     ],
     routes: [
       'sai-gon-di-da-lat',
@@ -3216,6 +3216,7 @@ export const journal2027: Article[] = [
     ],
     related: [
       'thue-xe-du-xuan-tet-2027-tu-tphcm',
+      'di-chua-ba-binh-duong-ram-thang-gieng',
     ],
     routes: [],
     vehicles: [
@@ -3416,6 +3417,7 @@ export const journal2027: Article[] = [
     related: [
       'di-duc-me-ta-pao-tu-tphcm',
       'xe-7-16-29-45-cho-cho-duoc-bao-nhieu-nguoi',
+      'duong-hoa-cho-hoa-tet-2027-tphcm',
     ],
     routes: [],
     vehicles: [
@@ -4099,6 +4101,7 @@ export const journal2027: Article[] = [
     ],
     related: [
       'di-toa-thanh-tay-ninh-tu-tphcm',
+      'di-phu-yen-tu-tphcm-bang-xe-rieng',
     ],
     routes: [],
     vehicles: [
@@ -4457,7 +4460,7 @@ export const journal2027: Article[] = [
     related: [
       'di-ben-tre-tu-tphcm-choi-gi',
       'tram-thu-phi-quanh-tphcm',
-      'tet-2027-ve-que-ngay-nao-do-ket-xe',
+      'di-lang-hoa-sa-dec-tu-tphcm',
     ],
     routes: [
       'sai-gon-di-my-tho-ben-tre',
@@ -5741,7 +5744,7 @@ export const journal2027: Article[] = [
       },
     ],
     related: [
-      'cuoi-tuan-tu-tphcm-di-dau-bang-xe-rieng',
+      'di-phu-yen-tu-tphcm-bang-xe-rieng',
       'cac-tuyen-cao-toc-quanh-tphcm-2027',
       'phi-cao-toc-tu-tphcm-theo-tuyen-va-loai-xe',
     ],
@@ -6381,7 +6384,7 @@ export const journal2027: Article[] = [
     related: [
       'di-nui-ba-den-tu-tphcm-trong-ngay',
       'thue-xe-du-xuan-tet-2027-tu-tphcm',
-      'bao-gia-thue-xe-gom-nhung-gi',
+      'duong-hoa-cho-hoa-tet-2027-tphcm',
     ],
     routes: [],
     vehicles: [
@@ -6599,7 +6602,7 @@ export const journal2027: Article[] = [
     related: [
       'di-nui-ba-den-tu-tphcm-trong-ngay',
       'thue-xe-du-xuan-tet-2027-tu-tphcm',
-      'cuoi-tuan-tu-tphcm-di-dau-bang-xe-rieng',
+      'di-chua-ba-binh-duong-ram-thang-gieng',
     ],
     routes: [
       'sai-gon-di-vung-tau',
@@ -6807,7 +6810,7 @@ export const journal2027: Article[] = [
     related: [
       'doan-16-khach-nen-di-xe-gi',
       'thue-xe-29-cho-hay-45-cho-tphcm',
-      'chon-xe-theo-so-vali',
+      'xe-limousine-bao-nhieu-cho',
     ],
     routes: [],
     vehicles: [
