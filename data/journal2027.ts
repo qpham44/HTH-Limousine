@@ -1749,6 +1749,1120 @@ export const journal2027: Article[] = [
     ],
   },
   {
+    slug: 'tinh-tien-xang-o-to-theo-km',
+    title: 'Cách tính tiền xăng ô tô theo km, kèm chi phí 5 chuyến từ TP.HCM',
+    metaTitle: 'Tính tiền xăng ô tô theo km, kèm 5 chuyến từ TP.HCM',
+    description: 'Công thức tính tiền xăng ô tô theo km, bảng cho xe ăn 6 đến 12 lít/100 km và tổng tiền xăng, cao tốc từ TP.HCM đi Vũng Tàu, Đà Lạt, Nha Trang.',
+    category: 'Tuyến đường',
+    minutes: 6,
+    published: '2026-12-28',
+    lead: 'Muốn tính tiền xăng ô tô theo km, bạn lấy số km nhân số lít xe ăn trên 100 km, chia 100 rồi nhân với giá xăng. Với xăng 18.631 đồng/lít, chiếc xe ăn 8 lít/100 km tốn khoảng 1.490 đồng mỗi km. Nếu chạy Đà Lạt 305 km thì tiền xăng một chiều hết khoảng 455.000 đồng.',
+    image: '/img/photos/v1/pages/do-xang.webp',
+    imageAlt: 'Vòi bơm xăng đang cắm vào bình của một chiếc ô tô màu bạc',
+    sections: [
+      {
+        paragraphs: [
+          'Giá nhiên liệu trong bài áp dụng từ 15 giờ ngày 24/12/2026, kiểm tra lại ngày 28/12/2026. Vì giá còn đổi theo từng kỳ điều hành, trước lúc đi bạn cứ thay giá mới vào công thức.',
+        ],
+      },
+      {
+        heading: 'Công thức tính tiền xăng ô tô theo km',
+        paragraphs: [
+          'Tiền xăng = số km x số lít trên 100 km / 100 x giá một lít',
+          'Lấy ví dụ đi Đà Lạt bằng xe ăn 8 lít/100 km: 305 x 8 / 100 ra 24,4 lít. Nhân tiếp với 18.631 đồng là được khoảng 455.000 đồng.',
+          'Dựa theo [thông báo của Bộ Công Thương ngày 24/12/2026](https://moit.gov.vn/tin-tuc/thong-tin-ve-viec-dieu-hanh-gia-xang-dau-ngay-24-12-2026.html), giá bán lẻ tối đa hiện là:',
+        ],
+        table: {
+          head: [
+            'Loại nhiên liệu',
+            'Giá không cao hơn',
+          ],
+          rows: [
+            [
+              'Xăng E10 RON 95-III',
+              '18.631 đồng/lít',
+            ],
+            [
+              'Xăng E5 RON 92',
+              '17.903 đồng/lít',
+            ],
+            [
+              'Dầu diesel 0,05S',
+              '22.357 đồng/lít',
+            ],
+          ],
+        },
+      },
+      {
+        paragraphs: [
+          'Giá dầu diesel hiện đắt hơn xăng, nên đi xe máy dầu bạn xem cột giá riêng:',
+        ],
+        table: {
+          head: [
+            'Mức tiêu thụ',
+            'Xăng, 1 km',
+            'Xăng, 100 km',
+            'Diesel, 1 km',
+            'Diesel, 100 km',
+          ],
+          rows: [
+            [
+              '6 lít/100 km',
+              '1.118 đồng',
+              '112.000 đồng',
+              '1.341 đồng',
+              '134.000 đồng',
+            ],
+            [
+              '8 lít/100 km',
+              '1.490 đồng',
+              '149.000 đồng',
+              '1.789 đồng',
+              '179.000 đồng',
+            ],
+            [
+              '10 lít/100 km',
+              '1.863 đồng',
+              '186.000 đồng',
+              '2.236 đồng',
+              '224.000 đồng',
+            ],
+            [
+              '12 lít/100 km',
+              '2.236 đồng',
+              '224.000 đồng',
+              '2.683 đồng',
+              '268.000 đồng',
+            ],
+          ],
+        },
+      },
+      {
+        paragraphs: [
+          'Giá nhiên liệu có thể tăng sau Tết Dương lịch. Bộ Tài chính đang đề xuất thu lại VAT 10% với xăng dầu từ đầu năm 2027, lúc đó [xăng dự kiến tăng khoảng 1.900 đồng/lít, diesel khoảng 2.400 đồng/lít](https://tuoitre.vn/de-xuat-thu-tro-lai-thue-vat-10-voi-xang-dau-tu-2027-gia-xang-co-the-tang-1900-dong-lit-100261224144513034.htm). Đến ngày 28/12/2026 chưa thấy nghị quyết chính thức. Ưu đãi hiện hành hết hạn ngày 31/12/2026, nên nếu không có quy định mới thì [VAT 10% áp dụng trở lại](https://thanhnien.vn/khoi-phuc-thue-gtgt-gia-xang-dau-co-the-tang-manh-tu-0-gio-ngay-112027-185261226183347906.htm). Nếu xăng tăng đúng 1.900 đồng/lít, xe ăn 8 lít đi Đà Lạt và về tốn thêm khoảng 93.000 đồng.',
+        ],
+      },
+      {
+        heading: 'Xe của bạn ăn bao nhiêu lít trên 100 km?',
+        paragraphs: [
+          'Cách sát nhất là bạn tự đo thực tế: đổ đầy bình, chỉnh số km hành trình về 0, chạy bình thường rồi đổ đầy lại. Xong lấy số lít vừa bơm chia số km đã đi, nhân 100. Ví dụ đổ 42 lít sau 500 km thì xe ăn 8,4 lít/100 km.',
+          'Nếu chưa kịp tự đo, bạn xem mức công bố của đúng đời xe và nhớ tách đường phố với đường trường. Chẳng hạn một bản Toyota Innova số tự động đời cũ được [công bố 11,4 lít trong đô thị, 7,8 lít đường trường và 9,1 lít đường hỗn hợp](https://vietnamnet.vn/cac-mau-mpv-hien-nay-tieu-ton-nhien-lieu-ra-sao-676521.html). Chở đủ người, bật máy lạnh, kẹt xe hay leo đèo đều có thể khiến xe hao hơn đường trường, nên đi Đà Lạt bạn cứ dự trù cao hơn chút.',
+        ],
+      },
+      {
+        heading: 'Tiền xăng từ TP.HCM đi 5 nơi',
+        paragraphs: [
+          'Bảng dưới tính cho một chiều bằng xăng E10 RON 95-III. Số km đo từ trung tâm và đã làm tròn, lấy theo bảng [khoảng cách từ TP.HCM đến các nơi](/cam-nang/khoang-cach-tu-tphcm-den-cac-noi).',
+        ],
+        table: {
+          head: [
+            'Chuyến đi',
+            'Số km',
+            '6 lít/100 km',
+            '8 lít/100 km',
+            '10 lít/100 km',
+            '12 lít/100 km',
+          ],
+          rows: [
+            [
+              'Vũng Tàu',
+              '125',
+              '140.000',
+              '186.000',
+              '233.000',
+              '279.000',
+            ],
+            [
+              'Cần Thơ',
+              '170',
+              '190.000',
+              '253.000',
+              '317.000',
+              '380.000',
+            ],
+            [
+              'Phan Thiết',
+              '205',
+              '229.000',
+              '306.000',
+              '382.000',
+              '458.000',
+            ],
+            [
+              'Đà Lạt',
+              '305',
+              '341.000',
+              '455.000',
+              '568.000',
+              '682.000',
+            ],
+            [
+              'Nha Trang',
+              '435',
+              '486.000',
+              '648.000',
+              '810.000',
+              '973.000',
+            ],
+          ],
+        },
+      },
+      {
+        heading: 'Cộng thêm phí cao tốc, tự lái hết bao nhiêu?',
+        paragraphs: [
+          'Mức phí dưới đây tính cho xe 4 đến 7 chỗ. Hai cột tổng gộp cả xăng và cao tốc của xe ăn 8 lít/100 km, đều được làm tròn đến nghìn đồng sau khi cộng.',
+        ],
+        table: {
+          head: [
+            'Chuyến đi',
+            'Cao tốc một chiều',
+            'Tổng một chiều',
+            'Tổng đi và về',
+          ],
+          rows: [
+            [
+              'Vũng Tàu',
+              '45.000',
+              '231.000',
+              '463.000',
+            ],
+            [
+              'Cần Thơ',
+              '115.000',
+              '368.000',
+              '737.000',
+            ],
+            [
+              'Phan Thiết',
+              '216.000',
+              '522.000',
+              '1.043.000',
+            ],
+            [
+              'Đà Lạt',
+              '114.000',
+              '569.000',
+              '1.137.000',
+            ],
+            [
+              'Nha Trang',
+              '519.000',
+              '1.167.000',
+              '2.335.000',
+            ],
+          ],
+        },
+      },
+      {
+        paragraphs: [
+          'Nếu xe ăn nhiều hay ít hơn thì bạn dò tổng đi và về ở bảng này:',
+        ],
+        table: {
+          head: [
+            'Chuyến đi và về',
+            '6 lít/100 km',
+            '10 lít/100 km',
+            '12 lít/100 km',
+          ],
+          rows: [
+            [
+              'Vũng Tàu',
+              '369.000',
+              '556.000',
+              '649.000',
+            ],
+            [
+              'Cần Thơ',
+              '610.000',
+              '863.000',
+              '990.000',
+            ],
+            [
+              'Phan Thiết',
+              '890.000',
+              '1.196.000',
+              '1.349.000',
+            ],
+            [
+              'Đà Lạt',
+              '910.000',
+              '1.364.000',
+              '1.592.000',
+            ],
+            [
+              'Nha Trang',
+              '2.011.000',
+              '2.659.000',
+              '2.983.000',
+            ],
+          ],
+        },
+      },
+      {
+        paragraphs: [
+          'Riêng đi Nha Trang, tiền cao tốc chiếm gần một nửa tổng tiền xăng và cao tốc của xe ăn 8 lít. Bạn có thể xem mức phí từng đoạn và cho xe lớn hơn tại bài [phí cao tốc từ TP.HCM theo tuyến và loại xe](/cam-nang/phi-cao-toc-tu-tphcm-theo-tuyen-va-loai-xe). Bảng này chưa gồm trạm thu phí trên quốc lộ nếu có.',
+        ],
+      },
+      {
+        heading: 'Cách tính tiền xăng xe ô tô đi công tác',
+        paragraphs: [
+          'Bạn nhớ ghi số km đồng hồ lúc đi và lúc về, vì chạy giữa các điểm họp cũng tốn xăng. Ví dụ đi Cần Thơ và về là 340 km, thêm 30 km trong thành phố thành 370 km. Xe ăn 8 lít/100 km hết 29,6 lít, khoảng 551.000 đồng. Cộng 230.000 đồng cao tốc hai chiều là 781.000 đồng.',
+          'Lúc làm thanh toán, bạn ghi rõ số km, mức tiêu thụ, giá xăng ngày đổ và giữ lại hóa đơn. Mỗi công ty thường có định mức riêng, bạn cứ hỏi kế toán trước chuyến đi cho gọn.',
+        ],
+      },
+      {
+        heading: 'Tự lái và thuê xe có tài xế chênh nhau bao nhiêu?',
+        paragraphs: [
+          'Nếu đã có xe và người lái, đi tự lái rõ ràng rẻ hơn. Bảng dưới đặt tiền xăng và cao tốc xe nhà cạnh giá trọn chuyến của HTH để bạn dễ so:',
+        ],
+        table: {
+          head: [
+            'Chuyến khứ hồi',
+            'Tự lái, xe ăn 8 lít',
+            'Kia Carnival có tài xế',
+            'Transit D’Car có tài xế',
+          ],
+          rows: [
+            [
+              'Vũng Tàu, 1 ngày',
+              '463.000đ',
+              '3.200.000đ',
+              '3.000.000đ',
+            ],
+            [
+              'Cần Thơ, 1 ngày',
+              '737.000đ',
+              '4.500.000đ',
+              '4.200.000đ',
+            ],
+            [
+              'Phan Thiết, 1 ngày',
+              '1.043.000đ',
+              '4.500.000đ',
+              '4.500.000đ',
+            ],
+            [
+              'Đà Lạt, 2 ngày 1 đêm',
+              '1.137.000đ',
+              '9.000.000đ',
+              '9.200.000đ',
+            ],
+            [
+              'Nha Trang, 3 ngày 2 đêm',
+              '2.335.000đ',
+              '13.000.000đ',
+              '12.000.000đ',
+            ],
+          ],
+        },
+      },
+      {
+        paragraphs: [
+          'Giá HTH đã gồm xe, tài xế, nhiên liệu, phí cầu đường và bảo hiểm hành khách, nhưng chưa gồm VAT. Chuyến từ 2 ngày trở lên có thêm một dòng riêng cho ăn nghỉ tài xế. Các dòng xe và tuyến khác nằm trong [bảng giá HTH](/bang-gia).',
+          'Cột tự lái mới chỉ là tiền đi đường, còn thiếu mấy khoản này:',
+        ],
+        list: [
+          'Tiền thuê xe và tiền cọc, nếu bạn không có sẵn xe nhà.',
+          'Xăng chạy tại nơi đến cùng phí gửi xe.',
+          'Hao mòn, bảo dưỡng và bảo hiểm của chính chiếc xe đó.',
+          'Công người cầm lái, nhất là chặng về sau mấy ngày đi chơi.',
+        ],
+      },
+      {
+        paragraphs: [
+          'Đi 2 đến 4 người, có xe nhà và người chạy quen đường thì tự lái hợp lý về tiền. Còn thuê xe có tài xế đáng tính hơn khi nhóm đông quá số ghế xe nhà, chẳng ai muốn lái xa hay mọi người cần nghỉ trên xe. Nếu vẫn phải thuê xe, bạn đọc thêm bài [thuê xe tự lái hay có tài xế](/cam-nang/thue-xe-tu-lai-hay-co-tai-xe).',
+        ],
+      },
+      {
+        heading: 'Câu hỏi thường gặp',
+      },
+      {
+        heading: '1 km ô tô hết bao nhiêu tiền xăng?',
+        level: 3,
+        paragraphs: [
+          'Xe ăn 8 lít/100 km hết khoảng 1.490 đồng mỗi km, theo giá xăng E10 RON 95-III 18.631 đồng/lít từ ngày 24/12/2026. Còn xe ăn 6 lít tốn khoảng 1.118 đồng, xe ăn 10 lít khoảng 1.863 đồng một km.',
+        ],
+      },
+      {
+        heading: 'Đi Đà Lạt hết bao nhiêu tiền xăng?',
+        level: 3,
+        paragraphs: [
+          'Từ TP.HCM đi Đà Lạt khoảng 305 km, xe ăn 8 lít/100 km hết khoảng 455.000 đồng tiền xăng một chiều và 909.000 đồng khứ hồi. Cộng phí cao tốc xe 4 đến 7 chỗ, tổng đi và về khoảng 1.137.000 đồng, tính theo giá xăng ngày 24/12/2026.',
+        ],
+      },
+      {
+        heading: 'Tự lái từ TP.HCM đi Vũng Tàu tốn bao nhiêu tiền?',
+        level: 3,
+        paragraphs: [
+          'Xe 4 đến 7 chỗ ăn 8 lít/100 km tốn khoảng 463.000 đồng cả đi lẫn về, gồm 373.000 đồng tiền xăng và 90.000 đồng phí cao tốc, tính theo giá xăng ngày 24/12/2026. Lưu ý là chưa tính phí gửi xe hay xăng chạy trong Vũng Tàu.',
+        ],
+      },
+      {
+        heading: 'Tự lái đi Nha Trang từ TP.HCM hết bao nhiêu tiền xăng và phí cao tốc?',
+        level: 3,
+        paragraphs: [
+          'Đi cao tốc suốt tuyến bằng xe 4 đến 7 chỗ ăn 8 lít/100 km, tổng khứ hồi hết khoảng 2.335.000 đồng theo giá xăng ngày 24/12/2026. Trong đó tiền xăng khoảng 1.297.000 đồng và phí cao tốc khoảng 1.038.000 đồng.',
+        ],
+      },
+      {
+        heading: 'Xe máy dầu có tốn ít tiền nhiên liệu hơn xe máy xăng không?',
+        level: 3,
+        paragraphs: [
+          'Điều này còn tùy mức tiêu thụ của từng xe. Theo giá ngày 24/12/2026, diesel đắt hơn xăng E10 RON 95-III khoảng 20% mỗi lít. Xe máy dầu phải ăn ít hơn máy xăng khoảng 17% số lít thì tiền nhiên liệu mới bằng nhau.',
+          'Nếu bạn muốn so giá xe có tài xế theo đúng lịch của mình, hãy [gửi điểm đón, điểm đến và số khách cho HTH](/dat-xe).',
+        ],
+      },
+    ],
+    related: [
+      'phi-cao-toc-tu-tphcm-theo-tuyen-va-loai-xe',
+      'khoang-cach-tu-tphcm-den-cac-noi',
+      'thue-xe-tu-lai-hay-co-tai-xe',
+    ],
+    routes: [
+      'sai-gon-di-vung-tau',
+      'sai-gon-di-da-lat',
+      'sai-gon-di-can-tho',
+      'sai-gon-di-nha-trang',
+    ],
+    vehicles: [
+      'kia-carnival',
+      'ford-transit-dcar-limousine',
+    ],
+  },
+  {
+    slug: 'xe-16-29-45-cho-can-bang-lai-gi',
+    title: 'Xe 16 chỗ cần bằng lái gì? Hạng bằng cho xe 7, 9, 16, 29 và 45 chỗ',
+    metaTitle: 'Xe 16 chỗ cần bằng lái gì? Cả xe 7, 9, 29, 45 chỗ',
+    description: 'Xe 16 chỗ cần bằng D1, xe 29 chỗ cần D2, xe 45 chỗ cần D. Xem cách luật đếm ghế, bằng B2, D, E cũ còn lái được xe nào và tuổi tối thiểu từng hạng.',
+    category: 'Chọn xe',
+    minutes: 7,
+    published: '2026-12-28',
+    lead: 'Muốn lái xe 16 chỗ, tài xế phải có bằng lái từ hạng D1 trở lên. Với xe 7 chỗ và xe 9 chỗ thì chỉ cần hạng B là đủ, trong khi xe 29 chỗ đòi hỏi bằng D2 và xe 45 chỗ cần hạng D. Nếu tài xế vẫn đang dùng bằng cấp trước năm 2025 thì cứ chạy tiếp đến khi hết hạn ghi trên thẻ: bằng D cũ lái được xe 16 lẫn xe 29 chỗ, còn lên tới xe 45 chỗ thì phải có bằng E cũ.',
+    image: '/img/photos/v1/bus45/05-1600.webp',
+    imageAlt: 'Tài xế kiểm tra lốp xe Hyundai Universe 45 chỗ trước chuyến đi',
+    sections: [
+      {
+        paragraphs: [
+          'Các hạng bằng này bắt đầu áp dụng từ 1/1/2025. Nội dung trong bài được đối chiếu với [bản hợp nhất Luật Trật tự, an toàn giao thông đường bộ](https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/3/55-vbhn-vpqh.pdf), trong đó đã bao gồm cả phần sửa đổi có hiệu lực trong năm 2026, và lần sửa đó không làm thay đổi hạng bằng theo số chỗ.',
+        ],
+      },
+      {
+        heading: 'Xe 7, 9, 16, 29, 45 chỗ cần bằng hạng nào?',
+        table: {
+          head: [
+            'Loại xe',
+            'Số chỗ khi trừ ghế tài xế',
+            'Hạng mới tối thiểu',
+            'Hạng cũ còn lái được',
+          ],
+          rows: [
+            [
+              'Xe 7 chỗ',
+              '6',
+              'B',
+              'B1, B2, C, D, E',
+            ],
+            [
+              'Xe 9 chỗ',
+              '8',
+              'B',
+              'B1, B2, C, D, E',
+            ],
+            [
+              'Xe 16 chỗ',
+              '15',
+              'D1',
+              'D, E',
+            ],
+            [
+              'Xe 29 chỗ',
+              '28',
+              'D2',
+              'D, E',
+            ],
+            [
+              'Xe 45 chỗ',
+              '44',
+              'D',
+              'E',
+            ],
+          ],
+        },
+      },
+      {
+        paragraphs: [
+          'Số chỗ ở cột loại xe được ghi theo cách gọi quen thuộc hằng ngày, nghĩa là đã gồm ghế tài xế. Riêng với bằng B1 số tự động, người cầm bằng chỉ được phép lái xe số tự động mà thôi.',
+          'Nguyên tắc chung cũng rất dễ nhớ: bằng hạng cao hơn thì lái được luôn các dòng xe thuộc hạng thấp hơn, còn theo chiều ngược lại thì không được phép.',
+        ],
+      },
+      {
+        heading: 'Luật đếm số chỗ thế nào?',
+        paragraphs: [
+          'Ở Điều 57, luật không đếm theo cách gọi thường ngày mà chia hạng dựa trên số chỗ “không kể chỗ của người lái xe”. Bạn cứ lấy tổng số chỗ trên xe trừ đi một rồi đem so với các mốc dưới đây:',
+        ],
+        list: [
+          'Đến 8 chỗ: hạng B.',
+          'Trên 8 đến 16 chỗ: hạng D1.',
+          'Trên 16 đến 29 chỗ: hạng D2.',
+          'Trên 29 chỗ: hạng D, bao gồm cả dòng xe giường nằm.',
+        ],
+      },
+      {
+        paragraphs: [
+          'Cũng nhờ cách trừ đi một ghế này mà xe 9 chỗ vẫn lái được bằng hạng B, trong khi xe 10 chỗ tính cả tài xế là người cầm vô lăng đã phải có D1. Chẳng hạn như một chiếc [Ford Transit 16 chỗ](/doi-xe/ford-transit-16-cho), ngoài ghế lái ra sẽ có 15 chỗ nên nằm gọn trong phạm vi của hạng D1.',
+          'Thực tế hai chiếc xe gọi cùng một tên đôi khi vẫn chênh nhau vài ghế, vậy nên bạn cứ lấy con số ghi trên giấy tờ của đúng chiếc xe đó làm căn cứ. Còn về số khách thực tế được phép ngồi, bạn có thể xem thêm bài [xe 7, 16, 29, 45 chỗ chở được bao nhiêu người](/cam-nang/xe-7-16-29-45-cho-cho-duoc-bao-nhieu-nguoi).',
+        ],
+      },
+      {
+        heading: 'Xe limousine 9 chỗ cải tạo từ xe 16 chỗ cần bằng gì?',
+        paragraphs: [
+          'Trường hợp này ngoài thực tế rất dễ gây nhầm lẫn. Theo khoản 4 Điều 57, khi một chiếc xe được thiết kế hoặc cải tạo lại ít ghế hơn so với xe cùng loại, cùng cỡ thì người lái vẫn phải có bằng theo chiếc cùng loại có nhiều chỗ nhất.',
+          'Nói cách khác, việc bớt ghế trên xe không làm hạ hạng bằng xuống được. Một chiếc limousine 9 chỗ làm từ thân xe 16 chỗ vẫn cần bằng D1, dù bạn đếm trực tiếp trên xe chỉ thấy 9 ghế. Ngược lại, với những chiếc xe gia đình vốn được sản xuất từ đầu với 7 hoặc 8 chỗ thì hạng B là đủ chạy.',
+        ],
+      },
+      {
+        heading: 'Bằng B2, D, E cũ còn dùng được không?',
+        paragraphs: [
+          'Vẫn dùng được bình thường. Điều 89 cho phép tiếp tục sử dụng cho đến hết thời hạn ghi trên giấy phép chứ không bắt phải đi đổi sớm. Đến khi đổi hoặc cấp lại, các hạng bằng cũ sẽ chuyển sang hạng mới như bảng dưới đây:',
+        ],
+        table: {
+          head: [
+            'Hạng cũ',
+            'Xe chở người được lái tiếp (không kể ghế tài xế)',
+            'Khi đổi thành',
+          ],
+          rows: [
+            [
+              'B1 số tự động',
+              'Đến 8 chỗ, chỉ xe số tự động',
+              'B, chỉ xe số tự động',
+            ],
+            [
+              'B1 (số sàn), B2',
+              'Đến 8 chỗ',
+              'B hoặc C1',
+            ],
+            [
+              'C',
+              'Đến 8 chỗ, cùng xe tải',
+              'C',
+            ],
+            [
+              'D',
+              'Đến 29 chỗ',
+              'D2',
+            ],
+            [
+              'E',
+              'Cả xe trên 29 chỗ',
+              'D',
+            ],
+          ],
+        },
+      },
+      {
+        paragraphs: [
+          'Vì cách chuyển đổi này mà bây giờ chữ D trên bằng lái mang tới hai nghĩa khác nhau. Bằng D cấp trước năm 2025 chỉ chạy được tới xe 29 chỗ, còn bằng D theo luật mới lại lái được cả xe 45 chỗ. Cho nên lúc xem bằng, bạn nhớ nhìn kỹ cả ngày cấp lẫn phần mô tả loại xe được lái chứ đừng chỉ nhìn mỗi chữ cái.',
+        ],
+      },
+      {
+        heading: 'Bao nhiêu tuổi được lái xe 16, 29, 45 chỗ?',
+        paragraphs: [
+          'Bảng dưới đây đúng với luật đang áp dụng tính đến ngày 28/12/2026.',
+        ],
+        table: {
+          head: [
+            'Hạng bằng',
+            'Tuổi tối thiểu',
+            'Thời hạn của bằng',
+          ],
+          rows: [
+            [
+              'B, C1',
+              'Đủ 18',
+              '10 năm',
+            ],
+            [
+              'C',
+              'Đủ 21',
+              '5 năm',
+            ],
+            [
+              'D1, D2',
+              'Đủ 24',
+              '5 năm',
+            ],
+            [
+              'D',
+              'Đủ 27',
+              '5 năm',
+            ],
+          ],
+        },
+      },
+      {
+        paragraphs: [
+          'Riêng với xe trên 29 chỗ không kể ghế tài xế và xe giường nằm, luật còn quy định thêm mức tuổi tối đa là đủ 57 tuổi đối với nam và đủ 55 tuổi đối với nữ. Bởi vậy, dù bằng lái vẫn còn hạn nhưng người lái đã vượt quá độ tuổi này thì cũng không được phép chạy xe 45 chỗ nữa.',
+        ],
+      },
+      {
+        heading: 'Còn hạng C1, C và các hạng có chữ E?',
+        paragraphs: [
+          'Hai hạng C1 và C là dành cho xe tải, trong đó C1 áp dụng cho xe trên 3.500 kg đến 7.500 kg còn C áp dụng cho xe trên 7.500 kg. Với xe chở người, cả hai hạng này cũng chỉ lái được như hạng B, nên tài xế có cầm bằng C vẫn không được chạy xe 16 chỗ.',
+          'Còn nhóm các hạng BE, C1E, CE, D1E, D2E, DE thì dành cho xe kéo rơ moóc trên 750 kg. Nếu chỉ kéo rơ moóc nhẹ từ 750 kg trở xuống thì dùng hạng bằng gốc là đã đủ.',
+        ],
+      },
+      {
+        heading: 'Lái xe sai hạng bằng bị phạt bao nhiêu?',
+        paragraphs: [
+          'Theo [bảng tổng hợp mức phạt Nghị định 168](https://luatvietnam.vn/giao-thong/nghi-dinh-168-doi-voi-o-to-863-100626-article.html), người lái ô tô có giấy phép lái xe không phù hợp với loại xe sẽ bị phạt từ 18 đến 20 triệu đồng. Sau đó có [Nghị định 238/2026](https://ketoananpha.vn/nghi-dinh-238-2026-nd-cp) bắt đầu áp dụng từ 15/8/2026 và không sửa mức phạt này.',
+        ],
+      },
+      {
+        heading: 'Thuê xe có tài xế thì bạn kiểm tra được gì?',
+        paragraphs: [
+          'Thuê xe có sẵn người lái thì bạn không cần bận tâm chuyện phải có bằng, nhưng vẫn có quyền hỏi kỹ thông tin trước khi chốt xe. Với bất kỳ nhà xe nào, bạn cũng có thể hỏi năm câu sau cho yên tâm:',
+        ],
+        list: [
+          'Hạng bằng của tài xế: đem đối chiếu với bảng ở đầu bài theo đúng số chỗ của chiếc xe sẽ tới đón.',
+          'Ngày cấp và ngày hết hạn: nếu là bằng D thì bạn cần xem kỹ bằng được cấp trước hay sau mốc 1/1/2025.',
+          'Biển số và số chỗ trên giấy tờ: cứ đề nghị nhà xe gửi trước ngày khởi hành để tiện kiểm tra.',
+          'Đăng kiểm và bảo hiểm bắt buộc: luật yêu cầu tài xế phải mang theo cả hai loại giấy tờ này cùng đăng ký xe và bằng lái; những giấy tờ nào đã tích hợp vào tài khoản định danh điện tử thì người lái có thể xuất trình trực tiếp trên đó.',
+          'Kế hoạch nghỉ giữa đường: vì tài xế không được lái xe liên tục quá 4 giờ nên chuyến dài cần có điểm dừng.',
+        ],
+      },
+      {
+        paragraphs: [
+          'Trên bằng lái có thông tin cá nhân nên lúc gửi ảnh qua, nhà xe có thể che bớt số giấy phép và ngày sinh lại. Về phía bạn, chỉ cần nhìn rõ hạng bằng, ngày cấp và ngày hết hạn là đủ.',
+          'Nếu bạn đang cân nhắc chọn cỡ xe cho đoàn, có thể xem thêm hai trang [Thaco 29 chỗ](/doi-xe/thaco-29-cho) và [Hyundai Universe 45 chỗ](/doi-xe/hyundai-universe-45-cho) của HTH.',
+        ],
+      },
+      {
+        heading: 'Câu hỏi thường gặp',
+      },
+      {
+        heading: 'Lái xe 16 chỗ cần bằng gì năm 2026?',
+        level: 3,
+        paragraphs: [
+          'Cần có bằng hạng D1, D2 hoặc D theo luật áp dụng từ 1/1/2025. Ngoài ra, nếu tài xế có bằng D hoặc bằng E được cấp trước ngày đó và vẫn còn hạn thì cũng lái được xe 16 chỗ bình thường.',
+        ],
+      },
+      {
+        heading: 'Bằng B2 có lái được xe 16 chỗ không?',
+        level: 3,
+        paragraphs: [
+          'Không được. Cả bằng B2 cũ lẫn bằng B mới đều chỉ lái được xe chở người đến 8 chỗ không kể ghế tài xế, tức là từ xe 9 chỗ trở xuống, còn xe 16 chỗ cần từ hạng D1 trở lên.',
+        ],
+      },
+      {
+        heading: 'Xe 29 chỗ cần bằng lái gì?',
+        level: 3,
+        paragraphs: [
+          'Xe 29 chỗ cần bằng hạng D2 hoặc D theo luật mới, còn bằng D hoặc E cấp trước 1/1/2025 thì vẫn lái được xe 29 chỗ cho tới hết hạn ghi trên giấy phép. Riêng điều kiện tuổi để được cấp hạng D2 là người lái phải đủ 24 tuổi.',
+        ],
+      },
+      {
+        heading: 'Xe 45 chỗ cần bằng gì?',
+        level: 3,
+        paragraphs: [
+          'Xe 45 chỗ đòi hỏi bằng hạng D theo luật mới, hoặc bằng E cấp trước 1/1/2025 và còn hạn sử dụng. Bằng D cũ không lái được xe 45 chỗ vì hạng này chỉ lái đến 29 chỗ không kể ghế tài xế.',
+        ],
+      },
+      {
+        heading: 'Bằng D cũ đổi sang hạng nào?',
+        level: 3,
+        paragraphs: [
+          'Bằng D cấp trước 1/1/2025 khi đổi hoặc cấp lại sẽ chuyển thành hạng D2, chạy được xe đến 29 chỗ không kể ghế tài xế. Còn bằng E cũ sẽ đổi thành hạng D mới, và nếu bằng hiện tại vẫn còn hạn thì chưa bắt buộc phải đi đổi sớm.',
+          'Khi cần xe có sẵn người lái, bạn cứ [gửi ngày đi, lộ trình và số khách cho HTH](/dat-xe) để nhận báo giá theo đúng cỡ xe phù hợp.',
+        ],
+      },
+    ],
+    related: [
+      'xe-7-16-29-45-cho-cho-duoc-bao-nhieu-nguoi',
+      'thoi-gian-lai-xe-lien-tuc',
+      'thue-xe-29-cho-hay-45-cho-tphcm',
+    ],
+    routes: [],
+    vehicles: [
+      'ford-transit-16-cho',
+      'thaco-29-cho',
+      'hyundai-universe-45-cho',
+    ],
+  },
+  {
+    slug: 'thoi-gian-lai-xe-lien-tuc',
+    title: 'Thời gian lái xe liên tục: quy định mới, mức phạt và cách tính',
+    metaTitle: 'Thời gian lái xe liên tục 2026: tối đa 4 giờ, nghỉ 15 phút',
+    description: 'Quy định thời gian lái xe liên tục từ 1/7/2026: tối đa 4 giờ, xe hợp đồng nghỉ ít nhất 15 phút, mức phạt và số lần dừng khi đi Đà Lạt, Nha Trang.',
+    category: 'Tuyến đường',
+    minutes: 6,
+    published: '2026-12-28',
+    lead: 'Nếu chạy xe kinh doanh vận tải, tài xế không được cầm lái liên tục quá 4 giờ. Hết mốc này, người lái xe hợp đồng, xe khách tuyến cố định và xe tải phải dừng nghỉ ít nhất 15 phút, còn taxi với xe buýt nội tỉnh thì nghỉ tối thiểu 5 phút. Riêng hai giới hạn 10 giờ một ngày và 48 giờ một tuần thì từ 1/7/2026 luật đã bỏ.',
+    image: '/img/photos/v1/solati/14-1600.webp',
+    imageAlt: 'Hyundai Solati chạy ven hồ Dầu Tiếng lúc bình minh',
+    sections: [
+      {
+        heading: 'Quy định về thời gian lái xe liên tục thay đổi gì từ 1/7/2026?',
+        paragraphs: [
+          'Theo khoản 15 Điều 7 của Luật số 118/2025/QH15, nội dung tại khoản 1 Điều 64 Luật Trật tự, an toàn giao thông đường bộ 2024 đã được sửa đổi. Nếu muốn đọc nguyên văn, bạn có thể mở trang 53 và 54 trong [văn bản hợp nhất trên cổng Chính phủ](https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/3/55-vbhn-vpqh.pdf).',
+        ],
+        table: {
+          head: [
+            'Nội dung',
+            'Trước 1/7/2026',
+            'Từ 1/7/2026',
+          ],
+          rows: [
+            [
+              'Lái liên tục',
+              'Không quá 4 giờ',
+              'Không quá 4 giờ, trừ trường hợp bất khả kháng hoặc trở ngại khách quan',
+            ],
+            [
+              'Trong một ngày',
+              'Không quá 10 giờ lái',
+              'Thời gian làm việc theo Bộ luật Lao động',
+            ],
+            [
+              'Trong một tuần',
+              'Không quá 48 giờ lái',
+              'Thời gian làm việc theo Bộ luật Lao động',
+            ],
+          ],
+        },
+      },
+      {
+        paragraphs: [
+          'Tài xế vẫn không được chạy liền bao lâu tùy ý, vì mốc 4 giờ liên tục còn nguyên.',
+        ],
+      },
+      {
+        heading: 'Tài xế phải nghỉ bao lâu giữa hai lần lái?',
+        paragraphs: [
+          'Tùy vào loại xe đang chạy mà thời gian nghỉ tối thiểu giữa hai lần lái cũng khác nhau. Quy định này nằm ở khoản 13 Điều 11 Nghị định 158/2024/NĐ-CP, bạn xem thêm trong [bản hợp nhất tháng 7/2026](https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/7/58-vbhn-bxd.signed.pdf).',
+        ],
+        table: {
+          head: [
+            'Loại xe',
+            'Nghỉ tối thiểu giữa hai lần lái liên tục',
+          ],
+          rows: [
+            [
+              'Taxi, xe buýt nội tỉnh',
+              '5 phút',
+            ],
+            [
+              'Xe khách theo hợp đồng, xe tuyến cố định, xe buýt liên tỉnh, xe tải',
+              '15 phút',
+            ],
+          ],
+        },
+      },
+      {
+        paragraphs: [
+          'Với những chuyến bạn thuê xe kèm tài xế đi tỉnh, xe thường hoạt động theo hợp đồng nên sẽ áp dụng mức nghỉ 15 phút.',
+        ],
+      },
+      {
+        heading: 'Quy định này áp dụng cho ai?',
+        paragraphs: [
+          'Điều 64 áp dụng cho tài xế lái ô tô kinh doanh vận tải và vận tải nội bộ, trong đó cả người cầm lái lẫn đơn vị vận tải đều phải cùng chịu trách nhiệm.',
+          'Nếu bạn tự lái xe gia đình, bạn [không thuộc diện bắt buộc dừng sau 4 giờ](https://vov.vn/o-to-xe-may/quy-dinh-tai-xe-lai-xe-lien-tuc-4-gio-phai-nghi-nhung-doi-tuong-nao-buoc-phai-ap-post1309525.vov).',
+        ],
+      },
+      {
+        heading: 'Cách tính thời gian lái xe liên tục',
+        paragraphs: [
+          'Cách tính cũng khá dễ nắm: bạn cộng dồn thời gian một người ngồi sau vô lăng cho đến khi người đó nghỉ đủ số phút tối thiểu, hoặc có tài xế khác lên cầm lái thay. Lấy hai ví dụ với xe hợp đồng để bạn dễ hình dung:',
+        ],
+        list: [
+          'Dừng đủ 15 phút: xe chạy 2 giờ 30 rồi nghỉ 20 phút, sau đó tiếp tục chạy thêm 2 giờ 30. Nhờ nghỉ đủ lâu nên mỗi lần lái đều tính là 2 giờ 30, đúng với quy định.',
+          'Dừng quá ngắn: xe chạy 2 giờ 30, dừng 5 phút cho khách đi vệ sinh rồi chạy tiếp 2 giờ nữa. Vì lần dừng chưa đủ 15 phút nên hai đoạn vẫn bị cộng gộp thành 4 giờ 30, vượt quá giới hạn cho phép.',
+        ],
+      },
+      {
+        paragraphs: [
+          'Tuy nhiên, cách máy giám sát hành trình ghi nhận thời gian lái có thể sắp thay đổi. Theo [Tuổi Trẻ ngày 22/12/2026](https://tuoitre.vn/bo-cong-an-lam-ro-cach-tinh-thoi-gian-lai-xe-lien-tuc-va-thoi-gian-dung-nghi-giua-2-lan-lai-xe-100261222114836285.htm), dự thảo của Bộ Công an tính từ lúc tài xế đăng nhập đến lúc đăng xuất, khi xe chạy trên 3 km/h. Phần này mới chỉ là dự thảo, chưa có hiệu lực áp dụng.',
+        ],
+      },
+      {
+        heading: 'Lỗi vi phạm thời gian lái xe liên tục bị phạt bao nhiêu?',
+        paragraphs: [
+          'Đối với xe chở khách, mức phạt theo Nghị định 168/2024/NĐ-CP được áp dụng như bảng dưới đây:',
+        ],
+        table: {
+          head: [
+            'Người bị phạt',
+            'Mức phạt',
+            'Điểm giấy phép lái xe',
+          ],
+          rows: [
+            [
+              'Tài xế lái quá 4 giờ hoặc nghỉ không đủ',
+              '3 đến 5 triệu đồng',
+              'Trừ 2 điểm',
+            ],
+            [
+              'Chủ xe là cá nhân',
+              '4 đến 6 triệu đồng',
+              'Trừ 2 điểm nếu chủ xe trực tiếp lái',
+            ],
+            [
+              'Chủ xe là công ty, tổ chức',
+              '8 đến 12 triệu đồng',
+              'Không áp dụng',
+            ],
+          ],
+        },
+      },
+      {
+        paragraphs: [
+          'Thông tin dẫn từ [Tạp chí Luật sư Việt Nam](https://lsvn.vn/muc-phat-doi-voi-tai-xe-van-tai-lai-xe-lien-tuc-qua-04-gio-a154380.html). Từ ngày 15/8/2026, [Nghị định 238/2026/NĐ-CP](https://ketoananpha.vn/nghi-dinh-238-2026-nd-cp) bổ sung thêm xe vận tải nội bộ vào nhóm bị xử phạt, còn số tiền phạt với xe chở khách thì giữ nguyên.',
+          'Cảnh sát giao thông có thể phát hiện lỗi này qua dữ liệu định vị. Hồi đầu tháng 9/2026, có một xe đầu kéo ở Quảng Trị [chạy liền 5 giờ 13 phút](https://tuoitre.vn/them-mot-tai-xe-bi-phat-vi-lai-xe-lien-tuc-qua-4-gio-chu-xe-bi-lien-doi-100260903075443506.htm), và sau đó cả tài xế lẫn doanh nghiệp chủ xe đều bị lập biên bản.',
+        ],
+      },
+      {
+        heading: 'Đi từ TP.HCM thì phải dừng mấy lần?',
+        paragraphs: [
+          'Bảng dưới đây tính cho xe có một tài xế trong điều kiện đường sá bình thường. Riêng cột “nên tính” là gợi ý thêm để cả người ngồi xe lẫn tài xế đều đỡ mỏi.',
+        ],
+        table: {
+          head: [
+            'Chuyến từ TP.HCM',
+            'Quãng đường',
+            'Thời gian',
+            'Dừng ít nhất',
+            'Nên tính',
+          ],
+          rows: [
+            [
+              'Phan Thiết',
+              '205 km',
+              'Chạy khoảng 4 giờ',
+              '1 lần, vì đã sát giới hạn',
+              '1 lần',
+            ],
+            [
+              'Cà Mau',
+              '300 km',
+              'Chạy khoảng 5 giờ',
+              '1 lần',
+              '1 đến 2 lần',
+            ],
+            [
+              'Đà Lạt',
+              '305 km',
+              'Khoảng 7 giờ kể cả hai lần dừng',
+              '1 lần',
+              '2 lần',
+            ],
+            [
+              'Nha Trang',
+              '435 km',
+              'Chạy khoảng 6 giờ',
+              '1 lần',
+              '2 lần',
+            ],
+          ],
+        },
+      },
+      {
+        paragraphs: [
+          'Trong mấy tuyến này, Phan Thiết là chuyến dễ bị tính sót nhất. Chỉ cần kẹt xe lúc rời khỏi thành phố là hành trình 4 giờ có thể đội lên thành 4 giờ 30, nên bạn cứ chừa sẵn một lần nghỉ cho chắc. Nếu cần xem thêm cự ly đi tỉnh khác, bạn ghé bảng [khoảng cách từ TP.HCM đến các nơi](/cam-nang/khoang-cach-tu-tphcm-den-cac-noi).',
+          'Với chuyến đi Nha Trang, một lần dừng ở giữa sẽ chia chặng đường thành hai đoạn 3 giờ, còn nếu dừng hai lần thì mỗi đoạn rút lại còn khoảng 2 giờ. Bạn xem thêm lộ trình cụ thể ở trang [xe từ Sài Gòn đi Nha Trang](/tuyen-duong/sai-gon-di-nha-trang).',
+          'Riêng đường lên Đà Lạt có đoạn đèo, nên dừng nghỉ hai lần sẽ hợp lý hơn là chỉ dừng một lần. Trước khi chốt giờ xuất phát, bạn nên tham khảo thêm trang [xe từ Sài Gòn đi Đà Lạt](/tuyen-duong/sai-gon-di-da-lat).',
+        ],
+      },
+      {
+        heading: 'Xếp lịch thế nào để tài xế nghỉ đủ?',
+        list: [
+          'Bạn nên ghép giờ nghỉ với bữa ăn, mỗi lần dừng ít nhất 20 phút cho chắc.',
+          'Đừng đợi sát mốc 4 giờ mới lo tìm chỗ ghé, nhất là khi xe đang đi trên cao tốc. Dừng sau 2 đến 3 giờ chạy thì dù có gặp kẹt xe phía trước, bạn vẫn còn dư thời gian.',
+          'Nếu chuyến đi phải chạy xuyên đêm hoặc đi về trong ngày ở chặng xa, bạn nhớ hỏi nhà xe xem có cần bố trí hai tài xế hay không.',
+        ],
+      },
+      {
+        heading: 'Câu hỏi thường gặp',
+      },
+      {
+        heading: 'Tài xế được lái xe liên tục tối đa mấy giờ?',
+        level: 3,
+        paragraphs: [
+          'Tài xế xe kinh doanh vận tải được phép lái liên tục tối đa 4 giờ, trừ trường hợp bất khả kháng hoặc gặp trở ngại khách quan. Sau đó, tài xế xe hợp đồng phải nghỉ ít nhất 15 phút, còn tài xế taxi nghỉ tối thiểu 5 phút.',
+        ],
+      },
+      {
+        heading: 'Quy định 10 giờ một ngày và 48 giờ một tuần còn áp dụng không?',
+        level: 3,
+        paragraphs: [
+          'Không còn nữa. Từ ngày 1/7/2026, Luật số 118/2025/QH15 đã bỏ hai giới hạn 10 giờ một ngày và 48 giờ một tuần. Thời gian làm việc trong ngày và trong tuần của tài xế nay áp dụng theo Bộ luật Lao động, còn giới hạn 4 giờ lái liên tục vẫn giữ nguyên.',
+        ],
+      },
+      {
+        heading: 'Lái xe liên tục quá 4 giờ bị phạt bao nhiêu?',
+        level: 3,
+        paragraphs: [
+          'Tài xế xe chở khách kinh doanh bị phạt từ 3 đến 5 triệu đồng và bị trừ 2 điểm giấy phép lái xe. Chủ xe để tài xế lái quá giờ cũng bị phạt từ 4 đến 6 triệu đồng nếu là cá nhân, còn tổ chức thì chịu mức 8 đến 12 triệu đồng.',
+        ],
+      },
+      {
+        heading: 'Lái xe gia đình quá 4 giờ có bị phạt không?',
+        level: 3,
+        paragraphs: [
+          'Không bị phạt, bởi giới hạn 4 giờ chỉ áp dụng cho xe kinh doanh vận tải và xe vận tải nội bộ. Dù vậy, khi đi đường xa thì bạn vẫn nên dừng nghỉ sau mỗi 2 đến 3 giờ để đỡ mỏi.',
+        ],
+      },
+      {
+        heading: 'Từ TP.HCM đi Đà Lạt tài xế phải nghỉ mấy lần?',
+        level: 3,
+        paragraphs: [
+          'Đi từ TP.HCM lên Đà Lạt với một tài xế, xe phải dừng ít nhất một lần, tối thiểu 15 phút. Quãng đường đi khoảng 305 km, nên bạn cứ tính hai lần dừng và tổng thời gian rơi vào khoảng 7 giờ.',
+          'Nếu đang tính cho một chuyến đi xa, bạn cứ [gửi điểm đón, giờ cần đến và số khách cho HTH](/dat-xe) để hỏi giờ xuất phát phù hợp, đã tính sẵn cả lúc tài xế dừng nghỉ.',
+        ],
+      },
+    ],
+    related: [
+      'khoang-cach-tu-tphcm-den-cac-noi',
+      'xe-16-29-45-cho-can-bang-lai-gi',
+      'di-da-lat-duong-nao-nhanh-va-an-toan',
+    ],
+    routes: [
+      'sai-gon-di-da-lat',
+      'sai-gon-di-nha-trang',
+      'sai-gon-di-phan-thiet',
+    ],
+    vehicles: [
+      'hyundai-solati-dcar-limousine',
+      'kia-carnival',
+    ],
+  },
+  {
+    slug: 'tram-thu-phi-quanh-tphcm',
+    title: 'Trạm thu phí quanh TP.HCM: trạm nào còn thu, giá bao nhiêu?',
+    metaTitle: 'Trạm thu phí quanh TP.HCM: vị trí, giá vé, trạm đã dừng',
+    description: 'Trạm thu phí quanh TP.HCM nào còn thu, trạm nào đã dừng? Xem vị trí và giá vé An Sương, xa lộ Hà Nội, Lái Thiêu, Suối Giữa cho xe 4 đến 45 chỗ.',
+    category: 'Tuyến đường',
+    minutes: 7,
+    published: '2026-12-28',
+    lead: 'Các trạm thu phí quanh TP.HCM mà bạn hay gặp trên đường gồm An Sương - An Lạc, xa lộ Hà Nội, Lái Thiêu, Suối Giữa và cầu Phú Cường. Theo các biểu giá công bố từ 2020 đến 2022, xe 4 đến 7 chỗ trả 14.000 đến 27.000 đồng một lượt, chưa kể cầu Phú Cường. Còn các trạm trên quốc lộ 51, quốc lộ 1K và cầu Bình Triệu đã dừng thu.',
+    image: '/img/photos/v1/pages/tram-thu-phi.webp',
+    imageAlt: 'Trạm thu phí trên một tuyến đường ở miền Nam, hai bên là hàng dừa',
+    sections: [
+      {
+        paragraphs: [
+          'Thông tin trong bài được kiểm tra ngày 28/12/2026. Vì nhiều biểu giá đã ban hành cách đây vài năm, từng mức phí bên dưới đều có ghi kèm năm công bố để bạn dễ theo dõi. Trước ngày lên đường, bạn nhớ đối chiếu lại với bảng niêm yết ngay tại trạm cho chắc.',
+        ],
+      },
+      {
+        heading: 'Bảng giá các trạm trên quốc lộ và đường nội đô',
+        paragraphs: [
+          'Các mức trong bảng tính bằng đồng cho một lượt xe qua trạm, trong đó xe 4 chỗ và 7 chỗ xếp chung nhóm dưới 12 chỗ, còn xe 16 và 29 chỗ xếp chung nhóm 12 đến 30 chỗ.',
+        ],
+        table: {
+          head: [
+            'Trạm',
+            '4 đến 7 chỗ',
+            '16 và 29 chỗ',
+            '45 chỗ',
+            'Biểu giá công bố',
+          ],
+          rows: [
+            [
+              'An Sương - An Lạc',
+              '15.000',
+              '20.000',
+              '40.000',
+              'Mức tối đa từ 1/1/2020',
+            ],
+            [
+              'Xa lộ Hà Nội',
+              '27.000',
+              '41.000',
+              '54.000',
+              '1/4 đến 31/12/2022, VAT 8%',
+            ],
+            [
+              'Lái Thiêu (Vĩnh Phú)',
+              '14.000',
+              '17.000',
+              '19.000',
+              'Từ 14/7/2022',
+            ],
+            [
+              'Suối Giữa',
+              '14.000',
+              '17.000',
+              '19.000',
+              'Từ 14/7/2022',
+            ],
+            [
+              'Cai Lậy, quốc lộ 1',
+              '14.000',
+              '24.000',
+              '29.000',
+              'Tháng 8/2022, VAT 8%',
+            ],
+            [
+              'Cai Lậy, tuyến tránh',
+              '24.000',
+              '34.000',
+              '39.000',
+              'Tháng 8/2022, VAT 8%',
+            ],
+          ],
+        },
+      },
+      {
+        paragraphs: [
+          'Hiện tại bài này chưa tìm được thông báo giá nào mới hơn cho sáu dòng kể trên. Ngoài ra, từ 1/1/2027 thuế VAT sẽ trở lại mức 10%, nên giá ở những trạm đang tính VAT 8% có thể nhích lên.',
+        ],
+      },
+      {
+        heading: 'Trạm thu phí An Sương - An Lạc bao nhiêu tiền?',
+        paragraphs: [
+          'Trạm này nằm trên quốc lộ 1, thuộc địa bàn quận Bình Tân cũ. Dù nhiều người đi đường hay gọi tắt là trạm An Sương hoặc trạm An Lạc, hai tên gọi đó đều chỉ cùng một dự án, và xe chạy từ miền Đông về miền Tây theo quốc lộ 1 thường đi qua đây.',
+          'Theo [quyết định của UBND TP.HCM được báo đăng ngày 1/1/2020](https://tuoitre.vn/nld/chinh-tri/tu-ngay-1-1-2020-tp-hcm-dieu-chinh-muc-phi-qua-tram-bot-an-suong-an-lac-2020010114042152.htm), mức phí tối đa là 15.000 đồng cho xe dưới 12 chỗ, 20.000 đồng cho xe 12 đến 30 chỗ và 40.000 đồng cho xe từ 31 chỗ. [Biểu này dành cho giai đoạn 2020 - 2025](https://thanhnien.vn/giam-gia-ve-qua-tram-bot-an-suong-an-lac-185911514.htm), sau đó phải trình lại, và bài vẫn chưa tìm thấy quyết định giá mới cho năm 2026.',
+          'Dự án [bắt đầu thu từ cuối năm 2004](https://nhadautu.vn/nam-2020-phi-qua-tram-bot-an-suong-an-lac-tphcm-la-bao-nhieu-d31741.html). Theo giải thích của Sở Giao thông Vận tải khi đó, hợp đồng tính thời gian thu đến năm 2033.',
+        ],
+      },
+      {
+        heading: 'Trạm thu phí xa lộ Hà Nội ở đâu, giá bao nhiêu?',
+        paragraphs: [
+          'Trạm đặt gần cầu Rạch Chiếc, thành phố Thủ Đức cũ, nơi đã [thu phí từ ngày 1/4/2021](https://vnexpress.net/xa-lo-ha-noi-thu-phi-tu-1-4-4250678.html). Ba mức 27.000, 41.000 và 54.000 đồng ghi ở bảng trên là [biểu áp dụng từ 1/4 đến 31/12/2022, đã giảm VAT còn 8%](https://thesaigontimes.vn/tram-bot-xa-lo-ha-noi-ap-dung-muc-thu-phi-moi-tu-1-4-toi/), trong khi [Quyết định gốc năm 2021](https://hethongphapluat.com/decision-no-922-qd-ubnd-dated-march-18-2021-on-imposition-of-hanoi-highway-tolls-for-recovery-of-investment-in-the-bot-project-for-expansion-of-hanoi-highway-and-highway-1-within-the-segment-from-tram-2-junction-to-tan-van-junct.html) lúc chưa giảm thuế ghi lần lượt 28.000, 42.000 và 55.000 đồng. Bài chưa tìm thấy biểu mới hơn.',
+          'Trạm vẫn tính một mức chung cho mỗi lượt qua, dù bạn chỉ đi đoạn ngắn hay đi hết cả tuyến. Theo tin ngày 6/6/2026, nhà đầu tư đã [đề xuất đổi sang tính tiền theo quãng đường](https://baodautu.vn/tphcm-nghien-cuu-thu-phi-kin-tren-xa-lo-ha-noi-xe-di-bao-xa-tra-tien-bay-nhieu-d613474.html), nhưng mọi thứ mới dừng ở mức đề xuất.',
+        ],
+      },
+      {
+        heading: 'Trạm Lái Thiêu và Suối Giữa trên quốc lộ 13',
+        paragraphs: [
+          'Chạy từ TP.HCM lên Thủ Dầu Một theo quốc lộ 13, bạn sẽ lần lượt gặp hai trạm này. Trạm Lái Thiêu, còn gọi là Vĩnh Phú, đặt gần đường rẽ vào cầu Phú Long, còn trạm Suối Giữa nằm ở phường Chánh Hiệp, thành phố Thủ Dầu Một cũ. Đoạn quốc lộ 13 này đã [thu phí từ năm 2002](https://english.thesaigontimes.vn/toll-fees-cut-on-highway-13-in-binh-duong), mỗi trạm tính riêng, và biểu giá gần nhất tìm được áp dụng từ ngày 14/7/2022.',
+          'Nếu chạy qua cả hai trạm trên một chiều, theo biểu 14/7/2022 tổng tiền vé là 28.000 đồng với xe 7 chỗ, 34.000 đồng với xe 16 chỗ và 38.000 đồng với xe 45 chỗ.',
+          'Riêng trạm Lái Thiêu hiện vẫn thu như cũ. Trước đó từng có kế hoạch dời trạm, nhưng vào [ngày 24/9/2026 Sở Xây dựng cho biết giữ nguyên vị trí](https://dantri.com.vn/thoi-su/tphcm-giu-nguyen-vi-tri-tram-thu-phi-lai-thieu-tren-quoc-lo-13-20260924160903695.htm). Đến [ngày 21/11/2026](https://dantri.com.vn/thoi-su/tphcm-mo-lai-giao-lo-o-tram-thu-phi-lai-thieu-nguoi-dan-het-canh-di-vong-20261121122842450.htm), hướng từ ngã tư Bình Phước đi Thủ Dầu Một đã đổi sang thu tự động trên giá thép bắc ngang đường, còn hướng ngược lại lúc ấy vẫn dùng trạm cũ và giao lộ vào cầu Phú Long cũng đã mở lại.',
+          'Còn với trạm Suối Giữa, cử tri đã [đề nghị Nhà nước mua lại trạm hồi tháng 6/2026](https://tuoitre.vn/chu-tich-hdnd-tp-hcm-vo-van-minh-dam-bao-minh-bach-khi-thuc-hien-cac-du-an-lon-2026060916150231.htm), nhưng bài vẫn chưa thấy tin nào nói trạm đã dừng thu.',
+        ],
+      },
+      {
+        heading: 'Các trạm nhỏ khác dễ gặp',
+        list: [
+          'Cầu Phú Cường: Cây cầu này nối Thủ Dầu Một với xã Bình Mỹ, Củ Chi cũ và thu phí từ ngày 1/10/2007. Theo công ty quản lý vào tháng 8/2025, trạm có ba mức [10.000, 15.000 và 20.000 đồng tùy loại xe](https://thanhnien.vn/tphcm-cu-tri-phuong-thu-dau-mot-de-nghi-dung-thu-phi-cau-phu-cuong-185250807160103947.htm), nhưng nguồn này không chia rõ theo số chỗ. Đến đầu tháng 12/2026, dự án vẫn [nằm trong nhóm đang thu phí hoàn vốn](https://baodautu.vn/tphcm-de-xuat-co-che-mua-lai-cac-tram-thu-phi-bot-khong-con-phu-hop-quy-hoach-d756663.html).',
+          'Bình Thung, đường ĐT743B: Theo báo ngày 14/5/2026, mức thu vào khoảng [10.000 đồng cho xe dưới 15 chỗ](https://tuoitre.vn/nld/hinh-anh-2-tram-thu-phi-ma-tphcm-nghien-cuu-mua-lai-de-giam-un-tac-196260514141258657.htm). Gần đó còn có trạm cầu Ông Bố.',
+          'Phú Hữu: Trạm nằm trên đường nối Nguyễn Duy Trinh vào khu công nghiệp Phú Hữu, bắt đầu thu từ 17/9/2024. Theo lộ trình, từ ngày 17/9/2025 vé lượt ở đây [thấp nhất 17.000 đồng, cao nhất 133.000 đồng](https://vnexpress.net/phi-bot-duong-noi-vao-cang-phu-huu-cao-nhat-110-000-dong-luot-4791810.html), tuy nhiên bài hiện chưa có bảng chia theo số chỗ.',
+          'Cai Lậy: Dự án gồm một trạm trên quốc lộ 1 và một trạm trên tuyến tránh, với [giá mỗi trạm khác nhau](https://plo.vn/muc-phi-qua-2-tram-thu-phi-du-an-bot-cai-lay-thap-nhat-14000-dongluot-cao-nhat-137000-dongluot-post692515.html). Xe đi qua cả hai cũng [chỉ trả tiền một trạm](https://thesaigontimes.vn/saigontimes/sau-nhieu-nam-ngung-bot-cai-lay-se-thu-phi-voi-muc-tu-14-000-den-118-000-dong-xe/), song vì đây là thông tin năm 2022 nên bạn xem lại trước ngày đi.',
+        ],
+      },
+      {
+        heading: 'Trạm nào đã dừng thu phí?',
+        table: {
+          head: [
+            'Trạm',
+            'Dừng thu từ',
+            'Tình trạng gần nhất',
+          ],
+          rows: [
+            [
+              'Quốc lộ 51, ba trạm T1, T2, T3',
+              '13/1/2023',
+              'T3 bắt đầu tháo dỡ ngày 4/2/2026',
+            ],
+            [
+              'Quốc lộ 1K, hai trạm',
+              '31/10/2020',
+              'Dừng khi hết thời gian hoàn vốn tạm tính',
+            ],
+            [
+              'Cầu Bình Triệu',
+              'Khoảng năm 2015',
+              'Tháo dỡ từ cuối tháng 10/2020',
+            ],
+            [
+              'Cầu Đồng Nai',
+              'Tháng 8/2020',
+              'Bắt đầu tháo dỡ ngày 11/8/2026',
+            ],
+          ],
+        },
+      },
+      {
+        paragraphs: [
+          'Nếu muốn xem nguồn cụ thể cho từng trạm, bạn có thể đọc thêm về [T1 và T2 trên quốc lộ 51](https://daibieunhandan.vn/dong-nai-thao-do-2-tram-thu-phi-tren-quoc-lo-51-truoc-le-30-4-10413532.html), [T3 ở phường Tân Hải](https://plo.vn/tphcm-thao-do-tram-thu-phi-t3-tren-quoc-lo-51-post894512.html), hai trạm trên [quốc lộ 1K](https://vov.vn/xa-hoi/chieu-nay-tam-dung-thu-phi-hai-tram-bot-quoc-lo-1k-814276.vov), trạm [cầu Bình Triệu](https://vnexpress.net/thao-do-tram-thu-phi-cau-binh-trieu-4185948.html), cùng thông tin [dừng thu ở cầu Đồng Nai](https://nhandan.vn/tam-dung-thu-phi-tram-bot-cau-dong-nai-post614095.html) và [tháo dỡ trạm này](https://vov.vn/xa-hoi/thao-do-tram-thu-phi-cau-dong-nai-giao-thong-van-on-dinh-post1323083.vov).',
+          'Khi chạy tuyến đi Bến Tre, bạn để ý thêm cầu Rạch Miễu. Trạm này [dự kiến dừng thu cuối tháng 9/2026](https://thesaigontimes.vn/bot-cau-rach-mieu-se-dung-thu-phi-tu-thang-9-2026/), nhưng [đến ngày 5/10/2026 trạm vẫn thu và chưa có ngày dừng chính thức](https://vov.vn/xa-hoi/chua-xac-dinh-thoi-diem-dung-thu-phi-bot-cau-rach-mieu-post1339058.vov).',
+        ],
+      },
+      {
+        heading: 'Long Phước và Trung Lương tính phí thế nào?',
+        paragraphs: [
+          'Khác với các trạm thu một mức cố định kể trên, Long Phước là trạm đầu vào cao tốc TP.HCM - Long Thành - Dầu Giây nên tiền phải trả tùy vào nơi bạn rời cao tốc. Đoạn TP.HCM - Trung Lương hiện chưa thu phí, còn giá đoạn Trung Lương - Mỹ Thuận và các chặng khác nằm trong bài [phí cao tốc từ TP.HCM theo tuyến và loại xe](/cam-nang/phi-cao-toc-tu-tphcm-theo-tuyen-va-loai-xe). Còn nếu muốn chọn đường trước khi xuất phát, bạn xem thêm bài [các tuyến cao tốc quanh TP.HCM năm 2027](/cam-nang/cac-tuyen-cao-toc-quanh-tphcm-2027).',
+        ],
+      },
+      {
+        heading: 'Qua trạm cần chuẩn bị gì?',
+        paragraphs: [
+          'Trước khi lên đường, xe cần dán thẻ thu phí không dừng (ETC). Từ ngày 1/10/2025, những tài khoản thu phí cũ phải [chuyển thành tài khoản giao thông](https://lsvn.vn/luu-y-doi-voi-xe-o-to-khi-qua-tram-thu-phi-sau-01-10-a163355.html) có liên kết ví điện tử hoặc ngân hàng. Tài khoản mà không đủ tiền thì xe sẽ không qua được làn tự động, vì vậy bạn nên kiểm tra số dư trước chuyến đi.',
+        ],
+      },
+      {
+        heading: 'Thuê xe có tài xế thì ai trả tiền qua trạm?',
+        paragraphs: [
+          'Nếu thuê xe của HTH, bạn không phải trả riêng khoản phí này. Giá thuê đã gồm sẵn xe, tài xế, nhiên liệu, phí cầu đường và bảo hiểm hành khách, chưa gồm VAT. Bạn có thể xem chi tiết theo từng tuyến và loại xe ngay trong [bảng giá HTH](/bang-gia).',
+        ],
+      },
+      {
+        heading: 'Câu hỏi thường gặp',
+      },
+      {
+        heading: 'Trạm thu phí An Sương bao nhiêu tiền?',
+        level: 3,
+        paragraphs: [
+          'Trạm An Sương - An Lạc thu tối đa 15.000 đồng một lượt với xe dưới 12 chỗ, 20.000 đồng với xe 12 đến 30 chỗ và 40.000 đồng với xe từ 31 chỗ. Biểu này áp dụng từ 1/1/2020 cho giai đoạn 2020 - 2025, và hiện chưa tìm thấy biểu mới cho năm 2026.',
+        ],
+      },
+      {
+        heading: 'Trạm thu phí Lái Thiêu đã dời chưa?',
+        level: 3,
+        paragraphs: [
+          'Không, trạm Lái Thiêu không dời. Ngày 24/9/2026, Sở Xây dựng TP.HCM cho biết trạm giữ nguyên vị trí trên quốc lộ 13 và chuyển sang thu phí tự động trên giá thép bắc ngang đường. Đến 21/11/2026, hướng về Bình Phước vẫn dùng trạm cũ.',
+        ],
+      },
+      {
+        heading: 'Trạm thu phí xa lộ Hà Nội giá bao nhiêu?',
+        level: 3,
+        paragraphs: [
+          'Theo biểu gần nhất tìm được, áp dụng từ 1/4 đến 31/12/2022 với VAT 8%, mỗi lượt qua trạm xe dưới 12 chỗ trả 27.000 đồng, xe 12 đến 30 chỗ trả 41.000 đồng và xe từ 31 chỗ trả 54.000 đồng.',
+        ],
+      },
+      {
+        heading: 'Quốc lộ 51 đi Vũng Tàu còn thu phí không?',
+        level: 3,
+        paragraphs: [
+          'Không. Cả ba trạm T1, T2 và T3 trên quốc lộ 51 đã dừng thu từ ngày 13/1/2023. Tuy nhiên, nếu bạn đi cao tốc Long Thành rồi mới ra quốc lộ 51 thì vẫn phải trả phí cho đoạn cao tốc.',
+        ],
+      },
+      {
+        heading: 'Từ TP.HCM lên Thủ Dầu Một qua mấy trạm thu phí?',
+        level: 3,
+        paragraphs: [
+          'Nếu chạy theo quốc lộ 13, bạn sẽ đi qua trạm Lái Thiêu trước, rồi đi tiếp qua phường Chánh Hiệp thì gặp thêm trạm Suối Giữa. Theo biểu giá từ 14/7/2022, xe dưới 12 chỗ trả 14.000 đồng ở mỗi trạm.',
+          'Đi theo đoàn mà ngại tự cộng tiền từng trạm, bạn cứ [gửi điểm đón, điểm đến và số khách cho HTH](/dat-xe) để nhận mức giá đã gồm sẵn phí cầu đường.',
+        ],
+      },
+    ],
+    related: [
+      'phi-cao-toc-tu-tphcm-theo-tuyen-va-loai-xe',
+      'cac-tuyen-cao-toc-quanh-tphcm-2027',
+      'tinh-tien-xang-o-to-theo-km',
+    ],
+    routes: [
+      'sai-gon-di-vung-tau',
+      'sai-gon-di-binh-duong',
+      'sai-gon-di-tay-ninh',
+    ],
+    vehicles: [
+      'kia-carnival',
+      'ford-transit-16-cho',
+      'hyundai-universe-45-cho',
+    ],
+  },
+  {
     slug: 'mai-anh-dao-da-lat-no-khi-nao',
     title: 'Hoa anh đào Đà Lạt nở vào tháng mấy, mùa 2027 nên đi khi nào?',
     metaTitle: 'Hoa anh đào Đà Lạt nở vào tháng mấy? Mùa 2027',
