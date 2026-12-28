@@ -181,6 +181,12 @@ export const readerExtras: Record<string, ReaderExtra> = {
         "src": "/img/photos/v1/pages/pha-qua-song.webp",
         "alt": "Phà chở ô tô và xe máy qua con sông rộng lúc bình minh",
         "caption": "Ảnh minh họa. Cuối tuần chiều về thường đông hơn chiều đi. Đoàn đông nên đi sớm hơn gia đình nhỏ khoảng một giờ."
+      },
+      {
+        "after": 1,
+        "src": "/img/photos/v1/pages/rach-rung-ngap-man.webp",
+        "alt": "Xuồng gỗ buộc bên con rạch bùn, hai bờ là rễ cây đước",
+        "caption": "Ảnh minh họa. Buổi trưa trong rừng ngập mặn nắng gắt, đi cùng trẻ nhỏ thì chỉ nên chọn một điểm tham quan."
       }
     ]
   },
@@ -221,10 +227,10 @@ export const readerExtras: Record<string, ReaderExtra> = {
         "caption": "Ảnh minh họa. Nha Trang cách TP.HCM khoảng 435 km theo cao tốc, nghỉ đêm rồi đi tiếp khoảng 120 km tới Tuy Hòa."
       },
       {
-        "after": 4,
-        "src": "/img/photos/v1/pages/theo-ngay.webp",
-        "alt": "Tài xế HTH đứng cạnh Hyundai Solati D’Car trên đèo ven biển",
-        "caption": "Ảnh minh họa. Tuyến Phú Yên chưa có giá công bố sẵn, bạn gửi đủ ngày đi về, điểm đón, số người và vali để HTH báo giá."
+        "after": 2,
+        "src": "/img/photos/v1/pages/ghenh-da-ba-zan.webp",
+        "alt": "Những cột đá đen xếp sát nhau bên bờ biển, sóng vỗ dưới chân",
+        "caption": "Ảnh minh họa. Gành Đá Đĩa nằm phía bắc Tuy Hòa khoảng 35 km, hợp đi vào ngày thứ hai."
       }
     ]
   },
@@ -345,6 +351,12 @@ export const readerExtras: Record<string, ReaderExtra> = {
         "src": "/img/photos/v1/pages/cao-toc.webp",
         "alt": "Hyundai Solati màu đen chạy trên đường cao tốc giữa rừng cao su",
         "caption": "Ảnh minh họa. Tuyến cao tốc Tân Phú - Bảo Lộc dự kiến xong năm 2028 nên chuyến đi năm 2027 vẫn chạy đường hiện tại."
+      },
+      {
+        "after": 3,
+        "src": "/img/photos/v1/pages/ho-dao-tay-nguyen.webp",
+        "alt": "Hồ nước rộng giữa cao nguyên với nhiều hòn đảo nhỏ phủ cây xanh",
+        "caption": "Ảnh minh họa. Nước hồ Tà Đùng đầy đẹp nhất khoảng tháng 7 đến tháng 12."
       }
     ]
   },
@@ -417,6 +429,12 @@ export const readerExtras: Record<string, ReaderExtra> = {
     },
     "photos": [
       {
+        "after": 2,
+        "src": "/img/photos/v1/pages/rung-tram-beo-xanh.webp",
+        "alt": "Rừng tràm ngập nước, bèo xanh phủ kín mặt nước giữa hai hàng cây",
+        "caption": "Ảnh minh họa. Bèo phủ xanh mặt nước nhất vào khoảng tháng 9 đến tháng 11."
+      },
+      {
         "after": 3,
         "src": "/img/photos/v1/pages/cao-toc-dong-lua.webp",
         "alt": "Cao tốc bốn làn chạy giữa ruộng lúa và hàng dừa vào sáng sớm",
@@ -459,6 +477,12 @@ export const readerExtras: Record<string, ReaderExtra> = {
         "src": "/img/photos/v1/pages/cao-toc-dong-lua.webp",
         "alt": "Cao tốc bốn làn chạy giữa ruộng lúa và hàng dừa vào sáng sớm",
         "caption": "Ảnh minh họa. Chặng Cần Thơ đi Cà Mau theo cao tốc khoảng 111 km, nên tính từ 1,5 đến 2 giờ chạy xe."
+      },
+      {
+        "after": 2,
+        "src": "/img/photos/v1/pages/cau-go-bai-boi.webp",
+        "alt": "Cầu gỗ băng qua bãi bồi và cây đước con hướng ra biển",
+        "caption": "Ảnh minh họa. Phần lớn lối đi ở Đất Mũi nằm ngoài trời, nên tới trước 10 giờ cho đỡ nắng."
       }
     ]
   },
@@ -1347,6 +1371,12 @@ export const readerExtras: Record<string, ReaderExtra> = {
     },
     "photos": [
       {
+        "after": 1,
+        "src": "/img/photos/v1/pages/san-chua-mai-vang.webp",
+        "alt": "Lư hương nghi ngút khói giữa hai chậu mai vàng trong sân chùa",
+        "caption": "Ảnh minh họa. Muốn thong thả hơn sáng mùng 1, bạn chọn mùng 4 hoặc mùng 5."
+      },
+      {
         "after": 3,
         "src": "/img/photos/v1/pages/huong-vong.webp",
         "alt": "Nhang vòng treo dưới mái ngói trong sân một ngôi chùa cổ",
@@ -1541,6 +1571,12 @@ export const readerExtras: Record<string, ReaderExtra> = {
         "src": "/img/photos/v1/pages/do-xang.webp",
         "alt": "Vòi bơm xăng đang cắm vào bình của một chiếc ô tô màu bạc",
         "caption": "Ảnh minh họa. Các trạm tạm ít dịch vụ, bạn nên đổ đầy xăng và mang nước trước khi vào cao tốc."
+      },
+      {
+        "after": 2,
+        "src": "/img/photos/v1/pages/bien-hang-dua.webp",
+        "alt": "Bãi biển cong dài, nước xanh, dãy núi thấp ở cuối vịnh",
+        "caption": "Ảnh minh họa. Đi cùng trẻ dưới 5 tuổi thì thêm một lần nghỉ dọc đường cho thoải mái."
       }
     ]
   },
@@ -1579,6 +1615,12 @@ export const readerExtras: Record<string, ReaderExtra> = {
         "src": "/img/photos/v1/pages/quoc-lo-tay-ninh.webp",
         "alt": "Xe Hyundai Universe 45 chỗ bên quốc lộ có hàng cây thốt nốt",
         "caption": "Ảnh minh họa. Theo quốc lộ 22, từ trung tâm TP.HCM tới chân núi khoảng 100 km, mất hơn 2 giờ mỗi chiều."
+      },
+      {
+        "after": 3,
+        "src": "/img/photos/v1/pages/nui-giua-dong-lua.webp",
+        "alt": "Ngọn núi đứng một mình giữa đồng lúa xanh và hàng thốt nốt",
+        "caption": "Ảnh minh họa. Cuối tuần nên có mặt ở chân núi trước 8 giờ để đỡ phải chờ."
       }
     ]
   },
@@ -1719,6 +1761,12 @@ export const readerExtras: Record<string, ReaderExtra> = {
     },
     "photos": [
       {
+        "after": 2,
+        "src": "/img/photos/v1/pages/doi-cat-ven-bien.webp",
+        "alt": "Đồi cát vàng cong mềm, hàng phi lao và dải biển phía xa",
+        "caption": "Ảnh minh họa. Xếp điểm chơi theo hướng từ tây sang đông thì xe chạy một mạch, không phải quay đầu."
+      },
+      {
         "after": 5,
         "src": "/img/photos/v1/pages/duong-binh-thuan.webp",
         "alt": "Ford Transit màu đen của HTH đỗ trong bãi trạm dừng nghỉ, phía sau là đồi khô",
@@ -1838,6 +1886,12 @@ export const readerExtras: Record<string, ReaderExtra> = {
       "text": "Ở Cần Thơ có ngôi nhà gỗ hơn 150 năm tuổi từng lên phim. Bạn đoán là phim nào?"
     },
     "photos": [
+      {
+        "after": 1,
+        "src": "/img/photos/v1/pages/ghe-trai-cay-song.webp",
+        "alt": "Ghe gỗ chở đầy dứa, dưa hấu và bí đỏ đậu sát nhau trên sông",
+        "caption": "Ảnh minh họa. Chợ họp đông nhất trước khi nắng lên, sau 8 giờ ghe hàng thưa dần."
+      },
       {
         "after": 4,
         "src": "/img/photos/v1/pages/rach-dua-ben-tre.webp",
@@ -2828,6 +2882,12 @@ export const readerExtras: Record<string, ReaderExtra> = {
       "text": "Vừa xuống máy bay đã có giờ phát bóng thì có cần ghé trung tâm trước không?"
     },
     "photos": [
+      {
+        "after": 0,
+        "src": "/img/photos/v1/pages/san-golf-bien.webp",
+        "alt": "Sân golf trên đồi cát, cờ cắm ở green, biển phía sau",
+        "caption": "Ảnh minh họa. Tính lùi 3 giờ 30 phút từ giờ phát bóng là ra giờ xe đón ở Quận 1."
+      },
       {
         "after": 1,
         "src": "/img/photos/v1/pages/ho-tram.webp",
