@@ -2863,6 +2863,762 @@ export const journal2027: Article[] = [
     ],
   },
   {
+    slug: 'hang-nao-bay-ga-nao-tan-son-nhat',
+    title: 'Ga quốc tế Tân Sơn Nhất và hai ga nội địa: hãng nào bay ga nào',
+    metaTitle: 'Ga quốc tế Tân Sơn Nhất là T2: hãng nào bay ga nào',
+    description: 'Ga quốc tế Tân Sơn Nhất là T2. Vietjet nội địa ở T1, các hãng nội địa còn lại ở T3. Bảng tra từng hãng và cách xử lý khi xuống nhầm ga.',
+    category: 'Sân bay',
+    minutes: 5,
+    published: '2026-12-28',
+    lead: 'Ga quốc tế Tân Sơn Nhất là nhà ga T2, còn các chuyến bay nội địa hiện được chia về hai ga khác nhau: Vietjet làm thủ tục tại T1, trong khi Vietnam Airlines, Pacific Airlines, VASCO, Bamboo Airways, Vietravel Airlines và Sun PhuQuoc Airways đều bay ở T3. Vậy nên trước khi ra sân bay, bạn cứ xác định vé của bạn là bay nội địa hay quốc tế trước, sau đó mới nhìn tiếp đến tên hãng.',
+    image: '/img/photos/v1/solati/02-1600.webp',
+    imageAlt: 'Hyundai Solati D’Car ở làn đón khách sân bay',
+    sections: [
+      {
+        heading: 'Bảng tra hãng bay và nhà ga, kiểm ngày 28/12/2026',
+        table: {
+          head: [
+            'Hãng',
+            'Loại chuyến',
+            'Nhà ga',
+          ],
+          rows: [
+            [
+              'Mọi hãng, Việt Nam và nước ngoài',
+              'Quốc tế',
+              'T2',
+            ],
+            [
+              'Vietjet',
+              'Nội địa',
+              'T1, sảnh A',
+            ],
+            [
+              'Vietnam Airlines',
+              'Nội địa',
+              'T3',
+            ],
+            [
+              'Pacific Airlines',
+              'Nội địa',
+              'T3',
+            ],
+            [
+              'VASCO',
+              'Nội địa',
+              'T3',
+            ],
+            [
+              'Bamboo Airways',
+              'Nội địa',
+              'T3',
+            ],
+            [
+              'Vietravel Airlines',
+              'Nội địa',
+              'T3',
+            ],
+            [
+              'Sun PhuQuoc Airways',
+              'Nội địa',
+              'T3',
+            ],
+          ],
+        },
+      },
+      {
+        paragraphs: [
+          'Tính đến ngày 28/12/2026 chưa thấy thông báo đổi ga nào mới. Dù vậy, nhà ga ghi trên vé và trong tin nhắn của hãng mới là căn cứ cuối cùng.',
+          'Thông tin trong bảng được đối chiếu từ các nguồn sau:',
+        ],
+        list: [
+          'T2 hiện là [nhà ga quốc tế](https://vietnamnews.vn/society/1766086/tan-son-nhat-handles-record-passenger-surge-on-sixth-day-of-tet.html), theo ghi nhận của Vietnam News vào tháng 2/2026.',
+          'Sáu hãng nội địa đã chuyển về T3 nên T1 chỉ còn lại Vietjet, theo thông tin trên [Cổng thông tin TP.HCM](https://tphcm.chinhphu.vn/ngay-cuoi-ky-nghi-tet-duong-lich-2026-san-bay-tan-son-nhat-khai-thac-809-chuyen-bay-101260104154321081.htm) hồi tháng 1/2026. Riêng nhóm Vietnam Airlines còn có thêm [thông báo của hãng](https://www.vietnamairlines.com/be/vi/vietnam-airlines/press-room/press-release/2025/0821-VNA-group-phu-song-toan-dien-T3) về việc này.',
+          'Với Vietjet, toàn bộ thủ tục bay nội địa được chuyển sang [sảnh A nhà ga T1](https://caa.gov.vn/news/all-vietjet-domestic-flights-will-check-in-at-hall-a-terminal-1-tan-son-nhat-airport-20260110093449048.htm) từ ngày 13/1/2026, theo Cục Hàng không Việt Nam.',
+        ],
+      },
+      {
+        heading: 'Đọc vé thế nào để khỏi nhầm?',
+        list: [
+          'Trước tiên bạn xem điểm đến. Cứ bay ra nước ngoài hoặc từ nước ngoài bay về thì đến T2, kể cả khi bạn mua vé của hãng Việt Nam.',
+          'Nếu là chuyến bay trong nước, bạn nhớ xem kỹ hãng nào trực tiếp khai thác chuyến đó. Với vé liên danh, trên vé có thể ghi mã của một hãng nhưng chuyến bay thực tế lại do hãng khác vận hành, không để ý rất dễ chạy nhầm ga.',
+          'Trường hợp đi vé nối chuyến từ nội địa sang quốc tế, bạn sẽ phải di chuyển qua hai nhà ga. Hãy hỏi trước hãng bay về việc xử lý hành lý ký gửi cũng như thời gian chuyển ga để chủ động căn giờ.',
+          'Trước khi rời nhà, bạn mở lại tin nhắn và thư điện tử của hãng gửi về xem chuyến bay có thông báo đổi ga hay không.',
+        ],
+        ordered: true,
+      },
+      {
+        heading: 'Hai điều đang thay đổi',
+        paragraphs: [
+          'Sân bay Long Thành. Hiện tại các chuyến bay quốc tế từ TP.HCM vẫn ở Tân Sơn Nhất. Mốc khai thác 24/12/2026 của Long Thành đã qua, và đơn vị đầu tư hiện có [đề xuất lùi sang tháng 10/2027](https://dantri.com.vn/kinh-doanh/san-bay-long-thanh-lui-ngay-khai-thac-cham-mot-nhip-de-tranh-rui-ro-20261219100613306.htm). Dù vậy, đề xuất này vẫn chưa thấy được phê duyệt chính thức. Nếu muốn theo dõi tình hình, bạn có thể xem thêm bài [khi nào Long Thành khai thác](/cam-nang/san-bay-long-thanh-khi-nao-khai-thac).',
+          'Vietjet ở T1. Đơn vị quản lý sân bay từng [tính chuyển một phần chuyến Vietjet sang T3](https://voh.com.vn/kinh-te/acv-tinh-chuyen-mot-phan-chuyen-bay-vietjet-sang-nha-ga-t3-tan-son-nhat-657593.html) để cải tạo T1. Tính đến thời điểm bài đó đăng vào tháng 6/2026 thì vẫn chưa có lịch cụ thể. Bởi vậy nếu bạn bay Vietjet, cứ kiểm tra lại đúng nhà ga ghi trong thông báo của hãng cho chắc ăn.',
+        ],
+      },
+      {
+        heading: 'Xuống nhầm ga thì làm gì?',
+        paragraphs: [
+          'Lỡ xuống nhầm ga rồi thì bạn đừng vội kéo vali đi ngay. Cứ hỏi lại tên ga chính xác, xem còn bao nhiêu phút nữa đến giờ đóng quầy, sau đó chọn một trong những cách di chuyển dưới đây.',
+        ],
+        table: {
+          head: [
+            'Đang ở',
+            'Cần đến',
+            'Cách đi',
+          ],
+          rows: [
+            [
+              'T1, T2 hoặc T3',
+              'Ga khác',
+              'Xe buýt trung chuyển miễn phí, hoặc taxi nếu sát giờ',
+            ],
+            [
+              'T1',
+              'T2',
+              'Đi bộ được, khoảng 10 phút tính từ nhà xe T1',
+            ],
+            [
+              'T1 hoặc T2',
+              'T3',
+              'Không nên đi bộ khi có hành lý, hãy đi xe',
+            ],
+            [
+              'Khu trung chuyển T3, đã có thẻ lên máy bay chặng sau',
+              'T1',
+              'Xe trung chuyển trong sân đỗ tàu bay',
+            ],
+          ],
+        },
+      },
+      {
+        paragraphs: [
+          'Theo VnExpress ghi nhận lúc T3 mới mở năm 2025, xe buýt miễn phí nối giữa ba ga [chạy từ 6 giờ đến 2 giờ sáng hôm sau, 10 đến 15 phút một chuyến](https://vnexpress.net/tan-son-nhat-trien-khai-xe-trung-chuyen-mien-phi-noi-ga-t3-va-t1-4880667.html). Điểm đón khi đó nằm ở làn B, đoạn cột B17 đến B20 của T1, cột B12 đến B16 làn B của T2, và đoạn cột 17 đến 20 trước tầng 1 nhà ga T3. Vì giờ chạy lẫn vị trí cột đón đều có thể đã đổi, bạn cứ hỏi lại nhân viên ngay tại sảnh cho chắc. Thời gian đi bộ khoảng 10 phút từ nhà xe T1 sang ga quốc tế là theo [phần hỏi đáp của nhà xe](https://tcppark.com/ho-tro/).',
+          'Trong trường hợp quầy làm thủ tục sắp đóng, bạn gọi luôn cho hãng bay trong lúc vẫn đang di chuyển. Nếu người vừa đưa bạn ra sân bay vẫn còn ở gần đó, hãy gọi họ quay lại đón ngay.',
+        ],
+      },
+      {
+        heading: 'Nói gì với người đưa đón?',
+        paragraphs: [
+          'Khi báo tin cho người đưa đón, bạn nên gửi gọn trong một tin nhắn đủ bốn thông tin: hãng bay, số hiệu chuyến, bay nội địa hay quốc tế, và nhà ga. Chỉ nhắn mỗi câu “đón ở Tân Sơn Nhất” là chưa đủ, vì sân bay có tới ba ga khác nhau nên rất dễ dừng nhầm chỗ.',
+          'Nếu bạn đón khách ở T3, vị trí đứng chờ và lối xe vào đã có bài riêng: [đón khách ga T3 Tân Sơn Nhất ở đâu](/cam-nang/don-khach-ga-t3-tan-son-nhat-o-dau). Cách đón chung tại sân bay thì nằm trong bài [hướng dẫn đón khách sân bay](/cam-nang/don-khach-san-bay-tan-son-nhat), còn ai tự đi ô tô gửi lại sân bay có thể xem trước [giá gửi xe ở sân bay](/cam-nang/gia-gui-xe-san-bay-tan-son-nhat).',
+          'Trường hợp đi đông người hoặc mang theo nhiều vali, bạn có thể đặt [xe đưa đón sân bay Tân Sơn Nhất](/dua-don-san-bay-tan-son-nhat). HTH Limousine cho thuê xe có tài xế. Lúc đặt, bạn nhớ ghi rõ đủ bốn thông tin kể trên, rồi [gửi lịch trình cho HTH](/dat-xe).',
+        ],
+      },
+      {
+        heading: 'Câu hỏi thường gặp',
+      },
+      {
+        heading: 'Ga quốc tế Tân Sơn Nhất là T1 hay T2?',
+        level: 3,
+        paragraphs: [
+          'Ga quốc tế là T2. Còn T1 là nhà ga nội địa, hiện đang dành cho Vietjet.',
+        ],
+      },
+      {
+        heading: 'Nhà ga T1 Tân Sơn Nhất dành cho hãng nào?',
+        level: 3,
+        paragraphs: [
+          'Hiện tại T1 dành cho các chuyến bay nội địa của Vietjet và làm thủ tục ở sảnh A. Các hãng nội địa khác đã chuyển sang T3.',
+        ],
+      },
+      {
+        heading: 'Vietnam Airlines bay ga nào ở Tân Sơn Nhất?',
+        level: 3,
+        paragraphs: [
+          'Với Vietnam Airlines, các chuyến nội địa bay ở T3, còn chuyến quốc tế ở T2. Pacific Airlines và VASCO cũng khai thác nội địa tại T3.',
+        ],
+      },
+      {
+        heading: 'Đi từ ga T3 sang ga quốc tế bằng cách nào?',
+        level: 3,
+        paragraphs: [
+          'Bạn có thể đi bằng xe buýt trung chuyển miễn phí hoặc bắt taxi. Hãy hỏi nhân viên ở sảnh về chỗ đón cũng như chuyến kế tiếp, và nếu đã sát giờ thì nên đi taxi.',
+        ],
+      },
+    ],
+    related: [
+      'don-khach-ga-t3-tan-son-nhat-o-dau',
+      'gia-gui-xe-san-bay-tan-son-nhat',
+    ],
+    routes: [],
+    vehicles: [
+      'kia-carnival',
+      'hyundai-solati-dcar-limousine',
+    ],
+  },
+  {
+    slug: 'duong-hoa-cho-hoa-tet-2027-tphcm',
+    title: 'Đường hoa Nguyễn Huệ 2027, chợ hoa và hội hoa xuân TP.HCM: lịch và chỗ xuống xe',
+    metaTitle: 'Đường hoa Nguyễn Huệ 2027: ngày mở, chợ hoa, hội hoa xuân',
+    description: 'Đường hoa Nguyễn Huệ 2027 mở từ 19 giờ 2/2 đến 21 giờ 10/2. Lịch chợ hoa Bến Bình Đông, hội hoa xuân Tao Đàn, giờ cấm đường và chỗ xuống xe.',
+    category: 'Đi đâu',
+    minutes: 6,
+    published: '2026-12-28',
+    lead: 'Đường hoa Nguyễn Huệ 2027 sẽ mở cửa từ 19 giờ ngày 2/2 đến 21 giờ ngày 10/2/2027, tính theo âm lịch là từ 26 tháng Chạp đến mùng 5 Tết. Suốt những ngày đó, tuyến Nguyễn Huệ cấm xe hoàn toàn nên bạn cần xuống xe ở các tuyến đường bên ngoài rồi đi bộ vào trong. Nếu muốn dạo chợ hoa từ sớm hơn thì bạn ghé Bến Bình Đông, ở đó họp chợ từ ngày 22/1.',
+    image: '/img/photos/v1/pages/cho-hoa-tet.webp',
+    imageAlt: 'Chậu mai vàng và cúc vàng bày bán ven kênh dịp Tết',
+    sections: [
+      {
+        heading: 'Lịch đường hoa, chợ hoa, hội hoa xuân Tết 2027',
+        paragraphs: [
+          'Bảng dưới đây được cập nhật vào ngày 28/12/2026 để bạn dễ sắp xếp lịch đi chơi Tết. Vì lịch vẫn có thể được điều chỉnh thêm, bạn nhớ xem lại trước ngày xuất phát nhé.',
+        ],
+        table: {
+          head: [
+            'Nơi',
+            'Ngày',
+            'Giờ',
+          ],
+          rows: [
+            [
+              'Đường hoa Nguyễn Huệ',
+              '2/2 đến 10/2',
+              'Mở 19 giờ ngày 2/2, đóng 21 giờ ngày 10/2; giờ từng ngày chưa công bố',
+            ],
+            [
+              'Chợ hoa “Trên bến dưới thuyền”, Bến Bình Đông',
+              '22/1 đến 4/2',
+              'Khai mạc 19 giờ ngày 1/2; giờ bán chưa công bố',
+            ],
+            [
+              'Hội hoa xuân, công viên Tao Đàn',
+              '30/1 đến 10/2',
+              'Chưa công bố',
+            ],
+            [
+              'Chợ hoa công viên Gia Định, Lê Văn Tám',
+              '30/1 đến 5/2',
+              'Chưa công bố',
+            ],
+            [
+              'Hội hoa xuân Phú Mỹ Hưng, khu Hồ Bán Nguyệt',
+              '24/1 đến 20/2',
+              'Chưa công bố',
+            ],
+          ],
+        },
+      },
+      {
+        paragraphs: [
+          'Riêng giá vé năm 2027 của các điểm trên hiện vẫn chưa thấy công bố.',
+        ],
+      },
+      {
+        heading: 'Đường hoa Nguyễn Huệ: xem gì về lịch và cấm đường?',
+        paragraphs: [
+          'Không gian đường hoa kéo dài từ giao lộ Lê Lợi ra đến giao lộ Tôn Đức Thắng. Theo [Kế hoạch được công bố](https://xaydungchinhsach.chinhphu.vn/tet-nguyen-dan-dinh-mui-2027-chi-tiet-thoi-gian-to-chuc-duong-hoa-tphcm-119261221130234393.htm), lễ khai mạc diễn ra vào lúc 19 giờ ngày 2/2, còn hai đại cảnh ở hai đầu vẫn tiếp tục trưng bày đến tận 21 giờ ngày 10/3, [theo VnExpress](https://vnexpress.net/duong-hoa-nguyen-hue-tet-dinh-mui-khai-mac-som-5158846.html).',
+          'Để khỏi phải vòng vèo khi di chuyển vào khu trung tâm, bạn lưu ý [thông tin cấm xe](https://dantri.com.vn/thoi-su/tphcm-cam-xe-cac-tuyen-trung-tam-nhieu-ngay-phuc-vu-duong-hoa-tet-2027-20261222113100517.htm) như sau:',
+        ],
+        list: [
+          'Ngày 31/1, từ 16 đến 22 giờ: hạn chế một phần hướng từ Lê Lợi vào Nguyễn Huệ để phục vụ buổi tổng duyệt.',
+          'Ngày 2/2, từ 15 đến 22 giờ: cấm cả các đoạn đường giao với Nguyễn Huệ để tổ chức lễ khai mạc.',
+          'Từ 2/2 đến hết 10/2: cấm toàn bộ các loại xe trên đường Nguyễn Huệ.',
+        ],
+      },
+      {
+        heading: 'Chợ hoa Bến Bình Đông mở ngày nào?',
+        paragraphs: [
+          'Khu chợ hoa này nằm dọc trên các đường Bến Bình Đông, Nguyễn Văn Của và Mạc Vân thuộc phường Phú Định, thời gian [mua bán từ 22/1 đến 4/2](https://daibieunhandan.vn/tp-ho-chi-minh-to-chuc-duong-hoa-nguyen-hue-va-cho-hoa-xuan-tren-ben-duoi-thuyen-tet-dinh-mui-2027-10448578.html). Trước đó kế hoạch ban đầu của thành phố có ghi dự kiến kéo dài đến 5/2, nên bạn đừng chần chừ để tới sát ngày cuối mới ghé.',
+          'Cũng trong dịp này, từ 31/1 đến 4/2 vào khoảng 17 giờ 30 đến 22 giờ thì [đường Bình Đông dự kiến cấm xe đoạn từ Mạc Vân đến Nguyễn Văn Của](https://xaydungchinhsach.chinhphu.vn/tet-nguyen-dan-dinh-mui-2027-chi-tiet-thoi-gian-to-chuc-duong-hoa-tphcm-119261221130234393.htm). Nếu muốn xe chạy vào được gần hơn, bạn nên đi vào ban ngày và làm theo biển báo trên đường.',
+        ],
+      },
+      {
+        heading: 'Hội hoa xuân Tao Đàn, Phú Mỹ Hưng và chợ hoa công viên',
+        paragraphs: [
+          'Theo [Kế hoạch 677 của UBND TP.HCM](https://cdn.thuvienphapluat.vn/uploads/tvpldatanew/ban-an/ngngoctram/2026-12-09/ke-hoach-677.pdf) ký ngày 7/12/2026, Hội hoa xuân Thành phố lần thứ 47 ở công viên Tao Đàn sẽ mở từ 30/1 đến 10/2. Song song đó, chợ hoa Tết cấp thành phố gồm công viên Gia Định, công viên Lê Văn Tám, chợ đầu mối Bình Điền và một số điểm khác sẽ hoạt động từ 30/1 đến 5/2.',
+          'Còn với công viên 23/9, tuy từng có chợ hoa Tết 2026 nhưng lịch chợ hoa năm 2027 tại đây vẫn chưa được công bố.',
+          'Ở phía Phú Mỹ Hưng, hội hoa xuân tại khu Hồ Bán Nguyệt [dự kiến từ 24/1 đến 20/2](https://dantri.com.vn/thoi-su/tphcm-to-chuc-hoi-hoa-xuan-2027-tai-khu-ho-ban-nguyet-20261205104214396.htm). Điểm này tiện ở chỗ qua mùng 5 Tết vẫn còn mở cửa.',
+        ],
+      },
+      {
+        heading: 'Xe dừng ở đâu khi đưa ông bà đi?',
+        paragraphs: [
+          'Hiện vẫn chưa thấy thành phố công bố điểm đón trả hay bãi gửi ô tô cho Tết 2027, vì vậy bạn tránh hẹn xe dừng ngay đầu đường hoa cho đỡ rối.',
+          'Nếu muốn tham khảo thêm từ năm trước, dịp Tết 2026 từng có các [điểm giữ xe quanh đường hoa](https://tuoitre.vn/nld/tphcm-di-xem-duong-hoa-nguyen-hue-gui-xe-o-dau-196260215073235013.htm), trong đó có hầm Vincom Lê Thánh Tôn và tòa Saigon One ngay góc Hàm Nghi, Tôn Đức Thắng. Bài đó không ghi rõ điểm nào nhận ô tô, mà danh sách cho năm 2027 cũng có thể khác đi. Ngoài đi ô tô, bạn có thể tính thêm phương án đi metro tuyến số 1 rồi xuống ở ga Nhà hát Thành phố.',
+          'Khi đưa người lớn tuổi đi cùng, bạn có thể sắp xếp theo mấy bước này cho gọn:',
+        ],
+        list: [
+          'Chọn trước một điểm xuống xe trên tuyến đường không bị cấm, và hẹn chỗ đón về ở một nơi khác ít người hơn.',
+          'Đi cùng người lớn tuổi xuống trước để xe rời đi, lúc nào xong thì gọi điện để xe quay lại đón.',
+          'Nhớ mang theo ghế gấp nếu gia đình quen dùng, đồng thời thống nhất trước nơi gặp lại nếu lỡ bị lạc nhau.',
+          'Né tối 2/2 ra vì giờ đó sẽ cấm thêm đường. Theo kinh nghiệm chung chứ không có số liệu thì đi vào ban ngày các ngày trong tuần trước Tết thường dễ thở hơn.',
+        ],
+        ordered: true,
+      },
+      {
+        paragraphs: [
+          'Vì đường hoa chỉ mở từ tối 2/2, nên nếu muốn ngắm hoa trước ngày đó thì bạn ghé Bến Bình Đông hoặc Phú Mỹ Hưng.',
+        ],
+      },
+      {
+        heading: 'Đi hai, ba nơi trong một buổi thì thuê xe thế nào?',
+        paragraphs: [
+          'Nếu dự định đi vào ngày 3/2, bạn có thể thử lộ trình là sáng đón ở nhà, ghé chợ hoa Bến Bình Đông, chạy qua Tao Đàn rồi quay về. Thời gian đi thực tế còn tùy tình hình đường sá những ngày cận Tết, nên bạn cứ tính dư ra một chút.',
+          'HTH Limousine có dịch vụ [thuê xe theo giờ](/thue-xe-theo-gio) kèm tài xế, tối thiểu 4 giờ. Mức giá nội thành ngày thường năm 2027 như sau:',
+        ],
+        table: {
+          head: [
+            'Loại xe',
+            'Nửa ngày',
+          ],
+          rows: [
+            [
+              'Kia Carnival',
+              '1.900.000đ',
+            ],
+            [
+              'Transit D’Car',
+              '1.900.000đ',
+            ],
+            [
+              'Solati D’Car',
+              '2.000.000đ',
+            ],
+          ],
+        },
+      },
+      {
+        paragraphs: [
+          'Mức giá trên đã gồm xe, tài xế, nhiên liệu, phí cầu đường và bảo hiểm hành khách, chưa gồm VAT. Riêng vào ngày lễ, giá sẽ được xác nhận cụ thể trong báo giá. Nếu cả nhà đi từ 6 người trở xuống thì bạn có thể xem [Kia Carnival](/doi-xe/kia-carnival), còn đông hơn thì tham khảo thêm [các xe trong đội](/doi-xe) của HTH.',
+          'Muốn đi xa hơn vào dịp này, bạn đọc thêm bài [thuê xe du xuân Tết 2027](/cam-nang/thue-xe-du-xuan-tet-2027-tu-tphcm) và [về quê ngày nào đỡ kẹt](/cam-nang/tet-2027-ve-que-ngay-nao-do-ket-xe). Khi nào đã chọn được ngày đi rồi thì bạn cứ [gửi lịch trình cho HTH](/dat-xe).',
+        ],
+      },
+      {
+        heading: 'Câu hỏi thường gặp',
+      },
+      {
+        heading: 'Đường hoa Nguyễn Huệ 2027 bao giờ mở cửa?',
+        level: 3,
+        paragraphs: [
+          'Đường hoa mở cửa lúc 19 giờ ngày 2/2/2027, tức ngày 26 tháng Chạp, và sẽ đóng vào lúc 21 giờ ngày 10/2, nhằm mùng 5 Tết.',
+        ],
+      },
+      {
+        heading: 'Hội hoa xuân Tao Đàn 2027 diễn ra ngày nào?',
+        level: 3,
+        paragraphs: [
+          'Theo kế hoạch của thành phố, hội hoa xuân năm 2027 diễn ra từ ngày 30/1 đến 10/2/2027, còn giờ mở cửa và giá vé hiện chưa công bố.',
+        ],
+      },
+      {
+        heading: 'Chợ hoa Tết Bến Bình Đông 2027 mở đến ngày nào?',
+        level: 3,
+        paragraphs: [
+          'Lịch mới nhất là chợ hoa mua bán từ 22/1 đến 4/2/2027. Vì kế hoạch ban đầu từng ghi dự kiến đến 5/2 nên bạn tranh thủ đi sớm hơn một chút cho chắc.',
+        ],
+      },
+      {
+        heading: 'Đi đường hoa Nguyễn Huệ bằng ô tô được không?',
+        level: 3,
+        paragraphs: [
+          'Bạn vẫn đi ô tô tới khu trung tâm, chỉ là không vào đường Nguyễn Huệ từ 2/2 đến hết 10/2. Riêng từ 15 đến 22 giờ ngày 2/2, các đoạn đường giao với Nguyễn Huệ cũng bị cấm. Xe sẽ trả khách ở các đường bên ngoài theo đúng biển báo rồi từ đó bạn đi bộ vào.',
+        ],
+      },
+    ],
+    related: [
+      'thue-xe-du-xuan-tet-2027-tu-tphcm',
+    ],
+    routes: [],
+    vehicles: [
+      'kia-carnival',
+      'ford-transit-16-cho',
+    ],
+  },
+  {
+    slug: 'di-duc-me-nui-cui-tu-tphcm',
+    title: 'Đi Đức Mẹ Núi Cúi từ TP.HCM: đường đi, giờ lễ và giờ nên khởi hành',
+    metaTitle: 'Đức Mẹ Núi Cúi: đường đi từ TP.HCM và giờ lễ',
+    description: 'Đi Đức Mẹ Núi Cúi từ TP.HCM khoảng 90 km, 2 giờ ô tô. Đường đi, giờ lễ đã kiểm ngày 28/12/2026, giờ nên xuất phát và cách chọn xe.',
+    category: 'Đi đâu',
+    minutes: 5,
+    published: '2026-12-28',
+    lead: 'Từ TP.HCM đi Đức Mẹ Núi Cúi khoảng 90 km, ngồi ô tô khoảng 2 giờ là tới, và nếu muốn dự lễ 9 giờ sáng tại Linh đài thì cả đoàn nên rời thành phố từ lúc 6 giờ. Trung tâm hành hương nằm bên hồ Trị An, thuộc xã Thống Nhất, Đồng Nai, trong Giáo phận Xuân Lộc.',
+    image: '/img/photos/v1/bus45/02-1600.webp',
+    imageAlt: 'Xe Hyundai Universe 45 chỗ dưới hàng dừa',
+    sections: [
+      {
+        paragraphs: [
+          'Khi tìm thông tin trước chuyến đi, bạn cũng lưu ý là Đền thánh mới tại đây đã được [cung hiến sáng ngày 14/10/2026](https://www.vaticannews.va/vi/church/news/2026-10/gan-50000-tin-huu-du-le-cung-hien-den-thanh-duc-me-nui-cui.html). Bởi vậy, những bài viết đăng trước ngày đó có thể vẫn đang mô tả công trình còn đang xây.',
+        ],
+      },
+      {
+        heading: 'Đường đi và thời gian',
+        paragraphs: [
+          'Xe rời TP.HCM để chạy về ngã tư Dầu Giây, sau đó rẽ vào quốc lộ 20 theo hướng Đà Lạt, cứ thế chạy khoảng 20 km đến Dốc Mơ rồi men theo biển chỉ dẫn thêm vài km nữa là tới Trung tâm. Riêng ở chặng từ thành phố đến Dầu Giây, xe có thể đi cao tốc Long Thành - Dầu Giây hoặc chạy theo đường qua Biên Hòa; đến hôm đi, tài xế sẽ chọn lối nào phù hợp hơn theo tình hình kẹt xe trong ngày.',
+          'Con số 90 km mà bạn thấy là [khoảng cách VnExpress nêu](https://e.vnexpress.net/photo/news/vietnam-unveils-massive-catholic-shrine-featuring-50-m-virgin-mary-statue-5133618.html), còn một số trang khác ghi 70 đến 80 km. Thời gian đi cũng xê dịch theo điểm đón, nếu cả đoàn hẹn ở phía tây thành phố thì sẽ mất lâu hơn. Vào ngày 1 và ngày 13 đông người, bạn nhớ chừa thêm ít nhất 30 phút để đi lại cho thong thả.',
+        ],
+      },
+      {
+        heading: 'Giờ lễ Đức Mẹ Núi Cúi',
+        paragraphs: [
+          'Thông tin trong bảng dưới đây lấy từ [trang giờ lễ của Trung tâm](https://trungtamhanhhuongducmenuicui.com/gio-thanh-le-hang-ngay-tai-trung-tam-hanh-huong-duc-me-nui-cui-2/), xem ngày 28/12/2026. Vì trang này đăng từ ngày 16/7/2026, trước lễ cung hiến, nên bạn cần gọi hỏi lại trước ngày đi cho chắc chắn.',
+        ],
+        table: {
+          head: [
+            'Giờ lễ',
+            'Nơi dâng lễ hoặc chủ sự',
+          ],
+          rows: [
+            [
+              '05:00 hằng ngày',
+              'Nhà Điều hành',
+            ],
+            [
+              '07:00 hằng ngày',
+              'Nhà nguyện Thánh Thể',
+            ],
+            [
+              '09:00 hằng ngày',
+              'Linh đài Đức Mẹ',
+            ],
+            [
+              '16:30 hằng ngày',
+              'Linh đài Đức Mẹ',
+            ],
+            [
+              '16:30 ngày 1 và ngày 13',
+              'Đức Giám mục giáo phận chủ sự',
+            ],
+          ],
+        },
+      },
+      {
+        paragraphs: [
+          'Về giờ mở cửa, thường ngày Trung tâm đón khách từ 6 giờ đến 18 giờ. Riêng trong mùa Giáng sinh đến hết dịp Tết Dương lịch 2027, [thông báo ngày 17/12/2026](https://trungtamhanhhuongducmenuicui.com/thong-bao-gio-mo-den-don-khach-hanh-huong-mua-giang-sinh-tet-duong-lich/) cho biết nơi đây mở đèn và đón khách muộn hơn, đến 21 giờ. Khi cần hỏi lại lịch lễ hay thông tin đón khách, bạn gọi phòng thông tin theo số điện thoại ghi trên trang của Trung tâm là 0792 904 000.',
+        ],
+      },
+      {
+        heading: 'Nên xuất phát lúc mấy giờ?',
+        paragraphs: [
+          'Các mốc giờ dưới đây được tính ngược từ giờ lễ, gồm 2 giờ chạy xe và thêm khoảng đệm để mọi người xuống xe, đi bộ vào trong rồi tìm chỗ.',
+        ],
+        table: {
+          head: [
+            'Muốn dự lễ',
+            'Rời TP.HCM',
+            'Ghi chú',
+          ],
+          rows: [
+            [
+              '09:00 ngày thường',
+              '06:00',
+              'Đến khoảng 8 giờ, còn một giờ viếng Mẹ',
+            ],
+            [
+              '16:30 ngày thường',
+              '13:00',
+              'Về đến thành phố vào buổi tối',
+            ],
+            [
+              '16:30 ngày 1 hoặc 13',
+              '12:00',
+              'Đến sớm để có chỗ ngồi và chỗ đậu xe',
+            ],
+          ],
+        },
+      },
+      {
+        paragraphs: [
+          'Nếu dự định đi vào dịp đầu năm 2027, bạn lưu ý là ngày 13/1/2027 rơi vào thứ Tư, còn ngày 13/2/2027 là thứ Bảy, mùng 8 tháng Giêng nên đường có thể còn đông người đi lại sau Tết. Trước khi chốt giờ khởi hành, bạn xem thêm bài [những ngày dễ kẹt xe dịp Tết 2027](/cam-nang/tet-2027-ve-que-ngay-nao-do-ket-xe).',
+        ],
+      },
+      {
+        heading: 'Bậc thang, người lớn tuổi và xe lăn',
+        paragraphs: [
+          'Theo một [cẩm nang du lịch](https://mia.vn/cam-nang-du-lich/den-thanh-duc-me-nui-cui-dong-nai-21785), đường Thánh Giá đi từ chân núi lên linh đài có tất cả 365 bậc đá, kèm theo 14 chặng Đàng Thánh Giá. Nếu trong đoàn có người yếu chân thì không nên đi lối này.',
+          'Hiện vẫn còn hai điều chưa xác nhận được từ phía Trung tâm, đó là lối dành cho xe lăn đi vào Đền thánh mới và việc có xe điện đưa người già giữa các điểm hay không. Khi gọi điện hỏi trước ngày đi, bạn nên hỏi rõ mấy điểm sau:',
+        ],
+        list: [
+          'Ô tô được dừng gần linh đài hay Đền thánh đến đoạn nào để cụ xuống xe.',
+          'Bên trong có xe điện không, chạy vào những giờ nào, và ngày 13 có phải chờ lâu không.',
+          'Nếu đi xe lăn thì vào lối nào, còn nhà vệ sinh gần nhất ở đâu.',
+        ],
+      },
+      {
+        paragraphs: [
+          'Lúc chuẩn bị đồ đạc, bạn nhớ mang theo nước, thuốc đang uống, mũ che nắng và một đôi giày đế bám. Khi vào viếng, mọi người chú ý mặc kín đáo và giữ yên lặng ở những nơi đang cầu nguyện.',
+        ],
+      },
+      {
+        heading: 'Xe đoàn đậu ở đâu?',
+        paragraphs: [
+          'Tại Trung tâm có bãi giữ xe, và theo cẩm nang vừa nhắc ở trên thì khách hành hương được gửi miễn phí. Dẫu vậy, hiện vẫn chưa có thông tin chính thức về số chỗ dành cho xe 29 và 45 chỗ hay điểm trả khách vào những ngày đông. Để cả đoàn dễ tìm nhau, trưởng đoàn nên báo trước số xe cho Trung tâm, dặn mọi người chụp lại biển số, đồng thời hẹn rõ giờ và điểm tập trung trước khi mọi người tản ra.',
+        ],
+      },
+      {
+        heading: 'Đoàn bao nhiêu người thì đi xe gì?',
+        table: {
+          head: [
+            'Số người',
+            'Xe phù hợp',
+          ],
+          rows: [
+            [
+              'Đến 6 người',
+              '[Kia Carnival](/doi-xe/kia-carnival), cửa lùa',
+            ],
+            [
+              '7 đến 12 người',
+              '[Solati D’Car](/doi-xe/hyundai-solati-dcar-limousine), trần đứng được',
+            ],
+            [
+              '13 đến 15 người',
+              'Xe 16 chỗ',
+            ],
+            [
+              '16 đến 28 người',
+              '[Xe 29 chỗ](/doi-xe/thaco-29-cho)',
+            ],
+            [
+              '29 đến 45 người',
+              '[Xe 45 chỗ](/doi-xe/hyundai-universe-45-cho), có micro để đọc kinh chung',
+            ],
+          ],
+        },
+      },
+      {
+        paragraphs: [
+          'Trường hợp đoàn mang theo xe lăn, ghế xếp hoặc nhiều đồ đạc thì bạn nên chọn xe rộng hơn số người một bậc và báo trước khi đặt. Cách tính chỗ cụ thể hơn có trong bài [xe 7, 16, 29, 45 chỗ chở được bao nhiêu người](/cam-nang/xe-7-16-29-45-cho-cho-duoc-bao-nhieu-nguoi).',
+          'HTH cho thuê xe có tài xế tại TP.HCM, và chuyến Núi Cúi được báo giá dựa theo lịch trình cụ thể, gồm giờ đón, điểm đón, giờ về và loại xe. Với các đoàn giáo xứ, bạn có thể xem qua mục [thuê xe theo ngày](/thue-xe-theo-ngay), rồi gửi thông tin ở trang [đặt xe](/dat-xe) hoặc nhắn Zalo 0903 760 187.',
+        ],
+      },
+      {
+        heading: 'Câu hỏi thường gặp',
+      },
+      {
+        heading: 'Đức Mẹ Núi Cúi cách TP.HCM bao nhiêu km?',
+        level: 3,
+        paragraphs: [
+          'Quãng đường khoảng 90 km, đi ô tô mất khoảng 2 giờ. Thời gian chạy thực tế có thể thay đổi theo điểm đón của bạn cũng như tình trạng kẹt xe ở cửa ngõ phía đông.',
+        ],
+      },
+      {
+        heading: 'Đức Mẹ Núi Cúi có lễ lúc mấy giờ?',
+        level: 3,
+        paragraphs: [
+          'Trang của Trung tâm ghi các giờ lễ hằng ngày là 5 giờ, 7 giờ, 9 giờ và 16 giờ 30. Riêng ngày 1 và ngày 13 hằng tháng, Đức Giám mục dâng lễ lúc 16 giờ 30. Lịch này xem ngày 28/12/2026 nên bạn cần gọi hỏi lại trước khi đi.',
+        ],
+      },
+      {
+        heading: 'Đức Mẹ Núi Cúi mở cửa mấy giờ?',
+        level: 3,
+        paragraphs: [
+          'Vào những ngày thường, giờ đón khách là 6 giờ đến 18 giờ. Riêng trong mùa Giáng sinh đến hết dịp Tết Dương lịch 2027, Trung tâm thông báo đón khách đến 21 giờ.',
+        ],
+      },
+      {
+        heading: 'Người già đi Núi Cúi có phải leo nhiều bậc không?',
+        level: 3,
+        paragraphs: [
+          'Đường Thánh Giá có khá nhiều bậc đá nên người yếu chân không nên đi lối đó. Về xe điện và lối đi cho xe lăn, bạn hỏi trực tiếp Trung tâm trước ngày đi.',
+        ],
+      },
+    ],
+    related: [
+      'di-duc-me-ta-pao-tu-tphcm',
+      'xe-7-16-29-45-cho-cho-duoc-bao-nhieu-nguoi',
+    ],
+    routes: [],
+    vehicles: [
+      'ford-transit-16-cho',
+      'thaco-29-cho',
+      'hyundai-universe-45-cho',
+    ],
+  },
+  {
+    slug: 'di-duc-me-ta-pao-tu-tphcm',
+    title: 'Đi Đức Mẹ Tà Pao từ TP.HCM: giờ lễ ngày 13, đường đi và bậc thang',
+    metaTitle: 'Đức Mẹ Tà Pao: đi từ TP.HCM, giờ lễ ngày 13',
+    description: 'Đi Đức Mẹ Tà Pao từ TP.HCM khoảng 170 km, 3 giờ 30. Giờ lễ ngày 12 và 13 hằng tháng, bậc thang cho người lớn tuổi, giờ xuất phát và chọn xe.',
+    category: 'Đi đâu',
+    minutes: 5,
+    published: '2026-12-28',
+    lead: 'Từ TP.HCM đi Đức Mẹ Tà Pao khoảng 170 km, nếu đi ô tô thì bạn mất khoảng 3 giờ 30 trên đường. Trung tâm Thánh Mẫu nằm ngay bên quốc lộ 55, xã Đồng Kho, nay thuộc tỉnh Lâm Đồng (trước là Tánh Linh, Bình Thuận), thuộc Giáo phận Phan Thiết. Dịp hành hương hằng tháng diễn ra vào tối ngày 12 và sáng ngày 13.',
+    image: '/img/photos/v1/bus29/02-1600.webp',
+    imageAlt: 'Xe Thaco 29 chỗ đón đoàn trước khách sạn trên phố',
+    sections: [
+      {
+        heading: 'Đường đi từ TP.HCM',
+        paragraphs: [
+          'Từ TP.HCM, xe thường chạy theo một trong hai hướng. Hướng thứ nhất là đi quốc lộ 1 qua Dầu Giây, đến ngã ba thì rẽ vào quốc lộ 55 rồi chạy tiếp khoảng 50 km là tới Đồng Kho. Hướng thứ hai là đi [cao tốc Dầu Giây - Phan Thiết rồi chuyển sang quốc lộ 55](https://thayungkhiem.vn/van-dao/dia-diem/duc-me-tapao), tùy vào giờ xuất phát và tình hình đường xá hôm đó mà tài xế sẽ chọn hướng thuận tiện hơn.',
+          'Con số 170 km là mức cao trong các nguồn đã xem. Thời gian thì có nơi ghi 3 giờ 30, có nơi ghi 4 đến 5 giờ. Vào đêm 12 và sáng 13, xe cộ đổ về đông nên bạn nhớ chừa thêm ít nhất một giờ cho khỏi cập rập. Nếu muốn xem qua thông tin về các đoạn cao tốc xung quanh, bạn có thể đọc thêm bài [cao tốc quanh TP.HCM](/cam-nang/cac-tuyen-cao-toc-quanh-tphcm-2027).',
+        ],
+      },
+      {
+        heading: 'Giờ lễ Đức Mẹ Tà Pao',
+        paragraphs: [
+          'Lịch giờ dưới đây lấy theo [trang tổng hợp của Mê La Vang](https://melavang.info/trung-tam-hanh-huong-duc-me-ta-pao-gp-phan-thiet/), xem ngày 28/12/2026. Giáo phận Phan Thiết cũng có đăng [tin hành hương ngày 12 và 13/1/2026](https://gpphanthiet.org/chi-tiet/thanh-le-hanh-huong-thang-dau-nam-2026-tai-trung-tam-thanh-mau-tapao), còn chương trình từng tháng thì có thể thay đổi nên bạn cần xem lại thông báo trên trang của Trung tâm trước ngày đi.',
+        ],
+        table: {
+          head: [
+            'Thời điểm',
+            'Nội dung',
+          ],
+          rows: [
+            [
+              '19:00 ngày 12',
+              'Lần chuỗi Mân Côi, chầu và kiệu Thánh Thể',
+            ],
+            [
+              '06:30 ngày 13',
+              'Giờ khấn Đức Mẹ Tà Pao',
+            ],
+            [
+              '07:00 ngày 13',
+              'Thánh lễ đồng tế',
+            ],
+          ],
+        },
+      },
+      {
+        paragraphs: [
+          'Giờ lễ ngày thường và Chúa nhật thì các nguồn ghi không giống nhau. Bạn nên gọi Trung tâm theo số 094 125 00 55 trước ngày đi, số này được ghi trên trang ducmetapao.net.',
+          'Nhắc thêm để bạn dễ sắp lịch: ngày 13/1/2027 rơi vào thứ Tư, còn ngày 13/2/2027 là thứ Bảy, đúng mùng 8 Tết. Nếu đoàn dự định đi vào dịp này thì nên đặt xe và chỗ nghỉ sớm cho chủ động.',
+        ],
+      },
+      {
+        heading: 'Đi đêm 12 hay sáng 13?',
+        paragraphs: [
+          'Những khung giờ bên dưới đều được tính ngược từ giờ lễ, cộng thêm thời gian dự phòng cho ngày đông xe.',
+        ],
+        table: {
+          head: [
+            'Cách đi',
+            'Rời TP.HCM',
+            'Hợp với ai',
+          ],
+          rows: [
+            [
+              'Dự đêm 12 và lễ sáng 13, ngủ lại',
+              '13:00 ngày 12',
+              'Đoàn có người già, muốn đi thong thả',
+            ],
+            [
+              'Chỉ dự lễ sáng 13',
+              '01:00 ngày 13',
+              'Người khỏe, ngủ được trên xe',
+            ],
+            [
+              'Đi ngày thường, về trong ngày',
+              '05:00',
+              'Muốn vắng, có thời gian leo từ từ',
+            ],
+          ],
+        },
+      },
+      {
+        paragraphs: [
+          'Chọn cách thứ nhất thì đoàn tới nơi khoảng 17 giờ 30, còn dư thời gian ăn tối trước khi vào chương trình lúc 19 giờ. Cách thứ hai giúp đỡ tiền phòng, nhưng vì phải thức dậy từ nửa đêm nên người lớn tuổi dễ bị mệt. Nếu đi về trong ngày thì tổng thời gian ngồi xe vào khoảng 7 giờ, chưa kể dừng nghỉ. Mỗi chiều đoàn nên dừng nghỉ một lần cho đỡ mỏi.',
+        ],
+      },
+      {
+        heading: 'Đức Mẹ Tà Pao bao nhiêu bậc?',
+        paragraphs: [
+          'Tượng Đức Mẹ đặt trên triền núi và đã được [làm phép ngày 8/12/1959](https://ducmetapao.net/luoc-su-tttm-tapao/). Lối bậc thang dẫn lên linh đài có khoảng 400 bậc, kéo dài khoảng 250 m và có các chiếu nghỉ dọc đường, tuy nhiên các trang ghi số bậc hơi khác nhau.',
+          'Một nguồn có nhắc đến lối dốc thoải cho người cao tuổi và xe lăn, nhưng thông tin này hiện chưa được Trung tâm xác nhận và cũng chưa rõ có xe điện hay không. Bởi vậy, trước ngày đi bạn nên hỏi trước mấy việc sau:',
+        ],
+        list: [
+          'Lối dốc bắt đầu từ đâu, dài bao nhiêu và người đẩy xe lăn có đi nổi không.',
+          'Xe được trả khách ở cổng nào, từ chỗ xuống phải đi bộ bao xa.',
+          'Những ai không lên núi được thì ngồi dự lễ ở đâu.',
+        ],
+      },
+      {
+        paragraphs: [
+          'Các cụ yếu chân có thể ở lại phía dưới cùng một người nhà đi kèm, không cần cố leo. Khi đi, bạn nhớ mang theo giày đế bám, nước uống, thuốc, mũ hoặc áo mưa, mặc đồ kín đáo và giữ yên lặng lúc mọi người đang cầu nguyện.',
+        ],
+      },
+      {
+        heading: 'Xe đoàn đậu ở đâu?',
+        paragraphs: [
+          'Hiện chưa tìm được thông tin chính thức nào về bãi đậu xe 29 và 45 chỗ, giá giữ xe hay chuyện đường cấm trong đêm 12. Trưởng đoàn nên hỏi trước Trung tâm, hẹn rõ với tài xế giờ đón cùng một điểm đón cố định, rồi chụp biển số xe gửi cho cả đoàn cùng biết. Vào ngày đông, bạn đừng hẹn đón ngay trước cổng.',
+        ],
+      },
+      {
+        heading: 'Đoàn bao nhiêu người thì đi xe gì?',
+        paragraphs: [
+          'Tùy theo số người đi thực tế mà bạn có thể chọn loại xe phù hợp theo bảng dưới đây:',
+        ],
+        table: {
+          head: [
+            'Số người',
+            'Xe phù hợp',
+          ],
+          rows: [
+            [
+              'Đến 6 người',
+              '[Kia Carnival](/doi-xe/kia-carnival)',
+            ],
+            [
+              '7 đến 12 người',
+              '[Solati D’Car](/doi-xe/hyundai-solati-dcar-limousine)',
+            ],
+            [
+              '13 đến 15 người',
+              'Xe 16 chỗ',
+            ],
+            [
+              '16 đến 28 người',
+              '[Xe 29 chỗ](/doi-xe/thaco-29-cho)',
+            ],
+            [
+              '29 đến 45 người',
+              '[Xe 45 chỗ](/doi-xe/hyundai-universe-45-cho)',
+            ],
+          ],
+        },
+      },
+      {
+        paragraphs: [
+          'Nếu đoàn đi qua đêm hoặc có mang theo xe lăn thì bạn nên chọn xe dư chỗ một chút, vừa để người già duỗi chân cho đỡ mỏi, vừa còn chỗ cất hành lý. Gia đình đi ba thế hệ có thể đọc thêm [cách đi đường dài cùng ông bà và trẻ nhỏ](/cam-nang/di-da-lat-cung-ong-ba-va-tre-nho) để chuẩn bị kỹ hơn.',
+          'HTH cho thuê xe có tài xế tại TP.HCM, còn chuyến Tà Pao sẽ được báo giá theo lịch trình của đoàn. Với chuyến từ 2 ngày, phần ăn nghỉ của tài xế được tách thành một dòng riêng trong báo giá để bạn dễ nắm. Nếu đoàn muốn ghé biển sau lễ thì có thể xem thêm [tuyến Sài Gòn đi Phan Thiết](/tuyen-duong/sai-gon-di-phan-thiet), nhưng đây là lịch trình khác và cần báo trước để sắp xếp. Bạn cứ gửi ngày đi, số người cùng điểm đón ở trang [đặt xe](/dat-xe).',
+        ],
+      },
+      {
+        heading: 'Câu hỏi thường gặp',
+      },
+      {
+        heading: 'Đức Mẹ Tà Pao cách TP.HCM bao xa?',
+        level: 3,
+        paragraphs: [
+          'Quãng đường khoảng 170 km, đi ô tô khoảng 3 giờ 30. Riêng đêm 12 và sáng 13 xe đông nên bạn nên tính thêm ít nhất một giờ.',
+        ],
+      },
+      {
+        heading: 'Giờ lễ Đức Mẹ Tà Pao ngày 13 là mấy giờ?',
+        level: 3,
+        paragraphs: [
+          'Giờ khấn bắt đầu lúc 6 giờ 30 và thánh lễ đồng tế lúc 7 giờ. Tối ngày 12 cũng có chương trình từ 19 giờ, nhưng chương trình từng tháng có thể đổi nên bạn nhớ xem thông báo của Trung tâm trước ngày đi.',
+        ],
+      },
+      {
+        heading: 'Đức Mẹ Tà Pao bao nhiêu bậc?',
+        level: 3,
+        paragraphs: [
+          'Đường lên linh đài có khoảng 400 bậc đá. Bạn cứ đi chậm và dừng nghỉ ở các chiếu nghỉ dọc đường, còn người yếu chân thì nên ở lại phía dưới.',
+        ],
+      },
+      {
+        heading: 'Đi Đức Mẹ Tà Pao trong ngày được không?',
+        level: 3,
+        paragraphs: [
+          'Đi trong ngày được, nhưng tổng thời gian ngồi xe sẽ khoảng 7 giờ, chưa kể dừng nghỉ. Nếu đoàn có người lớn tuổi muốn dự lễ sáng 13 thì nên đi từ chiều 12 và ngủ lại cho đỡ mệt.',
+        ],
+      },
+    ],
+    related: [
+      'di-duc-me-nui-cui-tu-tphcm',
+      'xe-7-16-29-45-cho-cho-duoc-bao-nhieu-nguoi',
+    ],
+    routes: [
+      'sai-gon-di-phan-thiet',
+    ],
+    vehicles: [
+      'ford-transit-16-cho',
+      'thaco-29-cho',
+      'hyundai-universe-45-cho',
+    ],
+  },
+  {
     slug: 'mai-anh-dao-da-lat-no-khi-nao',
     title: 'Hoa anh đào Đà Lạt nở vào tháng mấy, mùa 2027 nên đi khi nào?',
     metaTitle: 'Hoa anh đào Đà Lạt nở vào tháng mấy? Mùa 2027',
