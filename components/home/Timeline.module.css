@@ -73,16 +73,21 @@
     linear-gradient(0deg, rgba(8, 7, 8, 0.7) 0%, rgba(8, 7, 8, 0) 18%);
 }
 
-/* Text columns. `translate` rather than `transform`, which GSAP animates. */
+/* Text columns, centred with auto margins. GSAP animates `transform` and folds the
+   `translate` property into it: `translate: 0 -50%` was lost whenever the block's
+   height did not round to exactly twice the offset, and the text dropped half its
+   height. Auto margins hold at any height, and in browsers without `translate`. */
 .col {
   position: absolute;
   left: var(--tl-side);
-  top: 50%;
+  top: 0;
+  bottom: 0;
   width: min(520px, 38vw);
-  translate: 0 -50%;
+  height: max-content;
+  margin: auto 0;
 }
 /* Centred between the fixed header (~77px) and the year rail (~76px). */
-.cardCol { width: min(600px, 44vw); top: 50%; }
+.cardCol { width: min(600px, 44vw); top: 95px; bottom: 95px; height: auto; margin: 0; pointer-events: none; }
 
 .introTitle {
   margin: 0 0 16px;
@@ -101,13 +106,16 @@
 .card {
   position: absolute;
   left: 0;
-  top: 50%;
+  top: 0;
+  bottom: 0;
   display: flex;
   flex-direction: column;
   width: 100%;
+  height: max-content;
+  margin: auto 0;
+  pointer-events: auto;
   max-height: calc(100vh - 190px);
   max-height: calc(100svh - 190px);
-  translate: 0 -50%;
   visibility: hidden;
 }
 .photo {
@@ -150,7 +158,7 @@
 
 /* 2026 and on: the brand, a line, and the booking button. */
 .outro { visibility: hidden; }
-.outroLogo { display: block; width: min(340px, 26vw); height: auto; margin: 0 0 clamp(28px, 5vh, 48px); }
+.outroLogo { display: block; width: min(340px, 26vw, 38vh); height: auto; margin: 0 0 clamp(28px, 5vh, 48px); }
 .outroTitle { margin: 0 0 14px; font-size: clamp(1.7rem, 2.6vw, 2.4rem); font-weight: 600; line-height: 1.25; }
 .outroBody { margin: 0 0 28px; max-width: 34ch; font-size: clamp(18px, 1.6vw, 22px); line-height: 1.6; color: var(--ivory-2); }
 
@@ -229,12 +237,13 @@
     top: auto;
     bottom: calc(124px + env(safe-area-inset-bottom));
     width: auto;
-    translate: none;
+    height: auto;
+    margin: 0;
   }
   .introTitle { margin: 0 0 10px; font-size: 1.75rem; }
   .lede { font-size: 16.5px; }
   .hint { display: none; }
-  .card { top: auto; bottom: 0; max-height: calc(100svh - 340px - env(safe-area-inset-bottom)); translate: none; }
+  .card { top: auto; bottom: 0; height: auto; margin: 0; max-height: calc(100svh - 340px - env(safe-area-inset-bottom)); }
   .photo { aspect-ratio: 21 / 9; max-height: none; margin-bottom: 14px; }
   .year { font-size: 3rem; }
   .title { margin: 8px 0 6px; font-size: 1.3rem; }
@@ -285,18 +294,6 @@
   .skip { top: 82px; right: 20px; padding: 0 14px 0 16px; }
 }
 
-/* Browsers without the `translate` property (Chrome/Edge before 104, Safari
-   before 14.1): `translate: 0 -50%` is ignored there, so each card started at
-   the middle of the screen and ran off the bottom. Centre with auto margins
-   instead; GSAP keeps `transform` for the fades. Modern browsers skip this. */
-@supports not (translate: 0 0) {
-  @media (min-width: 768px) {
-    .col { top: 0; bottom: 0; height: max-content; margin: auto 0; }
-    .cardCol { top: 95px; bottom: 95px; height: auto; margin: 0; }
-    .card { top: 0; bottom: 0; height: max-content; margin: auto 0; }
-  }
-}
-
 /* Reduced motion (still) and no WebGL (list): the stops as a plain list,
    under a still map of the whole country when there is one. */
 .tl[data-mode='still'],
@@ -307,12 +304,12 @@
 .tl[data-mode='still'] .gl,
 .tl[data-mode='still'] .scrim { height: 62vh; bottom: auto; }
 .tl[data-mode='still'] .scrim { background: linear-gradient(180deg, var(--dark) 0%, rgba(5, 4, 3, 0) 14%), linear-gradient(0deg, var(--tl-bg) 0%, rgba(8, 9, 11, 0) 40%); }
-.tl[data-mode='still'] .intro { top: 31vh; }
+.tl[data-mode='still'] .intro { top: 0; bottom: auto; height: max-content; margin: 31vh 0 0; translate: 0 -50%; }
 .tl[data-mode='list'] .gl,
 .tl[data-mode='list'] .scrim { display: none; }
-.tl[data-mode='list'] .intro { position: static; width: auto; max-width: 1180px; margin: 0 auto; padding: clamp(64px, 9vw, 112px) 24px 0; translate: none; }
+.tl[data-mode='list'] .intro { position: static; width: auto; max-width: 1180px; margin: 0 auto; padding: clamp(64px, 9vw, 112px) 24px 0; }
 .tl[data-mode='still'] .cardCol,
-.tl[data-mode='list'] .cardCol { position: static; width: auto; translate: none; }
+.tl[data-mode='list'] .cardCol { position: static; width: auto; }
 .tl[data-mode='still'] .cards,
 .tl[data-mode='list'] .cards { display: grid; gap: 64px; max-width: 1180px; margin: 0 auto; padding: 48px 24px 96px; }
 .tl[data-mode='still'] .card,
@@ -323,13 +320,14 @@
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 40px;
   align-items: center;
+  height: auto;
+  margin: 0;
   visibility: visible;
-  translate: none;
 }
 .tl[data-mode='still'] .photo,
 .tl[data-mode='list'] .photo { display: block; margin: 0; max-height: none; aspect-ratio: 16 / 9; }
 .tl[data-mode='still'] .outro,
-.tl[data-mode='list'] .outro { position: static; width: auto; max-width: 1180px; margin: 0 auto; padding: 0 24px 120px; visibility: visible; translate: none; }
+.tl[data-mode='list'] .outro { position: static; width: auto; max-width: 1180px; margin: 0 auto; padding: 0 24px 120px; visibility: visible; }
 .tl[data-mode='still'] .rail,
 .tl[data-mode='list'] .rail,
 .tl[data-mode='still'] .hint,
@@ -339,5 +337,5 @@
 @media (max-width: 767px) {
   .tl[data-mode='still'] .card,
   .tl[data-mode='list'] .card { grid-template-columns: 1fr; gap: 16px; }
-  .tl[data-mode='still'] .intro { bottom: auto; top: 30vh; }
+  .tl[data-mode='still'] .intro { margin: 30vh 0 0; translate: none; }
 }
