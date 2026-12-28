@@ -3619,6 +3619,1247 @@ export const journal2027: Article[] = [
     ],
   },
   {
+    slug: 'di-toa-thanh-tay-ninh-tu-tphcm',
+    title: 'Tòa Thánh Tây Ninh: giờ cúng, đường đi và lễ vía Đức Chí Tôn 2027',
+    metaTitle: 'Tòa Thánh Tây Ninh: giờ cúng, đường đi, lễ vía 2027',
+    description: 'Đi Tòa Thánh Tây Ninh từ TP.HCM khoảng 100 km: giờ cúng, trang phục, giờ mở cửa, lễ vía Đức Chí Tôn 13 và 14/2/2027, chỗ gửi xe và chọn xe.',
+    category: 'Đi đâu',
+    minutes: 6,
+    published: '2026-12-28',
+    lead: 'Nếu xuất phát từ trung tâm TP.HCM, bạn sẽ đi khoảng 100 km để tới Tòa Thánh Tây Ninh, nên tính khoảng 3 giờ xe chạy mỗi chiều. Mỗi ngày ở đây có bốn thời cúng vào lúc 0 giờ, 6 giờ, 12 giờ và 18 giờ. Riêng lễ vía Đức Chí Tôn năm 2027 sẽ rơi vào mùng 8 và mùng 9 tháng Giêng, tức ngày 13 và 14/2 dương lịch.',
+    image: '/img/photos/v1/bus45/06-1600.webp',
+    imageAlt: 'Xe Hyundai Universe 45 chỗ dưới chân núi Bà Đen',
+    sections: [
+      {
+        heading: 'Tòa Thánh Tây Ninh mở cửa và cúng lúc mấy giờ?',
+        paragraphs: [
+          'Theo [cẩm nang của Sun World](https://sunworld.vn/vi/ba-den/tin-tuc-du-lich/toa-thanh-tay-ninh-dao-cao-dai), Tòa Thánh thường mở cửa từ 7 giờ đến 22 giờ mỗi ngày, còn những dịp lễ lớn thì đón khách liên tục. Trong ngày có bốn thời cúng được [VnExpress ghi nhận](https://vnexpress.net/cam-nang-du-lich-tay-ninh-4795506.html) là 0 giờ, 6 giờ, 12 giờ và 18 giờ để bạn dễ căn giờ ghé thăm.',
+          'Tuy vậy, bạn cũng nên lưu ý khung giờ mở cửa này [không phải giờ tham quan chính thức](https://www.vietnamtourism.com/vi/toa-thanh-cao-dai-tay-ninh-lich-su-ben-trong-co-gi-va-cach), bởi chuyện được vào bên trong còn tùy vào từng thời lễ và người trực. Khi xem lễ, khách xem từ ban công tầng trên, khu vực này thường kín chỗ khá sớm, nên nếu định dự lễ trưa thì bạn cứ chủ động có mặt trước khoảng 30 đến 40 phút cho thoải mái.',
+        ],
+      },
+      {
+        heading: 'Ăn mặc và cư xử thế nào trong Đền Thánh?',
+        paragraphs: [
+          'Khi vào Đền Thánh, bạn chỉ cần để ý vài nguyên tắc cơ bản dưới đây để giữ sự trang nghiêm chung:',
+        ],
+        list: [
+          'Chọn áo có tay đi cùng quần dài hoặc váy dài, ưu tiên những tông màu nhã nhặn.',
+          'Cởi giày dép trước khi bước vào bên trong, còn nón mũ cứ cầm gọn trên tay hoặc để sẵn trên xe cho nhẹ người.',
+          'Lúc đi vào nhớ theo đúng lối riêng, [nam đi cửa bên phải, nữ đi cửa bên trái](https://baolangson.vn/toi-tay-ninh-kham-pha-nhung-bi-mat-thu-vi-cua-toa-thanh-5004363.html), chứ đừng đi cửa chính.',
+          'Không chụp ảnh khu vực gian thờ khi đang cúng; nếu bạn muốn lên lầu nhìn xuống dưới thì cứ xin phép người trực trước.',
+          'Giữ im lặng trong suốt lúc ở bên trong, và nếu có đi cùng trẻ nhỏ thì bạn nên dặn trước các bé.',
+        ],
+      },
+      {
+        heading: 'Lễ vía Đức Chí Tôn 2027 vào ngày nào?',
+        paragraphs: [
+          'Vì mùng 1 Tết Đinh Mùi rơi vào [thứ Bảy 6/2/2027](https://vtcnews.vn/tet-nguyen-dan-2027-la-ngay-nao-duong-lich-ar1053523.html), bạn cứ tính tới là mùng 8 trùng thứ Bảy 13/2, còn mùng 9 sẽ là Chủ nhật 14/2.',
+          'Hiện chương trình năm 2027 vẫn chưa thấy công bố, nên bảng dưới đây tạm dựa theo [chương trình năm 2026 của Hội Thánh](https://caodai.com.vn/vn/news-detail/chuong-trinh-le-tet-nguyen-dan-dai-le-duc-chi-ton-va-le-thuong-nguon-nam-binh-ngo-2026-tai-toa-thanh-tay-ninh.html) rồi đổi sang ngày dương tương ứng của năm 2027 để bạn dễ hình dung.',
+        ],
+        table: {
+          head: [
+            'Thời điểm',
+            'Hoạt động năm 2026',
+            'Ngày tương ứng 2027',
+          ],
+          rows: [
+            [
+              'Mùng 8, 8 giờ',
+              'Khai mạc triển lãm ở Đại Đồng Xã',
+              '13/2',
+            ],
+            [
+              'Mùng 8, 19 giờ',
+              'Múa Long Mã, Tứ Linh và diễn hành',
+              '13/2',
+            ],
+            [
+              'Mùng 9, 0 giờ',
+              'Cúng Đại lễ Đức Chí Tôn tại Đền Thánh',
+              'đêm 13 rạng 14/2',
+            ],
+            [
+              'Mùng 9, 12 giờ',
+              'Cúng Đức Phật Mẫu tại Báo Ân Từ',
+              '14/2',
+            ],
+          ],
+        },
+      },
+      {
+        paragraphs: [
+          'Chỗ dễ nhầm là giờ diễn ra đại lễ. Mốc cúng 0 giờ mùng 9 nghĩa là bạn đã phải có mặt từ tối 13/2, chứ nếu đợi tới sáng 14/2 mới tới thì phần diễn hành và đại lễ đều đã xong rồi.',
+          'Cũng nhắc trước là dịp này người đổ về rất đông. Năm 2026, công an đã lập [24 chốt giữ trật tự quanh Tòa Thánh](https://baotayninh.vn/bao-dam-trat-tu-an-toan-giao-thong-dai-le-duc-chi-ton-2026-139771.html) và hạn chế xe vào khu nội ô theo từng lúc.',
+        ],
+      },
+      {
+        heading: 'Đường đi từ TP.HCM',
+        paragraphs: [
+          'Tuyến đường quen thuộc thường đi là chạy theo [quốc lộ 22 đến Trảng Bàng, Gò Dầu rồi theo quốc lộ 22B](https://vnexpress.net/cam-nang-du-lich-nui-ba-den-4994626.html). Tòa Thánh nằm ở khu vực Hòa Thành, cách trung tâm thành phố Tây Ninh cũ chừng vài cây số, nhưng sáng cuối tuần đoạn ra khỏi TP.HCM hay đi chậm nên bạn nhớ chừa dư chút giờ.',
+          'Nếu định đi dự lễ trưa rồi quay về trong ngày, bạn có thể tham khảo lịch trình gợi ý dưới đây:',
+        ],
+        table: {
+          head: [
+            'Giờ',
+            'Việc',
+          ],
+          rows: [
+            [
+              '7 giờ',
+              'Rời trung tâm TP.HCM',
+            ],
+            [
+              '10 giờ',
+              'Đến Tây Ninh, ghé chùa Gò Kén',
+            ],
+            [
+              '11 giờ',
+              'Vào Tòa Thánh, chờ lễ 12 giờ',
+            ],
+            [
+              '13 giờ',
+              'Ăn trưa',
+            ],
+            [
+              '14 giờ',
+              'Quay về',
+            ],
+            [
+              '17 giờ trở đi',
+              'Tới TP.HCM, tùy giao thông',
+            ],
+          ],
+        },
+      },
+      {
+        heading: 'Gửi xe ở đâu?',
+        paragraphs: [
+          'Vào ngày thường, [phí gửi ô tô được ghi khoảng 20.000 đến 30.000 đồng](https://www.vietnamtourism.com/vi/toa-thanh-cao-dai-tay-ninh-lich-su-ben-trong-co-gi-va-cach) theo số liệu tính đến tháng 10/2026. Hiện vẫn chưa thấy có sơ đồ bãi xe chính thức, nên khi tới nơi tài xế nên hỏi người trực ở cổng. Riêng ngày đại lễ, bạn tránh dừng xe trước các cửa Tòa Thánh vì năm 2026 nhiều cửa đã bị [cấm dừng đỗ sai quy định](https://baotayninh.vn/bao-dam-trat-tu-an-toan-giao-thong-dai-le-duc-chi-ton-2026-139771.html). Cách gọn nhất là bạn lưu sẵn số tài xế và hẹn trước một điểm đón ở bên ngoài khu đông để lúc về khỏi mất công tìm nhau.',
+        ],
+      },
+      {
+        heading: 'Ghé chùa Gò Kén và Núi Bà Đen',
+        paragraphs: [
+          'Bạn có thể ghé thêm chùa Gò Kén, tên chữ là Thiền Lâm Tự, ngôi chùa [nằm trên quốc lộ 22B](https://sunparadiseland.com/SunParadiseLandTayNinh/tin-tuc/chua-thien-lam-go-ken-ngoi-co-tu-tram-tuoi-o-tay-ninh-8047) và mở cửa từ khoảng 6 giờ đến 18 giờ. Đây là nơi từng tổ chức lễ khai đạo Cao Đài năm 1926, còn khi đo trên bản đồ OpenStreetMap thì chùa cách Tòa Thánh khoảng 8 km.',
+          'Cũng đo trên bản đồ này, quãng đường từ Tòa Thánh đến ga cáp treo Núi Bà Đen rơi vào khoảng 11 km, đường thoáng thì chạy chừng 15 đến 20 phút là tới. Bạn vẫn đi cả hai nơi trong ngày được, miễn là lên núi từ buổi sáng và chỉ chọn một tuyến cáp cho đỡ gấp. Lịch trình chi tiết bạn có thể xem thêm ở bài [đi Núi Bà Đen trong ngày](/cam-nang/di-nui-ba-den-tu-tphcm-trong-ngay).',
+        ],
+      },
+      {
+        heading: 'Chọn xe theo số người',
+        paragraphs: [
+          'Tùy số người trong đoàn mà bạn có thể chọn dòng xe vừa vặn theo bảng sau:',
+        ],
+        table: {
+          head: [
+            'Số khách',
+            'Xe hợp',
+          ],
+          rows: [
+            [
+              '1 đến 3 khách',
+              'BMW 5 Series',
+            ],
+            [
+              '4 đến 6 khách',
+              'Kia Carnival',
+            ],
+            [
+              '7 đến 12 khách',
+              'Ford Transit D’Car hoặc Hyundai Solati D’Car',
+            ],
+            [
+              'Đến khoảng 16',
+              'Ford Transit 16 chỗ',
+            ],
+            [
+              'Đoàn đến 29 chỗ',
+              'Thaco 29 chỗ',
+            ],
+            [
+              'Đoàn 45 đến 47 khách',
+              'Hyundai Universe 45 chỗ',
+            ],
+          ],
+        },
+      },
+      {
+        paragraphs: [
+          'Còn đây là bảng giá thuê xe đi về trong ngày của HTH:',
+        ],
+        table: {
+          head: [
+            'Loại xe',
+            '1 ngày',
+          ],
+          rows: [
+            [
+              'Kia Carnival',
+              '3.500.000đ',
+            ],
+            [
+              'Transit D’Car',
+              '3.000.000đ',
+            ],
+            [
+              'Solati D’Car',
+              '3.500.000đ',
+            ],
+            [
+              'Thaco 29 chỗ',
+              '4.000.000đ',
+            ],
+            [
+              'Universe 45 chỗ',
+              '5.000.000đ',
+            ],
+          ],
+        },
+      },
+      {
+        paragraphs: [
+          'Mức giá này đã bao gồm xe, tài xế, nhiên liệu, phí cầu đường và bảo hiểm hành khách, nhưng chưa gồm VAT. Vào ngày lễ, giá sẽ được xác nhận lại trong báo giá gửi cho bạn. Trường hợp muốn ở lại xem đại lễ 0 giờ rồi mới về thì bạn nhớ nói rõ ngay lúc hỏi giá, vì lịch trình đó được tính là qua đêm. Bạn cũng có thể xem thêm trang [Sài Gòn đi Tây Ninh](/tuyen-duong/sai-gon-di-tay-ninh), [xe 16 đến 45 chỗ chở được bao nhiêu người](/cam-nang/xe-7-16-29-45-cho-cho-duoc-bao-nhieu-nguoi) và [đi chùa đầu năm gần TP.HCM](/cam-nang/di-chua-dau-nam-gan-tphcm).',
+        ],
+      },
+      {
+        heading: 'Câu hỏi thường gặp',
+      },
+      {
+        heading: 'Tòa Thánh Tây Ninh cách núi Bà Đen bao xa?',
+        level: 3,
+        paragraphs: [
+          'Nếu tính đến ga cáp treo thì hai nơi cách nhau khoảng 11 km theo số đo trên bản đồ OpenStreetMap. Đường thoáng thì chạy chừng 15 đến 20 phút, còn vào mùa lễ sẽ lâu hơn.',
+        ],
+      },
+      {
+        heading: 'Tòa Thánh Tây Ninh có bán vé vào cửa không?',
+        level: 3,
+        paragraphs: [
+          'Không có bán vé, theo thông tin tính đến tháng 10/2026 thì khách được vào cửa miễn phí. Bạn chỉ trả tiền gửi xe thôi, còn việc quyên góp là hoàn toàn tùy ý.',
+        ],
+      },
+      {
+        heading: 'Khách không theo đạo có được vào xem lễ không?',
+        level: 3,
+        paragraphs: [
+          'Được. Khi vào xem, bạn ở ban công tầng trên theo hướng dẫn của người trực và giữ im lặng suốt thời cúng là được.',
+        ],
+      },
+      {
+        heading: 'Đi Tòa Thánh Tây Ninh trong ngày có mệt không?',
+        level: 3,
+        paragraphs: [
+          'Đi về trong ngày vẫn ổn, tổng thời gian ngồi xe mất khoảng 6 giờ. Riêng những nhà có người lớn tuổi đi cùng thì chỉ nên ghé thêm một điểm thôi, đừng gộp cả chùa Gò Kén lẫn Núi Bà Đen cho đỡ mệt.',
+          'Bạn cứ gửi ngày đi, số người và các điểm muốn ghé, HTH sẽ báo giá theo đúng lịch trình đó. [Đặt xe đi Tây Ninh](/dat-xe).',
+        ],
+      },
+    ],
+    related: [
+      'di-nui-chua-chan-chua-gia-lao-tu-tphcm',
+    ],
+    routes: [
+      'sai-gon-di-tay-ninh',
+    ],
+    vehicles: [
+      'ford-transit-16-cho',
+      'thaco-29-cho',
+      'hyundai-universe-45-cho',
+    ],
+  },
+  {
+    slug: 'di-nui-chua-chan-chua-gia-lao-tu-tphcm',
+    title: 'Núi Chứa Chan và chùa Gia Lào: đi từ TP.HCM, cáp treo, leo bộ',
+    metaTitle: 'Núi Chứa Chan: giá vé cáp treo, giờ chạy, đường đi',
+    description: 'Đi núi Chứa Chan, chùa Gia Lào từ TP.HCM khoảng 110 km: giá và giờ cáp treo, leo bộ hay đi cáp với ông bà, ngày đông dịp Tết và chọn xe.',
+    category: 'Đi đâu',
+    minutes: 5,
+    published: '2026-12-28',
+    lead: 'Núi Chứa Chan ở xã Xuân Lộc, Đồng Nai, cách TP.HCM khoảng 110 km nên tính khoảng 3 giờ xe chạy mỗi chiều. Lên lưng chừng núi là chùa Bửu Quang, thường gọi là chùa Gia Lào, và bạn có thể đi cáp treo hoặc leo bộ. Vé cáp treo người lớn là 200.000 đồng khứ hồi, theo thông báo ngày 23/3/2026 của khu du lịch.',
+    image: '/img/photos/v1/transit16/05-1600.webp',
+    imageAlt: 'Ford Transit màu đen dưới bóng cây bên tường vàng',
+    sections: [
+      {
+        heading: 'Giá vé và giờ chạy cáp treo',
+        paragraphs: [
+          'Số liệu dưới đây lấy từ [bảng giá do khu du lịch cáp treo đăng](http://captreonuichuachan.com/tin-tuc/bang-gia-ve-cap-treo-nui-chua-chan-nam-2026-264.html), xem lại ngày 28/12/2026.',
+        ],
+        table: {
+          head: [
+            'Vé',
+            'Người lớn',
+            'Trẻ em cao 1 m đến 1,4 m',
+          ],
+          rows: [
+            [
+              'Khứ hồi',
+              '200.000 đồng',
+              '100.000 đồng',
+            ],
+            [
+              'Chỉ chiều lên',
+              '150.000 đồng',
+              '80.000 đồng',
+            ],
+            [
+              'Chỉ chiều xuống',
+              '100.000 đồng',
+              '60.000 đồng',
+            ],
+          ],
+        },
+      },
+      {
+        paragraphs: [
+          'Trẻ dưới 1 m, người trên 80 tuổi và người khuyết tật được miễn vé. Cụ trên 80 tuổi nhớ mang giấy tờ tùy thân, người khuyết tật mang giấy xác nhận.',
+          'Về lịch chạy, xem [giờ vận hành áp dụng từ 22/3/2026](http://captreonuichuachan.com/tin-tuc/thong-bao-khung-gio-hoat-dong-tai-kdl-cap-treo-nui-chua-chan-ap-dung-tu-22032026-263.html):',
+        ],
+        list: [
+          'Chủ nhật đến thứ Năm: cáp chạy 6 giờ đến 17 giờ.',
+          'Thứ Sáu, thứ Bảy, ngày 14, 15, 30, mùng 1 âm lịch, ngày lễ, Tết và cả tháng Giêng âm lịch: chạy 24 giờ.',
+        ],
+      },
+      {
+        paragraphs: [
+          'Lịch có thể đổi theo thời tiết hoặc bảo trì, nên trước ngày đi bạn cứ gọi khu du lịch theo số 0914 582 839.',
+        ],
+      },
+      {
+        heading: 'Leo bộ hay đi cáp treo khi có ông bà?',
+        paragraphs: [
+          'Nếu nhà có người lớn tuổi, người đau gối hoặc trẻ nhỏ thì bạn nên đi cáp. Đường bộ lên chùa có nhiều bậc đá và đoạn dốc, nhưng độ dài mỗi nguồn ghi mỗi khác: [Vietnam News ghi cung leo núi dài 3,2 km](https://vietnamnews.vn/travel/1491997/discovering-chua-chan-mountain-in-dong-nai-province.html), còn [một cẩm nang khác ghi khoảng 2 km](https://mia.vn/cam-nang-du-lich/chua-gia-lao-dong-nai-20774). Thời gian leo tùy từng người và chưa có con số chính thức.',
+        ],
+        table: {
+          head: [
+            'Cách đi',
+            'Hợp với',
+            'Cần lưu ý',
+          ],
+          rows: [
+            [
+              'Cáp treo cả hai chiều',
+              'Ông bà, trẻ nhỏ, người đi lễ',
+              'Ngày đông có thể phải xếp hàng',
+            ],
+            [
+              'Leo lên, đi cáp xuống',
+              'Người khỏe muốn đỡ mỏi gối',
+              'Đi sớm cho mát, mang đủ nước',
+            ],
+            [
+              'Đi cáp lên, leo xuống',
+              'Người quen đi bộ đường dốc',
+              'Xuống dốc dễ đau gối, tránh khi trời mưa',
+            ],
+            [
+              'Leo cả hai chiều',
+              'Người tập leo núi',
+              'Cần cả buổi và giày bám tốt',
+            ],
+          ],
+        },
+      },
+      {
+        paragraphs: [
+          'Đi cáp vẫn có thể phải đi bộ thêm. Chưa có nguồn nào nói rõ số bậc từ ga trên vào chùa, nên nếu người nhà đi lại khó thì bạn cứ hỏi khu du lịch trước. Đỉnh núi còn xa hơn chùa, phải [đi bộ thêm khoảng 30 phút](https://vietnamnews.vn/travel/1491997/discovering-chua-chan-mountain-in-dong-nai-province.html) và báo này tả là khá khó, nguy hiểm, nên không nên đưa người yếu lên.',
+        ],
+      },
+      {
+        heading: 'Ngày nào đông, nhất là dịp Tết?',
+        paragraphs: [
+          'Đầu năm vốn là mùa hành hương đông đúc. Dịp Tết Bính Ngọ, [tính đến hết mùng 2 đã có gần 10.000 người đến](https://cafef.vn/bien-nguoi-chen-chan-tai-de-nhi-thien-son-dong-nam-bo-188260221202541982.chn). Tết 2027 có [mùng 1 là thứ Bảy 6/2](https://vtcnews.vn/tet-nguyen-dan-2027-la-ngay-nao-duong-lich-ar1053523.html), nên bạn cứ chừa nhiều giờ cho các ngày sau:',
+        ],
+        list: [
+          'Mùng 1 đến mùng 7 Tết, tức ngày 6/2 đến 12/2.',
+          'Cuối tuần trong tháng Giêng, trong đó có 13 và 14/2.',
+          'Rằm tháng Giêng rơi vào thứ Bảy 20/2.',
+        ],
+      },
+      {
+        paragraphs: [
+          'Đây chỉ là suy đoán từ mùa lễ, không phải số liệu năm 2027. Nếu chọn ngày được thì bạn đi ngày giữa tuần, sau rằm cho thoáng. Dù cáp chạy suốt đêm trong tháng Giêng, người lớn tuổi vẫn nên đi ban ngày.',
+        ],
+      },
+      {
+        heading: 'Đường đi từ TP.HCM và chỗ gửi xe',
+        paragraphs: [
+          'Ô tô thường chạy cao tốc TP.HCM - Long Thành - Dầu Giây, theo quốc lộ 1 về hướng Xuân Lộc rồi rẽ theo biển chỉ dẫn vào khu cáp treo ở ấp Trung Sơn. Dịp Tết, đoạn Long Thành và quốc lộ 1 có thể chậm hơn ngày thường.',
+          'Khu cáp treo có chỗ giữ xe máy lẫn ô tô, nhưng mức phí và chỗ cho xe 29, 45 chỗ chưa thấy công bố nên đoàn đông nhớ gọi hỏi trước.',
+          'Lịch gợi ý cho gia đình có ông bà đi ngày thường:',
+        ],
+        table: {
+          head: [
+            'Giờ',
+            'Việc',
+          ],
+          rows: [
+            [
+              '5 giờ 30',
+              'Đón tại TP.HCM',
+            ],
+            [
+              '8 giờ 30',
+              'Đến chân núi, mua vé cáp',
+            ],
+            [
+              '9 đến 11 giờ',
+              'Lên chùa, lễ Phật, nghỉ',
+            ],
+            [
+              '11 giờ 30',
+              'Xuống núi, ăn trưa',
+            ],
+            [
+              '13 giờ',
+              'Quay về',
+            ],
+            [
+              '16 giờ trở đi',
+              'Tới TP.HCM, tùy giao thông',
+            ],
+          ],
+        },
+      },
+      {
+        paragraphs: [
+          'Dịp Tết hoặc cuối tuần tháng Giêng, bạn nên xuất phát sớm hơn chừng một giờ.',
+        ],
+      },
+      {
+        heading: 'Chọn xe theo số người',
+        table: {
+          head: [
+            'Số khách',
+            'Xe hợp',
+          ],
+          rows: [
+            [
+              '1 đến 3 khách',
+              'BMW 5 Series',
+            ],
+            [
+              '4 đến 6 khách',
+              'Kia Carnival, cửa lùa dễ cho ông bà lên xuống',
+            ],
+            [
+              '7 đến 12 khách',
+              'Ford Transit D’Car hoặc Hyundai Solati D’Car',
+            ],
+            [
+              'Đến khoảng 16',
+              'Ford Transit 16 chỗ',
+            ],
+            [
+              'Đoàn đến 29 chỗ',
+              'Thaco 29 chỗ',
+            ],
+            [
+              'Đoàn 45 đến 47 khách',
+              'Hyundai Universe 45 chỗ',
+            ],
+          ],
+        },
+      },
+      {
+        paragraphs: [
+          'Tuyến núi Chứa Chan chưa có trong bảng giá niêm yết nên HTH sẽ báo giá theo lịch trình của bạn. Giá năm 2027 của HTH đã gồm xe, tài xế, nhiên liệu, phí cầu đường và bảo hiểm hành khách, chưa gồm VAT. Ngày lễ giá sẽ được xác nhận trong báo giá, còn vé cáp treo bạn mua riêng tại quầy.',
+          'Bạn xem thêm bài [đi chùa đầu năm gần TP.HCM](/cam-nang/di-chua-dau-nam-gan-tphcm), [đi xe đường dài cùng ông bà và trẻ nhỏ](/cam-nang/di-da-lat-cung-ong-ba-va-tre-nho), [cách chọn xe theo số vali](/cam-nang/chon-xe-theo-so-vali) và dịch vụ [thuê xe theo ngày](/thue-xe-theo-ngay).',
+        ],
+      },
+      {
+        heading: 'Câu hỏi thường gặp',
+      },
+      {
+        heading: 'Núi Chứa Chan có cáp treo không?',
+        level: 3,
+        paragraphs: [
+          'Có, vé khứ hồi người lớn là 200.000 đồng theo thông báo tháng 3/2026 của khu du lịch. Nếu không đi hai lượt, bạn có thể mua riêng chiều lên hoặc chiều xuống.',
+        ],
+      },
+      {
+        heading: 'Núi Chứa Chan mấy giờ mở cửa?',
+        level: 3,
+        paragraphs: [
+          'Từ Chủ nhật đến thứ Năm, cáp chạy 6 giờ đến 17 giờ. Thứ Sáu, thứ Bảy, ngày lễ, Tết, tháng Giêng và một số ngày âm lịch thì chạy suốt 24 giờ.',
+        ],
+      },
+      {
+        heading: 'Chùa Gia Lào ở đâu?',
+        level: 3,
+        paragraphs: [
+          'Chùa nằm lưng chừng núi Chứa Chan, xã Xuân Lộc, Đồng Nai. Tên chính là chùa Bửu Quang, còn người hành hương quen gọi theo tên núi Gia Lào.',
+        ],
+      },
+      {
+        heading: 'Đi núi Chứa Chan trong ngày từ TP.HCM được không?',
+        level: 3,
+        paragraphs: [
+          'Được, miễn là bạn đi sớm và chọn cáp treo. Tổng thời gian ngồi xe khoảng 6 giờ, còn chừng bốn đến năm giờ ở núi.',
+          'Bạn gửi ngày đi, số người và điểm đón để HTH báo giá nhé. [Đặt xe đi núi Chứa Chan](/dat-xe).',
+        ],
+      },
+    ],
+    related: [
+      'di-toa-thanh-tay-ninh-tu-tphcm',
+    ],
+    routes: [],
+    vehicles: [
+      'ford-transit-16-cho',
+      'thaco-29-cho',
+      'hyundai-universe-45-cho',
+    ],
+  },
+  {
+    slug: 'ben-xe-mien-dong-moi-o-dau',
+    title: 'Bến xe Miền Đông mới ở đâu, đi bằng gì và đón người nhà ra sao?',
+    metaTitle: 'Bến xe Miền Đông mới ở đâu? Cách đi và gửi xe',
+    description: 'Bến xe Miền Đông mới ở 501 Hoàng Hữu Nam, cạnh ga metro Suối Tiên. Cách đi từ trung tâm, Tân Sơn Nhất, đón người nhà, gửi xe và ngày đông Tết.',
+    category: 'Tuyến đường',
+    minutes: 6,
+    published: '2026-12-28',
+    lead: 'Bến xe Miền Đông mới nằm ở số 501 Hoàng Hữu Nam, phường Long Bình, TP.HCM, ngay cạnh ga metro Bến xe Suối Tiên. Nếu tính từ chợ Bến Thành thì bến cách khoảng 22 km, còn từ sân bay Tân Sơn Nhất sang sẽ vào khoảng 24 km. Xuất phát từ khu vực trung tâm, cách dễ canh giờ nhất là bạn đi metro số 1.',
+    image: '/img/photos/v1/transit16/03-1600.webp',
+    imageAlt: 'Nhân viên lên xe Ford Transit 16 chỗ sau giờ làm ở Bình Dương',
+    sections: [
+      {
+        heading: 'Bến mới khác bến cũ thế nào?',
+        paragraphs: [
+          'Thực tế đây là hai bến xe riêng biệt. Bến cũ nằm trên đường Đinh Bộ Lĩnh, Bình Thạnh, còn bến mới lại nằm về phía đông thành phố và cách bến cũ khoảng 15 đến 20 km. Chỉ cần đi nhầm bến thôi là bạn rất dễ bị trễ xe.',
+          'Bến mới đi vào hoạt động từ tháng 10/2020, rồi đến tháng 10/2022 thì có thêm 79 tuyến xe khách được dời sang bến mới. Dù vậy, bến cũ hiện vẫn còn đón khách chứ chưa ngưng, vì dự báo Tết 2027 vẫn [tính riêng cho cả hai bến](https://tienphong.vn/tphcm-gia-ve-xe-khach-dip-tet-bien-dong-ra-sao-post1903608.tpo). Thế nên bạn đừng vội đoán bến theo tỉnh sắp đi, mà hãy xem kỹ trên vé ghi “Miền Đông mới” hay “Miền Đông”, hoặc gọi hỏi thẳng nhà xe cho chắc ăn.',
+        ],
+      },
+      {
+        heading: 'Từ trung tâm, sân bay và Bến xe Miền Tây đến bến',
+        paragraphs: [
+          'Những quãng đường trong bảng dưới đây được đo bằng công cụ chỉ đường trên bản đồ OpenStreetMap ngày 28/12/2026. Tất cả đều là số khoảng và chưa tính trường hợp kẹt xe trên đường.',
+        ],
+        table: {
+          head: [
+            'Điểm xuất phát',
+            'Đường bộ đến bến mới',
+            'Đi công cộng',
+            'Khi có nhiều đồ Tết',
+          ],
+          rows: [
+            [
+              'Chợ Bến Thành',
+              'khoảng 22 km',
+              'Metro số 1, đi thẳng đến ga cuối',
+              'Metro được nếu mỗi người một vali',
+            ],
+            [
+              'Sân bay Tân Sơn Nhất',
+              'khoảng 24 km',
+              'Xe buýt ra Bến Thành rồi đổi metro',
+              'Nên đi ô tô thẳng đến bến',
+            ],
+            [
+              'Bến xe Miền Tây',
+              'khoảng 31 km',
+              'Tuyến 60-1 đến ga Suối Tiên, đi bộ khoảng 300 m (theo tin tháng 2/2026)',
+              'Nên đi ô tô, chừa dư giờ',
+            ],
+          ],
+        },
+      },
+      {
+        paragraphs: [
+          'Đi metro số 1',
+          'Bạn lên tàu ở ga Bến Thành rồi đi thẳng đến ga cuối là ga Bến xe Suối Tiên, cả chặng tốn khoảng 30 phút. Xuống ga xong, bạn chỉ cần [đi bộ khoảng 300 m](https://tuoitre.vn/xe-buyt-ket-noi-khach-vao-ben-xe-mien-dong-moi-ngay-cang-thuan-tien-2026022411331613.htm) là tới bến.',
+          'Theo [lịch áp dụng từ 2/12/2026](https://cafef.vn/metro-ben-thanh-suoi-tien-tang-len-hon-250-chuyen-gio-chay-tau-keo-den-23h-dem-188261201214844986.chn), tàu chạy từ 5 giờ đến 22 giờ vào các ngày thứ Hai đến thứ Năm, còn từ thứ Sáu đến Chủ nhật sẽ kéo dài đến 23 giờ. Trường hợp xe của bạn đến bến sau khung giờ đó thì bạn nhớ tính phương án đi đường bộ.',
+          'Đi xe buýt',
+          'Tính đến tháng 2/2026, có các tuyến buýt kết nối bạn có thể xem qua như tuyến 67 chạy nối bến cũ với bến mới, tuyến 76 đi từ Long Phước, và tuyến 60-7 nối bến mới với Biên Hòa. Tuyến buýt vẫn có thể đổi theo thời gian, nên trước ngày đi bạn cứ tra lại một lượt cho chắc.',
+          'Từ Tân Sơn Nhất',
+          'Hiện chưa tìm thấy tuyến buýt nào được xác nhận là đi thẳng từ sân bay đến bến xe Miền Đông mới. Nếu bạn muốn đi công cộng thì hãy bắt xe buýt ra Bến Thành rồi đổi sang metro. Ở sân bay, ga T1 và T2 có tuyến 152, còn ga T3 có tuyến 109, nhưng giờ chạy và đường đi của hai tuyến này khác nhau. Với ai bay về muộn hoặc xách nhiều thùng hàng, đi thẳng bằng ô tô sẽ đỡ cực hơn.',
+        ],
+      },
+      {
+        heading: 'Ô tô đón, trả người nhà ở đâu?',
+        paragraphs: [
+          'Khi chạy xe đến bến, bạn cứ nhập địa chỉ 501 Hoàng Hữu Nam trên bản đồ. Do hiện chưa tìm được sơ đồ chính thức ghi rõ làn đón trả dành cho ô tô gia đình, lúc tới nơi bạn cứ nhìn biển chỉ dẫn và đi theo nhân viên bến hướng dẫn.',
+          'Có ba việc nhỏ giúp hai bên đỡ lạc nhau khi vào bến:',
+        ],
+        list: [
+          'Chốt trước một điểm hẹn cụ thể, chẳng hạn sảnh chính hoặc lối lên ga metro.',
+          'Hỏi người đi xe khách xem xe sẽ trả họ bên trong bến hay ngoài đường dẫn.',
+          'Gửi trước biển số ô tô cho người được đón, rồi chỉ cho xe vào khi họ đã lấy xong hết hành lý.',
+        ],
+        ordered: true,
+      },
+      {
+        paragraphs: [
+          'Còn nếu bạn cần xe chờ sẵn rồi chạy tiếp vài điểm khác, có thể xem thêm dịch vụ [thuê xe theo giờ có tài xế](/thue-xe-theo-gio). Riêng chuyến đi đến bến này, HTH sẽ báo giá theo lịch trình thực tế của bạn.',
+        ],
+      },
+      {
+        heading: 'Giá gửi xe ô tô ở bến',
+        paragraphs: [
+          'Bến có sẵn bãi gửi ô tô, bao gồm cả khu vực tầng hầm. Vì mức giá đang thu hiện chưa xác nhận được rõ, bạn nhớ nhìn bảng giá niêm yết ngay ở cổng bãi trước khi chạy vào gửi.',
+          'Nhiều trang trên mạng vẫn còn ghi mức 35.000 đồng mỗi 4 giờ cho xe đến 9 chỗ. Thật ra đó chỉ là mức tối đa ban hành năm 2018 áp dụng cho khu vực ngoài quận 1, 3, 5. Quy định này đã được thay từ ngày 16/1/2026 và TP.HCM [không còn áp giá trần mới](https://dantri.com.vn/bat-dong-san/chung-cu-the-sun-avenue-tang-phi-giu-xe-gan-gap-doi-cu-dan-phan-ung-20261009110210024.htm) đối với bãi xe ngoài ngân sách. Bởi vậy, bạn đừng dựa vào con số cũ đó để tính tiền gửi xe.',
+        ],
+      },
+      {
+        heading: 'Tết 2027 bến đông ngày nào?',
+        paragraphs: [
+          'Mùng 1 Tết rơi vào ngày 6/2/2027. Theo [dự báo được VOV đăng](http://vov.vn/xa-hoi/ben-xe-mien-tay-mien-dong-du-bao-hon-11-trieu-khach-dip-tet-dinh-mui-post1358712.vov), đợt phục vụ Tết kéo dài từ 27/1 đến 15/2. Riêng bến xe Miền Đông mới được dự báo khoảng 247.800 khách trong 20 ngày cao điểm, tăng khoảng 10% so với dịp Tết 2026.',
+          'Vào những ngày sát Tết, nhất là quanh 2/2 (26 tháng Chạp), [ngày bến dự báo đón khoảng 20.000 khách](https://dantri.com.vn/thoi-su/gia-ve-xe-khach-dip-tet-o-ben-xe-mien-dong-moi-co-the-tang-toi-da-60-20261214171956231.htm), bạn nên lưu ý mấy điểm sau:',
+        ],
+        list: [
+          'Nếu đồ đạc gọn nhẹ thì đi metro cho khỏe, tránh bị kẹt ở đoạn đường vào bến.',
+          'Nếu đi lần đầu, hãy trừ hao và đến bến sớm khoảng một giờ cho yên tâm.',
+          'Xem thêm bài [ngày nào dễ kẹt xe dịp Tết 2027](/cam-nang/tet-2027-ve-que-ngay-nao-do-ket-xe) để sắp giờ đi hợp lý hơn.',
+        ],
+      },
+      {
+        heading: 'Câu hỏi thường gặp',
+      },
+      {
+        heading: 'Bến xe Miền Đông mới gần ga metro nào?',
+        level: 3,
+        paragraphs: [
+          'Bến nằm gần ga Bến xe Suối Tiên, ga cuối của tuyến metro số 1. Từ ga bạn đi bộ khoảng 300 m là tới bến.',
+        ],
+      },
+      {
+        heading: 'Bến xe Miền Đông mới cách sân bay Tân Sơn Nhất bao nhiêu km?',
+        level: 3,
+        paragraphs: [
+          'Đường bộ từ sân bay tới bến vào khoảng 24 km. Thời gian chạy thực tế phụ thuộc vào chuyện kẹt xe, nên rơi vào chiều tan tầm hay ngày sát Tết bạn cần chừa dư giờ nhiều một chút.',
+        ],
+      },
+      {
+        heading: 'Bến xe Miền Đông cũ còn hoạt động không?',
+        level: 3,
+        paragraphs: [
+          'Vẫn còn, theo dự báo lượng khách Tết 2027 được công bố hồi tháng 12/2026. Vì nhiều tuyến đã chuyển sang bến mới nên trước khi đi bạn nhớ kiểm tra kỹ tên bến in trên vé.',
+        ],
+      },
+      {
+        heading: 'Đi metro ra bến xe mang theo vali được không?',
+        level: 3,
+        paragraphs: [
+          'Được, miễn là hành lý gọn nhẹ để bạn tự xách lên xuống ga không bị vướng. Trường hợp bạn mang nhiều thùng hàng hoặc đi cùng người lớn tuổi thì đi ô tô vẫn tiện hơn.',
+          'Nếu bạn bay về và cần đi tiếp, cứ xem thêm [xe đưa đón sân bay Tân Sơn Nhất](/dua-don-san-bay-tan-son-nhat) cùng [cách chọn xe theo số vali](/cam-nang/chon-xe-theo-so-vali). Còn khi muốn đi thẳng từ nhà hoặc sân bay, bạn chỉ cần gửi giờ đi, số người và số vali tại [gửi lịch trình cho HTH](/dat-xe).',
+        ],
+      },
+    ],
+    related: [
+      'ben-xe-mien-tay-cong-nao-gui-xe',
+      'ga-sai-gon-cong-nao-gui-xe-don-nguoi-than',
+      'tet-2027-ve-que-ngay-nao-do-ket-xe',
+    ],
+    routes: [
+      'sai-gon-di-binh-duong',
+    ],
+    vehicles: [
+      'kia-carnival',
+      'ford-transit-16-cho',
+    ],
+  },
+  {
+    slug: 'cau-rach-mieu-2-xe-nao-duoc-di',
+    title: 'Cầu Rạch Miễu 2: xe nào được đi và về Bến Tre ra sao?',
+    metaTitle: 'Cầu Rạch Miễu 2 xe nào được đi? Đường về Bến Tre Tết',
+    description: 'Cầu Rạch Miễu 2 thông xe từ 19/8/2025, chỉ cho ô tô và xe máy. Xem đường đi từ TP.HCM về Bến Tre, phí cầu cũ và điểm hay kẹt dịp Tết 2027.',
+    category: 'Tuyến đường',
+    minutes: 5,
+    published: '2026-12-28',
+    lead: 'Cầu Rạch Miễu 2 đã thông xe và được sử dụng từ ngày 19/8/2025. Ô tô và xe máy được lên cầu, còn xe đạp, xe đạp điện, xích lô, xe lăn, xe kéo và xe chuyên dùng thì không. Từ TP.HCM, bạn chạy cao tốc đi Trung Lương, tới ngã tư Đồng Tâm rồi rẽ vào đường dẫn cầu về Bến Tre.',
+    image: '/img/photos/v1/solati/hero.webp',
+    imageAlt: 'Hyundai Solati D’Car bên hồ lúc hoàng hôn',
+    sections: [
+      {
+        heading: 'Cầu Rạch Miễu 2 cho xe nào đi, cấm xe nào?',
+        paragraphs: [
+          'Bạn xem nhanh loại xe được qua cầu theo [phương án tổ chức giao thông trên VnExpress](https://vnexpress.net/phuong-an-xe-chay-qua-cau-rach-mieu-2-4928380.html) đăng ngày 18/8/2025 và [hướng dẫn phân làn trên Báo Đồng Tháp](https://baodongthap.vn/huong-dan-phan-lan-luu-thong-qua-cau-rach-mieu-2-va-cau-my-tho-a124764.html):',
+        ],
+        table: {
+          head: [
+            'Loại phương tiện',
+            'Được lên cầu?',
+            'Cần nhớ',
+          ],
+          rows: [
+            [
+              'Ô tô',
+              'Được',
+              'Đi theo biển phân làn',
+            ],
+            [
+              'Xe máy',
+              'Được',
+              'Đi làn bên phải, chung làn với ô tô',
+            ],
+            [
+              'Xe đạp, xe đạp điện, xích lô, xe lăn, xe kéo',
+              'Không',
+              'Rẽ xuống đường dân sinh ở Lộ Ngang',
+            ],
+            [
+              'Xe chuyên dùng',
+              'Không',
+              'Không qua cầu',
+            ],
+          ],
+        },
+      },
+      {
+        paragraphs: [
+          'Hai nguồn trên đều không nêu hạn chế riêng đối với xe 16, 29 hay 45 chỗ. Dù vậy, lúc đi thực tế bạn vẫn lấy biển tạm ở hiện trường làm căn cứ sau cùng, nhất là vào ngày lễ.',
+        ],
+      },
+      {
+        heading: 'Tốc độ trên cầu là bao nhiêu?',
+        paragraphs: [
+          'Tuyến cầu này được thiết kế với [vận tốc 80 km/h](https://vneconomy.vn/cau-rach-mieu-2-se-khanh-thanh-vao-ngay-19-8-2025.htm). Bạn nhớ rằng đây là thông số thiết kế, không phải mức tối đa ghi trên biển báo. Do chưa tìm thấy thông báo công bố tốc độ cho phép riêng của cầu, tài xế cứ chạy theo biển đặt trên đường.',
+        ],
+      },
+      {
+        heading: 'Đi từ TP.HCM về Bến Tre qua cầu nào?',
+        paragraphs: [
+          'Toàn tuyến Rạch Miễu 2 dài khoảng 17,6 km, bắt đầu ở ngã tư Đồng Tâm ngay chỗ quốc lộ 1 gặp đường tỉnh 870 và nối vào quốc lộ 60 gần cầu Hàm Luông. Khi xem bản đồ, bạn lưu ý Bến Tre nay thuộc tỉnh Vĩnh Long, còn đầu cầu phía Tiền Giang cũ thuộc tỉnh Đồng Tháp.',
+          'Đi theo hướng mới thì lộ trình khá gọn:',
+        ],
+        list: [
+          'Từ TP.HCM, bạn theo cao tốc TP.HCM - Trung Lương.',
+          'Tới ngã tư Đồng Tâm, bạn rẽ vào đường dẫn cầu Rạch Miễu 2.',
+          'Qua khỏi cầu, xe đi tiếp ra quốc lộ 60.',
+        ],
+        ordered: true,
+      },
+      {
+        paragraphs: [
+          'Đường cũ vẫn dùng được, tức là bạn đi hướng Mỹ Tho rồi qua cầu Rạch Miễu trên quốc lộ 60. Theo [trang tuyến đường của HTH](/tuyen-duong/sai-gon-di-my-tho-ben-tre), TP.HCM đi Bến Tre khoảng 85 km, mất khoảng 1 giờ 30 đến 2 giờ nếu đường thoáng.',
+        ],
+        table: {
+          head: [
+            'Bạn đi đâu',
+            'Cầu nên xem trước',
+            'Lý do',
+          ],
+          rows: [
+            [
+              'Phía cầu Hàm Luông, đi sâu vào Bến Tre',
+              'Rạch Miễu 2',
+              'Đường dẫn ra gần cầu Hàm Luông',
+            ],
+            [
+              'Trung tâm Bến Tre hoặc khu Châu Thành gần quốc lộ 60',
+              'So cả hai trên bản đồ',
+              'Tùy điểm đến và tình hình kẹt',
+            ],
+            [
+              'Ngã tư Đồng Tâm đang ùn',
+              'Rạch Miễu cũ',
+              'Tránh được nút đang đông',
+            ],
+          ],
+        },
+      },
+      {
+        heading: 'Cầu Rạch Miễu cũ còn thu phí không?',
+        paragraphs: [
+          'Lần kiểm tin ngày 28/12/2026 vẫn chưa thấy thông báo dừng thu phí cầu cũ. Trước đó, trạm từng được [dự kiến dừng vào cuối tháng 9/2026](https://dttc.sggp.org.vn/bot-cau-rach-mieu-dung-thu-phi-sau-17-nam-hoat-dong-post134186.html). Thế nhưng ngày 5/10/2026, phía doanh nghiệp thu phí cho [VOV biết trạm vẫn hoạt động](http://vov.vn/xa-hoi/chua-xac-dinh-thoi-diem-dung-thu-phi-bot-cau-rach-mieu-post1339058.vov) và chưa có thời điểm kết thúc; phương án tài chính đang được tính lại vì lượng xe qua cầu cũ giảm.',
+          'Nếu định đi cầu cũ, bạn nhớ giữ đủ số dư trong tài khoản thu phí không dừng cho khỏi vướng. Các trạm khác trên tuyến có sẵn trong bài [trạm thu phí quanh TP.HCM](/cam-nang/tram-thu-phi-quanh-tphcm).',
+        ],
+      },
+      {
+        heading: 'Tết 2027 kẹt ở đâu và đi giờ nào?',
+        paragraphs: [
+          'Chỗ cần để ý nhất nằm ở ngã tư Đồng Tâm chứ không riêng mặt cầu. Hồi [Tết Dương lịch 2026](https://tuoitre.vn/cau-rach-mieu-thoat-canh-ket-xe-nga-tu-dong-tam-un-u-20260101095727701.htm), nút giao này ùn ở mọi hướng, nặng nhất từ phía cao tốc, trong khi cầu cũ lại thông thoáng. Đến [Tết Bính Ngọ 2026](https://baodongthap.vn/giao-thong-thong-suot-nguoi-dan-ve-que-don-tet-thuan-loi-a236862.html) cũng có lúc ùn ứ, nên người đi đường được khuyên cân nhắc qua cầu cũ.',
+          'Đừng tính đến cầu vượt tại ngã tư Đồng Tâm trong Tết này, vì tin tháng 9/2026 cho biết [dự án kéo dài đến năm 2027](https://baoxaydung.vn/bo-sung-nut-giao-cau-vuot-nga-tu-dong-tam-vao-du-an-cau-rach-mieu-2-192260912082531031.htm).',
+          'Theo tin ngày 15/10/2026, [đường tỉnh 870 đoạn từ ngã tư Đồng Tâm đến cầu Xoài Hột đang sửa mặt đường](https://baodongthap.vn/han-che-giao-thong-duong-dan-cau-rach-mieu-de-sua-chua-mat-duong-dt-870-a246259.html) và hạn chế xe tải từ 3 trục. Tin này không nêu rõ ngày xong, bạn kiểm lại trước khi đi.',
+          'Mùng 1 Tết rơi vào thứ Bảy, ngày 6/2/2027. Mấy gợi ý sau giúp bạn chủ động tính giờ, không phải dự báo giao thông:',
+        ],
+        list: [
+          'Nếu gia đình sắp xếp được thì bạn nên về trước ngày 3/2 cho nhẹ đường.',
+          'Đi vào các ngày 3 đến 5/2 (27 đến 29 tháng Chạp), bạn hãy rời TP.HCM trước khi trời sáng và chừa thêm ít nhất 1 đến 2 giờ.',
+          'Mở bản đồ kiểm tra trước khi tới Trung Lương để chọn cầu, vì qua đoạn đó rồi khó đổi hướng.',
+          'Lượt chạy vào lại TP.HCM sau Tết cũng nên tránh buổi chiều.',
+        ],
+      },
+      {
+        paragraphs: [
+          'Đọc thêm [ngày nào dễ kẹt xe khi về quê Tết 2027](/cam-nang/tet-2027-ve-que-ngay-nao-do-ket-xe).',
+        ],
+      },
+      {
+        heading: 'Đi xe có tài xế về Bến Tre giá bao nhiêu?',
+        paragraphs: [
+          'Dưới đây là bảng giá năm 2027 của HTH cho chuyến TP.HCM - Mỹ Tho hoặc Bến Tre đi về trong ngày:',
+        ],
+        table: {
+          head: [
+            'Loại xe',
+            '1 ngày',
+          ],
+          rows: [
+            [
+              'Kia Carnival',
+              '3.200.000đ',
+            ],
+            [
+              'Transit D’Car',
+              '2.800.000đ',
+            ],
+            [
+              'Solati D’Car',
+              '3.200.000đ',
+            ],
+            [
+              'Thaco 29 chỗ',
+              '4.000.000đ',
+            ],
+            [
+              'Universe 45 chỗ',
+              '5.000.000đ',
+            ],
+          ],
+        },
+      },
+      {
+        paragraphs: [
+          'Giá đã gồm xe, tài xế, nhiên liệu, phí cầu đường và bảo hiểm hành khách, chưa gồm VAT. Dịp lễ Tết, giá được xác nhận trong báo giá. Với chuyến một chiều hay ở lại qua đêm, HTH sẽ báo giá theo lịch trình, và HTH không cho thuê xe tự lái.',
+          'Lúc đặt xe, bạn gửi sẵn địa chỉ đến nơi ở Bến Tre, số người, số vali và giờ muốn có mặt để chọn cầu phù hợp trước khi chạy. Bạn tham khảo thêm bài [thuê xe đi miền Tây từ TP.HCM](/cam-nang/thue-xe-di-mien-tay-tu-tphcm) và [đi Bến Tre chơi gì](/cam-nang/di-ben-tre-tu-tphcm-choi-gi).',
+        ],
+      },
+      {
+        heading: 'Câu hỏi thường gặp',
+      },
+      {
+        heading: 'Cầu Rạch Miễu 2 thông xe chưa?',
+        level: 3,
+        paragraphs: [
+          'Cầu đã thông xe rồi bạn nhé, được đưa vào sử dụng từ ngày 19/8/2025.',
+        ],
+      },
+      {
+        heading: 'Cầu Rạch Miễu 2 có cho xe máy đi không?',
+        level: 3,
+        paragraphs: [
+          'Có, xe máy chạy làn bên phải, chung làn với ô tô. Xe đạp và xe đạp điện thì không được lên cầu.',
+        ],
+      },
+      {
+        heading: 'Xe 45 chỗ đi cầu Rạch Miễu 2 được không?',
+        level: 3,
+        paragraphs: [
+          'Phương án giao thông lúc thông xe cho ô tô qua cầu và không nêu hạn chế riêng cho xe khách. Tài xế vẫn cần xem biển báo tại hiện trường vào ngày đi.',
+        ],
+      },
+      {
+        heading: 'Qua cầu Rạch Miễu 2 có mất phí không?',
+        level: 3,
+        paragraphs: [
+          'Các nguồn đã xem không nêu trạm thu phí nào cho cầu Rạch Miễu 2. Cầu Rạch Miễu cũ thì vẫn thu phí theo tin đầu tháng 10/2026.',
+          'Cần báo giá cho đúng ngày về quê, bạn cứ [gửi lịch trình cho HTH](/dat-xe).',
+        ],
+      },
+    ],
+    related: [
+      'di-ben-tre-tu-tphcm-choi-gi',
+      'tram-thu-phi-quanh-tphcm',
+      'tet-2027-ve-que-ngay-nao-do-ket-xe',
+    ],
+    routes: [
+      'sai-gon-di-my-tho-ben-tre',
+    ],
+    vehicles: [
+      'kia-carnival',
+      'ford-transit-16-cho',
+    ],
+  },
+  {
+    slug: 'ga-sai-gon-cong-nao-gui-xe-don-nguoi-than',
+    title: 'Ga Sài Gòn: đi cổng nào, gửi ô tô ở đâu, đón người thân ra sao?',
+    metaTitle: 'Ga Sài Gòn: cổng nào, gửi ô tô, đón người thân',
+    description: 'Ga Sài Gòn ở 01 Nguyễn Thông. Xem hai cổng, giá gửi ô tô tham khảo, cách đón người thân, đường đi Tân Sơn Nhất và các ngày tàu Tết 2027.',
+    category: 'Tuyến đường',
+    minutes: 5,
+    published: '2026-12-28',
+    lead: 'Nếu đi ô tô đến ga Sài Gòn ở số 01 Nguyễn Thông, phường Nhiêu Lộc, TP.HCM (Quận 3 cũ), bạn vào cổng chính trên đường Nguyễn Thông và hẹn người thân ngay ở cổng này. Giá gửi ô tô tham khảo là 20.000 đồng cho khoảng 1 giờ, theo các trang bán vé tàu, chưa phải giá nhà ga công bố.',
+    image: '/img/photos/v1/transitdcar/11-1600.webp',
+    imageAlt: 'Khoang khách Ford Transit D’Car lúc hoàng hôn',
+    sections: [
+      {
+        heading: 'Ga Sài Gòn đi cổng nào?',
+        paragraphs: [
+          'Địa chỉ 01 Nguyễn Thông được [VinWonders ghi theo tên phường mới](https://vinwonders.com/vi/wonderpedia/news/ga-sai-gon/). Riêng về lối ra vào, một trang của đại lý vé, không phải trang chính thức của nhà ga, mô tả hai lối sau:',
+        ],
+        table: {
+          head: [
+            'Cổng',
+            'Vị trí',
+            'Nên dùng khi',
+          ],
+          rows: [
+            [
+              'Cổng 1, cổng chính',
+              '01 Nguyễn Thông',
+              'Đi ô tô, đón trả khách, hẹn người nhà',
+            ],
+            [
+              'Cổng 2, cổng phụ',
+              'Đầu hầm chui đường Cách Mạng Tháng 8',
+              'Đi xe máy từ phía Cách Mạng Tháng 8, sau khi đã hỏi lại lối vào',
+            ],
+          ],
+        },
+      },
+      {
+        paragraphs: [
+          'Hiện vẫn chưa có nguồn chính thức nào nói rõ ô tô 16 chỗ được dừng ở đâu và trong bao lâu, nên khi tới nơi bạn làm theo biển báo và sự hướng dẫn của bảo vệ. Lúc đặt xe công nghệ hay gọi taxi cũng vậy, bạn nhớ ghi rõ “cổng 1, Nguyễn Thông” để tài xế chạy thẳng đúng chỗ, khỏi chạy nhầm sang lối kia.',
+        ],
+      },
+      {
+        heading: 'Gửi ô tô ở ga Sài Gòn giá bao nhiêu?',
+        paragraphs: [
+          'Các mức giá dưới đây lấy từ trang của đại lý vé tàu, xem ngày 28/12/2026. Vì chưa thấy bảng giá do nhà ga công bố, bạn chỉ nên xem đây là số tham khảo rồi hỏi lại trực tiếp tại bãi cho chắc.',
+        ],
+        table: {
+          head: [
+            'Thời gian gửi ô tô',
+            'Giá tham khảo',
+          ],
+          rows: [
+            [
+              'Ra vào trong khoảng 1 giờ',
+              '20.000 đồng',
+            ],
+            [
+              'Một buổi',
+              '50.000 đồng',
+            ],
+            [
+              'Một ngày',
+              '100.000 đồng',
+            ],
+          ],
+        },
+      },
+      {
+        paragraphs: [
+          'Giờ mở cửa bãi xe cũng chưa chắc chắn, bởi nơi ghi từ 4 giờ đến 22 giờ, nơi ghi mở từ 2 giờ. Nếu bạn cần gửi xe qua đêm hoặc ra đón chuyến tàu về lúc rạng sáng, hãy gọi tổng đài ga Sài Gòn 1900 1520 để hỏi trước, đừng mặc định là bãi mở cả đêm.',
+        ],
+      },
+      {
+        heading: 'Đón người thân ở ga Sài Gòn thế nào?',
+        paragraphs: [
+          'Bạn làm lần lượt theo mấy bước dưới đây:',
+        ],
+        list: [
+          'Xin trước từ người đi tàu mã tàu, số toa và số điện thoại để tiện liên lạc khi tàu tới.',
+          'Xem giờ đến ghi trên vé, sau đó kiểm tra lại tại dsvn.vn hoặc gọi tổng đài trước khi rời nhà, vì tàu đường dài có thể đến lệch giờ.',
+          'Hẹn một điểm cụ thể ngay ở cổng 1, chứ đừng hẹn chung chung là “trước ga”.',
+          'Nếu nhà có người lớn tuổi hoặc mang theo nhiều thùng đồ, bạn cử một người vào đón, còn một người ở ngoài giữ xe.',
+          'Trong trường hợp chưa chắc chỗ dừng, bạn nên gửi xe vào bãi thay vì đứng chờ dưới lòng đường.',
+        ],
+        ordered: true,
+      },
+      {
+        paragraphs: [
+          'Khi đặt xe đón, bạn gửi trước giờ tàu đến, số người đi, số thùng hành lý và địa chỉ về. Còn phần phí chờ nếu tàu trễ, bạn nhớ hỏi kỹ HTH ngay lúc đặt.',
+        ],
+      },
+      {
+        heading: 'Từ ga Sài Gòn đi Tân Sơn Nhất và trung tâm',
+        paragraphs: [
+          'Tuy ga nằm ngay trong nội thành, thời gian chạy ra sân bay Tân Sơn Nhất vẫn thay đổi khá nhiều tùy theo giờ cao điểm. Hiện chưa có con số chính thức cho quãng từ ga đến Tân Sơn Nhất, nên bạn mở bản đồ xem đúng khung giờ định đi và chừa ít nhất 45 phút, còn rơi vào tuần Tết thì nên dự phòng lâu hơn nữa. Cũng đừng đặt vé máy bay sát giờ tàu đến.',
+          'Nếu muốn về khu chợ Bến Thành hay Quận 1 cũ, đi taxi hoặc xe công nghệ là cách ít phải đổi chuyến. Khi cần nối chuyến bay với chuyến tàu, bạn đi thẳng bằng ô tô cho gọn.',
+          'HTH sẽ báo giá đón ở ga theo đúng lịch trình của bạn. Trường hợp đoàn cần xe chạy nhiều điểm trong nội thành sau khi xuống tàu, bạn tham khảo bảng giá nửa ngày (4 đến 5 giờ) năm 2027 dưới đây:',
+        ],
+        table: {
+          head: [
+            'Loại xe',
+            'Nửa ngày',
+          ],
+          rows: [
+            [
+              'Kia Carnival',
+              '1.900.000đ',
+            ],
+            [
+              'Transit D’Car',
+              '1.900.000đ',
+            ],
+            [
+              'Solati D’Car',
+              '2.000.000đ',
+            ],
+          ],
+        },
+      },
+      {
+        paragraphs: [
+          'Giá này đã gồm xe, tài xế, nhiên liệu, phí cầu đường và bảo hiểm hành khách, chưa gồm VAT. Thời gian thuê tối thiểu là 4 giờ, còn nếu đi vào ngày lễ thì giá sẽ được xác nhận cụ thể trong báo giá.',
+        ],
+      },
+      {
+        heading: 'Tàu Tết 2027: ngày nào đông?',
+        paragraphs: [
+          'Mùng 1 Tết rơi vào ngày 6/2/2027. Đợt chạy tàu Tết kéo dài [từ 23/1 đến 25/2/2027](https://nhandan.vn/ga-sai-gon-mo-he-thong-ban-ve-tau-tet-dinh-mui-2027-post986616.html), và vé đã được mở bán từ ngày 5/9/2026.',
+          'Theo [tin ngày 23/12/2026 trên SGGP](https://www.sggp.org.vn/duong-sat-giam-toi-80-gia-ve-tau-tet-chieu-vang-khach-bo-sung-27000-cho-post888151.html), lịch các ngày cao điểm như sau:',
+        ],
+        table: {
+          head: [
+            'Chiều đi',
+            'Ngày cao điểm cơ bản đã hết vé',
+          ],
+          rows: [
+            [
+              'Ga Sài Gòn đi các tỉnh phía Bắc',
+              '27/1 đến 3/2/2027',
+            ],
+            [
+              'Trở lại phía Nam sau Tết',
+              '9/2 đến 13/2/2027',
+            ],
+          ],
+        },
+      },
+      {
+        paragraphs: [
+          'Từ ngày 22/12, ngành đường sắt bổ sung khoảng 27.000 chỗ. Trong kỳ nghỉ Tết có thêm tàu Sài Gòn đi Nha Trang và Tam Kỳ. Tình trạng chỗ trống thay đổi từng ngày nên bạn xem trực tiếp trên dsvn.vn, đừng mua lại vé trôi nổi trên mạng.',
+          'Phí trả vé ngày cao điểm là 30%; vé cá nhân phải làm thủ tục trước giờ tàu chạy ít nhất 24 giờ, còn vé tập thể là 48 giờ, theo [Sài Gòn Giải Phóng Đầu tư Tài chính](https://dttc.sggp.org.vn/ga-sai-gon-mo-ban-300000-ve-tau-tet-dinh-mui-2027-post137284.html). Vào những ngày đông này, bạn nhớ đi ra ga sớm hơn thường lệ. Gợi ý của bài là có mặt trước giờ tàu khoảng 1 giờ và chưa tính thời gian kẹt đường.',
+          'Nếu cả nhà không còn vé đúng ngày muốn đi, bạn có thể xem phương án [xe riêng theo tuyến](/tuyen-duong) và [ngày dễ kẹt xe dịp Tết](/cam-nang/tet-2027-ve-que-ngay-nao-do-ket-xe). Trường hợp có chuyến bay nối tiếp thì xem [xe đưa đón sân bay Tân Sơn Nhất](/dua-don-san-bay-tan-son-nhat), còn đoàn đi nhiều vali nên đọc thêm [cách chọn xe theo số vali](/cam-nang/chon-xe-theo-so-vali).',
+        ],
+      },
+      {
+        heading: 'Câu hỏi thường gặp',
+      },
+      {
+        heading: 'Ga Sài Gòn có chỗ gửi xe ô tô không?',
+        level: 3,
+        paragraphs: [
+          'Có. Giá gửi ô tô tham khảo ở ga Sài Gòn là 20.000 đồng cho khoảng 1 giờ, theo các trang bán vé tàu. Khi đến nơi, bạn nhớ hỏi lại giá và chỗ trống thực tế tại bãi.',
+        ],
+      },
+      {
+        heading: 'Ga Sài Gòn có giữ xe qua đêm không?',
+        level: 3,
+        paragraphs: [
+          'Một số trang cho biết bãi có nhận, giá khoảng 100.000 đồng cho một ngày đối với ô tô. Tuy nhiên giờ đóng mở giữa các nguồn đang không khớp nhau, nên bạn hãy gọi 1900 1520 để hỏi trước khi mang xe tới gửi.',
+        ],
+      },
+      {
+        heading: 'Ga Sài Gòn cổng 2 ở đâu?',
+        level: 3,
+        paragraphs: [
+          'Cổng phụ này được ghi nằm ở đầu hầm chui đường Cách Mạng Tháng 8. Nếu đi ô tô hoặc hẹn đón người thân, bạn dùng cổng chính số 01 Nguyễn Thông cho dễ tìm.',
+        ],
+      },
+      {
+        heading: 'Vé tàu Tết 2027 từ ga Sài Gòn còn không?',
+        level: 3,
+        paragraphs: [
+          'Theo tin ngày 23/12/2026, vé cao điểm đi phía Bắc từ 27/1 đến 3/2/2027 cơ bản đã hết. Dù vậy, bạn vẫn nên kiểm tra lại trên dsvn.vn vì có thể còn chỗ lẻ hoặc chặng ngắn.',
+          'Cần xe đón ở ga hoặc nối ra sân bay, bạn [gửi lịch trình cho HTH](/dat-xe).',
+        ],
+      },
+    ],
+    related: [
+      'ben-xe-mien-dong-moi-o-dau',
+      'hang-nao-bay-ga-nao-tan-son-nhat',
+      'tet-2027-ve-que-ngay-nao-do-ket-xe',
+    ],
+    routes: [],
+    vehicles: [
+      'kia-carnival',
+      'ford-transit-16-cho',
+    ],
+  },
+  {
+    slug: 'ben-xe-mien-tay-cong-nao-gui-xe',
+    title: 'Bến xe Miền Tây: cổng vào, đường đi và chỗ gửi xe',
+    metaTitle: 'Bến xe Miền Tây: địa chỉ, cổng vào, đường đi, gửi xe',
+    description: 'Bến xe Miền Tây ở 395 Kinh Dương Vương, có cổng 1 và cổng 2. Đường đi từ sân bay, trung tâm, chuyện gửi ô tô và ngày đông khách Tết 2027.',
+    category: 'Tuyến đường',
+    minutes: 4,
+    published: '2026-12-28',
+    lead: 'Bến xe Miền Tây nằm ở số 395 Kinh Dương Vương, phường An Lạc, TP.HCM (địa chỉ cũ ghi quận Bình Tân), có cổng 1 và cổng 2 đều trên đường Kinh Dương Vương. Từ sân bay Tân Sơn Nhất sang bến khoảng 11 km, còn từ chợ Bến Thành qua khoảng 10 km.',
+    image: '/img/photos/v1/bus29/07-1600.webp',
+    imageAlt: 'Ghế cạnh cửa sổ xe Thaco 29 chỗ, ngoài là đồng lúa',
+    sections: [
+      {
+        heading: 'Địa chỉ, điện thoại và cổng vào',
+        paragraphs: [
+          'Trên [trang của bến](https://bxmt.com.vn/vi/cac-tuyen-xe-bus.html) có ghi địa chỉ 395 Kinh Dương Vương cùng tổng đài 1900 7373, còn [bản đồ Vietmap](https://tools.vietmap.vn/live/ban-do-3d/ho-chi-minh/ben-xe-mien-tay) thể hiện rõ hai cổng số 1, số 2 và ba điểm đón taxi.',
+          'Chưa tìm được thông báo chính thức ghi cổng nào dành cho xe gia đình đón, trả khách. Vậy nên bạn đừng chỉ hẹn “ở cổng bến” kẻo dễ đứng lệch chỗ. Hãy chụp biển số cổng gửi cho nhau, hoặc hẹn tại sảnh chính chỗ quầy vé. Trên vé thường ghi sẵn quầy hoặc bến đậu, bạn đối chiếu trước khi đi vào.',
+        ],
+      },
+      {
+        heading: 'Đi đến bến từ sân bay và trung tâm',
+        paragraphs: [
+          'Quãng đường dưới đây được đo bằng công cụ chỉ đường trên bản đồ OpenStreetMap ngày 28/12/2026, là số khoảng và chưa tính kẹt xe.',
+        ],
+        table: {
+          head: [
+            'Điểm xuất phát',
+            'Quãng đường',
+            'Đi xe buýt',
+            'Đi ô tô',
+          ],
+          rows: [
+            [
+              'Chợ Bến Thành',
+              'khoảng 10 km',
+              'Tuyến 39, khoảng 55 phút',
+              'Theo trục Võ Văn Kiệt, Kinh Dương Vương',
+            ],
+            [
+              'Sân bay Tân Sơn Nhất',
+              'khoảng 11 km',
+              'Đổi xe ở Bến Thành',
+              'Đi thẳng, không phải đổi xe',
+            ],
+            [
+              'Bến xe Miền Đông mới',
+              'khoảng 31 km',
+              'Tuyến 60-1 từ ga Suối Tiên (theo tin tháng 2/2026)',
+              'Nên chừa dư giờ để nối chuyến',
+            ],
+          ],
+        },
+      },
+      {
+        paragraphs: [
+          'Từ trung tâm thành phố',
+          'Từ khu Bến Thành, bạn bắt tuyến 39 ở bến xe buýt Sài Gòn đến Bến xe Miền Tây, mỗi lượt khoảng 55 phút theo danh sách của bến. Tuyến 102 cũng nối hai đầu này nhưng lâu hơn, khoảng 80 phút.',
+          'Từ sân bay Tân Sơn Nhất',
+          'Cách đi buýt kiểm tra được là chia hai chặng: từ ga T1 hoặc T2, bạn lên tuyến 152 về Bến Thành (tuyến nội tỉnh được [miễn vé trong năm 2027](https://tuoitre.vn/tphcm-tiep-tuc-mien-phi-di-xe-buyt-nam-2027-100261209144503416.htm)), chạy [từ 5 giờ 15 đến 19 giờ](https://tuoitre.vn/nld/dieu-chinh-6-tuyen-xe-buyt-tro-gia-tai-tphcm-tu-dau-nam-2026-196260110184810179.htm), rồi đổi sang tuyến 39. Ga T3 đi lối khác, bạn hỏi tuyến ngay tại ga. Tính cả chờ, nên chừa ít nhất 2 giờ.',
+          'Nếu bay về sau 19 giờ, có nhiều vali hay đi cùng người lớn tuổi, đi ô tô thẳng đến bến cho đỡ mệt. Xem [từ sân bay về trung tâm mất bao lâu](/cam-nang/tan-son-nhat-ve-trung-tam-mat-bao-lau) và [cách đón khách ở Tân Sơn Nhất](/cam-nang/don-khach-san-bay-tan-son-nhat).',
+        ],
+      },
+      {
+        heading: 'Gửi xe ô tô ở bến xe Miền Tây',
+        paragraphs: [
+          'Bến có cả bãi giữ xe máy lẫn ô tô, nhưng giá ô tô đang thu chưa xác nhận được từ nguồn chính thức nên bài này không nêu con số. Trước khi giao chìa khóa, bạn nên:',
+        ],
+        list: [
+          'Đọc bảng giá niêm yết tại bãi, hỏi rõ tính theo lượt hay theo giờ.',
+          'Hỏi riêng giá qua đêm và giá ngày Tết.',
+          'Chỉ gửi trong bãi của bến, không đi theo người đứng đường mời gửi xe.',
+        ],
+        ordered: true,
+      },
+      {
+        paragraphs: [
+          'Lưu ý khi đọc trang khác: mức trần giữ xe năm 2018 của thành phố đã được thay từ 16/1/2026, và hiện [không còn giá trần mới](https://dantri.com.vn/bat-dong-san/chung-cu-the-sun-avenue-tang-phi-giu-xe-gan-gap-doi-cu-dan-phan-ung-20261009110210024.htm) cho bãi xe ngoài ngân sách.',
+        ],
+      },
+      {
+        heading: 'Ngày nào đông nhất trước Tết 2027?',
+        paragraphs: [
+          'Mùng 1 Tết rơi vào ngày 6/2/2027. Theo [dự báo đăng trên VOV](http://vov.vn/xa-hoi/ben-xe-mien-tay-mien-dong-du-bao-hon-11-trieu-khach-dip-tet-dinh-mui-post1358712.vov), cao điểm ở bến kéo dài từ 1/2 đến 4/2 (25 đến 28 tháng Chạp), đông nhất vào 3/2 với khoảng 76.500 khách, gần 2,4 lần ngày thường. Giá vé các tuyến miền Tây được phép kê khai tăng không quá 40%.',
+        ],
+        table: {
+          head: [
+            'Ngày đi',
+            'Mức độ theo dự báo',
+            'Nên làm',
+          ],
+          rows: [
+            [
+              'Trước 1/2',
+              'Chưa vào cao điểm',
+              'Vẫn nên mua vé trước',
+            ],
+            [
+              '1/2 đến 4/2',
+              'Cao điểm',
+              'Đến sớm, hạn chế cho ô tô chờ lâu trước cổng',
+            ],
+            [
+              '3/2',
+              'Đông nhất',
+              'Đổi ngày nếu được',
+            ],
+          ],
+        },
+      },
+      {
+        paragraphs: [
+          'Xem thêm [chọn ngày về quê để đỡ kẹt xe](/cam-nang/tet-2027-ve-que-ngay-nao-do-ket-xe) để dễ sắp lịch.',
+        ],
+      },
+      {
+        heading: 'Đi nhóm 6 đến 12 người: đón ở bến hay đi thẳng về quê?',
+        paragraphs: [
+          'Đi xe khách thì cả nhóm phải ra bến, chờ tới giờ, lên xe rồi xuống đầu tỉnh lại tìm xe về nhà. Còn xe thuê riêng đón tại nhà hoặc sân bay và trả đúng địa chỉ. Đổi lại, tiền thuê thường cao hơn vé xe khách, nên đi một hai người thì xe khách vẫn hợp hơn.',
+          'Ví dụ giá HTH tuyến đi Cần Thơ trong ngày:',
+        ],
+        table: {
+          head: [
+            'Loại xe',
+            '1 ngày',
+          ],
+          rows: [
+            [
+              'Kia Carnival',
+              '4.500.000đ',
+            ],
+            [
+              'Solati D’Car',
+              '4.800.000đ',
+            ],
+            [
+              'Thaco 29 chỗ',
+              '6.000.000đ',
+            ],
+          ],
+        },
+      },
+      {
+        paragraphs: [
+          'Giá đã gồm xe, tài xế, nhiên liệu, phí cầu đường và bảo hiểm hành khách, chưa gồm VAT. Ngày lễ, Tết được xác nhận trong báo giá, còn điểm đến khác HTH báo giá theo lịch trình. Xem thêm [tuyến Sài Gòn đi Cần Thơ](/tuyen-duong/sai-gon-di-can-tho) và [thuê xe đi miền Tây](/cam-nang/thue-xe-di-mien-tay-tu-tphcm).',
+        ],
+      },
+      {
+        heading: 'Câu hỏi thường gặp',
+      },
+      {
+        heading: 'Bến xe Miền Tây cổng 1 ở đâu?',
+        level: 3,
+        paragraphs: [
+          'Cổng 1 nằm trên đường Kinh Dương Vương, trong khu đất số 395, phường An Lạc. Cổng 2 cũng trên đường này nên khi hẹn bạn nhớ nói rõ số cổng.',
+        ],
+      },
+      {
+        heading: 'Từ sân bay Tân Sơn Nhất đến bến xe Miền Tây bao nhiêu km?',
+        level: 3,
+        paragraphs: [
+          'Khoảng 11 km theo đường bộ, nhưng giờ tan tầm và ngày sát Tết sẽ đi lâu hơn ngày thường nhiều.',
+        ],
+      },
+      {
+        heading: 'Có xe buýt nào từ Bến Thành đến bến xe Miền Tây?',
+        level: 3,
+        paragraphs: [
+          'Có tuyến 39, mỗi lượt khoảng 55 phút. Trước khi ra trạm, bạn vẫn nên tra giờ chạy trong ngày cho chắc.',
+        ],
+      },
+      {
+        heading: 'Bến xe Miền Tây đông nhất ngày nào dịp Tết 2027?',
+        level: 3,
+        paragraphs: [
+          'Dự báo rơi vào ngày 3/2/2027, tức 27 tháng Chạp, trong đợt đông từ 1/2 đến 4/2.',
+          'Nếu cần xe đưa cả nhóm từ nhà hoặc sân bay, bạn xem [xe đưa đón sân bay](/dua-don-san-bay-tan-son-nhat), hoặc [gửi lịch trình cho HTH](/dat-xe).',
+        ],
+      },
+    ],
+    related: [
+      'ben-xe-mien-dong-moi-o-dau',
+      'cau-rach-mieu-2-xe-nao-duoc-di',
+      'tet-2027-ve-que-ngay-nao-do-ket-xe',
+    ],
+    routes: [
+      'sai-gon-di-can-tho',
+      'sai-gon-di-my-tho-ben-tre',
+    ],
+    vehicles: [
+      'kia-carnival',
+      'ford-transit-16-cho',
+    ],
+  },
+  {
     slug: 'mai-anh-dao-da-lat-no-khi-nao',
     title: 'Hoa anh đào Đà Lạt nở vào tháng mấy, mùa 2027 nên đi khi nào?',
     metaTitle: 'Hoa anh đào Đà Lạt nở vào tháng mấy? Mùa 2027',
