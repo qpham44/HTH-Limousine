@@ -113,6 +113,12 @@ export const legacyRedirects: Redirect[] = [
   { source: '/en/faq.html', destination: '/en/guides', permanent: true },
   { source: '/en/news.html', destination: '/en/guides', permanent: true },
   { source: '/en/hth-testimonials.html', destination: '/en#khach-hang', permanent: true },
+  { source: '/en/hth-testimonials/:slug*', destination: '/en#khach-hang', permanent: true },
+  // Old Joomla addresses with a /vi prefix. The catch-all must stay after the exact ones.
+  { source: '/vi/dich-vu.html', destination: '/', permanent: true },
+  { source: '/vi/cau-chuyen-thanh-cong-hth/:slug*', destination: '/#khach-hang', permanent: true },
+  { source: '/vi', destination: '/', permanent: true },
+  { source: '/vi/:path*', destination: '/:path*', permanent: true },
   { source: '/en/successful-story.html', destination: '/en#khach-hang', permanent: true },
   { source: '/en/successful-story/:slug*', destination: '/en#khach-hang', permanent: true },
   { source: '/en/hth-dcar-limousine-7-ch%E1%BB%97.html', destination: '/en/fleet/ford-transit-dcar-limousine', permanent: true },
