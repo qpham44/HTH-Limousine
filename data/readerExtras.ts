@@ -10,7 +10,8 @@ export interface ReaderExtra {
   guess?: { question: string; options: string[]; answer: number; explain: string };
   /** Shown at the end of the part with this number, counting level 2 headings from 0. */
   teaser?: { after: number; text: string };
-  photos?: { after: number; src: string; alt: string; caption: string }[];
+  /** `credit` marks a real photograph under a free licence; its terms ask for all of this to be shown. */
+  photos?: { after: number; src: string; alt: string; caption: string; credit?: { by: string; source: string; licence: string; licenceUrl?: string } }[];
 }
 
 export const readerExtras: Record<string, ReaderExtra> = {
@@ -187,6 +188,18 @@ export const readerExtras: Record<string, ReaderExtra> = {
         "src": "/img/photos/v1/pages/rach-rung-ngap-man.webp",
         "alt": "Xuồng gỗ buộc bên con rạch bùn, hai bờ là rễ cây đước",
         "caption": "Ảnh minh họa. Buổi trưa trong rừng ngập mặn nắng gắt, đi cùng trẻ nhỏ thì chỉ nên chọn một điểm tham quan."
+      },
+      {
+        "after": 2,
+        "src": "/img/photos/v1/pages/tau-ca-can-gio.webp",
+        "alt": "Tàu cá sơn xanh đỏ đậu ở Cần Giờ",
+        "caption": "Nhiều người xuống Cần Giờ vì không khí thoáng, hải sản và rừng.",
+        "credit": {
+          "by": "Bao Nguyen, 2018",
+          "source": "https://commons.wikimedia.org/wiki/File:C%E1%BA%A7n_Gi%E1%BB%9D_-_48731286141.jpg",
+          "licence": "CC BY 2.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by/2.0"
+        }
       }
     ]
   },
@@ -228,9 +241,15 @@ export const readerExtras: Record<string, ReaderExtra> = {
       },
       {
         "after": 2,
-        "src": "/img/photos/v1/pages/ghenh-da-ba-zan.webp",
-        "alt": "Những cột đá đen xếp sát nhau bên bờ biển, sóng vỗ dưới chân",
-        "caption": "Ảnh minh họa. Gành Đá Đĩa nằm phía bắc Tuy Hòa khoảng 35 km, hợp đi vào ngày thứ hai."
+        "src": "/img/photos/v1/pages/ganh-da-dia-phu-yen.webp",
+        "alt": "Gành Đá Đĩa ở Phú Yên, cột đá đen xếp khít nhau sát mép sóng",
+        "caption": "Gành Đá Đĩa nằm phía bắc Tuy Hòa khoảng 35 km, hợp đi vào ngày thứ hai.",
+        "credit": {
+          "by": "Đông Hồ, 2014",
+          "source": "https://commons.wikimedia.org/wiki/File:G%C3%A0nh_%C4%90%C3%A1_%C4%90%C4%A9a.jpg",
+          "licence": "CC BY-SA 2.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+        }
       }
     ]
   },
@@ -308,6 +327,18 @@ export const readerExtras: Record<string, ReaderExtra> = {
       "text": "Lịch mẫu 2 ngày cố ý chừa trống một khoảng trong ngày, rất đáng để ý nếu đoàn có người lớn tuổi."
     },
     "photos": [
+      {
+        "after": 3,
+        "src": "/img/photos/v1/pages/dinh-thay-thim.webp",
+        "alt": "Cổng tam quan Dinh Thầy Thím ở Lagi",
+        "caption": "Ngày thường dinh yên hơn nhiều, rất hợp để đưa ông bà đi lễ.",
+        "credit": {
+          "by": "Bùi Thụy Đào Nguyên, 2014",
+          "source": "https://commons.wikimedia.org/wiki/File:Tam_quan_Dinh_Th%E1%BA%A7y_Th%C3%ADm.jpg",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      },
       {
         "after": 5,
         "src": "/img/photos/v1/pages/duong-binh-thuan.webp",
@@ -429,10 +460,28 @@ export const readerExtras: Record<string, ReaderExtra> = {
     },
     "photos": [
       {
+        "after": 1,
+        "src": "/img/photos/v1/pages/mieu-ba-chua-xu.webp",
+        "alt": "Miếu Bà Chúa Xứ Núi Sam, mái ngói xanh nhiều tầng",
+        "caption": "Mùa vía Bà rất đông, nên đi giữa tuần và tới trước 6 giờ sáng.",
+        "credit": {
+          "by": "Bùi Thụy Đào Nguyên, 2014",
+          "source": "https://commons.wikimedia.org/wiki/File:Mi%E1%BA%BFu_B%C3%A0_Ch%C3%BAa_X%E1%BB%A9_N%C3%BAi_Sam.jpg",
+          "licence": "CC BY-SA 3.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+        }
+      },
+      {
         "after": 2,
-        "src": "/img/photos/v1/pages/rung-tram-beo-xanh.webp",
-        "alt": "Rừng tràm ngập nước, bèo xanh phủ kín mặt nước giữa hai hàng cây",
-        "caption": "Ảnh minh họa. Bèo phủ xanh mặt nước nhất vào khoảng tháng 9 đến tháng 11."
+        "src": "/img/photos/v1/pages/rung-tram-tra-su.webp",
+        "alt": "Thân tràm mọc dày trên mặt nước phủ bèo xanh ở rừng Trà Sư",
+        "caption": "Bèo phủ xanh mặt nước nhất vào khoảng tháng 9 đến tháng 11.",
+        "credit": {
+          "by": "Bùi Thụy Đào Nguyên, 2010",
+          "source": "https://commons.wikimedia.org/wiki/File:R%E1%BB%ABng_tr%C3%A0m_Tr%C3%A0_S%C6%B0.jpg",
+          "licence": "CC BY-SA 3.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+        }
       },
       {
         "after": 3,
@@ -474,15 +523,27 @@ export const readerExtras: Record<string, ReaderExtra> = {
     "photos": [
       {
         "after": 1,
-        "src": "/img/photos/v1/pages/cao-toc-dong-lua.webp",
-        "alt": "Cao tốc bốn làn chạy giữa ruộng lúa và hàng dừa vào sáng sớm",
-        "caption": "Ảnh minh họa. Chặng Cần Thơ đi Cà Mau theo cao tốc khoảng 111 km, nên tính từ 1,5 đến 2 giờ chạy xe."
+        "src": "/img/photos/v1/pages/bai-boi-dat-mui.webp",
+        "alt": "Lối đi bằng thân cây dẫn ra bãi bồi Đất Mũi, hai bên là cây đước con",
+        "caption": "Bãi bồi ở Đất Mũi, điểm cuối của chặng đường dài từ TP.HCM.",
+        "credit": {
+          "by": "Alphama, 2024",
+          "source": "https://commons.wikimedia.org/wiki/File:Mudflats_in_Dat_Mui.jpg",
+          "licence": "CC BY 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by/4.0"
+        }
       },
       {
         "after": 2,
-        "src": "/img/photos/v1/pages/cau-go-bai-boi.webp",
-        "alt": "Cầu gỗ băng qua bãi bồi và cây đước con hướng ra biển",
-        "caption": "Ảnh minh họa. Phần lớn lối đi ở Đất Mũi nằm ngoài trời, nên tới trước 10 giờ cho đỡ nắng."
+        "src": "/img/photos/v1/pages/bieu-tuong-mui-ca-mau.webp",
+        "alt": "Biểu tượng con tàu ở Mũi Cà Mau, trên đỉnh có lá cờ đỏ",
+        "caption": "Biểu tượng con tàu. Nên tới trước 10 giờ vì buổi trưa ở đây rất nắng.",
+        "credit": {
+          "by": "HaMinh1997",
+          "source": "https://commons.wikimedia.org/wiki/File:M%C5%A9iC%C3%A0Mau.jpg",
+          "licence": "CC BY-SA 3.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+        }
       }
     ]
   },
@@ -775,6 +836,18 @@ export const readerExtras: Record<string, ReaderExtra> = {
     },
     "photos": [
       {
+        "after": 2,
+        "src": "/img/photos/v1/pages/tan-son-nhat-san-do.webp",
+        "alt": "Máy bay đậu trước nhà ga quốc tế Tân Sơn Nhất, tháp không lưu phía sau",
+        "caption": "Các chuyến bay quốc tế từ TP.HCM vẫn ở Tân Sơn Nhất.",
+        "credit": {
+          "by": "Hwi.padam, 2026",
+          "source": "https://commons.wikimedia.org/wiki/File:Tan_Son_Nhat_International_Terminal_(08.2026).jpg",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      },
+      {
         "after": 3,
         "src": "/img/photos/v1/pages/nha-giu-xe.webp",
         "alt": "Hai vali cạnh ô tô và dãy xe máy trong nhà giữ xe",
@@ -816,7 +889,21 @@ export const readerExtras: Record<string, ReaderExtra> = {
     "teaser": {
       "after": 3,
       "text": "Đưa ông bà đi thì hẹn xe dừng ở đâu? Có một chỗ bạn nên tránh hẹn để khỏi rối."
-    }
+    },
+    "photos": [
+      {
+        "after": 1,
+        "src": "/img/photos/v1/pages/duong-hoa-nguyen-hue-dem.webp",
+        "alt": "Hoa đỏ và vàng cỡ lớn thắp đèn trên đường hoa Nguyễn Huệ ban đêm",
+        "caption": "Ảnh một mùa Tết trước. Đường hoa đổi cách trang trí theo từng năm.",
+        "credit": {
+          "by": "Prenn, 2010",
+          "source": "https://commons.wikimedia.org/wiki/File:Hoa_(%C4%90%C6%B0%E1%BB%9Dng_Hoa_Nguy%E1%BB%85n_Hu%E1%BB%87).jpg",
+          "licence": "CC BY-SA 3.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+        }
+      }
+    ]
   },
   "di-duc-me-nui-cui-tu-tphcm": {
     "facts": [
@@ -887,6 +974,18 @@ export const readerExtras: Record<string, ReaderExtra> = {
     },
     "photos": [
       {
+        "after": 0,
+        "src": "/img/photos/v1/pages/ta-pao-binh-minh.webp",
+        "alt": "Làng xóm và đồng lúa ở Tà Pao lúc sáng sớm",
+        "caption": "Tà Pao lúc bình minh. Đêm 12 và sáng 13 nên chừa thêm ít nhất một giờ.",
+        "credit": {
+          "by": "Nguyễn Trần Vũ - vuk…",
+          "source": "https://commons.wikimedia.org/wiki/File:Du_l%E1%BB%8Bch_%C4%90%E1%BB%A9c_M%E1%BA%B9_T%C3%A0_Pao_-_B%C3%ACnh_minh_-_panoramio.jpg",
+          "licence": "CC BY 3.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by/3.0"
+        }
+      },
+      {
         "after": 2,
         "src": "/img/photos/v1/pages/duong-binh-thuan.webp",
         "alt": "Ford Transit màu đen của HTH đỗ trong bãi trạm dừng nghỉ, phía sau là đồi khô",
@@ -925,6 +1024,18 @@ export const readerExtras: Record<string, ReaderExtra> = {
     },
     "photos": [
       {
+        "after": 0,
+        "src": "/img/photos/v1/pages/toa-thanh-tay-ninh.webp",
+        "alt": "Mặt trước Tòa Thánh Tây Ninh với hai tháp vàng cao, sân rộng phía trước",
+        "caption": "Muốn xem lễ trưa, bạn nên có mặt trước khoảng 30 đến 40 phút.",
+        "credit": {
+          "by": "Anthony Leekien, 2014",
+          "source": "https://commons.wikimedia.org/wiki/File:T%C3%B2a_Th%C3%A1nh_T%C3%A2y_Ninh_112014.JPG",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      },
+      {
         "after": 3,
         "src": "/img/photos/v1/pages/quoc-lo-tay-ninh.webp",
         "alt": "Xe Hyundai Universe 45 chỗ bên quốc lộ có hàng cây thốt nốt",
@@ -962,6 +1073,18 @@ export const readerExtras: Record<string, ReaderExtra> = {
       "text": "Đi dịp đầu năm thì ngày nào cần chừa nhiều giờ? Có mấy mốc Tết 2027 nên ghi lại trước."
     },
     "photos": [
+      {
+        "after": 0,
+        "src": "/img/photos/v1/pages/nui-chua-chan.webp",
+        "alt": "Núi Chứa Chan nổi lên sau cánh đồng lúa",
+        "caption": "Lịch cáp treo có thể đổi theo thời tiết, nên gọi khu du lịch trước ngày đi.",
+        "credit": {
+          "by": "Cheers!, 2012",
+          "source": "https://commons.wikimedia.org/wiki/File:Chua_Chan_mount..JPG",
+          "licence": "CC BY-SA 3.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+        }
+      },
       {
         "after": 3,
         "src": "/img/photos/v1/pages/cao-toc.webp",
@@ -1039,6 +1162,18 @@ export const readerExtras: Record<string, ReaderExtra> = {
     },
     "photos": [
       {
+        "after": 3,
+        "src": "/img/photos/v1/pages/cau-rach-mieu-cu.webp",
+        "alt": "Xe máy và ô tô chạy trên cầu Rạch Miễu cũ",
+        "caption": "Đây là cầu Rạch Miễu cũ, không phải cầu Rạch Miễu 2.",
+        "credit": {
+          "by": "Bùi Thụy Đào Nguyên, 2013",
+          "source": "https://commons.wikimedia.org/wiki/File:C%E1%BA%A7u_R%E1%BA%A1ch_Mi%E1%BB%85u_3.jpg",
+          "licence": "CC BY-SA 3.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+        }
+      },
+      {
         "after": 5,
         "src": "/img/photos/v1/pages/rach-dua-ben-tre.webp",
         "alt": "Xuồng gỗ đậu trong con rạch rợp dừa nước",
@@ -1074,7 +1209,20 @@ export const readerExtras: Record<string, ReaderExtra> = {
     "teaser": {
       "after": 1,
       "text": "Ra ga đón người thân thì xin trước thông tin gì và hẹn ở đâu cho khỏi tìm nhau?"
-    }
+    },
+    "photos": [
+      {
+        "after": 0,
+        "src": "/img/photos/v1/pages/ga-sai-gon.webp",
+        "alt": "Nhà ga Sài Gòn nhìn từ sân trước",
+        "caption": "Đặt xe đón, bạn ghi rõ “cổng 1, Nguyễn Thông” để tài xế tới đúng chỗ.",
+        "credit": {
+          "by": "Bùi Thụy Đào Nguyên, 2011",
+          "source": "https://commons.wikimedia.org/wiki/File:Ga_S%C3%A0i_G%C3%B2n.jpg",
+          "licence": "phạm vi công cộng"
+        }
+      }
+    ]
   },
   "ben-xe-mien-tay-cong-nao-gui-xe": {
     "facts": [
@@ -1338,7 +1486,21 @@ export const readerExtras: Record<string, ReaderExtra> = {
     "teaser": {
       "after": 1,
       "text": "Muốn về tới thành phố trước trưa thì phải rời nhà lúc mấy giờ? Lịch nửa ngày tính sẵn từng mốc."
-    }
+    },
+    "photos": [
+      {
+        "after": 3,
+        "src": "/img/photos/v1/pages/mieu-ba-thu-dau-mot.webp",
+        "alt": "Sân trước Miếu Bà Thiên Hậu ở Thủ Dầu Một, lư hương lớn giữa sân",
+        "caption": "Miếu Bà ở Thủ Dầu Một. Lúc đặt xe, bạn ghi rõ địa chỉ muốn đến.",
+        "credit": {
+          "by": "Bùi Thụy Đào Nguyên, 2014",
+          "source": "https://commons.wikimedia.org/wiki/File:Mi%E1%BA%BFu_B%C3%A0_Thi%C3%AAn_H%E1%BA%ADu_%E1%BB%9F_Th%E1%BB%A7_D%E1%BA%A7u_M%E1%BB%99t.jpg",
+          "licence": "CC BY-SA 3.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+        }
+      }
+    ]
   },
   "di-chua-dau-nam-gan-tphcm": {
     "facts": [
@@ -1371,10 +1533,28 @@ export const readerExtras: Record<string, ReaderExtra> = {
     },
     "photos": [
       {
+        "after": 0,
+        "src": "/img/photos/v1/pages/chua-vinh-nghiem.webp",
+        "alt": "Tháp nhiều tầng của chùa Vĩnh Nghiêm bên đường Nam Kỳ Khởi Nghĩa",
+        "caption": "Chùa Vĩnh Nghiêm ở nội thành, hợp khi cả nhà muốn đi nhanh và có ông bà.",
+        "credit": {
+          "by": "trungydang",
+          "source": "https://commons.wikimedia.org/wiki/File:Chua_Vinh_nghiem,_duong_nam_ky_khoi_nghia_quan_3,_TPHCM,_Vi%E1%BB%87t_Nam_-_panoramio.jpg",
+          "licence": "CC BY 3.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by/3.0"
+        }
+      },
+      {
         "after": 1,
-        "src": "/img/photos/v1/pages/san-chua-mai-vang.webp",
-        "alt": "Lư hương nghi ngút khói giữa hai chậu mai vàng trong sân chùa",
-        "caption": "Ảnh minh họa. Muốn thong thả hơn sáng mùng 1, bạn chọn mùng 4 hoặc mùng 5."
+        "src": "/img/photos/v1/pages/chua-buu-long.webp",
+        "alt": "Bảo tháp vàng của chùa Bửu Long soi bóng xuống hồ nước",
+        "caption": "Chùa Bửu Long thường đón khách từ khoảng 8 giờ và có nghỉ trưa.",
+        "credit": {
+          "by": "Quốc Anh Võ, 2012",
+          "source": "https://commons.wikimedia.org/wiki/File:Ch%C3%B9a_B%E1%BB%ADu_Long.jpg",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
       },
       {
         "after": 3,
@@ -1529,6 +1709,18 @@ export const readerExtras: Record<string, ReaderExtra> = {
     },
     "photos": [
       {
+        "after": 0,
+        "src": "/img/photos/v1/pages/san-bay-long-thanh-tren-cao.webp",
+        "alt": "Nhà ga sân bay Long Thành nhìn từ trên cao khi còn đang xây",
+        "caption": "Nhà ga lúc đang xây. Chính phủ chưa công bố ngày khai thác chính thức.",
+        "credit": {
+          "by": "Hehebisbis, 2025",
+          "source": "https://commons.wikimedia.org/wiki/File:Dji-0031-2479-7509-26233946999421542541397.jpg",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      },
+      {
         "after": 2,
         "src": "/img/photos/v1/pages/san-bay.webp",
         "alt": "Hyundai Solati D’Car của HTH ở làn đón khách sân bay",
@@ -1617,10 +1809,28 @@ export const readerExtras: Record<string, ReaderExtra> = {
         "caption": "Ảnh minh họa. Theo quốc lộ 22, từ trung tâm TP.HCM tới chân núi khoảng 100 km, mất hơn 2 giờ mỗi chiều."
       },
       {
-        "after": 3,
-        "src": "/img/photos/v1/pages/nui-giua-dong-lua.webp",
-        "alt": "Ngọn núi đứng một mình giữa đồng lúa xanh và hàng thốt nốt",
-        "caption": "Ảnh minh họa. Cuối tuần nên có mặt ở chân núi trước 8 giờ để đỡ phải chờ."
+        "after": 1,
+        "src": "/img/photos/v1/pages/cap-treo-nui-ba-den.webp",
+        "alt": "Cabin cáp treo Núi Bà Đen chạy trong mây",
+        "caption": "Trước hôm đi một ngày, bạn nên xem lại giờ chạy cáp và giá vé.",
+        "credit": {
+          "by": "Vietic2, 2026",
+          "source": "https://commons.wikimedia.org/wiki/File:N%C3%BAi_B%C3%A0_%C4%90en_(01).jpg",
+          "licence": "CC BY 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by/4.0"
+        }
+      },
+      {
+        "after": 2,
+        "src": "/img/photos/v1/pages/chua-ba-nui-ba-den.webp",
+        "alt": "Chùa Linh Sơn Tiên Thạch trên Núi Bà Đen, cờ Phật giáo giăng trước sân",
+        "caption": "Chùa Linh Sơn Tiên Thạch, còn gọi là chùa Bà, ở lưng chừng núi.",
+        "credit": {
+          "by": "ndoduc, 2019",
+          "source": "https://commons.wikimedia.org/wiki/File:Ch%C3%B9a_Linh_S%C6%A1n_Ti%C3%AAn_Th%E1%BA%A1ch_-_H%C3%B2a_Th%C3%A0nh_-_N%C3%BAi_B%C3%A0_%C4%90en_-_T%C3%A2y_Ninh_(1).jpg",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
       }
     ]
   },
@@ -1728,7 +1938,21 @@ export const readerExtras: Record<string, ReaderExtra> = {
     "teaser": {
       "after": 2,
       "text": "Bánh khọt cuối tuần hay phải xếp hàng. Bạn nên đi giờ nào và mua hải sản ở đâu?"
-    }
+    },
+    "photos": [
+      {
+        "after": 2,
+        "src": "/img/photos/v1/pages/tuong-chua-kito-vua.webp",
+        "alt": "Tượng Chúa Kitô Vua dang tay trên đỉnh Núi Nhỏ, Vũng Tàu",
+        "caption": "Lên tượng không bán vé, bạn nhớ mặc đồ kín qua gối và có tay áo.",
+        "credit": {
+          "by": "BrightRaven, 2012",
+          "source": "https://commons.wikimedia.org/wiki/File:Vung_Tau_Thanh_Gioc_1.JPG",
+          "licence": "CC BY 3.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by/3.0"
+        }
+      }
+    ]
   },
   "du-lich-phan-thiet-mui-ne": {
     "facts": [
@@ -1765,6 +1989,18 @@ export const readerExtras: Record<string, ReaderExtra> = {
         "src": "/img/photos/v1/pages/doi-cat-ven-bien.webp",
         "alt": "Đồi cát vàng cong mềm, hàng phi lao và dải biển phía xa",
         "caption": "Ảnh minh họa. Xếp điểm chơi theo hướng từ tây sang đông thì xe chạy một mạch, không phải quay đầu."
+      },
+      {
+        "after": 4,
+        "src": "/img/photos/v1/pages/thap-po-sah-inu.webp",
+        "alt": "Tháp Chăm Po Sah Inư bằng gạch đỏ ở Phan Thiết",
+        "caption": "Tháp Po Sah Inư nằm trên đồi, hợp ghé vào cuối chiều để tránh nắng.",
+        "credit": {
+          "by": "Ms Sarah Welch, 2023",
+          "source": "https://commons.wikimedia.org/wiki/File:Thap_Po_Sah_Inu_temples_complex,_Phu_Hai,_Vietnam_01.jpg",
+          "licence": "CC0",
+          "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+        }
       },
       {
         "after": 5,
@@ -1809,6 +2045,18 @@ export const readerExtras: Record<string, ReaderExtra> = {
         "src": "/img/photos/v1/pages/mai-anh-dao.webp",
         "alt": "Con dốc ở Đà Lạt có mai anh đào nở hồng hai bên đường",
         "caption": "Ảnh minh họa. Mai anh đào, ban trắng, phượng tím nở từ tháng 1 đến tháng 4, sớm muộn tùy đợt lạnh."
+      },
+      {
+        "after": 1,
+        "src": "/img/photos/v1/pages/ga-da-lat.webp",
+        "alt": "Ga Đà Lạt với ba mái ngói nhọn và đồng hồ ở giữa",
+        "caption": "Từ ga này có tuyến tàu cổ đi Trại Mát, nên hỏi giờ tàu trước khi xếp lịch.",
+        "credit": {
+          "by": "Diane Selwyn, 2011",
+          "source": "https://commons.wikimedia.org/wiki/File:Da_Lat_train_station_37.jpg",
+          "licence": "CC BY-SA 3.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+        }
       },
       {
         "after": 5,
@@ -1888,9 +2136,15 @@ export const readerExtras: Record<string, ReaderExtra> = {
     "photos": [
       {
         "after": 1,
-        "src": "/img/photos/v1/pages/ghe-trai-cay-song.webp",
-        "alt": "Ghe gỗ chở đầy dứa, dưa hấu và bí đỏ đậu sát nhau trên sông",
-        "caption": "Ảnh minh họa. Chợ họp đông nhất trước khi nắng lên, sau 8 giờ ghe hàng thưa dần."
+        "src": "/img/photos/v1/pages/cho-noi-cai-rang.webp",
+        "alt": "Ghe chở dứa và thuyền chở khách trên chợ nổi Cái Răng",
+        "caption": "Chợ họp đông nhất trước khi nắng lên, sau 8 giờ ghe hàng thưa dần.",
+        "credit": {
+          "by": "Christophe95, 2018",
+          "source": "https://commons.wikimedia.org/wiki/File:Cai_Rang_Floating_Market_5.jpg",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
       },
       {
         "after": 4,

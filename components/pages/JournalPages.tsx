@@ -351,7 +351,17 @@ export function ArticlePage({ slug, locale = 'vi' }: { slug: string; locale?: Lo
                     {extra?.photos?.filter((p) => p.after === g - offset).map((p) => (
                       <figure key={p.src} className={reading.photo}>
                         <Image src={p.src} alt={p.alt} width={1600} height={900} sizes="(max-width: 680px) 100vw, 640px" />
-                        <figcaption>{p.caption}</figcaption>
+                        <figcaption>
+                          {p.caption}
+                          {p.credit ? (
+                            <span className={reading.credit}>
+                              Ảnh: <a href={p.credit.source} target="_blank" rel="noopener nofollow">{p.credit.by}</a>,{' '}
+                              {p.credit.licenceUrl ? (
+                                <a href={p.credit.licenceUrl} target="_blank" rel="noopener nofollow license">{p.credit.licence}</a>
+                              ) : p.credit.licence}, đã cắt khung
+                            </span>
+                          ) : null}
+                        </figcaption>
                       </figure>
                     ))}
                     {extra?.teaser?.after === g - offset ? <p className={reading.teaser}>{extra.teaser.text}</p> : null}

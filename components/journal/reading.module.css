@@ -106,6 +106,8 @@
 .photo { margin: 6px 0; }
 .photo img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; background: var(--ground-alt); }
 .photo figcaption { margin-top: 8px; font-size: 13.5px; line-height: 1.6; color: var(--ink-3); }
+.credit { display: block; font-size: 12.5px; }
+.credit a { text-decoration: underline; text-underline-offset: 2px; }
 .question { border-bottom: 1px solid var(--rule); }
 .question summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 56px; padding: 12px 0; cursor: pointer; list-style: none; }
 .question summary::-webkit-details-marker { display: none; }
