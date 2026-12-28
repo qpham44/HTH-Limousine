@@ -1141,6 +1141,939 @@ export const journal2027: Article[] = [
     ],
   },
   {
+    slug: 'di-lagi-tu-tphcm-2-ngay-1-dem',
+    title: 'Đi Lagi từ TP.HCM 2 ngày 1 đêm: chơi gì và đi giờ nào?',
+    metaTitle: 'Đi Lagi từ TP.HCM 2 ngày 1 đêm: chơi gì, đi mấy giờ',
+    description: 'Đi Lagi từ TP.HCM khoảng 150 km, gần 3 giờ. Lịch trình 2 ngày 1 đêm: biển Cam Bình, Dinh Thầy Thím, cảng cá và ngày lễ âm lịch năm 2027.',
+    category: 'Đi đâu',
+    minutes: 5,
+    published: '2026-12-28',
+    lead: 'Với chuyến đi Lagi từ TP.HCM kéo dài 2 ngày 1 đêm, bạn có đủ thời gian để tắm biển Cam Bình, ghé viếng Dinh Thầy Thím và ra cảng cá vào buổi sáng. Quãng đường này dài khoảng 150 km nên khi tính giờ lên đường, bạn chừa ra khoảng 2 giờ 30 đến 3 giờ di chuyển, đã bao gồm một lần dừng nghỉ dọc đường. Có một điểm nhỏ cần để ý là Lagi trước đây thuộc Bình Thuận, nhưng từ tháng 7/2025 đã thuộc tỉnh Lâm Đồng.',
+    image: '/img/photos/v1/pages/bien-lagi.webp',
+    imageAlt: 'Bãi biển vắng với thúng chai trên cát và hàng phi lao',
+    sections: [
+      {
+        heading: 'Lagi cách Sài Gòn bao nhiêu km, đi đường nào?',
+        paragraphs: [
+          'Theo [VnExpress](https://vnexpress.net/48-gio-song-cham-o-la-gi-4851917.html), La Gi cách TP.HCM khoảng 150 km, đồng thời cách Vũng Tàu 90 km và cách Phan Thiết 63 km. Lộ trình thuận tiện là chạy theo cao tốc Long Thành - Dầu Giây, nối sang cao tốc Dầu Giây - Phan Thiết, đến nút giao quốc lộ 55 thì rẽ ra rồi chạy thêm khoảng 15 đến 17 km nữa để vào trung tâm. Khi đi đoạn cao tốc này, bạn đừng tính chuyện đổ xăng giữa chừng, và nếu đoàn có trẻ nhỏ thì nên nghỉ ngơi trước lúc khởi hành.',
+        ],
+      },
+      {
+        heading: 'Đi Lagi chơi gì?',
+        paragraphs: [
+          'Dưới đây là các điểm ghé quen thuộc cùng khung giờ hợp lý và vài điều bạn nên để ý trước khi đi:',
+        ],
+        table: {
+          head: [
+            'Điểm',
+            'Nên đi lúc',
+            'Lưu ý',
+          ],
+          rows: [
+            [
+              'Biển Cam Bình',
+              'Chiều mát hoặc sáng sớm',
+              'Cách trung tâm khoảng 7 km',
+            ],
+            [
+              'Dinh Thầy Thím',
+              'Buổi sáng',
+              'Cách trung tâm khoảng 12 km, mặc kín đáo',
+            ],
+            [
+              'Cảng cá La Gi',
+              'Sáng sớm',
+              'Đến xem thuyền về và mua hải sản',
+            ],
+            [
+              'Đập Đá Dựng',
+              'Buổi chiều',
+              'Cách trung tâm khoảng 1 km, mùa mưa có thác',
+            ],
+            [
+              'Hòn Bà',
+              'Khi biển êm',
+              'Đảo nhỏ ngoài khơi, hỏi chỗ thuê tàu và thời tiết',
+            ],
+          ],
+        },
+      },
+      {
+        paragraphs: [
+          'Về chuyện ăn uống, những món đáng thử khi tới Lagi gồm có bánh căn, bánh canh chả cá, cá đục nướng và chả lụi.',
+        ],
+      },
+      {
+        heading: 'Lịch trình mẫu 2 ngày 1 đêm',
+        table: {
+          head: [
+            'Thời gian',
+            'Ngày 1',
+            'Ngày 2',
+          ],
+          rows: [
+            [
+              'Sáng',
+              '6:00 rời TP.HCM, đến nơi khoảng 9:00, viếng Dinh Thầy Thím',
+              '5:30 ra cảng cá, ăn sáng',
+            ],
+            [
+              'Trưa',
+              'Ăn trưa, nhận phòng, nghỉ',
+              'Trả phòng, ăn trưa',
+            ],
+            [
+              'Chiều',
+              'Tắm biển Cam Bình',
+              '13:30 lên xe, về khoảng 16:30',
+            ],
+            [
+              'Tối',
+              'Ăn hải sản, dạo phố',
+              'Ăn tối ở nhà',
+            ],
+          ],
+        },
+      },
+      {
+        paragraphs: [
+          'Lịch trình trên cố ý chừa trống khoảng buổi trưa nắng để người lớn tuổi trong đoàn có thời gian nghỉ ngơi. Nếu ngày về rơi vào chủ nhật, bạn nên cân nhắc rời Lagi sớm hơn vì khu vực cửa ngõ thành phố thường đông xe vào buổi chiều.',
+        ],
+      },
+      {
+        image: {
+          src: '/img/photos/v1/carnival/hero.webp',
+          alt: 'Kia Carnival màu đen đỗ cạnh bờ biển',
+        },
+      },
+      {
+        heading: 'Dinh Thầy Thím lễ ngày nào năm 2027?',
+        paragraphs: [
+          'Dinh nằm ở khu Tam Tân, thuộc xã Tân Hải. Mỗi năm tại đây diễn ra hai kỳ lễ theo lịch âm, và khi quy đổi sang năm 2027 sẽ rơi vào các ngày dưới đây.',
+        ],
+        table: {
+          head: [
+            'Lễ',
+            'Ngày âm',
+            'Ngày dương 2027',
+          ],
+          rows: [
+            [
+              'Tảo mộ Thầy Thím',
+              'Mùng 5 tháng Giêng',
+              '10/2, mùng 5 Tết',
+            ],
+            [
+              'Lễ hội chính',
+              '14 đến 16 tháng 9',
+              '13 đến 15/10',
+            ],
+          ],
+        },
+      },
+      {
+        paragraphs: [
+          'Những mốc ngày dương này được quy đổi từ lịch âm, còn chương trình chi tiết sẽ do địa phương công bố sau. Bạn cần biết trước là kỳ lễ tháng 9 rất đông, riêng [lễ hội năm 2026](https://baolamdong.vn/le-hoi-dinh-thay-thim-nam-2026-lan-toa-gia-tri-van-hoa-ket-noi-phat-trien-du-lich-472190.html) đã đón khoảng 70.000 lượt khách trong tháng 9 âm lịch. Nếu định đi đúng dịp này, bạn nên đặt phòng và đặt xe từ sớm, còn nếu sắp xếp được đi trong tuần thì càng dễ chịu. Vào ngày thường, không gian ở dinh yên hơn nhiều, rất hợp để đưa ông bà đi lễ.',
+        ],
+      },
+      {
+        heading: 'Mang gì và dặn gì trước khi đi?',
+        paragraphs: [
+          'Vì cùng một ngày vừa đi biển vừa vào viếng dinh nên mỗi người cần chuẩn bị sẵn hai bộ đồ: một bộ kín vai, qua gối để vào dinh và một bộ đồ dùng để tắm biển. Ngoài ra, bạn đừng quên mang theo kem chống nắng, một chiếc áo khoác mỏng cho buổi tối ven biển cùng túi riêng đựng đồ ướt. Trường hợp định ghé cảng mua hải sản mang về, bạn nhớ chuẩn bị sẵn thùng đá và báo trước cho tài xế để xếp trong cốp, tránh tình trạng nước chảy vào vali hành lý.',
+        ],
+      },
+      {
+        heading: 'Đi Lagi nên chọn xe nào?',
+        paragraphs: [
+          'Tùy số lượng người đi mà bạn chọn dòng xe cho vừa vặn: gia đình 4 đến 6 người đi [Kia Carnival](/doi-xe/kia-carnival) là phù hợp, còn nhóm 7 đến 12 người có thể chọn [Transit D’Car](/doi-xe/ford-transit-dcar-limousine) hoặc [Solati D’Car](/doi-xe/hyundai-solati-dcar-limousine). Với những đoàn đi lễ đông người, bạn xem thêm các dòng [xe 29 và 45 chỗ](/doi-xe).',
+          'Tuyến Lagi hiện chưa nằm trong bảng giá cố định nên HTH sẽ báo giá theo đúng lịch trình của bạn. Đừng lấy mức giá đi Phan Thiết hay Hồ Tràm để tính sang, bởi quãng đường và số giờ chạy xe giữa các tuyến đều khác nhau. Lúc hỏi giá, bạn ghi rõ nơi ngủ đêm, các điểm ghé, giờ về, đồng thời hỏi luôn phần VAT cùng khoản ăn nghỉ của tài xế cho rõ ràng ngay từ đầu. Chọn hình thức [thuê xe theo ngày](/thue-xe-theo-ngay) sẽ tiện ở chỗ xe chờ để đưa đoàn từ biển sang dinh, bạn đỡ phải gọi xe nhiều lần.',
+          'Nếu muốn cân nhắc thêm một điểm đến khác, bạn có thể so sánh với [du lịch Hồ Tràm](/cam-nang/du-lich-ho-tram) hoặc [Phan Thiết, Mũi Né](/cam-nang/du-lich-phan-thiet-mui-ne).',
+        ],
+      },
+      {
+        heading: 'Câu hỏi thường gặp',
+      },
+      {
+        heading: 'Lagi cách Sài Gòn bao nhiêu km?',
+        level: 3,
+        paragraphs: [
+          'Quãng đường khoảng 150 km, và khi đi ô tô theo cao tốc thì bạn nên chừa khoảng 2 giờ 30 đến 3 giờ di chuyển.',
+        ],
+      },
+      {
+        heading: 'Đi Lagi trong ngày được không?',
+        level: 3,
+        paragraphs: [
+          'Bạn vẫn đi được nếu chỉ chọn một điểm thôi, ví dụ ghé viếng dinh rồi ăn trưa xong quay về. Còn nếu muốn cả tắm biển lẫn ra cảng cá thì nên ngủ lại qua đêm.',
+        ],
+      },
+      {
+        heading: 'Dinh Thầy Thím ở đâu?',
+        level: 3,
+        paragraphs: [
+          'Dinh nằm ở xã Tân Hải, tỉnh Lâm Đồng, tức là thuộc khu vực La Gi cũ và cách trung tâm khoảng 12 km. Bạn nhớ gửi vị trí trên bản đồ cho tài xế để tránh nhầm tên địa phương sau khi sáp nhập.',
+        ],
+      },
+      {
+        heading: 'Đi Lagi tắm biển mùa nào?',
+        level: 3,
+        paragraphs: [
+          'Bạn nên đi vào mùa khô, khoảng cuối năm đến tháng 4, vì thời gian này thường ít mưa. Riêng dịp cuối năm có thể có gió mạnh nên bạn nhớ xem dự báo sóng trước khi cho trẻ xuống nước.',
+          'Khi đặt xe, bạn nhắn rõ ngày đi, số người, số vali và đoàn có viếng dinh hay không, rồi [gửi lịch trình cho HTH](/dat-xe) để nhận báo giá.',
+        ],
+      },
+    ],
+    related: [
+      'du-lich-phan-thiet-mui-ne',
+      'du-lich-ho-tram',
+      'cuoi-tuan-tu-tphcm-di-dau-bang-xe-rieng',
+    ],
+    routes: [
+      'sai-gon-di-phan-thiet',
+      'sai-gon-di-ho-tram',
+    ],
+    vehicles: [
+      'kia-carnival',
+      'ford-transit-dcar-limousine',
+      'hyundai-solati-dcar-limousine',
+    ],
+  },
+  {
+    slug: 'di-bao-loc-ta-dung-tu-tphcm',
+    title: 'Đi Bảo Lộc từ TP.HCM: mấy ngày là vừa, có nên nối sang Tà Đùng?',
+    metaTitle: 'Đi Bảo Lộc từ TP.HCM: chơi gì, có ghé Tà Đùng?',
+    description: 'Đi Bảo Lộc từ TP.HCM khoảng 190 km theo quốc lộ 20. Xem lịch 2 ngày 1 đêm, giá vé combo thác Đambri và khi nào nên nối thêm hồ Tà Đùng.',
+    category: 'Đi đâu',
+    minutes: 4,
+    published: '2026-12-28',
+    lead: 'Đi Bảo Lộc từ TP.HCM khoảng 190 km theo quốc lộ 20, bạn cứ chừa khoảng 4 đến 5 giờ kể cả nghỉ. Lịch 2 ngày 1 đêm là đủ cho thác Đambri và đồi chè; còn muốn thêm hồ Tà Đùng thì nên đi 3 ngày 2 đêm vì đó là một chặng đường núi riêng.',
+    image: '/img/photos/v1/pages/doi-che-bao-loc.webp',
+    imageAlt: 'Kia Carnival màu đen dừng bên đường qua đồi chè buổi sáng nhiều mây',
+    sections: [
+      {
+        heading: 'Đi Bảo Lộc bao nhiêu km, đi đường nào?',
+        paragraphs: [
+          'Từ TP.HCM, xe chạy cao tốc Long Thành - Dầu Giây rồi nối quốc lộ 20, qua đèo Bảo Lộc dài khoảng 10 km. [Công an tỉnh Lâm Đồng](https://www.bocongan.gov.vn/bai-viet/chu-dong-giu-thong-suot-deo-bao-loc-trong-dip-festival-hoa-da-lat-1797813871) lưu ý đèo dốc, nhiều cua gắt và khuất tầm nhìn, nên sau mưa lớn bạn nhớ xem tin giao thông trước lúc đi.',
+          'Tuyến cao tốc Tân Phú - Bảo Lộc đang xây, [dự kiến xong năm 2028](https://www.vietnamplus.vn/lam-dong-yeu-cau-ban-giao-toan-bo-mat-bang-hai-tuyen-cao-toc-trong-thang-12-post1153750.vnp), vì vậy chuyến đi năm 2027 vẫn chạy đường hiện tại.',
+        ],
+      },
+      {
+        heading: 'Đi Bảo Lộc chơi gì?',
+        table: {
+          head: [
+            'Điểm',
+            'Hợp với',
+            'Cần hỏi trước',
+          ],
+          rows: [
+            [
+              'Thác Đambri',
+              'Gia đình, nhóm muốn chơi trọn buổi',
+              'Giá vé ngày đi, lối xuống chân thác cho người lớn tuổi',
+            ],
+            [
+              'Đồi chè quanh Bảo Lộc',
+              'Chụp ảnh sáng sớm, đi dạo nhẹ',
+              'Vườn có cho vào không, có thu phí không',
+            ],
+            [
+              'Quán trà, cà phê ven đồi',
+              'Ngày mưa hoặc đoàn muốn nghỉ',
+              'Chỗ đậu xe cho xe 16 đến 29 chỗ',
+            ],
+          ],
+        },
+      },
+      {
+        paragraphs: [
+          'Khu du lịch Đamb’ri từng công bố [combo mùa thấp điểm 2026](https://www.dambri.com.vn/vi/tin-tuc/tin-tuc-damb-ri/sieu-uu-dai-happy-combo-mua-thap-diem-2026-tai-damb-ri-440.html) gồm vui chơi lẫn một suất ăn, giá 300.000đ người lớn, 210.000đ trẻ em và người cao tuổi. Chương trình không áp dụng lễ, Tết nên giá năm 2027 vẫn cần xem lại trước ngày đi.',
+        ],
+      },
+      {
+        heading: 'Lịch trình 2 ngày 1 đêm ở Bảo Lộc',
+        table: {
+          head: [
+            'Thời gian',
+            'Ngày 1',
+            'Ngày 2',
+          ],
+          rows: [
+            [
+              'Sáng',
+              '5:30 rời TP.HCM, nghỉ một lần dọc quốc lộ 20',
+              'Dậy sớm ra đồi chè khi còn sương',
+            ],
+            [
+              'Trưa',
+              'Đến Bảo Lộc, ăn trưa',
+              'Trả phòng, ăn trưa',
+            ],
+            [
+              'Chiều',
+              'Thác Đambri',
+              '13:00 lên xe về, đến TP.HCM khoảng chiều tối',
+            ],
+            [
+              'Tối',
+              'Ăn tối, nghỉ sớm',
+              'Ăn tối ở nhà',
+            ],
+          ],
+        },
+      },
+      {
+        paragraphs: [
+          'Gặp mưa nhiều thì bạn cứ đảo lịch, đi đồi chè hoặc quán trà trước rồi dời thác sang lúc ngớt. Áo mưa mỏng và giày đế bám là hai món nên mang.',
+        ],
+      },
+      {
+        image: {
+          src: '/img/photos/v1/transitdcar/03-1600.webp',
+          alt: 'Ford Transit D’Car cạnh đồi chè trong sương',
+        },
+      },
+      {
+        heading: 'Có nên ghé hồ Tà Đùng?',
+        paragraphs: [
+          'Tà Đùng là vùng hồ thủy điện có [hơn 40 hòn đảo nhỏ](https://www.vietnamplus.vn/vuon-quoc-gia-ta-dung-ky-quan-an-tuong-giua-dai-ngan-tay-nguyen-post901940.vnp), trước thuộc Đắk Nông và nay thuộc tỉnh Lâm Đồng, nơi khách thường đi thuyền giữa các đảo. Nước đầy đẹp nhất khoảng tháng 7 đến tháng 12, nên đi cuối mùa mưa bạn sẽ thấy hồ rõ dáng hơn mùa khô.',
+          'Từ TP.HCM lên Tà Đùng khoảng 260 đến 300 km tùy hướng, lâu hơn đi Bảo Lộc đáng kể. Đi tiếp từ Bảo Lộc vẫn phải qua đường núi, nên bạn đừng nhét vào lịch 2 ngày 1 đêm. Gợi ý cho 3 ngày 2 đêm:',
+        ],
+        table: {
+          head: [
+            'Ngày',
+            'Đi đâu',
+            'Ngủ',
+          ],
+          rows: [
+            [
+              'Ngày 1',
+              'TP.HCM đến Bảo Lộc, thác Đambri',
+              'Bảo Lộc',
+            ],
+            [
+              'Ngày 2',
+              'Đồi chè, rồi đi tiếp sang Tà Đùng',
+              'Gần hồ',
+            ],
+            [
+              'Ngày 3',
+              'Đi thuyền buổi sáng, về TP.HCM',
+              'Ở nhà, về muộn',
+            ],
+          ],
+        },
+      },
+      {
+        paragraphs: [
+          'Ngày 3 là chặng dài nhất, nên nếu hôm sau cả nhà phải đi làm thì bạn rời hồ trước trưa. Trước lúc đi thuyền, ai cũng nên mặc áo phao, kể cả người biết bơi.',
+        ],
+      },
+      {
+        heading: 'Đi xe gì và giá tính ra sao?',
+        paragraphs: [
+          'Nhà 4 đến 6 người chọn [Kia Carnival](/doi-xe/kia-carnival), còn nhóm 7 đến 12 người chọn [Transit D’Car](/doi-xe/ford-transit-dcar-limousine) hoặc [Solati D’Car](/doi-xe/hyundai-solati-dcar-limousine). Đoàn đông hơn thì xem [đội xe HTH](/doi-xe).',
+          'Bảo Lộc và Tà Đùng chưa có trong bảng giá cố định nên HTH báo giá theo lịch trình. Bạn gửi ngày đi, điểm ngủ, chỗ muốn ghé và số vali để HTH tính sát giá. Nhớ hỏi rõ báo giá gồm những gì, VAT và ăn nghỉ của tài xế ghi ra sao. Cách [thuê xe theo ngày](/thue-xe-theo-ngay) khá hợp vì xe ở lại đưa đoàn đi các điểm.',
+          'Nếu muốn đi xa hơn Bảo Lộc, bạn xem [du lịch Đà Lạt](/cam-nang/du-lich-da-lat) và [giá tuyến Sài Gòn đi Đà Lạt](/tuyen-duong/sai-gon-di-da-lat).',
+        ],
+      },
+      {
+        heading: 'Câu hỏi thường gặp',
+      },
+      {
+        heading: 'Đi Bảo Lộc từ TP.HCM mất mấy tiếng?',
+        level: 3,
+        paragraphs: [
+          'Khoảng 4 đến 5 giờ, đã tính một lần nghỉ. Cuối tuần hay ngày lễ xe có thể đi lâu hơn.',
+        ],
+      },
+      {
+        heading: 'Đi Bảo Lộc trong ngày được không?',
+        level: 3,
+        paragraphs: [
+          'Được nhưng mệt, bởi hai chiều đã khoảng 8 đến 10 giờ ngồi xe. Muốn có thời gian chơi thì bạn nên ngủ lại một đêm.',
+        ],
+      },
+      {
+        heading: 'Đi Tà Đùng mùa nào đẹp?',
+        level: 3,
+        paragraphs: [
+          'Khoảng tháng 7 đến tháng 12, lúc hồ tích nước. Tháng mưa nhiều bạn nên xem dự báo trước vì đường núi lẫn đi thuyền đều phụ thuộc thời tiết.',
+        ],
+      },
+      {
+        heading: 'Đi Bảo Lộc có lạnh không?',
+        level: 3,
+        paragraphs: [
+          'Bảo Lộc ở cao nguyên nên sáng sớm và tối thường mát hơn TP.HCM. Mỗi người nên mang một áo khoác mỏng.',
+          '[Gửi lịch trình Bảo Lộc, Tà Đùng cho HTH](/dat-xe) để được tư vấn xe và số ngày hợp lý.',
+        ],
+      },
+    ],
+    related: [
+      'du-lich-da-lat',
+      'cuoi-tuan-tu-tphcm-di-dau-bang-xe-rieng',
+      'di-da-lat-cung-ong-ba-va-tre-nho',
+    ],
+    routes: [
+      'sai-gon-di-da-lat',
+    ],
+    vehicles: [
+      'kia-carnival',
+      'ford-transit-dcar-limousine',
+      'hyundai-solati-dcar-limousine',
+    ],
+  },
+  {
+    slug: 'don-khach-tau-bien-cang-phu-my',
+    title: 'Đón khách cảng Phú Mỹ: canh giờ và điểm hẹn thế nào?',
+    metaTitle: 'Đón khách cảng Phú Mỹ về TP.HCM: canh giờ thế nào',
+    description: 'Cảng Phú Mỹ cách trung tâm TP.HCM khoảng 60 đến 80 km, xe chạy 1,5 đến 2 giờ. Cách tính ngược giờ lên tàu và đoạn tiếng Anh gửi cho khách.',
+    category: 'Tuyến đường',
+    minutes: 5,
+    published: '2026-12-28',
+    lead: 'Khi đón khách cảng Phú Mỹ về trung tâm TP.HCM, bạn cứ tính quãng đường khoảng 60 đến 80 km, tương đương 1,5 đến 2 giờ xe cho mỗi chiều. Để đi lại suôn sẻ và đỡ cập rập, việc đầu tiên bạn cần làm là hỏi đúng tên bến tàu cập vì khu Cái Mép có nhiều bến khác nhau, sau đó mới tính ngược từ giờ khách bắt buộc phải có mặt lại trên tàu.',
+    image: '/img/photos/v1/pages/cang-tau-du-lich.webp',
+    imageAlt: 'Tàu du lịch lớn neo ở cảng nước sâu, phía trước là rừng ngập mặn',
+    sections: [
+      {
+        heading: 'Tàu du lịch cập bến nào ở Cái Mép?',
+        paragraphs: [
+          'Cái Mép, Thị Vải vốn là cụm cảng hàng hóa, việc đón tàu khách từng theo [đợt chấp thuận tạm thời đến ngày 30/6/2026](https://tuoitre.vn/plo/bo-xay-dung-cho-phep-tiep-nhan-tau-khach-quoc-te-tai-cang-cai-mep-thi-vai-post876151.html), nên bạn hãy nhờ hãng tàu xác nhận bến cho đúng chuyến. Cái tên quen gọi là “cảng Phú Mỹ” thực ra có thể chỉ một trong nhiều bến nằm ở khu này. Chẳng hạn ngày 22/2/2026, [tàu Costa Deliziosa cập bến SP-PSA ở phường Phú Mỹ](https://nhandan.vn/tau-du-lich-5-sao-di-vong-quanh-the-gioi-dua-gan-2000-khach-cap-cang-o-thanh-pho-ho-chi-minh-post944122.html) rồi rời đi ngay trong tối hôm đó.',
+          'Bởi thế, trước ngày tàu đến, bạn nhớ xin hãng tàu hoặc phía khách bản chương trình có ghi rõ tên bến. Đừng chỉ nhắn cho tài xế hai chữ “cảng Phú Mỹ”, vì báo chung chung như vậy rất khó xác định đúng điểm đón.',
+        ],
+      },
+      {
+        heading: 'Tính ngược giờ cho khách đi chơi trong ngày',
+        paragraphs: [
+          'Cứ lấy ví dụ tàu yêu cầu khách lên tàu trước 17:00 để bạn dễ hình dung cách canh giờ:',
+        ],
+        table: {
+          head: [
+            'Mốc',
+            'Giờ',
+          ],
+          rows: [
+            [
+              'Hạn lên tàu',
+              '17:00',
+            ],
+            [
+              'Nên về đến cổng cảng',
+              '15:30, chừa 90 phút dự phòng',
+            ],
+            [
+              'Rời trung tâm TP.HCM',
+              '13:30, tính 2 giờ đường',
+            ],
+            [
+              'Thời gian ở thành phố nếu rời cảng 8:00',
+              'Đến nơi khoảng 10:00, còn 3 giờ 30 phút',
+            ],
+          ],
+        },
+      },
+      {
+        paragraphs: [
+          'Ba giờ rưỡi cũng đủ để khách ghé vài điểm gần nhau như Dinh Thống Nhất, nhà thờ Đức Bà và chợ Bến Thành, miễn là ăn trưa gọn một chút. Nếu muốn lịch trình thong thả hơn, bạn có thể chọn đưa khách đi Vũng Tàu, cách bến khoảng 45 km và chỉ chừng 1 giờ đi xe.',
+          'Còn nếu hạn lên tàu khác mốc 17:00, bạn cứ giữ nguyên cách trừ ngược như trên. Từ giờ hạn lên tàu, lùi lại 90 phút để có giờ về đến cổng cảng, rồi lùi thêm 2 giờ nữa là ra giờ nên rời thành phố.',
+        ],
+      },
+      {
+        heading: 'Những điều phải hỏi trước ngày tàu cập',
+        paragraphs: [
+          'Để khỏi bị động vào ngày tàu tới, bạn nên hỏi trước các thông tin sau với từng bên liên quan:',
+        ],
+        table: {
+          head: [
+            'Hỏi ai',
+            'Câu cần hỏi',
+          ],
+          rows: [
+            [
+              'Hãng tàu',
+              'Tên bến, giờ được xuống tàu, hạn lên tàu, giấy tờ cần mang theo',
+            ],
+            [
+              'Hãng tàu',
+              'Xe ngoài vào sát cầu tàu được không, có xe trung chuyển ra cổng không',
+            ],
+            [
+              'Khách',
+              'Số người, số vali, đi chơi rồi quay lại hay kết thúc hành trình',
+            ],
+            [
+              'Khách',
+              'Số điện thoại hoặc ứng dụng nhắn tin dùng được khi cập bến',
+            ],
+            [
+              'Nhà xe',
+              'Tên tài xế, biển số, điểm đứng chờ, cách tính khi tàu cập trễ',
+            ],
+          ],
+        },
+      },
+      {
+        paragraphs: [
+          'Thời tiết có thể làm thay đổi giờ cập bến bất cứ lúc nào. Thêm nữa, khu cảng khá rộng và lại ít chỗ ngồi chờ, nên khách cần nắm rõ ngay từ đầu sẽ gặp tài xế ở cổng nào để hai bên đỡ mất công tìm nhau.',
+        ],
+      },
+      {
+        image: {
+          src: '/img/photos/v1/bus45/hero.webp',
+          alt: 'Xe Hyundai Universe 45 chỗ của HTH trên đường ven biển',
+        },
+      },
+      {
+        heading: 'Đoạn tiếng Anh để gửi cho khách',
+        paragraphs: [
+          'Bạn có thể chép nguyên đoạn ngắn bên dưới gửi cho khách để xác nhận lịch trình:',
+          '> Please send us the name of your berth in Phu My / Cai Mep, your arrival time and your all aboard time. The drive to central Ho Chi Minh City is about 1.5 to 2 hours each way, sometimes longer in traffic. We plan to be back at the port gate 90 minutes before all aboard. Please ask your cruise line whether cars can reach the ship or if you need to take a shuttle to the gate.',
+        ],
+      },
+      {
+        heading: 'Chọn xe theo khách và hành lý',
+        paragraphs: [
+          'Trước khi chốt xe, bạn nhớ phân biệt hai nhóm khách. Người xuống chơi trong ngày thường chỉ mang túi nhỏ gọn, còn khách xuống hẳn tàu lại kéo theo vali lớn, có khi mỗi người mang đến hai chiếc.',
+        ],
+        list: [
+          'Đi từ 1 đến 3 người: chọn [BMW 5 Series](/doi-xe/bmw-520i), xếp được 2 vali lớn.',
+          'Nhóm đến 6 người: chọn [Kia Carnival](/doi-xe/kia-carnival) có cửa lùa, để được 4 vali lớn.',
+          'Đoàn từ 9 đến 12 người: đi [Solati D’Car](/doi-xe/hyundai-solati-dcar-limousine), chứa được 5 vali lớn, và nếu đoàn có nhiều vali thì bạn nên tính thêm xe.',
+          'Đoàn đông hơn: bạn xem thêm các dòng [xe 29 và 45 chỗ](/doi-xe).',
+        ],
+      },
+      {
+        heading: 'Giá xe đón ở cảng Phú Mỹ',
+        paragraphs: [
+          'Tuyến cảng Phú Mỹ không nằm trong bảng giá có sẵn mà HTH sẽ báo giá theo từng lịch trình. Mức giá năm 2027 đã bao gồm xe, tài xế, nhiên liệu, phí cầu đường cùng bảo hiểm hành khách, và chưa gồm VAT. Lúc trao đổi, bạn nhớ hỏi thêm về phí vào cảng cũng như cách tính giờ chờ để rõ ràng trước khi đặt. Nếu bạn là đơn vị đón đoàn cho công ty hoặc đại lý lữ hành thì có thể xem mục [xe cho doanh nghiệp](/thue-xe-doanh-nghiep), còn trường hợp khách rời tàu rồi bay tiếp thì xem thêm dịch vụ [đưa đón Tân Sơn Nhất](/dua-don-san-bay-tan-son-nhat).',
+        ],
+      },
+      {
+        heading: 'Câu hỏi thường gặp',
+      },
+      {
+        heading: 'Từ cảng Phú Mỹ về TP.HCM mất bao lâu?',
+        level: 3,
+        paragraphs: [
+          'Chặng đường khoảng 60 đến 80 km này thường mất 1,5 đến 2 giờ cho mỗi chiều. Riêng buổi chiều và dịp cuối tuần dễ mất nhiều thời gian hơn, vì vậy bạn cứ chủ động chừa thêm thời gian cho chắc ăn.',
+        ],
+      },
+      {
+        heading: 'Khách đi bộ từ tàu ra thành phố được không?',
+        level: 3,
+        paragraphs: [
+          'Bạn không nên tính đến chuyện đó, bởi khu này là cảng công nghiệp và nằm xa các điểm tham quan. Khách cần có xe đón hoặc đi bằng xe do hãng tàu tổ chức.',
+        ],
+      },
+      {
+        heading: 'Nên đưa khách đi TP.HCM hay Vũng Tàu?',
+        level: 3,
+        paragraphs: [
+          'Vũng Tàu gần hơn nên ít rủi ro trễ tàu hơn. Phương án vào TP.HCM chỉ hợp khi tàu đậu đủ lâu, khoảng 8 giờ trở lên.',
+        ],
+      },
+      {
+        heading: 'Tàu cập bến trễ thì sao?',
+        level: 3,
+        paragraphs: [
+          'Ngay khi biết giờ mới, bạn hãy gửi liền cho nhà xe và ưu tiên cắt bớt điểm tham quan thay vì dời giờ về. Cách tính giờ chờ cũng nên được thỏa thuận rõ ràng ngay từ lúc đặt xe.',
+          'Khi cần chốt chuyến, bạn gửi tên bến, ngày tàu đến, giờ lên tàu và số khách để [nhận báo giá đón cảng](/dat-xe).',
+        ],
+      },
+    ],
+    related: [
+      'don-doi-tac-nuoc-ngoai-can-chuan-bi',
+      'du-lich-vung-tau',
+      'chon-xe-theo-so-vali',
+    ],
+    routes: [
+      'sai-gon-di-vung-tau',
+    ],
+    vehicles: [
+      'kia-carnival',
+      'ford-transit-dcar-limousine',
+      'hyundai-universe-45-cho',
+    ],
+  },
+  {
+    slug: 'di-chau-doc-nui-sam-tra-su-2-ngay-1-dem',
+    title: 'Đi Châu Đốc, núi Sam và rừng tràm Trà Sư 2 ngày 1 đêm thế nào?',
+    metaTitle: 'Đi Châu Đốc, núi Sam, Trà Sư 2 ngày 1 đêm từ TP.HCM',
+    description: 'Lịch trình viếng Bà Chúa Xứ, núi Sam và rừng tràm Trà Sư 2 ngày 1 đêm từ TP.HCM, giá vé, giờ đi tránh đông và cách chọn xe cho cả nhà.',
+    category: 'Đi đâu',
+    minutes: 4,
+    published: '2026-12-28',
+    lead: 'Với lịch hai ngày một đêm, ngày đầu bạn viếng miếu Bà và lên núi Sam lúc chiều mát rồi ngủ lại Châu Đốc, sáng hôm sau vào rừng tràm Trà Sư xong mới về. Quãng đường từ TP.HCM đến Châu Đốc khoảng 240 km, đi xe chừng 5 đến 6 giờ kể cả nghỉ, nên nhịp này vừa sức cho hầu hết gia đình. Nhiều đoàn hành hương vẫn đi suốt đêm để về trong ngày, nhưng cách đó khá mệt với người lớn tuổi.',
+    image: '/img/photos/v1/solati/10-1600.webp',
+    imageAlt: 'Hyundai Solati trên con đường cổ thụ ở Sài Gòn',
+    sections: [
+      {
+        heading: 'Lịch trình 2 ngày 1 đêm',
+        table: {
+          head: [
+            'Ngày',
+            'Giờ',
+            'Hoạt động',
+          ],
+          rows: [
+            [
+              'Ngày 1',
+              '5:30',
+              'Đón tại TP.HCM',
+            ],
+            [
+              'Ngày 1',
+              '8:00',
+              'Ăn sáng, nghỉ ở Tiền Giang',
+            ],
+            [
+              'Ngày 1',
+              '12:00',
+              'Đến Châu Đốc, ăn trưa, nhận phòng',
+            ],
+            [
+              'Ngày 1',
+              '15:30',
+              'Viếng miếu Bà Chúa Xứ, đi cáp treo núi Sam',
+            ],
+            [
+              'Ngày 1',
+              '18:00',
+              'Ăn tối: bún cá, lẩu mắm',
+            ],
+            [
+              'Ngày 2',
+              '6:30',
+              'Trả phòng, sang rừng tràm Trà Sư',
+            ],
+            [
+              'Ngày 2',
+              '7:30',
+              'Đi tàu và xuồng trong rừng',
+            ],
+            [
+              'Ngày 2',
+              '10:30',
+              'Ghé chợ Châu Đốc mua khô, mắm',
+            ],
+            [
+              'Ngày 2',
+              '12:00',
+              'Ăn trưa rồi về',
+            ],
+            [
+              'Ngày 2',
+              '18:30',
+              'Về đến TP.HCM',
+            ],
+          ],
+        },
+      },
+      {
+        paragraphs: [
+          'Nếu muốn đi thong thả hơn, bạn cứ dời Trà Sư sang chiều ngày đầu rồi để sáng hôm sau viếng miếu lúc 5, 6 giờ khi còn vắng.',
+        ],
+      },
+      {
+        heading: 'Viếng miếu Bà Chúa Xứ cần lưu ý gì?',
+        paragraphs: [
+          'Miếu đông nhất từ sau Tết đến hết tháng Tư âm lịch vì đúng mùa vía Bà. Trong các tháng này, bạn nên đi giữa tuần và tới trước 6 giờ sáng để đỡ chen. Cả nhà nhớ mặc đồ kín vai, giữ kỹ ví tiền và điện thoại, hỏi rõ giá trước khi mua đồ lễ hoặc nhờ người lạ khấn giúp.',
+          'Đi cáp treo lên núi Sam chỉ mất vài phút. Theo [bảng giá kiểm tra tháng 10/2026](https://merperle.vn/vi/properties/merperle-nui-sam-resort/articles/gia-ve-cap-treo-nui-sam), vé hai chiều là 250.000đ cho người lớn và 130.000đ cho trẻ em, miễn vé cho bé dưới 1,2 m và người trên 70 tuổi. Bạn lên khoảng 16 giờ thì trời vừa mát, lại kịp ngắm đồng lúa lúc nắng xiên.',
+        ],
+      },
+      {
+        heading: 'Rừng tràm Trà Sư đi mùa nào, tốn bao nhiêu?',
+        paragraphs: [
+          'Khoảng từ tháng 9 đến tháng 11 là mùa nước nổi, lúc bèo phủ xanh mặt nước và chim về nhiều. Mùa khô bạn vẫn vào rừng được, nhưng nước thấp hơn nên cảnh khác hẳn những tấm hình bạn vẫn hay thấy.',
+          'Nhiều trang ghi vé cổng khoảng 100.000 đến 120.000đ một người lớn. Vé tàu máy là 80.000đ [theo thông báo của khu du lịch áp dụng từ 15/5/2026](https://www.trasu.vn/2026/05/thong-bao-ieu-chinh-gia-ve-tai-rung.html), còn xuồng chèo tay tính riêng. Bạn nên vào trước 8 giờ, bởi sau đó nắng gắt và tàu đoàn vào nhiều.',
+        ],
+      },
+      {
+        heading: 'Đi Châu Đốc bằng đường nào?',
+        paragraphs: [
+          'Xe thường chạy theo cao tốc TP.HCM - Trung Lương - Mỹ Thuận, qua Đồng Tháp rồi vào An Giang. Cao tốc Châu Đốc - Cần Thơ - Sóc Trăng, đoạn qua An Giang, [được chỉ đạo thông xe trước Tết Đinh Mùi 2027](https://sggp.org.vn/thong-xe-tuyen-cao-toc-chau-doc-can-tho-soc-trang-doan-qua-tinh-an-giang-truoc-tet-dinh-mui-2027-post888045.html). Khi tuyến này mở sẽ đỡ kẹt hơn ở đoạn quốc lộ 91 từ Long Xuyên lên Châu Đốc. Trước ngày đi, bạn cứ hỏi tài xế xem đoạn nào đã chạy được.',
+        ],
+      },
+      {
+        heading: 'Thuê xe đi Châu Đốc giá bao nhiêu?',
+        paragraphs: [
+          'Tuyến Châu Đốc chưa có trong bảng giá công bố nên HTH báo giá theo từng lịch cụ thể. Để dễ hình dung, bạn có thể tham khảo giá Cần Thơ 2 ngày 1 đêm, một chuyến miền Tây ngắn hơn. Mức giá năm 2027 đã gồm tài xế, nhiên liệu, phí cầu đường và bảo hiểm hành khách, chưa gồm VAT và phần ăn nghỉ của tài xế.',
+        ],
+        table: {
+          head: [
+            'Loại xe',
+            '2 ngày 1 đêm',
+          ],
+          rows: [
+            [
+              'Kia Carnival',
+              '6.500.000đ',
+            ],
+            [
+              'Transit D’Car',
+              '6.500.000đ',
+            ],
+            [
+              'Solati D’Car',
+              '7.000.000đ',
+            ],
+            [
+              'Thaco 29 chỗ',
+              '8.000.000đ',
+            ],
+            [
+              'Universe 45 chỗ',
+              '9.500.000đ',
+            ],
+          ],
+        },
+      },
+      {
+        paragraphs: [
+          'Do Châu Đốc xa hơn Cần Thơ khoảng 70 km mỗi chiều nên giá sẽ cao hơn bảng trên. Bài [thuê xe đi miền Tây](/cam-nang/thue-xe-di-mien-tay-tu-tphcm) nói rõ cách tính khi bạn ghép nhiều tỉnh.',
+        ],
+      },
+      {
+        heading: 'Chọn xe cho đoàn hành hương',
+        paragraphs: [
+          'Đoàn đi lễ thường mang nhiều đồ cúng, lúc về lại thêm khô, mắm và trái cây nên bạn nhớ tính dư chỗ để đồ. Nhà 5 đến 6 người đi [Kia Carnival](/doi-xe/kia-carnival) là gọn, còn nhóm khoảng 10 người chọn [Solati D’Car](/doi-xe/hyundai-solati-dcar-limousine) để ông bà bước lên xuống dễ hơn. Đoàn từ 20 người đi xe 29 hoặc 45 chỗ có hầm hành lý. Mắm nhớ gói nhiều lớp để trong hầm, đừng để trong khoang khách.',
+        ],
+      },
+      {
+        heading: 'Câu hỏi thường gặp',
+      },
+      {
+        heading: 'Đi Châu Đốc trong ngày có được không?',
+        level: 3,
+        paragraphs: [
+          'Đi được nếu bạn chỉ viếng miếu, nhưng phải ngồi xe khoảng 11 đến 12 giờ. Một người lái từng đó giờ trong ngày thì quá mệt, nên chuyến này có thể cần hai tài xế và giá sẽ tính khác.',
+        ],
+      },
+      {
+        heading: 'Có nên ghép thêm Cần Thơ không?',
+        level: 3,
+        paragraphs: [
+          'Được, nếu bạn có ba ngày. Từ Châu Đốc bạn về ngủ lại Cần Thơ, sáng ngày thứ ba ghé chợ nổi Cái Răng rồi về TP.HCM. Xem thêm bài [du lịch Cần Thơ, miền Tây](/cam-nang/du-lich-can-tho-mien-tay).',
+        ],
+      },
+      {
+        heading: 'Vía Bà năm 2027 rơi vào ngày nào?',
+        level: 3,
+        paragraphs: [
+          'Lễ vía Bà diễn ra vào cuối tháng Tư âm lịch, rơi vào khoảng cuối tháng 5 đến đầu tháng 6 dương lịch năm 2027. Nếu đi đúng dịp này, bạn nhớ đặt phòng và xe từ sớm.',
+        ],
+      },
+      {
+        heading: 'Mang mắm lên xe có phiền không?',
+        level: 3,
+        paragraphs: [
+          'Bạn chỉ cần báo tài xế trước để có thùng và chỗ để riêng. Mắm cho vào hộp nhựa kín, quấn thêm hai lớp túi là vừa.',
+          '[Gửi ngày đi và số người](/dat-xe) để HTH tính giờ xuất phát và báo giá cho chuyến của bạn.',
+        ],
+      },
+    ],
+    related: [
+      'du-lich-can-tho-mien-tay',
+      'thue-xe-di-mien-tay-tu-tphcm',
+      'di-da-lat-cung-ong-ba-va-tre-nho',
+    ],
+    routes: [
+      'sai-gon-di-can-tho',
+    ],
+    vehicles: [
+      'kia-carnival',
+      'ford-transit-dcar-limousine',
+      'hyundai-solati-dcar-limousine',
+    ],
+  },
+  {
+    slug: 'di-ca-mau-dat-mui-3-ngay-2-dem',
+    title: 'Đi Cà Mau, Đất Mũi 3 ngày 2 đêm từ TP.HCM bằng ô tô có kịp không?',
+    metaTitle: 'Đi Cà Mau, Đất Mũi 3 ngày 2 đêm từ TP.HCM bằng ô tô',
+    description: 'Lịch trình Đất Mũi 3 ngày 2 đêm từ TP.HCM, đường cao tốc Cần Thơ - Cà Mau, giờ đi từng chặng, giá vé và cách hỏi giá thuê xe trọn chuyến.',
+    category: 'Đi đâu',
+    minutes: 5,
+    published: '2026-12-28',
+    lead: 'Kịp chứ, thậm chí giờ đi còn đỡ mệt hơn trước nhiều. Từ khi cao tốc Cần Thơ - Cà Mau chạy được vào cuối tháng 4/2026, xe chạy từ TP.HCM xuống trung tâm Cà Mau chỉ mất khoảng 5 đến 6 giờ kể cả lúc dừng nghỉ. Từ đó đi tiếp ra Đất Mũi còn khoảng 105 đến 110 km, tức là thêm 2 đến 2,5 giờ nữa. Tính ra ba ngày hai đêm vừa đủ để bạn chạm tới cột mốc cực Nam mà vẫn dư được một buổi dành cho Cần Thơ hoặc U Minh.',
+    image: '/img/photos/v1/transitdcar/08-1600.webp',
+    imageAlt: 'Khoang khách Ford Transit D’Car nhìn từ cửa trượt',
+    sections: [
+      {
+        heading: 'Lịch trình Đất Mũi 3 ngày 2 đêm',
+        table: {
+          head: [
+            'Ngày',
+            'Chặng',
+            'Hoạt động',
+            'Ngủ đêm',
+          ],
+          rows: [
+            [
+              'Ngày 1',
+              'TP.HCM, Cần Thơ, Cà Mau',
+              'Rời nhà 6 giờ, ăn trưa ở Cần Thơ, đến Cà Mau khoảng 15 giờ, dạo phố và ăn hải sản',
+              'Trung tâm Cà Mau',
+            ],
+            [
+              'Ngày 2',
+              'Cà Mau, Năm Căn, Đất Mũi',
+              'Đi từ 6 giờ 30, tham quan mũi, ăn trưa, chiều quay lại',
+              'Cà Mau hoặc chạy tiếp về Cần Thơ',
+            ],
+            [
+              'Ngày 3',
+              'Về TP.HCM',
+              'Chợ nổi Cái Răng nếu ngủ ở Cần Thơ, hoặc rừng U Minh nếu ngủ ở Cà Mau',
+              'Về nhà trước 18 giờ',
+            ],
+          ],
+        },
+      },
+      {
+        paragraphs: [
+          'Nếu chọn nghỉ đêm thứ hai ở Cần Thơ, ngày thứ hai sẽ kéo dài hơn nhưng bù lại ngày thứ ba về nhà rất nhẹ nhàng. Trường hợp đi cùng ông bà và trẻ nhỏ, bạn nên ngủ cả hai đêm ở Cà Mau rồi bỏ qua chợ nổi để cả nhà đỡ mệt.',
+        ],
+      },
+      {
+        heading: 'Từ TP.HCM đi Cà Mau mất mấy tiếng?',
+        table: {
+          head: [
+            'Chặng',
+            'Quãng đường',
+            'Thời gian nên tính',
+          ],
+          rows: [
+            [
+              'TP.HCM đến Cần Thơ',
+              'Khoảng 170 km',
+              '3 giờ 15 phút',
+            ],
+            [
+              'Cần Thơ đến Cà Mau theo cao tốc',
+              'Khoảng 111 km',
+              '1,5 đến 2 giờ',
+            ],
+            [
+              'Trung tâm Cà Mau đến Đất Mũi',
+              '105 đến 110 km',
+              '2 đến 2,5 giờ',
+            ],
+          ],
+        },
+      },
+      {
+        paragraphs: [
+          'Ở đoạn cuối, xe sẽ đi qua Năm Căn rồi chạy tiếp theo đường Hồ Chí Minh nằm giữa rừng đước. Đoạn này hẹp hơn cao tốc và khá ít trạm xăng, vì vậy bạn nhớ nhắc đổ đầy bình trước khi rời Năm Căn để chạy suốt cho yên tâm.',
+        ],
+      },
+      {
+        heading: 'Ở Đất Mũi có gì, giá vé bao nhiêu?',
+        paragraphs: [
+          'Bên trong khu du lịch Mũi Cà Mau có cột mốc tọa độ quốc gia GPS 0001, biểu tượng con tàu, đài quan sát và cột mốc cuối của đường Hồ Chí Minh. Vé vào cổng [được ghi là 30.000đ người lớn và 15.000đ cho học sinh, sinh viên, trẻ từ 1 đến 1,3 m](https://tripmap.vn/news-di_toi_cuc_nam_cua_dat_nuoc_cot_co_moc_toa_do_va_con-505ea2b3.html). Tuy nhiên mức giá này vẫn có thể thay đổi, nên bạn cứ hỏi lại trực tiếp tại quầy vé cho chắc.',
+          'Bạn cần khoảng 2 đến 3 giờ để tham quan hết các điểm ở đây. Nên canh tới nơi trước 10 giờ, vì buổi trưa ngoài đó rất nắng mà phần lớn lối đi tham quan đều nằm ngoài trời. Nếu muốn ngắm rừng từ dưới nước, bạn có thể hỏi thêm chuyến ca nô xuyên rừng đước với chi phí tính riêng.',
+        ],
+      },
+      {
+        heading: 'Ăn gì ở Cà Mau?',
+        paragraphs: [
+          'Cua là món gần như ai xuống đây cũng muốn thưởng thức. Lúc gọi món, bạn cứ hỏi rõ giá theo ký, phân biệt kỹ giữa cua gạch và cua thịt rồi xem cân trước khi nhà bếp đem đi chế biến. Ngoài cua, bạn còn có ba khía muối, cá thòi lòi nướng và lẩu mắm để đổi vị. Nếu muốn mua cua sống mang về TP.HCM, bạn nên mua ngay trước khi rời Cà Mau rồi nhờ quán đóng vào thùng xốp có lỗ thoáng khí cho tiện vận chuyển.',
+        ],
+      },
+      {
+        heading: 'Thuê xe đi Cà Mau giá bao nhiêu?',
+        paragraphs: [
+          'Hiện HTH chưa niêm yết giá cho tuyến Cà Mau. Bạn gửi lịch đi cụ thể từng ngày để nhận báo giá, bởi chỉ riêng chuyện có chạy ra Đất Mũi hay không thôi cũng đã chênh nhau hơn 200 km. Để có mốc so sánh ban đầu, dưới đây là giá tuyến Cần Thơ 2 ngày 1 đêm năm 2027, đã gồm tài xế, nhiên liệu, phí cầu đường và bảo hiểm hành khách, chưa gồm VAT và phần ăn nghỉ của tài xế.',
+        ],
+        table: {
+          head: [
+            'Loại xe',
+            '2 ngày 1 đêm',
+          ],
+          rows: [
+            [
+              'Kia Carnival',
+              '6.500.000đ',
+            ],
+            [
+              'Transit D’Car',
+              '6.500.000đ',
+            ],
+            [
+              'Solati D’Car',
+              '7.000.000đ',
+            ],
+            [
+              'Thaco 29 chỗ',
+              '8.000.000đ',
+            ],
+          ],
+        },
+      },
+      {
+        paragraphs: [
+          'Do chuyến Cà Mau dài hơn một ngày và quãng đường cũng xa hơn nhiều nên tổng tiền sẽ cao hơn bảng trên. Khi hỏi giá, bạn nhớ ghi rõ đoàn có đi Đất Mũi không, có ghé thêm U Minh hay Bạc Liêu không, và dự kiến ngủ ở đâu mỗi đêm.',
+        ],
+      },
+      {
+        heading: 'Nên đi mùa nào?',
+        paragraphs: [
+          'Khoảng từ tháng 12 đến tháng 4 trời khô ráo nên đường chạy ra mũi rất dễ đi. Sang giai đoạn từ tháng 5 đến tháng 11, khu vực này hay có mưa lớn vào buổi chiều, vì thế bạn nên xếp lịch ra Đất Mũi từ buổi sáng. Riêng những dịp lễ dài ngày, chỗ nghỉ quanh Đất Mũi và Năm Căn hết phòng rất sớm nên bạn cần đặt trước để chủ động lịch trình.',
+        ],
+      },
+      {
+        heading: 'Đi loại xe nào thì hợp?',
+        paragraphs: [
+          'Cả chuyến chạy khoảng 750 km, nên chuyện chọn xe có ghế ngồi thoải mái là điều rất đáng ưu tiên. [Kia Carnival](/doi-xe/kia-carnival) sẽ hợp với gia đình từ 4 đến 6 người. Còn nếu đi theo nhóm từ 8 đến 10 người, bạn nên chọn [Transit D’Car](/doi-xe/ford-transit-dcar-limousine) hoặc [Solati D’Car](/doi-xe/hyundai-solati-dcar-limousine). Trường hợp dự định mua hải sản mang về, bạn nhờ tài xế chuẩn bị sẵn thùng xốp và báo trước để xe chừa chỗ để gọn gàng.',
+        ],
+      },
+      {
+        heading: 'Câu hỏi thường gặp',
+      },
+      {
+        heading: 'Hai ngày một đêm có đi Đất Mũi được không?',
+        level: 3,
+        paragraphs: [
+          'Đi được, miễn là bạn chấp nhận ngồi xe khoảng 8 đến 9 giờ mỗi ngày. Kiểu lịch gấp này thường hợp với nhóm bạn trẻ hơn là gia đình có người lớn tuổi đi cùng.',
+        ],
+      },
+      {
+        heading: 'Có đường ô tô ra tận mũi không?',
+        level: 3,
+        paragraphs: [
+          'Có bạn nhé. Đường bộ đã thông thẳng tới khu du lịch, xe sẽ đậu ngoài bãi rồi bạn đi bộ hoặc đi xe điện vào bên trong.',
+        ],
+      },
+      {
+        heading: 'Nên bay đến Cà Mau rồi thuê xe không?',
+        level: 3,
+        paragraphs: [
+          'Nếu chỉ có hai người và ít ngày nghỉ thì phương án này rất đáng cân nhắc. Còn khi đi từ bốn người trở lên, chạy xe thẳng từ nhà thường tiện hơn vì bạn chủ động ghé Cần Thơ trên đường đi mà lúc về cũng thoải mái chở đồ đạc hơn.',
+        ],
+      },
+      {
+        heading: 'Có thể nối Cà Mau với Châu Đốc hoặc Rạch Giá không?',
+        level: 3,
+        paragraphs: [
+          'Đi được khi bạn có quỹ thời gian từ 5 ngày trở lên. Bạn xem thêm bài [thuê xe đi miền Tây](/cam-nang/thue-xe-di-mien-tay-tu-tphcm) để nắm cách nối cung giữa các tỉnh, và xem trang [xe đi Cần Thơ](/tuyen-duong/sai-gon-di-can-tho) cho chặng đầu tiên.',
+          '[Gửi lịch trình cho HTH](/dat-xe) hoặc nhắn Zalo 0903 760 187 để được tính lại giờ cụ thể cho từng chặng.',
+        ],
+      },
+    ],
+    related: [
+      'du-lich-can-tho-mien-tay',
+      'thue-xe-di-mien-tay-tu-tphcm',
+      'chon-xe-theo-so-vali',
+    ],
+    routes: [
+      'sai-gon-di-can-tho',
+    ],
+    vehicles: [
+      'kia-carnival',
+      'ford-transit-dcar-limousine',
+      'hyundai-solati-dcar-limousine',
+    ],
+  },
+  {
     slug: 'pha-cat-lai-binh-khanh-can-gio-vung-tau',
     title: 'Phà Cát Lái, phà Bình Khánh, phà Cần Giờ Vũng Tàu: giờ chạy và giá vé ô tô',
     metaTitle: 'Phà Cát Lái, Bình Khánh, Cần Giờ Vũng Tàu: giờ, giá vé ô tô',
@@ -6751,12 +7684,8 @@ export const journal2027: Article[] = [
               'Kia Carnival',
             ],
             [
-              '7 đến 11 khách',
-              'Transit D’Car',
-            ],
-            [
-              '12 khách',
-              'Solati D’Car',
+              '7 đến 12 khách',
+              'Transit D’Car hoặc Solati D’Car, tùy bản 9 hay 12 chỗ',
             ],
             [
               '13 đến 15 khách',

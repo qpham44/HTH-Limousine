@@ -15,7 +15,10 @@ export type ConversionEvent =
   | 'hotline_tapped'
   | 'zalo_tapped'
   | 'destination_opened'
-  | 'destination_book_clicked';
+  | 'destination_book_clicked'
+  | 'article_read_50'
+  | 'article_read_90'
+  | 'quiz_answered';
 
 type Gtag = (command: 'event', name: string, params?: Record<string, unknown>) => void;
 

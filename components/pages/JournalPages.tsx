@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import type { ReactNode } from 'react';
+import { Fragment, type ReactNode } from 'react';
 import { articles, articleBySlug } from '@/data/journal';
 import { fleetBySlug } from '@/data/fleet';
 import { routeBySlug } from '@/data/routes';
@@ -12,6 +12,13 @@ import { alternates } from '@/lib/routeMap';
 import { pageOpenGraph } from '@/lib/seo';
 import JsonLd, { breadcrumbLd } from '@/components/site/JsonLd';
 import { Breadcrumbs, CtaBand, PageHero, pageStyles } from '@/components/site/PageParts';
+import BarChart from '@/components/journal/BarChart';
+import Guess from '@/components/journal/Guess';
+import ReadingBar from '@/components/journal/ReadingBar';
+import reading from '@/components/journal/reading.module.css';
+import { readerExtras } from '@/data/readerExtras';
+import type { Section } from '@/data/journal';
+import { tableChart } from '@/lib/tableChart';
 import styles from '@/app/(vi)/cam-nang/journal.module.css';
 
 /** Turns [text](/path) in guide copy into links. */
@@ -161,6 +168,74 @@ export function articleMetadata(slug: string, locale: Locale): Metadata {
   };
 }
 
+interface Group { id: string; title?: string; sections: Section[]; questions: Section[] }
+
+/** One group per level 2 heading. Questions under a FAQ heading are kept apart so they can fold. */
+function groupSections(sections: Section[]): Group[] {
+  const groups: Group[] = [];
+  for (const section of sections) {
+    const opens = section.heading && section.level !== 3;
+    if (opens || groups.length === 0) {
+      groups.push({ id: `phan-${groups.length + 1}`, title: opens ? section.heading : undefined, sections: [section], questions: [] });
+      continue;
+    }
+    const group = groups[groups.length - 1];
+    const faq = /câu hỏi|hỏi đáp|questions/i.test(group.title ?? '');
+    // Text without its own heading belongs to the question above it, unless it closes the guide.
+    if (faq && section.level === 3) group.questions.push(section);
+    else group.sections.push(section);
+  }
+  return groups;
+}
+
+function SectionView({ section }: { section: Section }) {
+  const List = section.ordered ? 'ol' : 'ul';
+  const chart = section.table ? tableChart(section.table) : null;
+  // Two columns without links say nothing the bars do not already print.
+  const barsOnly = chart && section.table?.head.length === 2 && !section.table.rows.flat().some((c) => c.includes(']('));
+  return (
+    <>
+      {section.heading && section.level === 3 ? (
+        <h3 className={styles.subHeading}>{section.heading}</h3>
+      ) : section.heading ? (
+        <h2 className={styles.sectionHeading}>{section.heading}</h2>
+      ) : null}
+      {section.image ? (
+        <div className={styles.figure}>
+          <Image src={section.image.src} alt={section.image.alt} width={1600} height={900} sizes="(max-width: 680px) 100vw, 640px" />
+        </div>
+      ) : null}
+      {section.paragraphs?.map((paragraph, i) => <p key={i}>{rich(paragraph)}</p>)}
+      {chart ? <BarChart chart={chart} /> : null}
+      {section.table && !barsOnly ? (
+        <div className={styles.tableWrap}>
+          <table className={styles.table}>
+            <thead>
+              <tr>{section.table.head.map((cell) => <th key={cell} scope="col">{cell}</th>)}</tr>
+            </thead>
+            <tbody>
+              {section.table.rows.map((row, r) => (
+                <tr key={r}>
+                  {row.map((cell, i) =>
+                    i === 0 ? (
+                      <th key={i} scope="row">{rich(cell)}</th>
+                    ) : (
+                      <td key={i} data-label={section.table?.head[i]}>{rich(cell)}</td>
+                    ),
+                  )}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      ) : null}
+      {section.list ? (
+        <List>{section.list.map((item) => <li key={item}>{rich(item)}</li>)}</List>
+      ) : null}
+    </>
+  );
+}
+
 export function ArticlePage({ slug, locale = 'vi' }: { slug: string; locale?: Locale }) {
   const base = articleBySlug[slug];
   if (!base || (locale === 'en' && !base.en)) notFound();
@@ -173,6 +248,11 @@ export function ArticlePage({ slug, locale = 'vi' }: { slug: string; locale?: Lo
     { name: copy.nav.journal, href: paths.journal(locale) },
     { name: article.title, href: paths.article(locale, article.slug) },
   ];
+
+  const groups = groupSections(article.sections);
+  const offset = groups[0]?.title ? 0 : 1;
+  const parts = groups.filter((g) => g.title).map((g) => ({ id: g.id, title: g.title as string }));
+  const extra = locale === 'vi' ? readerExtras[base.slug] : undefined;
 
   const related = base.related
     .map((s) => articleBySlug[s])
@@ -215,6 +295,7 @@ export function ArticlePage({ slug, locale = 'vi' }: { slug: string; locale?: Lo
       <JsonLd data={breadcrumbLd(trail)} />
       <JsonLd data={articleLd} />
       <Breadcrumbs trail={trail} locale={locale} />
+      {parts.length > 2 ? <ReadingBar parts={parts} minutes={base.minutes} target="noi-dung" locale={locale} /> : null}
 
       <article className="section--tight">
         <div className="wrap">
@@ -239,62 +320,45 @@ export function ArticlePage({ slug, locale = 'vi' }: { slug: string; locale?: Lo
           </div>
 
           <div className={styles.article}>
-            <div className={styles.body}>
-              {article.sections.map((section, index) => {
-                const List = section.ordered ? 'ol' : 'ul';
-                return (
-                <section key={section.heading ?? `s${index}`} className={styles.section}>
-                  {section.heading && section.level === 3 ? (
-                    <h3 className={styles.subHeading}>{section.heading}</h3>
-                  ) : section.heading ? (
-                    <h2 className={styles.sectionHeading}>{section.heading}</h2>
-                  ) : null}
-                  {section.image ? (
-                    <div className={styles.figure}>
-                      <Image
-                        src={section.image.src}
-                        alt={section.image.alt}
-                        width={1600}
-                        height={900}
-                        sizes="(max-width: 680px) 100vw, 640px"
-                      />
-                    </div>
-                  ) : null}
-                  {section.paragraphs?.map((paragraph, i) => (
-                    <p key={i}>{rich(paragraph)}</p>
-                  ))}
-                  {section.table ? (
-                    <div className={styles.tableWrap}>
-                      <table className={styles.table}>
-                        <thead>
-                          <tr>{section.table.head.map((cell) => <th key={cell} scope="col">{cell}</th>)}</tr>
-                        </thead>
-                        <tbody>
-                          {section.table.rows.map((row, r) => (
-                            <tr key={r}>
-                              {row.map((cell, i) =>
-                                i === 0 ? (
-                                  <th key={i} scope="row">{rich(cell)}</th>
-                                ) : (
-                                  <td key={i} data-label={section.table?.head[i]}>{rich(cell)}</td>
-                                ),
-                              )}
-                            </tr>
-                          ))}
-                        </tbody>
-                      </table>
-                    </div>
-                  ) : null}
-                  {section.list ? (
-                    <List>
-                      {section.list.map((item) => (
-                        <li key={item}>{rich(item)}</li>
-                      ))}
-                    </List>
-                  ) : null}
-                </section>
-                );
-              })}
+            {extra?.facts ? (
+              <dl className={reading.facts}>
+                {extra.facts.map((fact) => (
+                  <div key={fact.label}>
+                    <dt>{fact.label}</dt>
+                    <dd>{fact.value}</dd>
+                  </div>
+                ))}
+              </dl>
+            ) : null}
+            <div className={styles.body} id="noi-dung">
+              {groups.map((group, g) => (
+                <Fragment key={group.id}>
+                  <div id={group.id} className={`${styles.section} ${reading.anchor}`}>
+                    {group.sections.map((section, i) => <SectionView key={i} section={section} />)}
+                    {group.questions.length > 0 ? (
+                      <div className={reading.questions}>
+                        {group.questions.map((q) => (
+                          <details key={q.heading} className={reading.question}>
+                            <summary>
+                              <h3>{q.heading}</h3>
+                              <span className={reading.chevron} aria-hidden="true" />
+                            </summary>
+                            <div><SectionView section={{ ...q, heading: undefined }} /></div>
+                          </details>
+                        ))}
+                      </div>
+                    ) : null}
+                    {extra?.photos?.filter((p) => p.after === g - offset).map((p) => (
+                      <figure key={p.src} className={reading.photo}>
+                        <Image src={p.src} alt={p.alt} width={1600} height={900} sizes="(max-width: 680px) 100vw, 640px" />
+                        <figcaption>{p.caption}</figcaption>
+                      </figure>
+                    ))}
+                    {extra?.teaser?.after === g - offset ? <p className={reading.teaser}>{extra.teaser.text}</p> : null}
+                  </div>
+                  {g === offset && extra?.guess ? <Guess {...extra.guess} /> : null}
+                </Fragment>
+              ))}
             </div>
 
             {seeAlso.length > 0 ? (

@@ -894,6 +894,192 @@ export const guidesEn: Record<string, ArticleCopy> = {
       },
     ],
   },
+  'don-khach-tau-bien-cang-phu-my': {
+    slug: 'phu-my-cruise-port-to-ho-chi-minh-city',
+    title: 'Phu My cruise port to Ho Chi Minh City: is one day enough?',
+    metaTitle: 'Phu My cruise port to Ho Chi Minh City: one day ashore',
+    description: 'Phu My cruise port to Ho Chi Minh City is 60 to 80 km, 1.5 to 2 hours each way. Count back from all aboard and choose a private car or the ship’s tour.',
+    category: 'Planning',
+    imageAlt: 'Cruise ship moored at a deep-water port behind mangrove forest',
+    lead: 'The drive from Phu My cruise port to Ho Chi Minh City is about 60 to 80 km and takes 1.5 to 2 hours each way. If you leave the port at 8:00 and all aboard is 17:00, you get about three and a half hours in the centre and should be back at the gate by 15:30.',
+    sections: [
+      {
+        heading: 'How far is the port from the city?',
+        table: {
+          head: [
+            'From the port to',
+            'Distance',
+            'One way',
+          ],
+          rows: [
+            [
+              'Central Ho Chi Minh City',
+              '60 to 80 km, depending on the berth',
+              '1.5 to 2 hours',
+            ],
+            [
+              'Vung Tau',
+              'About 45 km',
+              'About 1 hour',
+            ],
+          ],
+        },
+      },
+      {
+        paragraphs: [
+          'One cruise line’s [own port page](https://www.hollandamerica.com/en/us/cruise-destinations/asia-cruises/asia-ports/phu-my-vietnam-ph1) puts the city 80 km away, so plan on the higher figure. Afternoons and weekends are slower. The port area is industrial, with nothing to see on foot.',
+        ],
+      },
+      {
+        heading: 'Which berth will your ship use?',
+        paragraphs: [
+          '“Phu My” on an itinerary is a general name. The Cai Mep and Thi Vai river area has many cargo terminals, and [nine were named](https://en.sggp.org.vn/cai-mep-thi-vai-port-continue-to-welcome-intl-cruise-ships-until-mid-2026-post121094.html) when the authorities allowed cruise ships to keep calling there until 30 June 2026. What applies after that date is not clear from published sources, so ask the cruise line about your own sailing.',
+          'Some ships now use Phuoc An port in neighbouring Dong Nai instead. It had [received 14 international cruise calls in 2026](https://daibieunhandan.vn/tp-dong-nai-don-2-300-du-khach-quoc-te-bang-duong-bien-10444269.html) by 20 November. The gate is different and so is the road, which means a driver who only hears “Phu My” could wait in the wrong place.',
+          'Ask the cruise line for four things:',
+        ],
+        list: [
+          'The exact name of the berth.',
+          'The time passengers may leave the ship, and the all aboard time.',
+          'Whether an outside car can come to the ship, or a shuttle takes you to the gate.',
+          'Which documents you must carry ashore.',
+        ],
+      },
+      {
+        heading: 'How do you count back from all aboard?',
+        paragraphs: [
+          'Start with the all aboard time, not the sailing time, which is later. This example uses all aboard at 17:00.',
+        ],
+        table: {
+          head: [
+            'Step',
+            'Time',
+          ],
+          rows: [
+            [
+              'All aboard',
+              '17:00',
+            ],
+            [
+              'Back at the port gate, with 90 minutes in hand',
+              '15:30',
+            ],
+            [
+              'Leave central Ho Chi Minh City, allowing 2 hours',
+              '13:30',
+            ],
+            [
+              'Arrive in the centre, if you left the port at 8:00',
+              'About 10:00',
+            ],
+            [
+              'Time in the city',
+              'About 3.5 hours',
+            ],
+          ],
+        },
+      },
+      {
+        paragraphs: [
+          'For any other all aboard time, subtract 90 minutes for the gate and 2 hours for the road. A visit to the city makes sense when the ship is in port for about 8 hours or longer. With less than that, choose Vung Tau.',
+        ],
+      },
+      {
+        heading: 'Private car or ship excursion?',
+        paragraphs: [
+          'The ship’s excursion is the safer choice if the stop is short, the arrival time is uncertain or missing the ship would be a serious problem. The cruise line organises the coach and knows where it is. Before you decide, ask the line in writing what happens if its own tour returns late. If you travel independently, being back on time is up to you.',
+          'A private car suits a family or small group who want to choose their own stops and leave when they are ready. You pay for the vehicle, not per person, so compare the total with the excursion price for everyone.',
+          'Do not count on finding a car when you step ashore. One line’s [port guide](https://www.celebritycruises.com/au/ports/ho-chi-minh) says very few taxis serve the area and suggests arranging transport in advance.',
+        ],
+      },
+      {
+        heading: 'A sample day in Ho Chi Minh City',
+        list: [
+          '8:00: meet the driver at the agreed gate.',
+          '10:00: Independence Palace.',
+          '11:00: Notre-Dame Cathedral, seen from outside, and the streets around it.',
+          '11:45: lunch nearby. Keep it to an hour.',
+          '12:45: Ben Thanh Market.',
+          '13:30: leave the centre.',
+          '15:30: back at the port gate.',
+        ],
+      },
+      {
+        paragraphs: [
+          'Three stops is a full plan. If the ship docks late, remove a stop and keep the 13:30 departure. The Cu Chi tunnels do not fit into this day, because they are on the far side of the city.',
+        ],
+      },
+      {
+        heading: 'When is Vung Tau the better choice?',
+        paragraphs: [
+          'Vung Tau is about an hour from the port, so there is less road and less to go wrong. You can have a morning by the sea, a seafood lunch and an easy drive back. It suits children and older passengers. The [Vung Tau day trip guide](/en/guides/vung-tau-day-trip-sample-itinerary) has ideas for stops, although its times start from the city.',
+        ],
+      },
+      {
+        heading: 'Which car, and what does it cost?',
+        table: {
+          head: [
+            'Group',
+            'Vehicle',
+            'Large cases',
+          ],
+          rows: [
+            [
+              'Up to 3',
+              'BMW 5 Series',
+              '2',
+            ],
+            [
+              'Up to 6',
+              '[Kia Carnival](/en/fleet/kia-carnival)',
+              '4',
+            ],
+            [
+              '9 to 12',
+              '[Solati D’Car](/en/fleet/hyundai-solati-dcar-limousine)',
+              '5',
+            ],
+          ],
+        },
+      },
+      {
+        paragraphs: [
+          'Luggage matters if you are leaving the ship for good, since each person may have two cases.',
+          'HTH has no fixed price for Phu My port, so the price is given on request for your berth and times. It covers the whole vehicle, the driver, fuel, tolls and passenger insurance. VAT not included. Ask how port entry fees and waiting time are handled if the ship is late, and have the answer in the written quote.',
+        ],
+      },
+      {
+        heading: 'Questions people ask',
+      },
+      {
+        heading: 'How long does it take from Phu My port to Ho Chi Minh City?',
+        level: 3,
+        paragraphs: [
+          'Between 1.5 and 2 hours each way in normal traffic. Allow the full 2 hours for the return.',
+        ],
+      },
+      {
+        heading: 'Can you walk from the ship into the city?',
+        level: 3,
+        paragraphs: [
+          'No. The centre is 60 to 80 km away. You need a car, a coach or the ship’s own tour.',
+        ],
+      },
+      {
+        heading: 'What happens if the ship docks late?',
+        level: 3,
+        paragraphs: [
+          'Send the driver the new time as soon as it is announced. Shorten the visit, but keep the time you leave the city.',
+        ],
+      },
+      {
+        heading: 'Can a car take me from the ship to the airport?',
+        level: 3,
+        paragraphs: [
+          'Yes, if your cruise ends there. [Send the berth, flight number and number of cases](/en/book) so that the car fits the luggage.',
+        ],
+      },
+    ],
+  },
   'thue-xe-du-xuan-tet-2027-tu-tphcm': {
     slug: 'vietnam-tet-2027-travel',
     title: 'Vietnam Tet 2027 travel: dates, closures and busy roads',
