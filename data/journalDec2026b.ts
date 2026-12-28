@@ -321,7 +321,7 @@ export const guidesDec2026b: Article[] = [
       {
         heading: 'Giá thuê xe 16 chỗ tại TP.HCM khoảng bao nhiêu?',
         paragraphs: [
-          'Hiện HTH không niêm yết một mức giá cố định chung cho dòng Ford Transit 16 chỗ trên website vì chi phí thực tế thay đổi theo số km phát sinh, giờ chờ và ngày cao điểm cuối tuần. Tuy nhiên, bạn có thể lấy bảng giá của hai dòng xe kề cận là Ford Transit D’Car (9-11 chỗ) và Thaco 29 chỗ làm khung tham chiếu ngân sách trước khi gọi xác nhận:',
+          'Hiện HTH không niêm yết một mức giá cố định chung cho dòng Ford Transit 16 chỗ trên website vì chi phí thực tế thay đổi theo số km phát sinh, giờ chờ và ngày cao điểm cuối tuần. Tuy nhiên, bạn có thể lấy bảng giá của hai dòng xe kề cận là Ford Transit D’Car (9-12 chỗ) và Thaco 29 chỗ làm khung tham chiếu ngân sách trước khi gọi xác nhận:',
         ],
         table: {
           head: [
@@ -384,8 +384,8 @@ export const guidesDec2026b: Article[] = [
       {
         heading: 'Khi nào nên chi thêm tiền để nâng từ xe 16 chỗ lên D’Car?',
         paragraphs: [
-          'Xe 16 chỗ và [Ford Transit D’Car](/doi-xe/ford-transit-dcar-limousine) dùng chung khung thân xe nhưng cách bố trí không gian phục vụ hai mục đích hoàn toàn khác nhau. Xe 16 chỗ tối ưu số ghế để chở được nhiều người đi chung, lưng ghế chỉ ngả nhẹ, còn limousine D’Car rút bớt xuống 9-11 ghế rời bọc da để người ngồi có khoảng duỗi chân rộng và ngả lưng sâu khi ngủ trên xe.',
-          'Nếu đoàn chỉ đi họp mặt ở Biên Hòa, Bình Dương hay tham quan nội thành mất 45-60 phút ngồi xe, chọn xe 16 chỗ là đủ dùng và kinh tế. Ngược lại, nếu nhóm 9-11 người đi Đà Lạt suốt 6-7 tiếng hoặc đi tiếp đón khách hàng quan trọng, đầu tư lên D’Car sẽ giúp cả đoàn giữ sức khỏe tốt hơn rất nhiều. Bạn có thể xem chi tiết cấu tạo hai dòng xe này trong bài [limousine D’Car khác xe 16 chỗ thông thường thế nào](/cam-nang/xe-limousine-dcar-la-gi).',
+          'Xe 16 chỗ và [Ford Transit D’Car](/doi-xe/ford-transit-dcar-limousine) dùng chung khung thân xe nhưng cách bố trí không gian phục vụ hai mục đích hoàn toàn khác nhau. Xe 16 chỗ tối ưu số ghế để chở được nhiều người đi chung, lưng ghế chỉ ngả nhẹ, còn limousine D’Car rút bớt xuống 9-12 ghế rời bọc da để người ngồi có khoảng duỗi chân rộng và ngả lưng sâu khi ngủ trên xe.',
+          'Nếu đoàn chỉ đi họp mặt ở Biên Hòa, Bình Dương hay tham quan nội thành mất 45-60 phút ngồi xe, chọn xe 16 chỗ là đủ dùng và kinh tế. Ngược lại, nếu nhóm 9-12 người đi Đà Lạt suốt 6-7 tiếng hoặc đi tiếp đón khách hàng quan trọng, đầu tư lên D’Car sẽ giúp cả đoàn giữ sức khỏe tốt hơn rất nhiều. Bạn có thể xem chi tiết cấu tạo hai dòng xe này trong bài [limousine D’Car khác xe 16 chỗ thông thường thế nào](/cam-nang/xe-limousine-dcar-la-gi).',
         ],
       },
       {
@@ -475,7 +475,7 @@ export const guidesDec2026b: Article[] = [
           head: [
             'Tuyến đường',
             'Thời lượng',
-            'Transit D’Car (9-11 khách)',
+            'Transit D’Car (9-12 khách)',
             'Solati D’Car (9-12 khách)',
             'Limousine 12 chỗ',
           ],
@@ -624,7 +624,7 @@ export const guidesDec2026b: Article[] = [
         ],
         list: [
           'Khung xe nền khác nhau: [Hyundai Solati D’Car](/doi-xe/hyundai-solati-dcar-limousine) có kích thước thân dài, rộng và trần cao hơn hẳn Ford Transit, chi phí đầu tư xe và tiêu hao nhiên liệu cũng cao hơn nên giá thuê nhỉnh hơn khoảng 10-15%.',
-          'Cách bố trí nội thất của hãng độ: Cùng 9-11 ghế nhưng một số phiên bản thương gia đầu tư ghế bọc da kích thước lớn, bệ tỳ tay điện, bàn gỗ họp hành và khoang hành lý sau vách ngăn riêng biệt.',
+          'Cách bố trí nội thất của hãng độ: Cùng 9-12 ghế nhưng một số phiên bản thương gia đầu tư ghế bọc da kích thước lớn, bệ tỳ tay điện, bàn gỗ họp hành và khoang hành lý sau vách ngăn riêng biệt.',
           'Các khoản đã gộp trong giá: Một báo giá thoạt nhìn rẻ hơn đôi khi chưa cộng phí cao tốc, phí gửi xe sân bay hoặc giới hạn thời gian chờ khá ngắn. Trước khi chốt đơn, bạn chỉ cần hỏi một câu: “Giá này đã bao gồm nhiên liệu, phí cầu đường cao tốc và thời gian chờ trong ngày chưa?”',
         ],
         ordered: true,
@@ -649,7 +649,7 @@ export const guidesDec2026b: Article[] = [
         heading: 'Xe limousine 9 chỗ thực tế chở được mấy hành khách?',
         level: 3,
         paragraphs: [
-          'Tùy dòng xe và cách bố trí ghế. Tại HTH, dòng Ford Transit D’Car chở được 9 đến 11 hành khách, còn Hyundai Solati D’Car chở 9 đến 12 hành khách (toàn bộ số chỗ này đều chưa tính ghế tài xế).',
+          'Tùy dòng xe và cách bố trí ghế. Tại HTH, dòng Ford Transit D’Car chở được 9 đến 12 hành khách, còn Hyundai Solati D’Car chở 9 đến 12 hành khách (toàn bộ số chỗ này đều chưa tính ghế tài xế).',
         ],
       },
       {
@@ -1349,7 +1349,7 @@ export const guidesDec2026b: Article[] = [
             ],
             [
               'Ford Transit D’Car',
-              '9-11 khách, 4 bộ golf',
+              '9-12 khách, 4 bộ golf',
               '2.600.000đ',
               '3.000.000đ',
               '5.500.000đ',
@@ -1495,7 +1495,7 @@ export const guidesDec2026b: Article[] = [
         heading: 'Thuê xe đi Vũng Tàu 1 chiều giá thấp nhất là bao nhiêu?',
         level: 3,
         paragraphs: [
-          'Tại HTH, giá 1 chiều thấp nhất là 2.600.000đ cho dòng Ford Transit D’Car (9-11 khách), 3.000.000đ cho Kia Carnival (6 khách) hoặc Hyundai Solati D’Car (9-12 khách), 4.000.000đ cho Thaco 29 chỗ và 5.000.000đ cho Hyundai Universe 45 chỗ.',
+          'Tại HTH, giá 1 chiều thấp nhất là 2.600.000đ cho dòng Ford Transit D’Car (9-12 khách), 3.000.000đ cho Kia Carnival (6 khách) hoặc Hyundai Solati D’Car (9-12 khách), 4.000.000đ cho Thaco 29 chỗ và 5.000.000đ cho Hyundai Universe 45 chỗ.',
         ],
       },
       {
@@ -1561,7 +1561,7 @@ export const guidesDec2026b: Article[] = [
             'Tuyến đường',
             'Thời lượng',
             'Kia Carnival (6 khách)',
-            'Transit D’Car (9-11 khách)',
+            'Transit D’Car (9-12 khách)',
             'Solati D’Car (9-12 khách)',
             'Thaco 29 chỗ',
             'Universe 45 chỗ',

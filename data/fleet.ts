@@ -61,7 +61,7 @@ const baseFleet: Vehicle[] = [
       {
         heading: 'Solati D’Car chở được bao nhiêu người?',
         paragraphs: [
-          'Hyundai Solati D’Car chở được 9 đến 12 khách, tùy cách bố trí ghế. Do trần xe cao đủ để người lớn đứng trong khoang, ông bà lên xuống hay ra vào ghế đều dễ hơn.',
+          'Hyundai Solati D’Car có bản 9 chỗ và bản 12 chỗ. Do trần xe cao đủ để người lớn đứng trong khoang, ông bà lên xuống hay ra vào ghế đều dễ hơn.',
           'Hành lý để riêng ở khoang phía sau, xếp vừa 5 vali lớn và túi xách. Nhờ vậy, lối đi giữa hai hàng ghế vẫn thoáng, không bị vướng đồ đạc.',
         ],
       },
@@ -76,7 +76,7 @@ const baseFleet: Vehicle[] = [
         heading: 'Khi nào nên chọn Solati D’Car?',
         paragraphs: [
           'Bạn nên chọn Solati D’Car cho chuyến đi từ ba giờ trở lên như Đà Lạt, Nha Trang, Phan Thiết hay miền Tây. Ghế da ngả sâu cùng bàn gỗ đặt giữa hai hàng ghế khá tiện cho gia đình nhiều thế hệ hoặc nhóm công tác cần trao đổi trên đường.',
-          'Còn nếu chỉ đi trong nội thành hoặc đi golf, [Ford Transit D’Car](/doi-xe/ford-transit-dcar-limousine) có giá thấp hơn nhưng vẫn đủ rộng cho 9 đến 11 khách.',
+          'Còn nếu chỉ đi trong nội thành hoặc đi golf, [Ford Transit D’Car](/doi-xe/ford-transit-dcar-limousine) có giá thấp hơn nhưng vẫn đủ rộng cho 9 đến 12 khách.',
         ],
       },
       {
@@ -90,7 +90,7 @@ const baseFleet: Vehicle[] = [
       {
         heading: 'How many people fit in the Solati D’Car?',
         paragraphs: [
-          'It seats 9 to 12, depending on the layout. The roof is high enough for an adult to stand, which makes getting to a seat easier for older passengers.',
+          'It comes in a 9-seat and a 12-seat version. The roof is high enough for an adult to stand, which makes getting to a seat easier for older passengers.',
           'Bags go in a separate hold at the back, with room for five large suitcases, so the aisle stays clear.',
         ],
       },
@@ -121,10 +121,10 @@ const baseFleet: Vehicle[] = [
     key: 'transitdcar',
     name: 'Ford Transit D’Car',
     nameEn: 'Ford Transit D’Car',
-    category: 'Limousine D’Car · 9–11 chỗ',
-    categoryEn: 'D’Car limousine · 9–11 seats',
-    seats: '9 – 11 khách',
-    seatsEn: '9 – 11 passengers',
+    category: 'Limousine D’Car · 9–12 chỗ',
+    categoryEn: 'D’Car limousine · 9–12 seats',
+    seats: '9 – 12 khách',
+    seatsEn: '9 – 12 passengers',
     luggage: 'Cốp sau sâu, xếp vừa bốn bộ gậy golf',
     luggageEn: 'A deep rear hold. Four golf bags fit standing',
     blurb: 'Ghế da ngả, bàn gấp và rèm che riêng cho từng khoang.',
@@ -137,7 +137,7 @@ const baseFleet: Vehicle[] = [
       {
         heading: 'Transit D’Car chở được bao nhiêu người?',
         paragraphs: [
-          'Ford Transit D’Car chở 9 đến 11 khách, tùy cách xếp ghế trên từng xe. Khi đặt, bạn báo số khách để HTH xếp đúng xe còn đủ chỗ.',
+          'Ford Transit D’Car có bản 9 chỗ và bản 12 chỗ. Bản 9 chỗ hợp với chuyến cần ngồi rộng, bản 12 chỗ hợp khi đoàn đông hơn. Khi đặt, bạn báo số khách và mục đích chuyến đi để HTH xếp đúng bản.',
           'Nhóm 7 đến 10 người thường thấy dòng này vừa vặn nhất vì rộng hơn xe 7 chỗ mà cả đoàn vẫn đi chung một xe. Khoang sau xếp vừa 4 bộ gậy golf hoặc vali của cả nhóm cho chuyến ngắn ngày.',
         ],
       },
@@ -167,7 +167,7 @@ const baseFleet: Vehicle[] = [
       {
         heading: 'How many people fit in the Transit D’Car?',
         paragraphs: [
-          'It seats 9 to 11, depending on the seat layout of each van. Tell us how many you are and we will send one with enough seats.',
+          'It comes in a 9-seat and a 12-seat version. The 9-seat suits trips where you want more room, the 12-seat suits a larger group. Tell us how many you are and what the trip is for, and we will send the right one.',
           'Groups of 7 to 10 find it the easiest fit: roomier than a seven-seat car, and everyone still travels together. The rear hold takes four golf bags, or luggage for a short trip.',
         ],
       },
@@ -289,7 +289,7 @@ const baseFleet: Vehicle[] = [
         heading: 'Kia Carnival chở được mấy người?',
         paragraphs: [
           'Bản Carnival của HTH là xe 7 chỗ, đi được 6 khách cùng một tài xế. Khoang hành lý phía sau chứa được 4 vali lớn, đủ cho một gia đình đi từ sân bay về hoặc đi nghỉ vài ngày.',
-          'Trường hợp đoàn có 7 khách và bạn đang tìm Carnival 8 chỗ, hãy cân nhắc [Ford Transit D’Car](/doi-xe/ford-transit-dcar-limousine) chở được 9 đến 11 khách. Nhiều tuyến đi bằng Transit D’Car có mức giá ngang hoặc thấp hơn Carnival.',
+          'Trường hợp đoàn có 7 khách và bạn đang tìm Carnival 8 chỗ, hãy cân nhắc [Ford Transit D’Car](/doi-xe/ford-transit-dcar-limousine) chở được 9 đến 12 khách. Nhiều tuyến đi bằng Transit D’Car có mức giá ngang hoặc thấp hơn Carnival.',
         ],
       },
       {
@@ -318,7 +318,7 @@ const baseFleet: Vehicle[] = [
         heading: 'How many people fit in the Carnival?',
         paragraphs: [
           'Our Carnival is the seven-seat version: six passengers and the driver. The boot holds four large suitcases, enough for a family arriving from the airport or going away for a few days.',
-          'If you are seven people looking for an eight-seat car, take the [Ford Transit D’Car](/en/fleet/ford-transit-dcar-limousine), which seats 9 to 11. On many routes it costs the same or less.',
+          'If you are seven people looking for an eight-seat car, take the [Ford Transit D’Car](/en/fleet/ford-transit-dcar-limousine), which seats 9 to 12. On many routes it costs the same or less.',
         ],
       },
       {
@@ -374,8 +374,8 @@ const baseFleet: Vehicle[] = [
       {
         heading: 'Xe 16 chỗ khác limousine D’Car thế nào?',
         paragraphs: [
-          'Cùng là dòng Ford Transit nhưng khoang khách của hai xe lại bố trí khác nhau. Bản 16 chỗ lắp ghế thường để chở được nhiều người hơn, còn [Ford Transit D’Car](/doi-xe/ford-transit-dcar-limousine) chỉ giữ 9 đến 11 chỗ, bù lại có ghế da ngả, bàn gấp và rèm che cho từng khoang.',
-          'HTH không có xe limousine 16 chỗ. Nhóm từ 12 người trở xuống muốn ngồi rộng rãi thì chọn [Hyundai Solati D’Car](/doi-xe/hyundai-solati-dcar-limousine), còn đoàn đông hơn có thể tách thành hai xe D’Car hoặc đi một xe [Thaco 29 chỗ](/doi-xe/thaco-29-cho).',
+          'Cùng là dòng Ford Transit nhưng khoang khách của hai xe lại bố trí khác nhau. Bản 16 chỗ lắp ghế thường để chở được nhiều người hơn, còn [Ford Transit D’Car](/doi-xe/ford-transit-dcar-limousine) chỉ giữ 9 đến 12 chỗ, bù lại có ghế da ngả, bàn gấp và rèm che cho từng khoang.',
+          'HTH không có xe limousine 16 chỗ. Nhóm từ 12 người trở xuống muốn ngồi rộng rãi thì chọn [Ford Transit D’Car](/doi-xe/ford-transit-dcar-limousine) hoặc [Hyundai Solati D’Car](/doi-xe/hyundai-solati-dcar-limousine) bản 12 chỗ, còn đoàn đông hơn có thể tách thành hai xe D’Car hoặc đi một xe [Thaco 29 chỗ](/doi-xe/thaco-29-cho).',
         ],
       },
       {
@@ -403,8 +403,8 @@ const baseFleet: Vehicle[] = [
       {
         heading: 'How is it different from a D’Car limousine?',
         paragraphs: [
-          'Both start as a Ford Transit, but the cabins are different. The 16-seat van has standard seats, so it carries more people. The [Ford Transit D’Car](/en/fleet/ford-transit-dcar-limousine) keeps only 9 to 11, with reclining leather seats, folding tables and a curtain for each bay.',
-          'HTH does not have a 16-seat limousine. Up to 12 people who want the wider seats can take the [Hyundai Solati D’Car](/en/fleet/hyundai-solati-dcar-limousine). A larger group can split into two D’Cars or ride in one [29-seat Thaco](/en/fleet/thaco-29-cho).',
+          'Both start as a Ford Transit, but the cabins are different. The 16-seat van has standard seats, so it carries more people. The [Ford Transit D’Car](/en/fleet/ford-transit-dcar-limousine) keeps only 9 to 12, with reclining leather seats, folding tables and a curtain for each bay.',
+          'HTH does not have a 16-seat limousine. Up to 12 people who want the wider seats can take the 12-seat [Ford Transit D’Car](/en/fleet/ford-transit-dcar-limousine) or [Hyundai Solati D’Car](/en/fleet/hyundai-solati-dcar-limousine). A larger group can split into two D’Cars or ride in one [29-seat Thaco](/en/fleet/thaco-29-cho).',
         ],
       },
       {

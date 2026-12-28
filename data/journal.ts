@@ -482,7 +482,7 @@ const written: Article[] = [
             ],
             [
               'Ford Transit D’Car',
-              '9 đến 11',
+              '9 đến 12',
               'Cốp sâu, vừa 4 bộ gậy golf',
               'Nhóm đi golf, đoàn công ty nhỏ',
             ],
@@ -610,7 +610,7 @@ const written: Article[] = [
               ],
               [
                 'Ford Transit D’Car',
-                '9 to 11',
+                '9 to 12',
                 'Deep hold, 4 golf bags',
                 'Golf groups, small company groups',
               ],
@@ -746,7 +746,7 @@ const written: Article[] = [
         list: [
           'Hai, ba người: BMW 5 Series, chở 3 khách và 2 vali lớn.',
           'Bốn đến sáu người: Kia Carnival, chở 6 khách và 4 vali lớn.',
-          'Từ sáu người trở lên: Solati D’Car (9 đến 12 khách) hoặc Ford Transit D’Car (9 đến 11 khách). Phần lớn đoàn đông đi tuyến này chọn D’Car.',
+          'Từ sáu người trở lên: Solati D’Car (9 đến 12 khách) hoặc Ford Transit D’Car (9 đến 12 khách). Phần lớn đoàn đông đi tuyến này chọn D’Car.',
           'Đoàn đông hơn nữa: xe 45 chỗ Hyundai Universe.',
         ],
       },
@@ -805,7 +805,7 @@ const written: Article[] = [
           list: [
             'Two or three people: BMW 5 Series, 3 passengers and 2 large cases.',
             'Four to six: Kia Carnival, 6 passengers and 4 large cases.',
-            'Six or more: Solati D’Car (9 to 12 passengers) or Ford Transit D’Car (9 to 11). Most larger groups on this route take a D’Car.',
+            'Six or more: Solati D’Car (9 to 12 passengers) or Ford Transit D’Car (9 to 12). Most larger groups on this route take a D’Car.',
             'Bigger groups: the 45-seat Hyundai Universe coach.',
           ],
         },
@@ -963,7 +963,7 @@ const written: Article[] = [
         heading: 'Xe riêng',
         paragraphs: [
           'Thuê xe riêng, gia đình tự chọn giờ đi, lên xe tại nhà và xuống tại khách sạn. Nếu muốn nghỉ ở Bảo Lộc hoặc ghé ăn trưa dọc đường, bạn có thể đưa các điểm này vào lịch từ đầu.',
-          'Giá tính cho cả xe. Theo [bảng giá 2027](/bang-gia), một chiều Sài Gòn – Đà Lạt là 5.500.000 đồng với Kia Carnival (6 khách), 6.000.000 đồng với Ford Transit D’Car (9 đến 11 khách) và 6.800.000 đồng với Solati D’Car (9 đến 12 khách).',
+          'Giá tính cho cả xe. Theo [bảng giá 2027](/bang-gia), một chiều Sài Gòn – Đà Lạt là 5.500.000 đồng với Kia Carnival (6 khách), 6.000.000 đồng với Ford Transit D’Car (9 đến 12 khách) và 6.800.000 đồng với Solati D’Car (9 đến 12 khách).',
         ],
       },
       {
@@ -1019,7 +1019,7 @@ const written: Article[] = [
           heading: 'A private car',
           paragraphs: [
             'A private car collects you at your door and drops you at your hotel. You choose when to leave and where to stop, and the only people and bags on board are your own. The drive takes about 7 hours with two rest stops.',
-            'The price is per car. On our 2027 rates, one way to Da Lat costs 5,500,000 dong in a Kia Carnival (6 passengers), 6,000,000 in a Ford Transit D’Car (9 to 11) and 6,800,000 in a Solati D’Car (9 to 12).',
+            'The price is per car. On our 2027 rates, one way to Da Lat costs 5,500,000 dong in a Kia Carnival (6 passengers), 6,000,000 in a Ford Transit D’Car (9 to 12) and 6,800,000 in a Solati D’Car (9 to 12).',
           ],
         },
         {
@@ -1137,7 +1137,7 @@ const written: Article[] = [
         {
           heading: 'Four golf bags, one Transit D’Car',
           paragraphs: [
-            'The Ford Transit D’Car is what most golf groups take on this route. Its rear hold is deep enough for four bags standing upright without folding a seat, and the cabin seats 9 to 11. If you are bringing more than four bags, tell us and we will send a bigger vehicle or a second car.',
+            'The Ford Transit D’Car is what most golf groups take on this route. Its rear hold is deep enough for four bags standing upright without folding a seat, and the cabin seats 9 to 12. If you are bringing more than four bags, tell us and we will send a bigger vehicle or a second car.',
             'If a smaller group would like the BMW 5 Series, tell us how many bags when you book so the coordinator can check they fit in the boot.',
           ],
         },
@@ -1195,7 +1195,7 @@ const written: Article[] = [
       },
       {
         paragraphs: [
-          'Ford Transit D’Car (9 đến 11 khách) có giá 1.200.000 đồng ra sân bay và 6.000.000 đồng đi Đà Lạt, đều nằm giữa hai xe trên. Riêng Vũng Tàu trong ngày là 3.000.000 đồng, thấp hơn cả Carnival.',
+          'Ford Transit D’Car (9 đến 12 khách) có giá 1.200.000 đồng ra sân bay và 6.000.000 đồng đi Đà Lạt, đều nằm giữa hai xe trên. Riêng Vũng Tàu trong ngày là 3.000.000 đồng, thấp hơn cả Carnival.',
         ],
       },
       {
@@ -1252,7 +1252,7 @@ const written: Article[] = [
         },
         {
           paragraphs: [
-            'The Ford Transit D’Car (9 to 11 passengers) costs 1,200,000 dong to the airport and 6,000,000 to Da Lat, between the other two. A Vung Tau day trip is 3,000,000, less than the Carnival.',
+            'The Ford Transit D’Car (9 to 12 passengers) costs 1,200,000 dong to the airport and 6,000,000 to Da Lat, between the other two. A Vung Tau day trip is 3,000,000, less than the Carnival.',
           ],
         },
         {

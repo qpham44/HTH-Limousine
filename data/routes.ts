@@ -94,7 +94,7 @@ export const routes: Route[] = [
       {
         heading: 'Thuê xe limousine đi Vũng Tàu loại nào?',
         paragraphs: [
-          'Có giá thấp nhất trong bảng ở cả ba lịch là [Ford Transit D’Car](/doi-xe/ford-transit-dcar-limousine), chở 9 đến 11 khách với mức 2.600.000đ một chiều và 3.000.000đ đi về trong ngày. Nếu đoàn có 10 người đi trong ngày, chia ra mỗi người tốn khoảng 300.000đ.',
+          'Có giá thấp nhất trong bảng ở cả ba lịch là [Ford Transit D’Car](/doi-xe/ford-transit-dcar-limousine), chở 9 đến 12 khách với mức 2.600.000đ một chiều và 3.000.000đ đi về trong ngày. Nếu đoàn có 10 người đi trong ngày, chia ra mỗi người tốn khoảng 300.000đ.',
           'Rộng rãi hơn và chở tối đa 12 khách là [Hyundai Solati D’Car](/doi-xe/hyundai-solati-dcar-limousine), giá 3.000.000đ một chiều và 3.500.000đ trong ngày. Nhờ trần cao cùng khoang sau xếp vừa 5 vali lớn, xe này rất hợp nếu nhóm bạn ở qua đêm và mang nhiều hành lý.',
           'Đi gia đình từ 6 người trở xuống thì bạn chọn [Kia Carnival](/doi-xe/kia-carnival), giá 3.000.000đ một chiều và 3.200.000đ trong ngày. Đoàn đông hơn có xe 29 chỗ giá 4.200.000đ và xe 45 chỗ giá 5.500.000đ nếu đi về trong ngày.',
         ],
@@ -175,7 +175,7 @@ export const routes: Route[] = [
         {
           heading: 'Which car should you take to Vung Tau?',
           paragraphs: [
-            'The [Ford Transit D’Car](/en/fleet/ford-transit-dcar-limousine), a limousine van for 9 to 11, has the lowest price in our table: 2,600,000 dong one way and 3,000,000 for a day trip. Shared by ten people, a day trip works out at about 300,000 each.',
+            'The [Ford Transit D’Car](/en/fleet/ford-transit-dcar-limousine), a limousine van for 9 to 12, has the lowest price in our table: 2,600,000 dong one way and 3,000,000 for a day trip. Shared by ten people, a day trip works out at about 300,000 each.',
             'The [Hyundai Solati D’Car](/en/fleet/hyundai-solati-dcar-limousine) seats up to 12 and costs 3,000,000 one way or 3,500,000 for the day. Six or fewer can take the [Kia Carnival](/en/fleet/kia-carnival), 3,000,000 one way and 3,200,000 for the day.',
           ],
         },
@@ -256,7 +256,7 @@ export const routes: Route[] = [
       {
         heading: 'Thuê xe đi Hồ Tràm nên chọn xe nào?',
         paragraphs: [
-          'Trong bảng giá, [Ford Transit D’Car](/doi-xe/ford-transit-dcar-limousine) có mức thấp nhất: 3.000.000đ cho chuyến đi về trong ngày và 5.700.000đ nếu đi 2 ngày 1 đêm. Xe chở được 9 đến 11 khách, nên nhóm 10 người đi trong ngày tính ra khoảng 300.000đ mỗi người.',
+          'Trong bảng giá, [Ford Transit D’Car](/doi-xe/ford-transit-dcar-limousine) có mức thấp nhất: 3.000.000đ cho chuyến đi về trong ngày và 5.700.000đ nếu đi 2 ngày 1 đêm. Xe chở được 9 đến 12 khách, nên nhóm 10 người đi trong ngày tính ra khoảng 300.000đ mỗi người.',
           'Đi ít người hơn, nhóm 3 khách có thể chọn [BMW 5 Series](/doi-xe/bmw-520i) giá 3.800.000đ trong ngày, cốp vừa 2 vali lớn. Gia đình 6 người trở xuống thì hợp với [Kia Carnival](/doi-xe/kia-carnival), giá 4.000.000đ trong ngày và 6.000.000đ cho 2 ngày 1 đêm.',
           'Với đoàn công ty đi nghỉ hoặc họp ở resort, bạn có thể thuê xe 29 chỗ giá 4.500.000đ trong ngày hoặc xe 45 chỗ giá 6.000.000đ.',
         ],
@@ -296,7 +296,7 @@ export const routes: Route[] = [
       },
       {
         q: 'Đoàn 12 đến 16 người đi Hồ Tràm nên thuê xe nào?',
-        a: 'Đến 12 người, bạn có thể chọn Solati D’Car. Đông hơn thì chọn Ford Transit 16 chỗ, HTH báo giá theo ngày đi và nơi nghỉ của đoàn. Nếu mang nhiều vali, hãy gửi số lượng trước.',
+        a: 'Đến 12 người, bạn có thể chọn Transit D’Car hoặc Solati D’Car bản 12 chỗ. Đông hơn thì chọn Ford Transit 16 chỗ, HTH báo giá theo ngày đi và nơi nghỉ của đoàn. Nếu mang nhiều vali, hãy gửi số lượng trước.',
       },
       {
         q: 'Có đón tại sân bay Tân Sơn Nhất đi thẳng Hồ Tràm không?',
@@ -304,7 +304,7 @@ export const routes: Route[] = [
       },
       {
         q: 'Thuê xe 16 chỗ đi Hồ Tràm giá bao nhiêu?',
-        a: 'HTH có Ford Transit 16 chỗ và sẽ báo giá theo ngày đi, vì mức giá xe này chưa nằm trong bảng. Để bạn dễ so sánh, limousine D’Car 9 đến 11 chỗ đi trong ngày là 3.000.000đ và xe 29 chỗ là 4.500.000đ.',
+        a: 'HTH có Ford Transit 16 chỗ và sẽ báo giá theo ngày đi, vì mức giá xe này chưa nằm trong bảng. Để bạn dễ so sánh, limousine D’Car 9 đến 12 chỗ đi trong ngày là 3.000.000đ và xe 29 chỗ là 4.500.000đ.',
       },
       {
         q: 'Thuê xe đi Hồ Tràm một chiều được không?',
@@ -342,7 +342,7 @@ export const routes: Route[] = [
         {
           heading: 'Which car should you take to Ho Tram?',
           paragraphs: [
-            'The [Ford Transit D’Car](/en/fleet/ford-transit-dcar-limousine) is the lowest price in our table: 3,000,000 dong for a day trip, 5,700,000 for two days and a night. It seats 9 to 11.',
+            'The [Ford Transit D’Car](/en/fleet/ford-transit-dcar-limousine) is the lowest price in our table: 3,000,000 dong for a day trip, 5,700,000 for two days and a night. It seats 9 to 12.',
             'A party of three can take the [BMW 5 Series](/en/fleet/bmw-520i) for 3,800,000 a day, with room for two large cases. Six or fewer fit in the [Kia Carnival](/en/fleet/kia-carnival), 4,000,000 for the day and 6,000,000 overnight.',
           ],
         },
@@ -415,7 +415,7 @@ export const routes: Route[] = [
         heading: 'Đi Đà Lạt nên thuê xe mấy chỗ?',
         paragraphs: [
           'Nhóm từ 6 người trở xuống chọn [Kia Carnival](/doi-xe/kia-carnival) là vừa, giá 5.500.000đ một chiều và 12.000.000đ cho 3 ngày 2 đêm. Xe chở được 4 vali lớn, nên nếu cả 6 người đều mang vali to thì bạn báo trước số lượng.',
-          'Từ 7 đến 11 người, [Ford Transit D’Car](/doi-xe/ford-transit-dcar-limousine) có giá 6.000.000đ một chiều và 11.000.000đ cho 3 ngày 2 đêm. Đoàn 12 người hay nhà có ông bà đi cùng thì nên xem [Hyundai Solati D’Car](/doi-xe/hyundai-solati-dcar-limousine), vì trần cao giúp người lớn đứng được trong khoang, giá 3 ngày 2 đêm là 12.000.000đ.',
+          'Từ 7 đến 12 người, [Ford Transit D’Car](/doi-xe/ford-transit-dcar-limousine) có giá 6.000.000đ một chiều và 11.000.000đ cho 3 ngày 2 đêm. Nhà có ông bà đi cùng thì nên xem [Hyundai Solati D’Car](/doi-xe/hyundai-solati-dcar-limousine), vì trần cao giúp người lớn đứng được trong khoang, giá 3 ngày 2 đêm là 12.000.000đ.',
           'Đoàn đông hơn có thể chuyển sang xe 29 chỗ giá 15.000.000đ cho 3 ngày 2 đêm, hoặc xe 45 chỗ giá 17.000.000đ. Hai loại xe này đều có hầm riêng để hành lý.',
         ],
       },
@@ -505,7 +505,7 @@ export const routes: Route[] = [
           heading: 'Which car should you take to Da Lat?',
           paragraphs: [
             'Up to six people fit in a [Kia Carnival](/en/fleet/kia-carnival): 5,500,000 dong one way, 12,000,000 for three days and two nights. It holds four large cases, so tell us if all six of you are bringing one.',
-            'For 7 to 11, the [Ford Transit D’Car](/en/fleet/ford-transit-dcar-limousine) is 6,000,000 one way and 11,000,000 for three days. A group of 12, or a family travelling with grandparents, will be better off in the [Hyundai Solati D’Car](/en/fleet/hyundai-solati-dcar-limousine), where adults can stand up inside. That is 12,000,000 for three days.',
+            'For 7 to 12, the [Ford Transit D’Car](/en/fleet/ford-transit-dcar-limousine) is 6,000,000 one way and 11,000,000 for three days. A family travelling with grandparents will be better off in the [Hyundai Solati D’Car](/en/fleet/hyundai-solati-dcar-limousine), where adults can stand up inside. That is 12,000,000 for three days.',
             'Larger groups take the 29-seat bus, 15,000,000 for three days, or the 45-seat coach at 17,000,000. Both have a separate luggage hold.',
           ],
         },
@@ -585,7 +585,7 @@ export const routes: Route[] = [
       {
         heading: 'Đi Phan Thiết nên thuê xe nào?',
         paragraphs: [
-          'Gia đình từ 6 người trở xuống chọn [Kia Carnival](/doi-xe/kia-carnival) là vừa, còn nhóm 9 đến 11 người thì đi [Ford Transit D’Car](/doi-xe/ford-transit-dcar-limousine). Cả hai dòng xe này đều có giá 4.500.000đ cho chuyến đi về trong ngày.',
+          'Gia đình từ 6 người trở xuống chọn [Kia Carnival](/doi-xe/kia-carnival) là vừa, còn nhóm 9 đến 12 người thì đi [Ford Transit D’Car](/doi-xe/ford-transit-dcar-limousine). Cả hai dòng xe này đều có giá 4.500.000đ cho chuyến đi về trong ngày.',
           'Đi tối đa 12 khách, bạn có thể chọn [Hyundai Solati D’Car](/doi-xe/hyundai-solati-dcar-limousine) với giá 5.000.000đ trong ngày và 7.500.000đ cho 2 ngày 1 đêm. Khoang sau xếp vừa 5 vali lớn, tiện khi cả nhóm ở lại resort. Riêng đoàn công ty đi 2 ngày 1 đêm, xe 29 chỗ giá 9.500.000đ, còn xe 45 chỗ là 11.000.000đ.',
         ],
       },
@@ -649,7 +649,7 @@ export const routes: Route[] = [
         {
           heading: 'Which car should you take to Phan Thiet or Mui Ne?',
           paragraphs: [
-            'The [Kia Carnival](/en/fleet/kia-carnival) and the [Ford Transit D’Car](/en/fleet/ford-transit-dcar-limousine) are both 4,500,000 dong for a day trip. Take the Carnival for six or fewer and the Transit for 9 to 11.',
+            'The [Kia Carnival](/en/fleet/kia-carnival) and the [Ford Transit D’Car](/en/fleet/ford-transit-dcar-limousine) are both 4,500,000 dong for a day trip. Take the Carnival for six or fewer and the Transit for 9 to 12.',
             'The [Hyundai Solati D’Car](/en/fleet/hyundai-solati-dcar-limousine) seats up to 12 and holds five large cases, which helps if everyone is staying at a resort. It is 5,000,000 for the day and 7,500,000 for two days and a night.',
           ],
         },
@@ -714,7 +714,7 @@ export const routes: Route[] = [
       {
         heading: 'Đi Cần Thơ nên thuê xe nào?',
         paragraphs: [
-          'Đi về trong ngày, [Ford Transit D’Car](/doi-xe/ford-transit-dcar-limousine) và BMW 5 Series đều có giá 4.200.000đ, nhưng Transit D’Car chở được 9 đến 11 khách cho nhóm đông còn BMW chở 3 khách. Với gia đình từ 6 người trở xuống, bạn có thể chọn [Kia Carnival](/doi-xe/kia-carnival) giá 4.500.000đ.',
+          'Đi về trong ngày, [Ford Transit D’Car](/doi-xe/ford-transit-dcar-limousine) và BMW 5 Series đều có giá 4.200.000đ, nhưng Transit D’Car chở được 9 đến 12 khách cho nhóm đông còn BMW chở 3 khách. Với gia đình từ 6 người trở xuống, bạn có thể chọn [Kia Carnival](/doi-xe/kia-carnival) giá 4.500.000đ.',
           'Nếu nhóm đến 12 khách, bạn đi [Hyundai Solati D’Car](/doi-xe/hyundai-solati-dcar-limousine) với giá 4.800.000đ trong ngày và 7.000.000đ cho chuyến 2 ngày 1 đêm. Đoàn đông hơn nữa thì lấy xe 29 chỗ giá 6.000.000đ hoặc xe 45 chỗ giá 7.500.000đ cho chuyến trong ngày.',
         ],
       },
@@ -774,7 +774,7 @@ export const routes: Route[] = [
         {
           heading: 'Which car should you take to Can Tho?',
           paragraphs: [
-            'For a day trip, the [Ford Transit D’Car](/en/fleet/ford-transit-dcar-limousine) and the BMW 5 Series are both 4,200,000 dong. The Transit is a limousine van for 9 to 11, the BMW takes three. A family of six or fewer fits in the [Kia Carnival](/en/fleet/kia-carnival) at 4,500,000.',
+            'For a day trip, the [Ford Transit D’Car](/en/fleet/ford-transit-dcar-limousine) and the BMW 5 Series are both 4,200,000 dong. The Transit is a limousine van for 9 to 12, the BMW takes three. A family of six or fewer fits in the [Kia Carnival](/en/fleet/kia-carnival) at 4,500,000.',
             'The [Hyundai Solati D’Car](/en/fleet/hyundai-solati-dcar-limousine) seats up to 12: 4,800,000 for the day, 7,000,000 for two days and a night. Larger groups can take the 29-seat bus at 6,000,000 or the 45-seat coach at 7,500,000 for the day.',
           ],
         },
@@ -843,7 +843,7 @@ export const routes: Route[] = [
       {
         heading: 'Đi Nha Trang nên thuê xe nào?',
         paragraphs: [
-          'Gia đình từ 6 người trở xuống có thể chọn [Kia Carnival](/doi-xe/kia-carnival), giá 13.000.000đ cho gói 3 ngày 2 đêm, để vừa 4 vali lớn. Nhóm từ 9 đến 11 người thì đi [Ford Transit D’Car](/doi-xe/ford-transit-dcar-limousine), giá 12.000.000đ.',
+          'Gia đình từ 6 người trở xuống có thể chọn [Kia Carnival](/doi-xe/kia-carnival), giá 13.000.000đ cho gói 3 ngày 2 đêm, để vừa 4 vali lớn. Nhóm từ 9 đến 12 người thì đi [Ford Transit D’Car](/doi-xe/ford-transit-dcar-limousine), giá 12.000.000đ.',
           '[Hyundai Solati D’Car](/doi-xe/hyundai-solati-dcar-limousine) chở tối đa 12 khách với giá 13.500.000đ, khoang sau chứa được 5 vali lớn. Đoàn công ty đi xe 29 chỗ giá 16.000.000đ, còn xe 45 chỗ giá 18.000.000đ.',
         ],
       },
@@ -909,7 +909,7 @@ export const routes: Route[] = [
         {
           heading: 'Which car should you take?',
           paragraphs: [
-            'For up to six people, the [Kia Carnival](/en/fleet/kia-carnival) is 13,000,000 dong for three days and two nights and holds four large suitcases. Groups of 9 to 11 can take the [Ford Transit D’Car](/en/fleet/ford-transit-dcar-limousine) for 12,000,000.',
+            'For up to six people, the [Kia Carnival](/en/fleet/kia-carnival) is 13,000,000 dong for three days and two nights and holds four large suitcases. Groups of 9 to 12 can take the [Ford Transit D’Car](/en/fleet/ford-transit-dcar-limousine) for 12,000,000.',
             'The [Hyundai Solati D’Car](/en/fleet/hyundai-solati-dcar-limousine) seats up to 12 for 13,500,000 and carries five large suitcases. Company groups can book a 29-seat bus for 16,000,000 or a 45-seat coach for 18,000,000.',
           ],
         },
@@ -979,7 +979,7 @@ export const routes: Route[] = [
       {
         heading: 'Đi Tây Ninh nên thuê xe nào?',
         paragraphs: [
-          'Gia đình từ 6 người trở xuống cứ chọn [Kia Carnival](/doi-xe/kia-carnival), giá 3.500.000đ một ngày, còn nhóm 9 đến 11 người đi [Ford Transit D’Car](/doi-xe/ford-transit-dcar-limousine) giá chỉ 3.000.000đ.',
+          'Gia đình từ 6 người trở xuống cứ chọn [Kia Carnival](/doi-xe/kia-carnival), giá 3.500.000đ một ngày, còn nhóm 9 đến 12 người đi [Ford Transit D’Car](/doi-xe/ford-transit-dcar-limousine) giá chỉ 3.000.000đ.',
           'Với đoàn tối đa 12 khách, [Hyundai Solati D’Car](/doi-xe/hyundai-solati-dcar-limousine) giá 3.500.000đ khá tiện vì trần xe cao, ông bà lên xuống đỡ phải cúi. Đoàn đi lễ đông hơn có thể lấy [xe 29 chỗ](/doi-xe/thaco-29-cho) giá 4.000.000đ hoặc [xe 45 chỗ](/doi-xe/hyundai-universe-45-cho) giá 5.000.000đ.',
         ],
       },
@@ -1045,7 +1045,7 @@ export const routes: Route[] = [
         {
           heading: 'Which car should you take?',
           paragraphs: [
-            'Up to six people fit in the [Kia Carnival](/en/fleet/kia-carnival) for 3,500,000 dong a day. Groups of 9 to 11 pay 3,000,000 for the [Ford Transit D’Car](/en/fleet/ford-transit-dcar-limousine).',
+            'Up to six people fit in the [Kia Carnival](/en/fleet/kia-carnival) for 3,500,000 dong a day. Groups of 9 to 12 pay 3,000,000 for the [Ford Transit D’Car](/en/fleet/ford-transit-dcar-limousine).',
             'The [Hyundai Solati D’Car](/en/fleet/hyundai-solati-dcar-limousine) is 3,500,000 for up to 12 people, and its high roof makes getting in easier for older passengers. Larger groups can take a [29-seat bus](/en/fleet/thaco-29-cho) for 4,000,000 or a [45-seat coach](/en/fleet/hyundai-universe-45-cho) for 5,000,000.',
           ],
         },
@@ -1114,7 +1114,7 @@ export const routes: Route[] = [
         heading: 'Đi Bình Dương, Biên Hòa nên thuê xe nào?',
         paragraphs: [
           'Đi họp từ một đến ba người, bạn chọn [BMW 5 Series](/doi-xe/bmw-520i) với giá 3.000.000đ một ngày. Nếu nhóm đông đến 6 khách, dòng [Kia Carnival](/doi-xe/kia-carnival) có giá 3.000.000đ đi Bình Dương và 2.600.000đ đi Biên Hòa.',
-          'Nhóm từ 9 đến 11 người chọn [Ford Transit D’Car](/doi-xe/ford-transit-dcar-limousine), giá 2.600.000đ tuyến Bình Dương và 2.500.000đ tuyến Biên Hòa. Còn với đoàn tham quan nhà máy, bạn có thể lấy [xe 29 chỗ](/doi-xe/thaco-29-cho) hoặc [xe 45 chỗ](/doi-xe/hyundai-universe-45-cho).',
+          'Nhóm từ 9 đến 12 người chọn [Ford Transit D’Car](/doi-xe/ford-transit-dcar-limousine), giá 2.600.000đ tuyến Bình Dương và 2.500.000đ tuyến Biên Hòa. Còn với đoàn tham quan nhà máy, bạn có thể lấy [xe 29 chỗ](/doi-xe/thaco-29-cho) hoặc [xe 45 chỗ](/doi-xe/hyundai-universe-45-cho).',
         ],
       },
       {
@@ -1179,7 +1179,7 @@ export const routes: Route[] = [
           heading: 'Which car should you take?',
           paragraphs: [
             'For one to three people, the [BMW 5 Series](/en/fleet/bmw-520i) is 3,000,000 dong a day. The [Kia Carnival](/en/fleet/kia-carnival) takes up to six for 3,000,000 to Binh Duong or 2,600,000 to Bien Hoa.',
-            'Groups of 9 to 11 can take the [Ford Transit D’Car](/en/fleet/ford-transit-dcar-limousine) for 2,600,000 to Binh Duong or 2,500,000 to Bien Hoa. For larger factory tours we have a [29-seat bus](/en/fleet/thaco-29-cho) and a [45-seat coach](/en/fleet/hyundai-universe-45-cho).',
+            'Groups of 9 to 12 can take the [Ford Transit D’Car](/en/fleet/ford-transit-dcar-limousine) for 2,600,000 to Binh Duong or 2,500,000 to Bien Hoa. For larger factory tours we have a [29-seat bus](/en/fleet/thaco-29-cho) and a [45-seat coach](/en/fleet/hyundai-universe-45-cho).',
           ],
         },
         {
@@ -1247,7 +1247,7 @@ export const routes: Route[] = [
       {
         heading: 'Đi Mỹ Tho, Bến Tre nên thuê xe nào?',
         paragraphs: [
-          'Nếu đi gia đình tối đa 6 khách, bạn có thể chọn [Kia Carnival](/doi-xe/kia-carnival) giá 3.200.000đ một ngày, còn nhóm từ 9 đến 11 người sẽ hợp với [Ford Transit D’Car](/doi-xe/ford-transit-dcar-limousine) giá 2.800.000đ.',
+          'Nếu đi gia đình tối đa 6 khách, bạn có thể chọn [Kia Carnival](/doi-xe/kia-carnival) giá 3.200.000đ một ngày, còn nhóm từ 9 đến 12 người sẽ hợp với [Ford Transit D’Car](/doi-xe/ford-transit-dcar-limousine) giá 2.800.000đ.',
           'Với đoàn có ông bà đi cùng, bạn cân nhắc [Hyundai Solati D’Car](/doi-xe/hyundai-solati-dcar-limousine) giá 3.200.000đ nhờ trần xe cao. Trường hợp đoàn đông hơn, HTH có [xe 29 chỗ](/doi-xe/thaco-29-cho) giá 4.000.000đ hoặc [xe 45 chỗ](/doi-xe/hyundai-universe-45-cho) giá 5.000.000đ.',
         ],
       },
@@ -1313,7 +1313,7 @@ export const routes: Route[] = [
         {
           heading: 'Which car should you take?',
           paragraphs: [
-            'Families of up to six fit in the [Kia Carnival](/en/fleet/kia-carnival) for 3,200,000 dong a day. Groups of 9 to 11 pay 2,800,000 for the [Ford Transit D’Car](/en/fleet/ford-transit-dcar-limousine).',
+            'Families of up to six fit in the [Kia Carnival](/en/fleet/kia-carnival) for 3,200,000 dong a day. Groups of 9 to 12 pay 2,800,000 for the [Ford Transit D’Car](/en/fleet/ford-transit-dcar-limousine).',
             'The [Hyundai Solati D’Car](/en/fleet/hyundai-solati-dcar-limousine) is 3,200,000 and has a high roof, which older passengers find easier. Larger groups can take a [29-seat bus](/en/fleet/thaco-29-cho) for 4,000,000 or a [45-seat coach](/en/fleet/hyundai-universe-45-cho) for 5,000,000.',
           ],
         },

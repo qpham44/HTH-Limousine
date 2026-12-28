@@ -209,7 +209,7 @@ export const guidesDec2026: Article[] = [
         heading: 'Đoàn 12 người có đi chung một xe D’Car được không?',
         level: 3,
         paragraphs: [
-          'Có thể, nếu đặt đúng bản Solati D’Car có 12 ghế khách và đủ chỗ cho hành lý. Transit D’Car của HTH phục vụ từ 9 đến 11 khách tùy phiên bản.',
+          'Có thể, nếu đặt đúng bản 12 chỗ của Solati D’Car hoặc Transit D’Car và đủ chỗ cho hành lý.',
         ],
       },
       {
@@ -267,7 +267,7 @@ export const guidesDec2026: Article[] = [
             [
               'Số khách',
               '9–12 người',
-              '9–11 người',
+              '9–12 người',
             ],
             [
               'Khoang khách',
@@ -327,7 +327,7 @@ export const guidesDec2026: Article[] = [
         heading: 'Đoàn 12 người có thể chọn Transit không?',
         level: 3,
         paragraphs: [
-          'Transit D’Car của HTH có tối đa 11 ghế khách. Với 12 người, hãy yêu cầu đúng phiên bản Solati 12 ghế và xác nhận chỗ để đồ.',
+          'Được, nếu bạn đặt bản 12 chỗ. HTH có Transit D’Car và Solati D’Car, mỗi dòng có bản 9 chỗ và bản 12 chỗ. Khi đặt, bạn nói rõ số người và số vali để giữ đúng bản.',
         ],
       },
       {

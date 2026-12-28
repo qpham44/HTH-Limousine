@@ -90,7 +90,7 @@ export const guidesEn: Record<string, ArticleCopy> = {
             ],
             [
               'Ford Transit D’Car',
-              '9 to 11',
+              '9 to 12',
               '4,200,000 VND',
               '6,500,000 VND',
             ],
@@ -253,7 +253,7 @@ export const guidesEn: Record<string, ArticleCopy> = {
             ],
             [
               'Ford Transit D’Car',
-              '9 to 11',
+              '9 to 12',
               '4,500,000 VND',
               '6,800,000 VND',
             ],
@@ -496,7 +496,7 @@ export const guidesEn: Record<string, ArticleCopy> = {
             ],
             [
               'Ford Transit D’Car',
-              '9 to 11',
+              '9 to 12',
               '12,000,000 VND',
             ],
             [
@@ -875,7 +875,7 @@ export const guidesEn: Record<string, ArticleCopy> = {
               '3,500,000 VND',
             ],
             [
-              'Transit D’Car, 9 to 11 people',
+              'Transit D’Car, 9 to 12 people',
               '3,000,000 VND',
               '2,800,000 VND',
               '3,000,000 VND',
@@ -1062,7 +1062,7 @@ export const guidesEn: Record<string, ArticleCopy> = {
             ],
             [
               'Ford Transit D’Car',
-              '9 to 11',
+              '9 to 12',
               '2,600,000',
               '3,000,000',
               '5,500,000',
@@ -1224,7 +1224,7 @@ export const guidesEn: Record<string, ArticleCopy> = {
             ],
             [
               'Ford Transit D’Car',
-              '9 to 11',
+              '9 to 12',
               '3,000,000 VND',
               '5,700,000 VND',
             ],
@@ -1301,7 +1301,7 @@ export const guidesEn: Record<string, ArticleCopy> = {
               'Passengers',
               '3',
               '6',
-              '9 to 11',
+              '9 to 12',
             ],
             [
               'Airport to centre, one way',

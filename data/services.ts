@@ -106,7 +106,7 @@ export const services: Service[] = [
       {
         heading: 'Nên thuê Transit D’Car hay Solati D’Car?',
         paragraphs: [
-          '[Ford Transit D’Car](/doi-xe/ford-transit-dcar-limousine) chở 9 đến 11 khách, giá thấp hơn trên phần lớn các tuyến. Cốp sau đủ sâu để xếp gọn 4 bộ gậy golf, hợp khi nhóm đi họp trong thành phố, ra sân golf hoặc đi Vũng Tàu về trong ngày.',
+          '[Ford Transit D’Car](/doi-xe/ford-transit-dcar-limousine) chở 9 đến 12 khách, giá thấp hơn trên phần lớn các tuyến. Cốp sau đủ sâu để xếp gọn 4 bộ gậy golf, hợp khi nhóm đi họp trong thành phố, ra sân golf hoặc đi Vũng Tàu về trong ngày.',
           'Còn [Hyundai Solati D’Car](/doi-xe/hyundai-solati-dcar-limousine) chở 9 đến 12 khách, trần xe cao nên người lớn đứng được trong khoang và khoang sau để vừa 5 vali lớn kèm túi xách. Nếu đi Đà Lạt, trong đoàn có người lớn tuổi hoặc ai cũng mang vali thì bạn nên chọn Solati. Chi tiết từng khoang xe có trong bài [so sánh Solati và Transit D’Car](/cam-nang/solati-dcar-hay-transit-dcar).',
         ],
       },
@@ -221,7 +221,7 @@ export const services: Service[] = [
         {
           heading: 'Transit D’Car or Solati D’Car?',
           paragraphs: [
-            'The [Ford Transit D’Car](/en/fleet/ford-transit-dcar-limousine) seats 9 to 11 and costs less on most routes. Its rear hold takes four golf bags, so it suits a morning on the course, a day of meetings in the city or a day trip to Vung Tau.',
+            'The [Ford Transit D’Car](/en/fleet/ford-transit-dcar-limousine) seats 9 to 12 and costs less on most routes. Its rear hold takes four golf bags, so it suits a morning on the course, a day of meetings in the city or a day trip to Vung Tau.',
             'The [Hyundai Solati D’Car](/en/fleet/hyundai-solati-dcar-limousine) seats 9 to 12. Adults can stand up inside, and the hold behind the seats takes five large cases plus soft bags. For Da Lat, for older passengers, or when everyone has a suitcase, take the Solati.',
           ],
         },
@@ -338,7 +338,7 @@ export const services: Service[] = [
         heading: 'Đón sân bay nên chọn xe nào?',
         paragraphs: [
           'Đi công tác một mình hoặc nhóm 3 người, bạn có thể chọn [BMW 5 Series](/doi-xe/bmw-520i) giá 1.500.000đ một chiều, xe để được 2 vali lớn. Với gia đình từ 6 người trở xuống, [Kia Carnival](/doi-xe/kia-carnival) giá 1.100.000đ hợp hơn vì để được 4 vali lớn, lại có cửa lùa cho trẻ nhỏ lên xuống dễ.',
-          'Nhóm 9 đến 11 người nên đi [Ford Transit D’Car](/doi-xe/ford-transit-dcar-limousine) giá 1.200.000đ, còn nếu đi 12 người hoặc mang nhiều vali lớn thì [Hyundai Solati D’Car](/doi-xe/hyundai-solati-dcar-limousine) giá 1.300.000đ sẽ rộng hơn. Với đoàn đông, HTH có xe 29 chỗ giá 1.500.000đ và xe 45 chỗ giá 1.800.000đ.',
+          'Nhóm 9 đến 12 người nên đi [Ford Transit D’Car](/doi-xe/ford-transit-dcar-limousine) giá 1.200.000đ, còn nếu cần trần cao hoặc mang nhiều vali lớn thì [Hyundai Solati D’Car](/doi-xe/hyundai-solati-dcar-limousine) giá 1.300.000đ sẽ rộng hơn. Với đoàn đông, HTH có xe 29 chỗ giá 1.500.000đ và xe 45 chỗ giá 1.800.000đ.',
         ],
       },
       {
@@ -424,7 +424,7 @@ export const services: Service[] = [
           heading: 'Which car should meet you at Tan Son Nhat?',
           paragraphs: [
             'One to three people with two large cases fit in the [BMW 5 Series](/en/fleet/bmw-520i), 1,500,000 dong one way. A family of six or fewer can take the [Kia Carnival](/en/fleet/kia-carnival) at 1,100,000. It holds four large cases and has sliding doors.',
-            'For 9 to 11, the [Ford Transit D’Car](/en/fleet/ford-transit-dcar-limousine) is 1,200,000. For 12, or a lot of large luggage, take the [Hyundai Solati D’Car](/en/fleet/hyundai-solati-dcar-limousine) at 1,300,000. The 29-seat bus is 1,500,000 and the 45-seat coach 1,800,000.',
+            'For 9 to 12, the [Ford Transit D’Car](/en/fleet/ford-transit-dcar-limousine) is 1,200,000. For a higher roof or a lot of large luggage, take the [Hyundai Solati D’Car](/en/fleet/hyundai-solati-dcar-limousine) at 1,300,000. The 29-seat bus is 1,500,000 and the 45-seat coach 1,800,000.',
           ],
         },
         {
@@ -674,8 +674,8 @@ export const services: Service[] = [
       {
         heading: 'Nhóm mấy người thì thuê xe nào?',
         paragraphs: [
-          'Từ 3 người trở xuống đi nội thành, bạn chọn [BMW 5 Series](/doi-xe/bmw-520i) giá 2.800.000đ một ngày. Gia đình 6 người trở xuống hợp với [Kia Carnival](/doi-xe/kia-carnival) giá 2.500.000đ, còn nhóm 9 đến 11 người đi Transit D’Car cũng giá 2.500.000đ nên chia đầu người sẽ rẻ hơn nhiều.',
-          'Với đoàn 12 người, HTH có [Hyundai Solati D’Car](/doi-xe/hyundai-solati-dcar-limousine) giá 2.800.000đ. Đoàn lớn hơn nữa thì đi xe 29 chỗ giá 2.800.000đ hoặc xe 45 chỗ giá 3.200.000đ.',
+          'Từ 3 người trở xuống đi nội thành, bạn chọn [BMW 5 Series](/doi-xe/bmw-520i) giá 2.800.000đ một ngày. Gia đình 6 người trở xuống hợp với [Kia Carnival](/doi-xe/kia-carnival) giá 2.500.000đ, còn nhóm 9 đến 12 người đi Transit D’Car cũng giá 2.500.000đ nên chia đầu người sẽ rẻ hơn nhiều.',
+          'Nếu muốn trần xe cao hơn, HTH có [Hyundai Solati D’Car](/doi-xe/hyundai-solati-dcar-limousine) giá 2.800.000đ. Đoàn lớn hơn nữa thì đi xe 29 chỗ giá 2.800.000đ hoặc xe 45 chỗ giá 3.200.000đ.',
         ],
       },
       {
@@ -742,7 +742,7 @@ export const services: Service[] = [
         {
           heading: 'Which car for how many people?',
           paragraphs: [
-            'For up to three, the [BMW 5 Series](/en/fleet/bmw-520i) is 2,800,000 dong a day in the city. A family of six or fewer fits in the [Kia Carnival](/en/fleet/kia-carnival) at 2,500,000. The Transit D’Car takes 9 to 11 for the same price.',
+            'For up to three, the [BMW 5 Series](/en/fleet/bmw-520i) is 2,800,000 dong a day in the city. A family of six or fewer fits in the [Kia Carnival](/en/fleet/kia-carnival) at 2,500,000. The Transit D’Car takes 9 to 12 for the same price.',
             'For 12, the [Hyundai Solati D’Car](/en/fleet/hyundai-solati-dcar-limousine) is 2,800,000. The 29-seat bus is 2,800,000 and the 45-seat coach 3,200,000.',
           ],
         },
@@ -826,7 +826,7 @@ export const services: Service[] = [
       {
         heading: 'Chọn xe theo số người',
         paragraphs: [
-          'Nếu cần đón giám đốc hoặc một đến ba khách trong nội thành, bạn chọn [BMW 5 Series](/doi-xe/bmw-520i) với giá 2.800.000đ một ngày. Nhóm 9 đến 11 người muốn trao đổi công việc trên đường có thể đi [Ford Transit D’Car](/doi-xe/ford-transit-dcar-limousine) giá 2.500.000đ.',
+          'Nếu cần đón giám đốc hoặc một đến ba khách trong nội thành, bạn chọn [BMW 5 Series](/doi-xe/bmw-520i) với giá 2.800.000đ một ngày. Nhóm 9 đến 12 người muốn trao đổi công việc trên đường có thể đi [Ford Transit D’Car](/doi-xe/ford-transit-dcar-limousine) giá 2.500.000đ.',
           'Đoàn hội nghị có xe 29 chỗ giá 2.800.000đ và xe 45 chỗ giá 3.200.000đ, còn xe 16 chỗ chở nhân viên được HTH báo giá riêng theo tuyến. Bạn xem thêm bài [thuê xe cho hội nghị, sự kiện](/cam-nang/thue-xe-cho-hoi-nghi-su-kien) để biết cách tính số xe.',
         ],
       },
@@ -896,7 +896,7 @@ export const services: Service[] = [
         {
           heading: 'Choosing the vehicle',
           paragraphs: [
-            'For a director or up to three guests, the [BMW 5 Series](/en/fleet/bmw-520i) is 2,800,000 dong for a full day in the city. A group of 9 to 11 who want to talk on the way can take the [Ford Transit D’Car](/en/fleet/ford-transit-dcar-limousine) at 2,500,000.',
+            'For a director or up to three guests, the [BMW 5 Series](/en/fleet/bmw-520i) is 2,800,000 dong for a full day in the city. A group of 9 to 12 who want to talk on the way can take the [Ford Transit D’Car](/en/fleet/ford-transit-dcar-limousine) at 2,500,000.',
             'For a conference, the 29-seat bus is 2,800,000 and the 45-seat coach 3,200,000. The 16-seat staff van is quoted by route.',
           ],
         },
@@ -1124,7 +1124,7 @@ export const services: Service[] = [
         heading: 'Chọn xe nào để thuê theo tháng?',
         paragraphs: [
           'Nếu chỉ đưa đón một đến ba người, [BMW 5 Series](/doi-xe/bmw-520i) là lựa chọn gọn. Với chuyên gia hay đi sân bay hoặc nhóm nhỏ đi chung, [Kia Carnival](/doi-xe/kia-carnival) hợp hơn vì chở được 6 khách và để vừa 4 vali lớn.',
-          'Đi đông hơn, nhóm 9 đến 11 người có thể chọn [Ford Transit D’Car](/doi-xe/ford-transit-dcar-limousine) để làm việc hoặc nghỉ ngơi trên đường. Khi cần chở nhiều nhân viên hơn, HTH có [xe 16 chỗ](/doi-xe/ford-transit-16-cho), [xe 29 chỗ](/doi-xe/thaco-29-cho) và [xe 45 chỗ](/doi-xe/hyundai-universe-45-cho).',
+          'Đi đông hơn, nhóm 9 đến 12 người có thể chọn [Ford Transit D’Car](/doi-xe/ford-transit-dcar-limousine) để làm việc hoặc nghỉ ngơi trên đường. Khi cần chở nhiều nhân viên hơn, HTH có [xe 16 chỗ](/doi-xe/ford-transit-16-cho), [xe 29 chỗ](/doi-xe/thaco-29-cho) và [xe 45 chỗ](/doi-xe/hyundai-universe-45-cho).',
         ],
       },
       {
@@ -1209,7 +1209,7 @@ export const services: Service[] = [
           heading: 'Which car should you choose?',
           paragraphs: [
             'For one to three people, take the [BMW 5 Series](/en/fleet/bmw-520i). The [Kia Carnival](/en/fleet/kia-carnival) seats six and holds four large suitcases, which helps if you fly often.',
-            'Teams of 9 to 11 can work on the road in the [Ford Transit D’Car](/en/fleet/ford-transit-dcar-limousine). For staff transport we have [16-seat vans](/en/fleet/ford-transit-16-cho), [29-seat buses](/en/fleet/thaco-29-cho) and [45-seat coaches](/en/fleet/hyundai-universe-45-cho). Fixed staff routes are covered on our [corporate transport](/en/corporate-transport) page.',
+            'Teams of 9 to 12 can work on the road in the [Ford Transit D’Car](/en/fleet/ford-transit-dcar-limousine). For staff transport we have [16-seat vans](/en/fleet/ford-transit-16-cho), [29-seat buses](/en/fleet/thaco-29-cho) and [45-seat coaches](/en/fleet/hyundai-universe-45-cho). Fixed staff routes are covered on our [corporate transport](/en/corporate-transport) page.',
           ],
         },
         {

@@ -47,7 +47,7 @@ const viMetaTitle: Record<string, (price: string) => string> = {
 const enMetaTitle: Record<string, string> = {
   'bmw-520i': 'BMW 5 Series with driver, Ho Chi Minh City',
   'kia-carnival': '7-seater car with driver, Ho Chi Minh City: Kia Carnival',
-  'ford-transit-dcar-limousine': '9 to 11-seat limousine van with driver, Ho Chi Minh City',
+  'ford-transit-dcar-limousine': '9 to 12-seat limousine van with driver, Ho Chi Minh City',
   'ford-transit-16-cho': '16-seat van with driver, Ho Chi Minh City',
   'hyundai-solati-dcar-limousine': '12-seat limousine van with driver, Ho Chi Minh City',
   'thaco-29-cho': '29-seat bus hire with driver, Ho Chi Minh City',
@@ -83,7 +83,7 @@ const viMetaDescription: Record<string, (price: string) => string> = {
   'kia-carnival': (price) =>
     `Kia Carnival phù hợp cho gia đình hoặc nhóm công tác đến 6 người. Giá đưa đón sân bay tại TP.HCM từ ${price} đồng mỗi chiều.`,
   'ford-transit-dcar-limousine': (price) =>
-    `Thuê Ford Transit D’Car cho nhóm 9–11 khách tại TP.HCM. Giá đưa đón sân bay từ ${price} đồng mỗi chiều.`,
+    `Thuê Ford Transit D’Car cho nhóm 9–12 khách tại TP.HCM. Giá đưa đón sân bay từ ${price} đồng mỗi chiều.`,
   'ford-transit-16-cho': () =>
     `Đặt Ford Transit 16 chỗ đưa đón nhân viên hoặc khách đoàn tại TP.HCM. Nhận báo giá theo số ngày và quãng đường.`,
   'hyundai-solati-dcar-limousine': (price) =>
