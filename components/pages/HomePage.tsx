@@ -1,5 +1,4 @@
 import Image from 'next/image';
-import { RelatedGuides } from '@/components/site/PageParts';
 import Link from 'next/link';
 import BookingModule from '@/components/booking/BookingModule';
 import GoogleMapEmbed from '@/components/site/GoogleMapEmbed';
@@ -8,6 +7,7 @@ import InView from '@/components/site/InView';
 import JourneyMap from '@/components/journey/JourneyMap';
 import ClientShowcase from '@/components/home/ClientShowcase';
 import Timeline from '@/components/home/Timeline';
+import GuidesShelf from '@/components/home/GuidesShelf';
 import RatesBoard from '@/components/home/RatesBoard';
 import NightDayHero from '@/components/home/NightDayHero';
 import { LocalShowroom } from '@/components/pages/FleetPages';
@@ -261,6 +261,9 @@ export default function HomePage({ locale = 'vi' }: { locale?: Locale }) {
         </div>
       </section>
 
+      {/* Travel guides ------------------------------------------------------ */}
+      <GuidesShelf locale={locale} />
+
       {/* Clients: VIP cards and business logos ---------------------------------- */}
       <ClientShowcase locale={locale} />
 
@@ -268,9 +271,6 @@ export default function HomePage({ locale = 'vi' }: { locale?: Locale }) {
       <section className="section section--alt section--rule-top" id="diem-den">
         <JourneyMap locale={locale} />
       </section>
-
-      {/* Guides ------------------------------------------------------------- */}
-      <RelatedGuides page="trang-chu" locale={locale} />
 
       {/* Contact ----------------------------------------------------------------- */}
       <section className={`section section--alt section--rule-top ${styles.wide}`}>

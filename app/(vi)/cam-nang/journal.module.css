@@ -24,7 +24,26 @@
   color: var(--ink-3);
 }
 .itemTitle { font-size: 1.22rem; line-height: 1.4; }
-.itemLead { font-size: 14.5px; line-height: 1.75; color: var(--ink-3); }
+.itemLead { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; font-size: 14.5px; line-height: 1.75; color: var(--ink-3); }
+
+/* Topics ------------------------------------------------------------------- */
+
+.topics { display: flex; flex-wrap: wrap; gap: 6px 30px; border-bottom: 1px solid var(--rule); }
+.topics a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 46px;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.topics a:hover { color: var(--gold-deep); }
+.topics span { font-size: 14px; font-weight: 400; color: var(--ink-3); }
+.shelf { padding-top: clamp(40px, 5vw, 64px); scroll-margin-top: 70px; }
+.shelfTitle { margin-bottom: 26px; font-size: clamp(1.5rem, 2.6vw, 2.1rem); }
+@media (max-width: 600px) { .topics { gap: 0 24px; } }
 
 /* Article ------------------------------------------------------------------- */
 

@@ -10,6 +10,7 @@ import { site } from '@/lib/site';
 import { localised, paths, t, type Locale } from '@/lib/i18n';
 import { alternates } from '@/lib/routeMap';
 import { pageOpenGraph } from '@/lib/seo';
+import { guideTopics } from '@/data/guideTopics';
 import JsonLd, { breadcrumbLd } from '@/components/site/JsonLd';
 import { Breadcrumbs, CtaBand, PageHero, pageStyles } from '@/components/site/PageParts';
 import BarChart from '@/components/journal/BarChart';
@@ -31,10 +32,11 @@ export function rich(text: string): ReactNode {
 
 const copyFor = {
   vi: {
-    indexTitle: 'Kinh nghiệm thuê xe và đi tỉnh',
+    indexTitle: 'Cẩm nang du lịch và thuê xe từ TP.HCM',
+    topicsLabel: 'Chủ đề cẩm nang',
     indexDescription:
-      'Kinh nghiệm chọn xe theo số khách và hành lý, sắp xếp giờ đón ở sân bay và lên lịch đi tỉnh cùng gia đình.',
-    indexH1: 'Kinh nghiệm thuê xe và lên lịch chuyến đi',
+      'Cẩm nang du lịch từ TP.HCM: lịch đi Đà Lạt, Vũng Tàu, miền Tây, đường và phí cao tốc, đón sân bay, cách chọn xe theo số khách và hành lý.',
+    indexH1: 'Cẩm nang du lịch từ TP.HCM',
     indexLead:
       'HTH tổng hợp những câu hỏi khách thường đặt ra trước khi thuê xe và chia sẻ kinh nghiệm từ các chuyến đi thực tế.',
     ctaTitle: 'Vẫn chưa chắc chọn xe nào?',
@@ -48,6 +50,7 @@ const copyFor = {
   },
   en: {
     indexTitle: 'Guides',
+    topicsLabel: 'Guide topics',
     indexDescription:
       'How to choose a car by luggage rather than seats, a 16-seat van against two D’Cars for a big group, and real drive times from Tan Son Nhat into the city.',
     indexH1: 'The questions people ask us on the phone',
@@ -86,6 +89,7 @@ export function JournalIndexPage({ locale = 'vi' }: { locale?: Locale }) {
   const copy = t(locale);
   const c = copyFor[locale];
   const trail = [{ name: copy.nav.journal, href: paths.journal(locale) }];
+  const topics = guideTopics(locale);
 
   return (
     <>
@@ -104,31 +108,43 @@ export function JournalIndexPage({ locale = 'vi' }: { locale?: Locale }) {
 
       <section className="section--tight">
         <div className="wrap">
-          <div className={styles.list}>
-            {articles.filter((a) => locale === 'vi' || a.en).map((base) => {
-              const article = localised(base, locale);
-              return (
-                <article key={base.slug} className={`${styles.item} reveal`}>
-                  <Link href={paths.article(locale, article.slug)} className={styles.media}>
-                    <Image
-                      src={base.image}
-                      alt={article.imageAlt ?? base.imageAlt}
-                      width={1200}
-                      height={750}
-                      sizes="(max-width: 600px) 100vw, 33vw"
-                    />
-                  </Link>
-                  <div className={styles.meta}>
-                    {article.category} · {c.readTime(base.minutes)}
-                  </div>
-                  <h2 className={styles.itemTitle}>
-                    <Link href={paths.article(locale, article.slug)}>{article.title}</Link>
-                  </h2>
-                  <p className={styles.itemLead}>{base.en ? article.lead : article.description}</p>
-                </article>
-              );
-            })}
-          </div>
+          <nav className={styles.topics} aria-label={c.topicsLabel}>
+            {topics.map((topic) => (
+              <a key={topic.id} href={`#${topic.id}`}>
+                {topic.title} <span>{topic.items.length}</span>
+              </a>
+            ))}
+          </nav>
+          {topics.map((topic) => (
+            <section key={topic.id} id={topic.id} className={styles.shelf}>
+              <h2 className={styles.shelfTitle}>{topic.title}</h2>
+              <div className={styles.list}>
+                {topic.items.map((base) => {
+                  const article = localised(base, locale);
+                  return (
+                    <article key={base.slug} className={`${styles.item} reveal`}>
+                      <Link href={paths.article(locale, article.slug)} className={styles.media}>
+                        <Image
+                          src={base.image}
+                          alt={article.imageAlt ?? base.imageAlt}
+                          width={1200}
+                          height={750}
+                          sizes="(max-width: 600px) 100vw, 33vw"
+                        />
+                      </Link>
+                      <div className={styles.meta}>
+                        {c.readTime(base.minutes)}
+                      </div>
+                      <h3 className={styles.itemTitle}>
+                        <Link href={paths.article(locale, article.slug)}>{article.title}</Link>
+                      </h3>
+                      <p className={styles.itemLead}>{base.en ? article.lead : article.description}</p>
+                    </article>
+                  );
+                })}
+              </div>
+            </section>
+          ))}
         </div>
       </section>
 

@@ -683,23 +683,9 @@ export function contactMetadata(locale: Locale): Metadata {
   };
 }
 
-/** What to send for a price, and the questions callers ask before they book. */
+/** The questions callers ask before they book. */
 const CONTACT_HELP = {
   vi: {
-    h2: 'Nhắn gì để có giá ngay trong lần trả lời đầu?',
-    intro:
-      'Bạn chỉ cần một tin nhắn đủ sáu thông tin dưới đây. Thiếu một mục, điều phối viên sẽ phải hỏi lại rồi mới tính được giá.',
-    list: [
-      'Ngày đi, giờ cần có mặt tại nơi đến và ngày về nếu đi khứ hồi',
-      'Địa chỉ đón cụ thể, kèm số hiệu chuyến bay nếu đón ở Tân Sơn Nhất',
-      'Nơi đến và các điểm muốn ghé dọc đường',
-      'Số người lớn, số trẻ em',
-      'Số vali lớn, xe đẩy em bé, xe lăn hoặc bộ gậy golf',
-      'Có cần hóa đơn VAT cho công ty hay không',
-    ],
-    sampleLabel: 'Tin nhắn mẫu',
-    sample:
-      'Chào HTH, tôi cần xe thứ Bảy tuần này, đón 7 giờ tại Quận 7 đi Vũng Tàu, về trong ngày. Đoàn 6 người lớn, 2 trẻ em, 3 vali nhỏ. Nhờ báo giá Kia Carnival và Transit D’Car.',
     faq: [
       {
         q: 'Gọi điện hay nhắn Zalo thì nhanh hơn?',
@@ -720,20 +706,6 @@ const CONTACT_HELP = {
     ],
   },
   en: {
-    h2: 'What to send for a price in the first reply',
-    intro:
-      'One message with these six details is enough. If something is missing, the dispatcher has to come back with a question before working out the price.',
-    list: [
-      'The date, the time you need to arrive, and the return date for a round trip',
-      'The exact pick-up address, or the flight number if you land at Tan Son Nhat',
-      'The destination and any stops on the way',
-      'The number of adults and children',
-      'Large suitcases, pushchairs, wheelchairs or golf bags',
-      'Whether your company needs a VAT invoice',
-    ],
-    sampleLabel: 'Example message',
-    sample:
-      'Hello HTH, we need a car this Saturday: pick-up at 7:00 in District 7, Vung Tau and back the same day. Six adults, two children, three small suitcases. Please quote for the Kia Carnival and the Transit D’Car.',
     faq: [
       {
         q: 'Is it faster to call or to send a message?',
@@ -852,19 +824,8 @@ export function ContactPage({ locale = 'vi' }: { locale?: Locale }) {
         <div className="wrap">
           <div className="head">
             <div className="head-title">
-              <h2>{CONTACT_HELP[locale].h2}</h2>
-              <p>{CONTACT_HELP[locale].intro}</p>
+              <h2>{copy.eyebrow.faq}</h2>
             </div>
-          </div>
-          <div style={{ maxWidth: '44rem', marginBottom: 40 }}>
-            <ol style={{ paddingLeft: '1.3em', display: 'grid', gap: 10, listStyle: 'decimal' }}>
-              {CONTACT_HELP[locale].list.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ol>
-            <p style={{ marginTop: 24 }}>
-              <strong>{CONTACT_HELP[locale].sampleLabel}:</strong> {CONTACT_HELP[locale].sample}
-            </p>
           </div>
           <FaqList faq={[...CONTACT_HELP[locale].faq]} />
           <div style={{ marginTop: 28 }}>

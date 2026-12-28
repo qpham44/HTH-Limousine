@@ -48,9 +48,9 @@ export default function Header({ locale = 'vi', groups = [] }: { locale?: Locale
     { href: paths.journal(locale), label: copy.nav.journal },
     { href: paths.contact(locale), label: copy.nav.contact },
   ];
-  // On the bar itself: fleet and rates left of the mark, about and contact
-  // right of it. The guides stay in the menu panel and the footer.
-  const barLeft = nav.slice(0, 2);
+  // On the bar itself: fleet, rates and the guides left of the mark, about and
+  // contact right of it.
+  const barLeft = [nav[0], nav[1], nav[3]];
   const barRight = [nav[2], nav[4]];
   // The homepage and the About page open on full-screen pictures, so the bar sits in them.
   const overHero = (pathname === paths.home(locale) || pathname === paths.about(locale)) && !compact && !open;

@@ -1,0 +1,47 @@
+/* Travel guides on the homepage: one large photograph, four smaller beside it. */
+.wrap { --maxw: 1560px; }
+
+.topics { display: flex; flex-wrap: wrap; gap: 6px 30px; margin-bottom: 30px; border-bottom: 1px solid var(--rule); }
+.topics a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 46px;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ink);
+  white-space: nowrap;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  transition: border-color 0.2s ease;
+}
+.topics a:hover { border-bottom-color: var(--gold); }
+.topics span { font-size: 14px; font-weight: 400; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+
+.grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 30px 26px; }
+.item { display: flex; flex-direction: column; gap: 14px; color: var(--ink); }
+.item:first-child { grid-row: span 2; }
+.media { display: block; aspect-ratio: 16 / 10; overflow: hidden; background: var(--ground-alt); }
+.item:first-child .media { flex: 1; aspect-ratio: auto; min-height: 320px; }
+.media img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s cubic-bezier(0.2, 0.6, 0.2, 1); }
+/* The large frame is nearly square: keep the front of the van in it. */
+.item:first-child .media img { object-position: 100% 50%; }
+.item:hover .media img { transform: scale(1.025); }
+.text { display: flex; flex-direction: column; gap: 6px; }
+.text h3 { font-size: 1.05rem; line-height: 1.45; }
+.item:first-child h3 { font-size: clamp(1.25rem, 1.9vw, 1.6rem); line-height: 1.35; }
+.time { font-size: 14px; color: var(--ink-3); }
+.all { margin-top: 36px; }
+
+@media (max-width: 900px) {
+  /* One swipeable line of topics, then a photo and four compact rows. */
+  .topics { flex-wrap: nowrap; gap: 24px; overflow-x: auto; scrollbar-width: none; margin-bottom: 22px; }
+  .topics::-webkit-scrollbar { display: none; }
+  .topics a { margin-bottom: 0; }
+  .grid { grid-template-columns: 1fr; gap: 18px; }
+  .item { display: grid; grid-template-columns: 40% 1fr; align-items: center; }
+  .item:first-child { grid-template-columns: 1fr; grid-row: auto; }
+  .item:first-child .media { aspect-ratio: 16 / 10; min-height: 0; }
+  .all a { width: 100%; justify-content: center; }
+}
+@media (prefers-reduced-motion: reduce) { .media img, .topics a { transition: none; } }
