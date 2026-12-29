@@ -33,10 +33,10 @@ const areas = {
   ui: ['components/site/Header.tsx', 'components/site/Dock.tsx', 'components/site/MobileBar.tsx', { file: 'lib/i18n.ts', dictionary: 'en' }],
   booking: ['components/booking/BookingModule.tsx', 'components/booking/PlaceInput.tsx', 'components/booking/DatePicker.tsx', 'components/booking/TimePicker.tsx',
     'components/booking/QuoteMap.tsx', 'lib/quote.ts', { file: 'data/fleet.ts', only: ['nameEn'] }],
-  home: ['components/home/Timeline.tsx', 'components/home/RatesBoard.tsx', { file: 'data/rates.ts', only: ['short'], call: 'row', args: [1, 3] }],
+  home: ['components/home/RatesBoard.tsx', { file: 'data/rates.ts', only: ['short'], call: 'row', args: [1, 3] }],
   journey: [J + 'JourneyStage.tsx', J + 'JourneyStage3D.tsx', J + 'JourneyStageMapbox.tsx', J + 'model.ts', 'data/journeys.ts', 'data/journeyExtras.ts', 'lib/quote.ts',
     { file: 'data/fleet.ts', only: ['nameEn'] }, 'data/journey/landmarks.json', 'data/journey/peaks.json'],
-  about: ['components/about/AboutFilm.tsx'],
+  about: ['components/about/AboutFilm.tsx', 'components/home/Timeline.tsx'],
   guides: ['components/journal/ReadingBar.tsx'],
 };
 const structural = /^(?:id|key|slug|href|src|url|path|type|kind|mode|variant|icon|locale|htmlLang|className|anchor|hash|otherLanguage|otherLanguageName)$/;

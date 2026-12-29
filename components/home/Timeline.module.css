@@ -19,7 +19,6 @@
   position: relative;
   height: 440vh;
   height: 440svh;
-  margin-top: clamp(96px, 10vw, 150px);
   background: var(--tl-bg);
   color: var(--ivory);
 }
@@ -262,7 +261,7 @@
   .photo { display: none; }
 }
 
-/* Skip: straight past the drive to the rates board, for readers who do not want
+/* Skip: straight past the drive to the next section, for readers who do not want
    to scroll the whole story. Top right, clear of the fixed header and the rail. */
 .skip {
   position: absolute;

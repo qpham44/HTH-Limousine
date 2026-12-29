@@ -123,7 +123,7 @@ const COPY = {
     year: 'Năm',
     loading: 'Đang tải bản đồ…',
     skip: 'Bỏ qua',
-    skipLabel: 'Bỏ qua hành trình, đến bảng giá các tuyến phổ biến',
+    skipLabel: 'Bỏ qua những cột mốc, đến phần tiếp theo',
   },
   en: {
     title: 'The road from 2011 to today',
@@ -136,16 +136,21 @@ const COPY = {
     year: 'Year',
     loading: 'Loading the map…',
     skip: 'Skip',
-    skipLabel: 'Skip the story and go to popular route prices',
+    skipLabel: 'Skip the milestones and go to the next section',
   },
 } as const;
 
-/** The section after the timeline that "skip" lands on (the rates board on the home page). */
-const SKIP_TO = 'tuyen-pho-bien';
+/** Where "skip" points before the script runs. */
+const SKIP_TO = 'dcar-title';
 
-/** Scroll past the drive to the next section, under the fixed header, and move focus there. */
+/** Scroll past the drive to the section below it, under the fixed header, and move focus there. */
 function skipPast(e: React.MouseEvent<HTMLAnchorElement>) {
-  const target = document.getElementById(SKIP_TO);
+  const tl = e.currentTarget.closest('#hanh-trinh');
+  const end = tl?.getBoundingClientRect().bottom ?? 0;
+  // The About page orders its sections differently on phones: go by position, not by markup.
+  const target = [...(tl?.parentElement?.children ?? [])]
+    .filter((el) => el !== tl && el.getClientRects().length && el.getBoundingClientRect().top >= end - 1)
+    .sort((a, b) => a.getBoundingClientRect().top - b.getBoundingClientRect().top)[0];
   if (!target) return;
   e.preventDefault();
   // Lenis also handles in-page anchors (with its own offset): keep this one to ourselves.
@@ -156,7 +161,11 @@ function skipPast(e: React.MouseEvent<HTMLAnchorElement>) {
   const lenis = (window as unknown as { __lenis?: { scrollTo: (y: number, o?: { duration?: number; immediate?: boolean }) => void } }).__lenis;
   if (lenis) lenis.scrollTo(y, reduced ? { immediate: true } : { duration: 1.2 });
   else window.scrollTo({ top: y, behavior: reduced ? 'auto' : 'smooth' });
-  (target.querySelector<HTMLElement>('h2') ?? target).focus({ preventScroll: true });
+  const heading = target.querySelector<HTMLElement>('h1, h2');
+  if (heading) {
+    heading.tabIndex = -1;
+    heading.focus({ preventScroll: true });
+  }
 }
 
 /** live: the 3D drive. still: reduced motion, a still map over a list. list: no WebGL. */

@@ -14,6 +14,7 @@
   background: #050403;
 }
 @media (max-width: 1000px) { .hero { --hdr: 81px; } }
+@media (max-width: 767px) { .hero { display: none; } }
 
 .poster,
 .video {
@@ -197,8 +198,9 @@
   font-size: 13.5px;
   line-height: 1.45;
 }
-.frame figcaption strong { font-weight: 600; color: var(--ink); }
-.frame figcaption span { color: var(--ink-3); }
+/* on the black film base, whatever the page palette is */
+.frame figcaption strong { font-weight: 600; color: var(--ivory); }
+.frame figcaption span { color: var(--ivory-2); }
 
 /* Phones and small tablets: no stage. The sentences come in as they are
    reached and the strip lies on its side, to be swiped. */

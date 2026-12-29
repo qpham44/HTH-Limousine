@@ -7,7 +7,6 @@ import CountUp from '@/components/site/CountUp';
 import InView from '@/components/site/InView';
 import JourneyMap from '@/components/journey/JourneyMap';
 import ClientShowcase from '@/components/home/ClientShowcase';
-import Timeline from '@/components/home/Timeline';
 import GuidesShelf from '@/components/home/GuidesShelf';
 import RatesBoard from '@/components/home/RatesBoard';
 import NightDayHero from '@/components/home/NightDayHero';
@@ -29,15 +28,7 @@ const C = {
       { value: 40, suffix: '+', label: 'Xe đang hoạt động' },
     ],
     fleetH2: 'Các dòng xe',
-    dcarH2: 'HTH đưa D’Car Limousine vào phục vụ hành khách tại Việt Nam từ năm 2013',
-    dcarSource: 'VnExpress, 8/3/2013',
-    dcarBody: [
-      'Tháng 3/2013, HTH cùng D’Car cải tạo khoang khách của Ford Transit và Mercedes Sprinter. Từ xe 16 chỗ, hai dòng xe này được bố trí lại với 10 chỗ ngồi, dành thêm không gian cho từng hành khách. Đó là những chiếc D’Car Limousine đầu tiên HTH đưa vào phục vụ tại Việt Nam.',
-      'HTH từng đưa đón khách của Unilever, Uber, Logitem, Asian Trails và đoàn của DJ Hardwell trong chuyến lưu diễn tại Việt Nam. Asian Trails cùng một số hãng lữ hành đã nhiều lần bình chọn HTH là “Nhà cung cấp tiêu biểu của năm”.',
-    ],
     partnersLabel: 'Khách hàng và đối tác',
-    photoAlt: 'Đội ngũ HTH nhận bàn giao xe D’Car Limousine tại showroom D’Car',
-    photoCaption: 'HTH nhận bàn giao xe D’Car Limousine.',
     ratesH2: 'Giá thuê xe trên các tuyến thường đi',
     ratesLead:
       'Giá thuê đã bao gồm xe, tài xế, nhiên liệu, phí cầu đường và bảo hiểm hành khách. Giá các tuyến khác và gói nhiều ngày nằm trong bảng đầy đủ.',
@@ -56,15 +47,7 @@ const C = {
       { value: 40, suffix: '+', label: 'Vehicles' },
     ],
     fleetH2: 'The fleet',
-    dcarH2: 'HTH: fifteen years setting the standard for chauffeured travel in Vietnam',
-    dcarSource: 'VnExpress, 8 March 2013',
-    dcarBody: [
-      'In March 2013 HTH worked with D’Car to bring the 10-seat D’Car limousine into passenger service in Vietnam for the first time: Ford Transit and Mercedes Sprinter vans converted from sixteen seats, at a price Vietnamese travellers could afford. Fifteen years and more than 6,000 safe trips later, HTH provides more than a vehicle: a quiet, business-class space to rest or work on the road.',
-      'That reputation rests on the trust of multinationals, international organisations and visiting artists, among them AmCham Vietnam, Unilever, Uber, Logitem and Asian Trails, and on events such as DJ Hardwell’s visit to Vietnam. Strict operating discipline, a young fleet and professional chauffeurs have earned HTH “Supplier of the Year” from Asian Trails and other leading tour operators, several years running.',
-    ],
     partnersLabel: 'Partners and clients who have travelled with HTH',
-    photoAlt: 'The HTH team taking delivery of D’Car limousines at the D’Car showroom',
-    photoCaption: 'HTH taking delivery of D’Car limousines.',
     ratesH2: 'Popular routes, one all-in price',
     ratesLead:
       'Covering the car, chauffeur, fuel, tolls and passenger insurance. Other routes and multi-day packages are in the full table.',
@@ -168,45 +151,8 @@ export default function HomePage({ locale = 'vi' }: { locale?: Locale }) {
         </div>
       </section>
 
-      {/* About HTH: the one deliberate dark passage ----------------------------- */}
-      <section className={`section ${styles.story}`} id="gioi-thieu">
-        <div className="wrap">
-          <div className={styles.storyGrid}>
-            <div className={`${styles.storyText} reveal`}>
-              <h2>{c.dcarH2}</h2>
-              {/* The 2013 press report of the first D’Car limousines (also in the timeline). */}
-              <a
-                className={styles.storySource}
-                href="https://vnexpress.net/noi-that-oto-dang-cap-tai-viet-nam-2432281.html"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {c.dcarSource} <span aria-hidden="true">→</span>
-              </a>
-              {c.dcarBody.map((para) => (
-                <p key={para.slice(0, 24)}>{para}</p>
-              ))}
-            </div>
-
-            <figure className={`${styles.storyFigure} reveal`}>
-              <div className={styles.storyPhoto} data-parallax="8">
-                <Image
-                  src="/img/hth-dcar-handover.webp"
-                  alt={c.photoAlt}
-                  width={1238}
-                  height={1135}
-                  sizes="(max-width: 900px) 100vw, 42vw"
-                />
-              </div>
-              <figcaption className={styles.storyCaption}>{c.photoCaption}</figcaption>
-            </figure>
-          </div>
-
-        </div>
-
-        {/* HTH from 2011 to 2026, under the D'Car story: full width, its own scroll. */}
-        <Timeline locale={locale} />
-
+      {/* Clients and partners. HTH's story and milestones are on the About page. */}
+      <section className={`section--tight ${styles.partnerBand}`}>
         <div className={styles.partners} aria-label={c.partnersLabel} role="region">
           <div className={`wrap ${styles.partnersLabel}`}>
             <span className="label">{c.partnersLabel}</span>

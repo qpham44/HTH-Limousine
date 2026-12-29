@@ -11,6 +11,9 @@ import { alternates } from '@/lib/routeMap';
 import { pageOpenGraph } from '@/lib/seo';
 import BookingModule from '@/components/booking/BookingModule';
 import AboutFilm from '@/components/about/AboutFilm';
+import DcarStory from '@/components/about/DcarStory';
+import Timeline from '@/components/home/Timeline';
+import aboutStyles from '@/app/(vi)/ve-chung-toi/about.module.css';
 import GoogleMapEmbed from '@/components/site/GoogleMapEmbed';
 import InView from '@/components/site/InView';
 import JsonLd, { breadcrumbLd, faqLd } from '@/components/site/JsonLd';
@@ -563,8 +566,6 @@ export function aboutMetadata(locale: Locale): Metadata {
 const ABOUT_FAQ = {
   vi: {
     h2: 'Vài điều khách hay hỏi về HTH',
-    intro:
-      'HTH Limousine cho thuê xe có tài xế tại TP.HCM từ năm 2011. Đội xe có từ sedan 4 chỗ đến xe khách 45 chỗ, chạy đưa đón sân bay, thuê theo giờ, theo ngày, phục vụ doanh nghiệp và đi các tỉnh.',
     faq: [
       {
         q: 'HTH Limousine là công ty nào, văn phòng ở đâu?',
@@ -594,8 +595,6 @@ const ABOUT_FAQ = {
   },
   en: {
     h2: 'What people ask about HTH',
-    intro:
-      'HTH Limousine has hired out cars with drivers in Ho Chi Minh City since 2011. The fleet runs from a four-seat sedan to a 45-seat coach, for airport transfers, hourly and daily hire, company transport and trips to the provinces.',
     faq: [
       {
         q: 'Who runs HTH Limousine, and where is the office?',
@@ -633,13 +632,18 @@ export function AboutPage({ locale = 'vi' }: { locale?: Locale }) {
     <>
       <JsonLd locale={locale} data={breadcrumbLd(trail)} />
       <JsonLd locale={locale} data={faqLd([...server(locale).data(ABOUT_FAQ[locale === 'vi' ? 'vi' : 'en']).faq])} />
-      <AboutFilm locale={locale} heading={seoOverride(locale, '/about').h1} />
+      {/* Wide screens: film, story, milestones, D'Car. Phones: the milestones come
+          first, in place of the film (about.module.css). */}
+      <div className={aboutStyles.flow}>
+        <AboutFilm locale={locale} heading={seoOverride(locale, '/about').h1} />
+        <Timeline locale={locale} />
+        <DcarStory locale={locale} />
+      </div>
       <section className="section">
         <div className="wrap">
           <div className="head">
             <div className="head-title">
               <h2>{server(locale).data(ABOUT_FAQ[locale === 'vi' ? 'vi' : 'en']).h2}</h2>
-              <p>{server(locale).data(ABOUT_FAQ[locale === 'vi' ? 'vi' : 'en']).intro}</p>
             </div>
           </div>
           <FaqList faq={[...server(locale).data(ABOUT_FAQ[locale === 'vi' ? 'vi' : 'en']).faq]} />

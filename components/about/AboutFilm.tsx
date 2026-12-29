@@ -17,7 +17,9 @@ gsap.registerPlugin(ScrollTrigger);
  * tells the story beside a strip of film: guests who have ridden with HTH.
  *
  * The advert (Downloads/ad 1.mp4, December 2026) was cut twice: a landscape
- * slice for wide screens and the full portrait frame for phones. Both play
+ * slice for wide screens and the full portrait frame for tablets. Phones do not
+ * show it: the portrait cut lost the ends of the van there, so they open on the
+ * milestones (Timeline) instead. Both cuts play
  * at 1.5× speed baked into the file, with the sound track removed, and play
  * once rather than loop, so the page settles.
  *
@@ -222,13 +224,15 @@ export default function AboutFilm({ locale = 'vi', heading }: { locale?: Locale;
     <>
       <section className={styles.hero} data-on={started || undefined} aria-label={c.video}>
         <picture>
+          {/* Phones open on the milestones instead: nothing of the film is fetched there. */}
+          <source media="(max-width: 767px)" srcSet="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" />
           <source media="(orientation: portrait)" srcSet="/video/about-film-tall-v3.webp" />
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img className={styles.poster} src="/video/about-film-wide-v3.webp" alt="" fetchPriority="high" />
         </picture>
         <video ref={video} className={styles.video} muted playsInline preload="auto" aria-hidden="true">
-          <source src="/video/about-film-tall-v3.mp4" type="video/mp4" media="(orientation: portrait)" />
-          <source src="/video/about-film-wide-v3.mp4" type="video/mp4" />
+          <source src="/video/about-film-tall-v3.mp4" type="video/mp4" media="(min-width: 768px) and (orientation: portrait)" />
+          <source src="/video/about-film-wide-v3.mp4" type="video/mp4" media="(min-width: 768px)" />
         </video>
         <button type="button" className={styles.toggle} onClick={toggle} aria-label={playing ? c.pause : c.play}>
           {playing ? (
@@ -257,8 +261,8 @@ export default function AboutFilm({ locale = 'vi', heading }: { locale?: Locale;
                 ))}
               </div>
               <p className={styles.links}>
-                <Link href={paths.fleet(locale)} className="tlink tlink--onDark">{c.fleet} →</Link>
-                <Link href={paths.clients(locale)} className="tlink tlink--onDark">{c.clients} →</Link>
+                <Link href={paths.fleet(locale)} className="tlink">{c.fleet} →</Link>
+                <Link href={paths.clients(locale)} className="tlink">{c.clients} →</Link>
               </p>
             </div>
 
