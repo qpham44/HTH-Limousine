@@ -46,6 +46,18 @@ export const readerExtras: Record<string, ReaderExtra> = {
     },
     "photos": [
       {
+        "after": 1,
+        "src": "/img/photos/v1/pages/bai-sao-phu-quoc.webp",
+        "alt": "Bãi Sao ở Phú Quốc nhìn từ trên cao, cát trắng và nước xanh ngọc",
+        "caption": "Bãi Sao, Phú Quốc. Nhà bốn người mang xe 7 chỗ tốn khoảng 2,12 triệu đồng tiền phà một lượt.",
+        "credit": {
+          "by": "Trantuonglam, 2021",
+          "source": "https://commons.wikimedia.org/wiki/File:Bai-sao-phu-quoc-tuonglamphotos.jpg",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      },
+      {
         "after": 2,
         "src": "/img/photos/v1/pages/cao-toc-dong-lua.webp",
         "alt": "Cao tốc bốn làn chạy giữa ruộng lúa và hàng dừa vào sáng sớm",
@@ -90,10 +102,28 @@ export const readerExtras: Record<string, ReaderExtra> = {
     },
     "photos": [
       {
+        "after": 0,
+        "src": "/img/photos/v1/pages/vinh-vinh-hy-tau-ca.webp",
+        "alt": "Vịnh Vĩnh Hy lúc chiều, tàu cá neo kín trong vịnh, núi bao quanh",
+        "caption": "Vịnh Vĩnh Hy. Cuối năm biển dễ động, bạn hỏi bến tàu trước khi trả tiền tour.",
+        "credit": {
+          "by": "Karel Bilek, 2018",
+          "source": "https://commons.wikimedia.org/wiki/File:Vinh_hy_bay.jpg",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      },
+      {
         "after": 1,
-        "src": "/img/photos/v1/pages/duong-ra-bien.webp",
-        "alt": "Đường nhựa hai làn men theo đồi đá khô, bên phải là biển",
-        "caption": "Ảnh minh họa. Từ Phan Rang ra vịnh khoảng 40 km đường nhiều khúc cua, người dễ say xe nên ngồi hàng trước và ăn nhẹ."
+        "src": "/img/photos/v1/pages/vuon-nho-phan-rang.webp",
+        "alt": "Giàn nho trĩu quả trong vườn nho ở Phan Rang",
+        "caption": "Vườn nho Phan Rang hợp ghé vào chiều ngày đầu, trước khi ra vịnh.",
+        "credit": {
+          "by": "Đông Sơn",
+          "source": "https://commons.wikimedia.org/wiki/File:V%C6%B0%E1%BB%9Dn_Nho_%E1%BB%9F_Phan_Rang,_Ninh_Thu%E1%BA%ADn.JPG",
+          "licence": "CC BY-SA 3.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+        }
       },
       {
         "after": 3,
@@ -133,6 +163,18 @@ export const readerExtras: Record<string, ReaderExtra> = {
       "text": "Tuyến này không có giá niêm yết sẵn, nhưng phần sau cho bạn biết báo giá năm 2027 gồm những gì và khoản nào tách dòng riêng."
     },
     "photos": [
+      {
+        "after": 0,
+        "src": "/img/photos/v1/pages/nha-tho-tac-say.webp",
+        "alt": "Nhà thờ Tắc Sậy với tháp chuông cao, xe khách đậu trong sân",
+        "caption": "Nhà thờ Tắc Sậy. Cổng Trung tâm mở mỗi ngày từ 4 giờ đến 21 giờ.",
+        "credit": {
+          "by": "Bùi Thụy Đào Nguyên, 2013",
+          "source": "https://commons.wikimedia.org/wiki/File:Nh%C3%A0_th%E1%BB%9D_T%E1%BA%AFc_S%E1%BA%ADy.jpg",
+          "licence": "CC BY-SA 3.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+        }
+      },
       {
         "after": 1,
         "src": "/img/photos/v1/pages/cao-toc-dong-lua.webp",
@@ -231,7 +273,32 @@ export const readerExtras: Record<string, ReaderExtra> = {
     "teaser": {
       "after": 2,
       "text": "Nếu đi cùng khách nước ngoài, có một âm thanh thật trong khu di tích bạn nên báo trước để mọi người khỏi giật mình."
-    }
+    },
+    "photos": [
+      {
+        "after": 0,
+        "src": "/img/photos/v1/pages/bang-chao-dia-dao-cu-chi.webp",
+        "alt": "Bảng gỗ chào khách ở khu di tích địa đạo Củ Chi",
+        "caption": "Củ Chi có hai khu tham quan, bạn nhớ báo tài xế đi Bến Đình hay Bến Dược.",
+        "credit": {
+          "by": "Lars Curfs (Grashoofd), 2012",
+          "source": "https://commons.wikimedia.org/wiki/File:C%E1%BB%A7_Chi_tunnels_entrance.JPG",
+          "licence": "CC BY-SA 3.0 nl",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/nl/deed.en"
+        }
+      },
+      {
+        "after": 1,
+        "src": "/img/photos/v1/pages/duong-vao-dia-dao-cu-chi.webp",
+        "alt": "Đường nhựa chạy giữa hàng cây vào địa đạo Củ Chi",
+        "caption": "Rời Quận 1 lúc 7:00 thì khoảng 9:00 tới Bến Đình.",
+        "credit": {
+          "by": "Phương Huy",
+          "source": "https://commons.wikimedia.org/wiki/File:W_C%E1%BB%A7_Chi_%C4%90%E1%BB%8Ba_%C4%91%E1%BA%A1o_C%E1%BB%A7_Chi_%C4%90%C6%B0%E1%BB%9Dng_v%C3%A0o_%C4%91%E1%BB%8Ba_%C4%91%E1%BA%A1o_C%E1%BB%A7_Chi.JPG",
+          "licence": "phạm vi công cộng"
+        }
+      }
+    ]
   },
   "di-da-lat-duong-nao-nhanh-va-an-toan": {
     "facts": [
