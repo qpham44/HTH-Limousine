@@ -15,6 +15,224 @@ export interface ReaderExtra {
 }
 
 export const readerExtras: Record<string, ReaderExtra> = {
+  "di-phu-quoc-bang-o-to-qua-ha-tien": {
+    "facts": [
+      {
+        "value": "330 km",
+        "label": "TP.HCM đi Hà Tiên, chạy khoảng 7 đến 8 giờ cả nghỉ"
+      },
+      {
+        "value": "11 đến 13 giờ",
+        "label": "cả chặng TP.HCM đến Bãi Vòng nếu bắt đúng giờ phà"
+      },
+      {
+        "value": "1,3 triệu đồng",
+        "label": "vé phà xe 7 đến 9 chỗ một lượt, chưa gồm vé người"
+      }
+    ],
+    "guess": {
+      "question": "Phà Hà Tiên ra Phú Quốc thường chạy mất bao lâu?",
+      "options": [
+        "1 giờ đến 1 giờ 30 phút",
+        "2 giờ 30 phút đến 3 giờ",
+        "4 giờ đến 4 giờ 30 phút"
+      ],
+      "answer": 1,
+      "explain": "Theo lịch hãng Thạnh Thới, phà chạy mất khoảng 2 giờ 30 phút đến 3 giờ tùy từng chuyến. Giờ cập bến cũng có thể xê dịch ít nhiều do thời tiết biển."
+    },
+    "teaser": {
+      "after": 1,
+      "text": "Muốn đi trong một ngày từ TP.HCM ra tới Bãi Vòng, bạn cần rời nhà lúc mấy giờ sáng?"
+    },
+    "photos": [
+      {
+        "after": 2,
+        "src": "/img/photos/v1/pages/cao-toc-dong-lua.webp",
+        "alt": "Cao tốc bốn làn chạy giữa ruộng lúa và hàng dừa vào sáng sớm",
+        "caption": "Ảnh minh họa. Khởi hành 4:00 để kịp phà 13:30 không dư nhiều giờ, kẹt đường miền Tây dịp lễ dễ lỡ chuyến."
+      },
+      {
+        "after": 3,
+        "src": "/img/photos/v1/pages/san-bay.webp",
+        "alt": "Hyundai Solati D’Car của HTH ở làn đón khách sân bay",
+        "caption": "Ảnh minh họa. Bay từ Tân Sơn Nhất hợp chuyến ngắn ngày, nhưng bạn cần xe ra sân bay và lưu ý giới hạn hành lý."
+      }
+    ]
+  },
+  "di-vinh-hy-phan-rang-3-ngay-2-dem": {
+    "facts": [
+      {
+        "value": "360 km",
+        "label": "TP.HCM đi Vĩnh Hy, chạy 5 đến 6 giờ, gồm nghỉ chừng 7 giờ"
+      },
+      {
+        "value": "Tháng 2 đến tháng 10",
+        "label": "mùa nắng, ít mưa để đi Vĩnh Hy theo VnExpress"
+      },
+      {
+        "value": "17/12/2026",
+        "label": "thông báo tạm dừng Hang Rái và Công viên đá, cần hỏi lại"
+      }
+    ],
+    "guess": {
+      "question": "Xuất phát 6 giờ sáng, sao khó tới Vĩnh Hy kịp 11 giờ?",
+      "options": [
+        "Do phải vòng qua Nha Trang",
+        "Tài xế không lái quá 4 giờ liền",
+        "Vì bến tàu chỉ mở từ 13 giờ"
+      ],
+      "answer": 1,
+      "explain": "Theo quy định hiện hành, tài xế không được lái xe liên tục quá 4 giờ nên chuyến đi luôn có ít nhất một lần dừng nghỉ. Vì vậy bạn cần cộng thêm thời gian nghỉ thay vì chỉ tính 5 giờ xe chạy."
+    },
+    "teaser": {
+      "after": 2,
+      "text": "Đi hơn 700 km cả hai chiều, nhưng vì sao khi chọn cỡ xe bạn không nên chỉ đếm mỗi số người?"
+    },
+    "photos": [
+      {
+        "after": 1,
+        "src": "/img/photos/v1/pages/duong-ra-bien.webp",
+        "alt": "Đường nhựa hai làn men theo đồi đá khô, bên phải là biển",
+        "caption": "Ảnh minh họa. Từ Phan Rang ra vịnh khoảng 40 km đường nhiều khúc cua, người dễ say xe nên ngồi hàng trước và ăn nhẹ."
+      },
+      {
+        "after": 3,
+        "src": "/img/photos/v1/pages/theo-ngay.webp",
+        "alt": "Tài xế HTH đứng cạnh Hyundai Solati D’Car trên đèo ven biển",
+        "caption": "Ảnh minh họa. Chuyến dài ngày thường thuê theo ngày; đoàn 7 đến 12 người hợp Solati D’Car, nên tính cả số vali."
+      }
+    ]
+  },
+  "di-nha-tho-cha-diep-bac-lieu": {
+    "facts": [
+      {
+        "value": "280 km",
+        "label": "từ TP.HCM đến nhà thờ Tắc Sậy, mất 5 đến 6 giờ mỗi chiều"
+      },
+      {
+        "value": "4 giờ đến 21 giờ",
+        "label": "giờ mở cổng Trung tâm Hành hương Cha Diệp mỗi ngày"
+      },
+      {
+        "value": "12/3 dương lịch",
+        "label": "ngày giỗ Cha Diệp hằng năm, cần đặt xe và giữ chỗ sớm"
+      }
+    ],
+    "guess": {
+      "question": "Nhà thờ Cha Diệp hiện nằm ở địa phương nào?",
+      "options": [
+        "Tỉnh Bạc Liêu",
+        "TP. Cần Thơ",
+        "Tỉnh Cà Mau"
+      ],
+      "answer": 2,
+      "explain": "Theo thông tin của Giáo phận Cần Thơ, nhà thờ Tắc Sậy nay thuộc xã Phong Thạnh, tỉnh Cà Mau. Nhiều người vẫn quen gọi là Cha Diệp Bạc Liêu vì trước khi sáp nhập nơi này thuộc Giá Rai, Bạc Liêu."
+    },
+    "teaser": {
+      "after": 2,
+      "text": "Tuyến này không có giá niêm yết sẵn, nhưng phần sau cho bạn biết báo giá năm 2027 gồm những gì và khoản nào tách dòng riêng."
+    },
+    "photos": [
+      {
+        "after": 1,
+        "src": "/img/photos/v1/pages/cao-toc-dong-lua.webp",
+        "alt": "Cao tốc bốn làn chạy giữa ruộng lúa và hàng dừa vào sáng sớm",
+        "caption": "Ảnh minh họa. Tài xế xe kinh doanh không được lái liên tục quá 4 giờ, nên mỗi chiều cần ít nhất một lần dừng nghỉ."
+      },
+      {
+        "after": 4,
+        "src": "/img/photos/v1/pages/can-tho.webp",
+        "alt": "Kia Carnival của HTH trên con đường ven kênh ở miền Tây",
+        "caption": "Ảnh minh họa. Gia đình đến 6 người đi Kia Carnival; nhóm 9 đến 12 người chọn Solati D’Car trần cao cho người lớn tuổi."
+      }
+    ]
+  },
+  "di-my-tho-con-thoi-son-mot-ngay-tu-tphcm": {
+    "facts": [
+      {
+        "value": "khoảng 2 giờ",
+        "label": "chạy xe từ TP.HCM xuống Mỹ Tho mỗi lượt"
+      },
+      {
+        "value": "2.800.000đ",
+        "label": "Transit D’Car gói 1 ngày, giá 2027, chưa gồm VAT"
+      },
+      {
+        "value": "150.000 đến 450.000đ",
+        "label": "khoảng giá tour tàu ra cồn mỗi khách, trả riêng"
+      }
+    ],
+    "guess": {
+      "question": "Sau đợt sáp nhập, cồn Thới Sơn thuộc tỉnh nào?",
+      "options": [
+        "Tỉnh Tiền Giang",
+        "Tỉnh Bến Tre",
+        "Tỉnh Đồng Tháp"
+      ],
+      "answer": 2,
+      "explain": "Sau đợt sáp nhập, cồn Thới Sơn thuộc phường Thới Sơn, tỉnh Đồng Tháp. Nhiều người vẫn quen gọi là Mỹ Tho, Tiền Giang nên khi dò bản đồ bạn cứ gõ thẳng tên cồn."
+    },
+    "teaser": {
+      "after": 1,
+      "text": "Ngay bên kia cầu Rạch Miễu là Bến Tre, nhưng có nên ghép thêm vào chuyến đi một ngày hay không?"
+    },
+    "photos": [
+      {
+        "after": 2,
+        "src": "/img/photos/v1/pages/cau-rach-mieu-cu.webp",
+        "alt": "Xe máy và ô tô chạy trên cầu Rạch Miễu cũ",
+        "caption": "Đi một ngày thường nên chơi kỹ một chỗ thay vì lên xuống xe bốn lần để ghép thêm Bến Tre.",
+        "credit": {
+          "by": "Bùi Thụy Đào Nguyên, 2013",
+          "source": "https://commons.wikimedia.org/wiki/File:C%E1%BA%A7u_R%E1%BA%A1ch_Mi%E1%BB%85u_3.jpg",
+          "licence": "CC BY-SA 3.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+        }
+      },
+      {
+        "after": 6,
+        "src": "/img/photos/v1/pages/cho-noi-cai-rang.webp",
+        "alt": "Ghe chở dứa và thuyền chở khách trên chợ nổi Cái Răng",
+        "caption": "Nếu đi được hai ngày, bạn có thể chơi Mỹ Tho ban ngày rồi chiều chạy tiếp xuống Cần Thơ ngủ lại.",
+        "credit": {
+          "by": "Christophe95, 2018",
+          "source": "https://commons.wikimedia.org/wiki/File:Cai_Rang_Floating_Market_5.jpg",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      }
+    ]
+  },
+  "di-dia-dao-cu-chi-tu-tphcm-nua-ngay": {
+    "facts": [
+      {
+        "value": "45 đến 50 km",
+        "label": "từ Quận 1 đến Bến Đình, đi ô tô khoảng 1,5 đến 2 giờ"
+      },
+      {
+        "value": "7 đến 17 giờ",
+        "label": "giờ mở cửa tham khảo hằng ngày, dịp lễ nên gọi hỏi trước"
+      },
+      {
+        "value": "3.000.000đ",
+        "label": "Kia Carnival gói 1 ngày từ TP.HCM, chưa gồm VAT"
+      }
+    ],
+    "guess": {
+      "question": "Trong bảng giá 1 ngày đi Củ Chi của HTH, xe nào có giá thấp nhất?",
+      "options": [
+        "BMW 5 Series",
+        "Transit D’Car",
+        "Kia Carnival"
+      ],
+      "answer": 1,
+      "explain": "Transit D’Car giá 2.500.000đ, còn BMW 5 Series và Kia Carnival đều 3.000.000đ cho gói 1 ngày từ TP.HCM, chưa gồm VAT."
+    },
+    "teaser": {
+      "after": 2,
+      "text": "Nếu đi cùng khách nước ngoài, có một âm thanh thật trong khu di tích bạn nên báo trước để mọi người khỏi giật mình."
+    }
+  },
   "di-da-lat-duong-nao-nhanh-va-an-toan": {
     "facts": [
       {

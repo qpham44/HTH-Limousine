@@ -247,7 +247,7 @@ export const guidesDec2026b: Article[] = [
     slug: 'thue-xe-16-cho-co-tai-xe-tphcm',
     title: 'Thuê xe 16 chỗ có tài xế: Đoàn bao nhiêu người thì vừa, xếp hành lý thế nào?',
     metaTitle: 'Thuê xe 16 chỗ có tài xế TP.HCM: Chọn sao đủ chỗ?',
-    description: 'Kinh nghiệm thuê xe Ford Transit 16 chỗ có tài xế tại TP.HCM cho đoàn 10-15 khách: sức chứa 10 vali vừa, khi nào đổi lên D’Car hoặc Thaco 29 chỗ.',
+    description: 'Kinh nghiệm thuê xe Ford Transit 16 chỗ có tài xế tại TP.HCM cho đoàn 10-14 khách: sức chứa 10 vali vừa, khi nào đổi lên D’Car hoặc Thaco 29 chỗ.',
     category: 'Chọn xe',
     minutes: 7,
     published: '2026-12-25',
@@ -623,7 +623,7 @@ export const guidesDec2026b: Article[] = [
           'Nhiều khách hàng thắc mắc vì sao cùng một tuyến nhưng báo giá giữa các đơn vị có thể chênh nhau vài trăm nghìn đồng. Sự khác biệt này thường đến từ ba yếu tố kỹ thuật và cách báo giá:',
         ],
         list: [
-          'Khung xe nền khác nhau: [Hyundai Solati D’Car](/doi-xe/hyundai-solati-dcar-limousine) có kích thước thân dài, rộng và trần cao hơn hẳn Ford Transit, chi phí đầu tư xe và tiêu hao nhiên liệu cũng cao hơn nên giá thuê nhỉnh hơn khoảng 10-15%.',
+          'Khung xe nền khác nhau: [Hyundai Solati D’Car](/doi-xe/hyundai-solati-dcar-limousine) có kích thước thân dài, rộng và trần cao hơn hẳn Ford Transit, chi phí đầu tư xe và tiêu hao nhiên liệu cũng cao hơn nên giá thuê cao hơn. Mức chênh khác nhau theo từng gói, bạn xem trong bảng giá của bài.',
           'Cách bố trí nội thất của hãng độ: Cùng 9-12 ghế nhưng một số phiên bản thương gia đầu tư ghế bọc da kích thước lớn, bệ tỳ tay điện, bàn gỗ họp hành và khoang hành lý sau vách ngăn riêng biệt.',
           'Các khoản đã gộp trong giá: Một báo giá thoạt nhìn rẻ hơn đôi khi chưa cộng phí cao tốc, phí gửi xe sân bay hoặc giới hạn thời gian chờ khá ngắn. Trước khi chốt đơn, bạn chỉ cần hỏi một câu: “Giá này đã bao gồm nhiên liệu, phí cầu đường cao tốc và thời gian chờ trong ngày chưa?”',
         ],

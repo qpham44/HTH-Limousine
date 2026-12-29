@@ -546,6 +546,192 @@ export const guidesEn: Record<string, ArticleCopy> = {
       },
     ],
   },
+  'di-dia-dao-cu-chi-tu-tphcm-nua-ngay': {
+    slug: 'cu-chi-tunnels-from-ho-chi-minh-city',
+    title: 'How to visit the Cu Chi tunnels from Ho Chi Minh City in half a day',
+    metaTitle: 'Cu Chi tunnels from Ho Chi Minh City: a half-day plan',
+    description: 'How to visit the Cu Chi tunnels from Ho Chi Minh City in half a day: Ben Dinh or Ben Duoc, travel time, tickets, opening hours, tour or private car.',
+    category: 'Planning',
+    lead: 'To see the Cu Chi tunnels from Ho Chi Minh City in half a day, go to Ben Dinh. It is about 45 to 50 km from District 1, or 1.5 to 2 hours by car. Leave at 7:00, spend around two hours at the site and you should be back by 13:30. Choose Ben Duoc if you have longer.',
+    sections: [
+      {
+        heading: 'Ben Dinh or Ben Duoc: which site should you visit?',
+        paragraphs: [
+          'They are two separate sites, some distance apart. Decide before you set off, and tell your driver which one you want.',
+        ],
+        table: {
+          head: [
+            '',
+            'Ben Dinh',
+            'Ben Duoc',
+          ],
+          rows: [
+            [
+              'Distance from District 1',
+              'About 45 to 50 km',
+              'About 55 to 60 km',
+            ],
+            [
+              'Drive',
+              '1.5 to 2 hours',
+              '2 hours or more',
+            ],
+            [
+              'Time at the site',
+              'About 2 hours',
+              'About 3 hours',
+            ],
+            [
+              'Best for',
+              'A half-day trip',
+              'A slower visit, with the memorial temple',
+            ],
+          ],
+        },
+      },
+      {
+        paragraphs: [
+          'At both, a guide leads the group round and explains what you are seeing.',
+        ],
+      },
+      {
+        heading: 'What does a half-day trip look like?',
+        table: {
+          head: [
+            'Time',
+            'Plan',
+          ],
+          rows: [
+            [
+              '7:00',
+              'Pick-up in District 1',
+            ],
+            [
+              '9:00',
+              'Arrive at Ben Dinh and meet the guide',
+            ],
+            [
+              '9:15',
+              'Short film, walking route and a section of tunnel',
+            ],
+            [
+              '11:00',
+              'Rest, with boiled cassava and peanut salt',
+            ],
+            [
+              '11:30',
+              'Drive back',
+            ],
+            [
+              '13:30',
+              'District 1, late lunch',
+            ],
+          ],
+        },
+      },
+      {
+        paragraphs: [
+          'That is six to seven hours door to door. Flying out the same day? Avoid any departure before 17:00. Lorries and motorbikes can slow the road back, and you will want a shower after a morning in the forest.',
+        ],
+      },
+      {
+        heading: 'What are the opening hours and ticket prices?',
+        paragraphs: [
+          'The site is open every day from 7:00 to 17:00, according to [its management board](http://diadaocuchi.com.vn/).',
+          'For foreign visitors, the [official notice in force since 1 February 2026](http://diadaocuchi.com.vn/thong-bao-tang-gia-ve-phuc-vu-huong-dan-399.html) sets two charges: 35,000 VND for admission and 100,000 VND for service and guiding. That makes 135,000 VND a person. Many travel pages still show older figures.',
+          'Tickets are not part of the car price. Around public holidays, ring the site to confirm the hours.',
+        ],
+      },
+      {
+        heading: 'Is a tour or a private car better?',
+        paragraphs: [
+          'A group tour is the simpler choice if you are on your own. It runs to a fixed timetable, and you share the coach with others.',
+          'The public bus is cheapest. Bus 13 heads towards Cu Chi, but you have to change along the way and waiting takes up a good part of the day. It does not fit a half-day plan.',
+          'A private car earns its cost from about three people, or when you must be back for a meeting or a flight. You pick the start time and leave when you have seen enough. The driver takes you to the entrance and waits; the site’s own guide does the explaining. If you need a guide in a particular language, arrange it before the day.',
+        ],
+      },
+      {
+        heading: 'How much is a car to Cu Chi?',
+        paragraphs: [
+          'HTH’s 2027 prices from Ho Chi Minh City, for the whole vehicle:',
+        ],
+        table: {
+          head: [
+            'Vehicle',
+            'Passengers',
+            'One day',
+          ],
+          rows: [
+            [
+              'BMW 5 Series',
+              '3',
+              '3,000,000 VND',
+            ],
+            [
+              'Kia Carnival',
+              '6',
+              '3,000,000 VND',
+            ],
+            [
+              'Ford Transit D’Car',
+              '9 to 12',
+              '2,500,000 VND',
+            ],
+            [
+              'Hyundai Solati D’Car',
+              '9 to 12',
+              '2,800,000 VND',
+            ],
+          ],
+        },
+      },
+      {
+        paragraphs: [
+          'Driver, fuel, tolls and passenger insurance are included. VAT not included. Prices for Tet and other public holidays are confirmed in the quote. Larger vehicles are on the [rates page](/en/rates). The visit takes six to seven hours in all, so you can also ask for a price by the hour through [hourly hire](/en/hourly-chauffeur-hire); the minimum is four hours.',
+        ],
+      },
+      {
+        heading: 'Is it difficult to go inside the tunnels?',
+        paragraphs: [
+          'The passages are low and narrow, so you will be bent over for the whole section. There are early exits along the visitor route, and nobody has to go down at all.',
+          'Stay above ground if you have back or knee pain, heart trouble, breathing problems or a fear of tight spaces. The traps, the smokeless kitchen and the displays on the surface tell much of the story.',
+          'Wear closed shoes and light, long trousers. Bring water and mosquito repellent. Paths get slippery in the rainy season, so leave a dry pair of socks in the car.',
+          'There is also a shooting range at the site. You may hear live gunfire, so warn young children and older relatives beforehand.',
+        ],
+      },
+      {
+        heading: 'Questions people ask',
+      },
+      {
+        heading: 'Are the Cu Chi tunnels suitable for children?',
+        level: 3,
+        paragraphs: [
+          'Yes. Older children usually enjoy the tunnels and the stories. With a child under six, keep to the surface displays and allow about an hour.',
+        ],
+      },
+      {
+        heading: 'Is the morning or the afternoon better?',
+        level: 3,
+        paragraphs: [
+          'The morning is cooler, and in the rainy season it is usually drier too. If you can only go in the afternoon, arrive before 14:00.',
+        ],
+      },
+      {
+        heading: 'Can you combine Cu Chi with Tay Ninh?',
+        level: 3,
+        paragraphs: [
+          'You can, as both lie in the same direction, but it makes a long day. See the [Saigon to Tay Ninh page](/en/routes/saigon-to-tay-ninh) first. With small children, two separate days are easier.',
+        ],
+      },
+      {
+        heading: 'How do I book a car?',
+        level: 3,
+        paragraphs: [
+          '[Send HTH your pick-up time, group size and hotel](/en/book), and say Ben Dinh or Ben Duoc so the driver goes to the right entrance.',
+        ],
+      },
+    ],
+  },
   'san-bay-long-thanh-khi-nao-khai-thac': {
     slug: 'long-thanh-airport-opening-date',
     title: 'Long Thanh airport opening date: is it open yet?',

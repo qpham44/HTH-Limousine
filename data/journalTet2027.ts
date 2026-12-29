@@ -65,7 +65,7 @@ export const journalTet2027: Article[] = [
         heading: 'Du xuân gần TP.HCM nên chọn nơi nào?',
         paragraphs: [
           'Gia đình có trẻ nhỏ thường thích ra biển. Vũng Tàu cách trung tâm khoảng 125 km, bình thường chạy hơn hai giờ nên đi về trong ngày được, còn Hồ Tràm yên ắng hơn, hợp với nhà muốn ở lại trong khu nghỉ dưỡng một đêm. Bạn có thể xem lịch trình theo giờ trong bài riêng của HTH cho [Vũng Tàu](/cam-nang/du-lich-vung-tau) và [Hồ Tràm](/cam-nang/du-lich-ho-tram).',
-          'Nhà có ông bà thích đi lễ đầu năm thì ghé núi Bà Đen ở Tây Ninh. Từ mùng 4 trở đi khu này rất đông do vào mùa hội tháng Giêng, nên bạn rời nhà trước 5 giờ 30 để kịp lên cáp treo khi hàng chờ còn ngắn.',
+          'Nhà có ông bà thích đi lễ đầu năm thì ghé núi Bà Đen ở Tây Ninh. Từ mùng 4 trở đi khu này rất đông do vào mùa hội tháng Giêng, nên nếu đi vào những ngày này, bạn rời nhà trước 5 giờ 30 để kịp lên cáp treo khi hàng chờ còn ngắn.',
           'Nếu cả nhà nghỉ dài ngày hơn và muốn đổi không khí, [Phan Thiết, Mũi Né](/cam-nang/du-lich-phan-thiet-mui-ne) vừa sức cho chuyến 2 ngày 1 đêm. Riêng [Đà Lạt](/cam-nang/du-lich-da-lat) cần ít nhất hai đêm để đỡ mệt vì ngồi xe lâu.',
         ],
       },
