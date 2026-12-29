@@ -300,6 +300,56 @@ export const readerExtras: Record<string, ReaderExtra> = {
       }
     ]
   },
+  "san-may-da-lat-thang-may-may-gio": {
+    "facts": [
+      {
+        "value": "5:30 đến 5:40",
+        "label": "giờ có mặt săn mây Đà Lạt tháng 1 và tháng 2"
+      },
+      {
+        "value": "khoảng 305 km",
+        "label": "TP.HCM lên Đà Lạt, đi khoảng 7 giờ cả dừng"
+      },
+      {
+        "value": "9.000.000đ",
+        "label": "Kia Carnival 2 ngày 1 đêm từ TP.HCM, chưa gồm VAT"
+      }
+    ],
+    "guess": {
+      "question": "Đi săn mây Đà Lạt đầu tháng 7, bạn cần có mặt ở điểm ngắm lúc mấy giờ?",
+      "options": [
+        "5:35 sáng",
+        "4:55 sáng",
+        "6:00 sáng"
+      ],
+      "answer": 1,
+      "explain": "Đầu tháng 7 mặt trời ở Đà Lạt mọc lúc 5:25, sớm hơn đầu tháng 1 vốn mọc lúc 6:06. Bạn cần có mặt trước lúc mặt trời mọc khoảng 30 phút nên tới lúc 5:35 hay 6:00 là đã sau lúc mặt trời mọc."
+    },
+    "teaser": {
+      "after": 2,
+      "text": "Chọn đồi chè Cầu Đất cho cả nhà thì dễ đi, nhưng tháng 1 bạn phải rời khách sạn và đặt báo thức từ mấy giờ?"
+    },
+    "photos": [
+      {
+        "after": 2,
+        "src": "/img/photos/v1/pages/doi-che-suong-som-da-lat.webp",
+        "alt": "Ảnh minh họa đồi chè buổi sáng sớm, sương mỏng còn vương giữa các triền đồi",
+        "caption": "Ảnh minh họa. Sáng không có mây, đồi chè Cầu Đất vẫn đáng đi dạo. Nơi này cách trung tâm 20 đến 25 km."
+      },
+      {
+        "after": 5,
+        "src": "/img/photos/v1/pages/bai-da-lat-gia-dinh.webp",
+        "alt": "Kia Carnival trên đường đèo rừng thông Đà Lạt trong sương sớm",
+        "caption": "Ảnh minh họa. Chuyến TP.HCM đi Đà Lạt dài khoảng 305 km, đi mất khoảng 7 giờ nên bạn tránh chạy đêm qua đèo."
+      },
+      {
+        "after": 6,
+        "src": "/img/photos/v1/pages/da-lat.webp",
+        "alt": "Ford Transit D’Car của HTH dừng ở điểm ngắm cảnh trên đèo",
+        "caption": "Ảnh minh họa. Transit D’Car đi Đà Lạt giá 9.200.000đ cho 2 ngày 1 đêm, chưa gồm VAT và ăn nghỉ tài xế."
+      }
+    ]
+  },
   "di-da-lat-duong-nao-nhanh-va-an-toan": {
     "facts": [
       {

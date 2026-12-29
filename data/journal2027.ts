@@ -910,6 +910,328 @@ export const journal2027: Article[] = [
     ],
   },
   {
+    slug: 'san-may-da-lat-thang-may-may-gio',
+    title: 'Săn mây Đà Lạt tháng mấy, mấy giờ và ở đâu dễ gặp?',
+    metaTitle: 'Săn mây Đà Lạt tháng mấy, mấy giờ, ở đâu dễ gặp?',
+    description: 'Săn mây Đà Lạt nên có mặt lúc mấy giờ? Bảng giờ mặt trời mọc theo tháng, so 5 điểm ngắm mây, giờ rời khách sạn và lịch 2 ngày từ TP.HCM.',
+    category: 'Đi đâu',
+    minutes: 7,
+    published: '2026-12-29',
+    lead: 'Săn mây Đà Lạt thì bạn nên có mặt ở điểm ngắm trước lúc mặt trời mọc khoảng 30 phút. Trong tháng 1 và tháng 2, mặt trời ở Đà Lạt mọc vào khoảng 6:03 đến 6:11, vậy nên lên tới nơi tầm 5:30 đến 5:40 là hợp lý. Đến khoảng 7 giờ, khi nắng lên cao thì sương thường đã tan gần hết. Không ai hứa chắc được sáng nào có mây, nên nếu thu xếp được thì bạn hãy chừa sẵn hai buổi sáng.',
+    image: '/img/photos/v1/pages/bien-may-doi-thong-da-lat.webp',
+    imageAlt: 'Ảnh minh họa biển mây lúc bình minh giữa các đồi thông ở Đà Lạt',
+    sections: [
+      {
+        heading: 'Săn mây Đà Lạt từ mấy giờ?',
+        paragraphs: [
+          'Khá nhiều bài trên mạng ghi khung giờ săn mây là từ 5 đến 6 giờ, nhưng mốc đó có thể hợp với mùa thu hơn, khi mặt trời mọc sớm hơn. Chẳng hạn như trong [bài của VnExpress tháng 10/2024](https://vnexpress.net/san-suong-som-tren-ba-ngon-doi-o-da-lat-4807081.html), nhiếp ảnh gia có mặt trên đồi lúc 5:30 và đến khoảng 7 giờ thì sương đã tan gần hết. Nếu đi vào tháng 1, bạn đỡ phải vội hơn một chút vì có thêm khoảng nửa giờ.',
+        ],
+        table: {
+          head: [
+            'Thời điểm',
+            'Mặt trời mọc ở Đà Lạt',
+            'Nên có mặt lúc',
+          ],
+          rows: [
+            [
+              'Đầu tháng 1',
+              '6:06',
+              '5:35',
+            ],
+            [
+              'Cuối tháng 1',
+              '6:11',
+              '5:40',
+            ],
+            [
+              'Mùng 1 Tết (6/2/2027)',
+              '6:10',
+              '5:40',
+            ],
+            [
+              'Đầu tháng 3',
+              '6:03',
+              '5:30',
+            ],
+            [
+              'Đầu tháng 7',
+              '5:25',
+              '4:55',
+            ],
+            [
+              'Đầu tháng 10',
+              '5:35',
+              '5:05',
+            ],
+          ],
+        },
+      },
+      {
+        paragraphs: [
+          'Giờ mặt trời mọc ghi trong bảng là số tính theo tọa độ Đà Lạt nên thực tế có thể lệch một hai phút. Với những ngọn đồi có núi che, bạn sẽ thấy mặt trời lên muộn hơn một chút so với mốc đó.',
+        ],
+      },
+      {
+        heading: 'Tháng nào dễ gặp mây?',
+        paragraphs: [
+          'Các nguồn thông tin hiện không thống nhất với nhau, vậy nên bạn đừng chỉ tin vào một tháng duy nhất. Mùa mưa ở Đà Lạt [thường kéo dài từ tháng 5 đến tháng 10](https://vnexpress.net/luu-y-du-lich-da-lat-an-toan-mua-mua-4926615.html), ban sáng sau đêm ẩm trời hay có nắng nhẹ nên vẫn săn mây được, nhưng đổi lại buổi chiều hay có mưa giông và đường đèo dễ trơn. Còn dịp cuối năm và đầu năm trời khô ráo hơn, đường sá dễ đi hơn, thời tiết lạnh hơn và bạn còn có thể ghép thêm lịch ngắm mùa [mai anh đào Đà Lạt](/cam-nang/mai-anh-dao-da-lat-no-khi-nao).',
+          'Kinh nghiệm dễ áp dụng hơn là thay vì cứ canh theo tháng, bạn hãy xem dự báo thời tiết vào tối hôm trước. Sáng dễ có mây thường là sáng trời lặng gió, đêm trước ẩm hoặc có mưa nhưng sáng ra thì tạnh. Còn nếu tối hôm trước gió mạnh, bạn cứ yên tâm ngủ thêm và để dành sang hôm sau.',
+        ],
+      },
+      {
+        heading: 'Săn mây Đà Lạt ở đâu: so 5 điểm',
+        table: {
+          head: [
+            'Điểm',
+            'Cách trung tâm',
+            'Đường lên',
+            'Hợp với ai',
+          ],
+          rows: [
+            [
+              'Đồi Thiên Phúc Đức',
+              'Khoảng 6 km',
+              'Khá khó, gửi xe dưới chân đồi rồi đi bộ',
+              'Người muốn ở gần, chấp nhận khó thấy nhiều mây',
+            ],
+            [
+              'Đồi Ngô Quyền',
+              '4 đến 5 km',
+              'Dễ hơn đồi Đa Phú',
+              'Người ở trung tâm, dậy trễ một chút',
+            ],
+            [
+              'Đồi Đa Phú',
+              'Khoảng 10 km',
+              'Dốc, khó đi, nên để xe ở chân đồi',
+              'Người trẻ, đi bộ khỏe',
+            ],
+            [
+              'Đỉnh Hòn Bồ',
+              'Phía sau ga Đà Lạt, hướng Huỳnh Tấn Phát',
+              'Đường mòn dốc ở đoạn cuối',
+              'Người cắm trại',
+            ],
+            [
+              'Đồi chè Cầu Đất',
+              '20 đến 25 km',
+              'Ô tô theo quốc lộ 20, 45 đến 60 phút',
+              'Gia đình, người lớn tuổi, nhóm đông',
+            ],
+          ],
+        },
+      },
+      {
+        paragraphs: [
+          'Thông tin đường lên trong bảng được lấy từ VnExpress, qua [bài năm 2020](https://vnexpress.net/5-diem-san-may-hut-khach-o-da-lat-4182762.html) và bài năm 2024 đã nhắc ở trên. Vì đường đồi thay đổi khá nhanh, tối hôm trước bạn nhớ hỏi lại bên khách sạn cho chắc chắn, nhất là khi định lên Đa Phú hoặc Hòn Bồ.',
+          'Nhà có ông bà hay trẻ nhỏ đi cùng thì bạn cứ chọn Cầu Đất. Quãng đường tuy xa hơn nhưng là đường quốc lộ, cả nhà ít phải leo dốc, và lỡ sáng đó không có mây thì vẫn còn đồi chè để đi xem. Điểm ngắm mây nằm phía sau đồi chè, theo bài năm 2020 thì khách gửi xe ở ngoài rồi đi tiếp bằng xe của bên làm tour, nên bạn hỏi trước chỗ gửi xe và giá đi tiếp.',
+        ],
+      },
+      {
+        heading: 'Mấy giờ phải rời khách sạn?',
+        paragraphs: [
+          'Muốn biết giờ xuất phát, bạn chỉ cần lấy giờ phải có mặt trừ ngược lại thời gian chạy xe và thời gian đi bộ. Bảng bên dưới được tính cho tháng 1, lúc bạn cần đứng sẵn ở điểm ngắm vào 5:40.',
+        ],
+        table: {
+          head: [
+            'Đi tới',
+            'Chạy xe',
+            'Đi bộ, gửi xe',
+            'Rời khách sạn',
+            'Đặt báo thức',
+          ],
+          rows: [
+            [
+              'Ngô Quyền',
+              '15 phút',
+              '10 phút',
+              '5:15',
+              '4:45',
+            ],
+            [
+              'Thiên Phúc Đức',
+              '20 phút',
+              '20 phút',
+              '5:00',
+              '4:30',
+            ],
+            [
+              'Đa Phú',
+              '25 phút',
+              '30 phút',
+              '4:45',
+              '4:15',
+            ],
+            [
+              'Cầu Đất',
+              '60 phút',
+              '20 phút',
+              '4:20',
+              '3:50',
+            ],
+          ],
+        },
+      },
+      {
+        paragraphs: [
+          'Thời gian chạy xe tới Cầu Đất tính theo mức [45 đến 60 phút của VnExpress](https://vnexpress.net/mai-anh-dao-bung-sac-don-xuan-o-da-lat-5002421.html), còn các điểm kia cũng như thời gian đi bộ đều là con số ước tính để bạn chủ động trừ hao. Riêng xe 16 chỗ trở lên không nên chạy thẳng lên đường đồi nhỏ, bạn nhớ thống nhất trước chỗ dừng ở chân đồi ngay từ tối hôm trước.',
+        ],
+      },
+      {
+        heading: 'Mặc gì khi đi săn mây?',
+        paragraphs: [
+          'Để khỏi bị lạnh và tiện xoay xở khi sáng sớm trên đồi còn ẩm sương, bạn có thể chuẩn bị mấy món cơ bản sau:',
+        ],
+        list: [
+          'Áo khoác dày cản gió, bên trong mặc thêm một lớp mỏng để lúc nắng lên có thể cởi bớt ra.',
+          'Giày có đế bám chắc, vì cỏ và đất trên đồi buổi sáng ướt sương.',
+          'Khăn, găng tay và nước ấm mang theo cho trẻ nhỏ cũng như người lớn tuổi.',
+          'Đèn pin hoặc đèn đội đầu nếu lịch đi của bạn phải đi bộ lên đồi từ lúc còn tối.',
+          'Khăn khô để lau ống kính và điện thoại, vì sương đọng thành nước.',
+        ],
+      },
+      {
+        paragraphs: [
+          'Nếu muốn chụp ảnh nổi màu hơn giữa nền trắng xám của mây sương, bạn chọn áo có màu ấm như đỏ, cam hoặc vàng.',
+        ],
+      },
+      {
+        heading: 'Lịch 2 ngày 1 đêm và 3 ngày 2 đêm từ TP.HCM',
+        paragraphs: [
+          'Từ TP.HCM lên Đà Lạt dài khoảng 305 km, tính cả hai lần dừng thì thời gian đi mất khoảng 7 giờ. Cách chạy đêm để tới nơi vừa kịp bình minh là điều bạn nên tránh, vì cả xe đều mệt mà đường đèo lúc đó vừa tối vừa có sương. An toàn và đỡ mệt hơn là bạn cứ lên tới Đà Lạt từ chiều hôm trước.',
+        ],
+        table: {
+          head: [
+            'Ngày',
+            'Giờ',
+            'Việc cần làm',
+          ],
+          rows: [
+            [
+              'Ngày 1',
+              '6:00',
+              'Rời TP.HCM',
+            ],
+            [
+              'Ngày 1',
+              '13:00',
+              'Tới Đà Lạt, ăn trưa, nhận phòng',
+            ],
+            [
+              'Ngày 1',
+              '20:00',
+              'Xem dự báo gió, chọn điểm, chốt giờ xe',
+            ],
+            [
+              'Ngày 2',
+              '5:15',
+              'Đi đồi Ngô Quyền',
+            ],
+            [
+              'Ngày 2',
+              '5:40 đến 7:15',
+              'Ngắm mây, xem mặt trời mọc',
+            ],
+            [
+              'Ngày 2',
+              '7:45 đến 12:00',
+              'Về khách sạn ăn sáng, tài xế nghỉ',
+            ],
+            [
+              'Ngày 2',
+              '13:00',
+              'Về TP.HCM, tới khoảng 20:00',
+            ],
+          ],
+        },
+      },
+      {
+        paragraphs: [
+          'Lịch này dành cho chuyến 2 ngày 1 đêm, nên chọn điểm gần trung tâm. Đi Cầu Đất thì phải rời khách sạn từ 4:20, mà buổi chiều còn khoảng 7 giờ đường về, tài xế sẽ có một ngày quá dài. Muốn săn mây ở Cầu Đất, bạn nên đi 3 ngày 2 đêm: sáng ngày thứ hai đi Cầu Đất, chiều nghỉ, và nếu chưa gặp mây thì vẫn còn sáng ngày thứ ba ở một điểm gần.',
+          'Trước ngày đi, bạn xem lại tin đường đèo. Tháng 9/2026, [đèo Mimosa có vết nứt dài khoảng 50 m và phải phân luồng](https://thanhnien.vn/deo-mimosa-xuat-hien-vet-nut-dai-xe-luu-thong-len-da-lat-the-nao-185260926152035706.htm). Tính đến 29/12/2026 bài này chưa tìm được tin mới hơn về đoạn đó.',
+        ],
+      },
+      {
+        heading: 'Giá xe riêng đi Đà Lạt',
+        table: {
+          head: [
+            'Loại xe',
+            '2 ngày 1 đêm',
+            '3 ngày 2 đêm',
+          ],
+          rows: [
+            [
+              'Kia Carnival',
+              '9.000.000đ',
+              '12.000.000đ',
+            ],
+            [
+              'Transit D’Car',
+              '9.200.000đ',
+              '11.000.000đ',
+            ],
+            [
+              'Solati D’Car',
+              '10.500.000đ',
+              '12.000.000đ',
+            ],
+          ],
+        },
+      },
+      {
+        paragraphs: [
+          'Đây là mức giá năm 2027 của HTH Limousine áp dụng khi xuất phát từ TP.HCM, đã bao gồm xe, tài xế, nhiên liệu, phí cầu đường và bảo hiểm hành khách, chưa gồm VAT. Với những chuyến đi từ 2 ngày trở lên, phần ăn nghỉ của tài xế sẽ tính thành một dòng riêng. Lúc hỏi giá, bạn nhớ nói rõ đoàn có đi săn mây từ sáng sớm và dự định đi điểm nào, để HTH xếp giờ nghỉ cho tài xế.',
+          'Bạn có thể xem thêm [tuyến Sài Gòn đi Đà Lạt](/tuyen-duong/sai-gon-di-da-lat), [đi Đà Lạt đường nào](/cam-nang/di-da-lat-duong-nao-nhanh-va-an-toan) và [đi Đà Lạt cùng ông bà và trẻ nhỏ](/cam-nang/di-da-lat-cung-ong-ba-va-tre-nho) để chuẩn bị kỹ hơn.',
+        ],
+      },
+      {
+        heading: 'Câu hỏi thường gặp',
+      },
+      {
+        heading: 'Săn mây Đà Lạt tháng mấy đẹp nhất?',
+        level: 3,
+        paragraphs: [
+          'Không có một tháng nào chắc chắn hoàn toàn. Vào mùa mưa từ tháng 5 đến tháng 10, đêm thường ẩm nên dễ có mây, còn dịp cuối năm và đầu năm thì đường sá khô ráo và dễ đi hơn. Thực tế dự báo gió và mưa của tối hôm trước quan trọng hơn nhiều so với tên tháng.',
+        ],
+      },
+      {
+        heading: 'Săn mây Đà Lạt từ mấy giờ đến mấy giờ?',
+        level: 3,
+        paragraphs: [
+          'Bạn nên có mặt trước lúc mặt trời mọc khoảng 30 phút và ở lại tới khoảng 7 giờ. Nếu đi tháng 1 thì rơi vào khoảng 5:35 đến 7:00, còn tháng 7 mặt trời mọc sớm hơn nên bạn cần có mặt trước 5 giờ.',
+        ],
+      },
+      {
+        heading: 'Săn mây ở đồi Đa Phú có khó đi không?',
+        level: 3,
+        paragraphs: [
+          'Đi đồi Đa Phú khó hơn so với các điểm trong phố. Ngọn đồi này cách trung tâm khoảng 10 km, đoạn dốc lên đỉnh khá khó đi nên bạn nên để xe ở chân đồi rồi đi bộ lên. Nếu đoàn có người lớn tuổi hoặc trẻ nhỏ thì cứ chọn Cầu Đất cho tiện.',
+        ],
+      },
+      {
+        heading: 'Không gặp mây thì làm gì?',
+        level: 3,
+        paragraphs: [
+          'Hôm đó không có mây thì bạn cứ thong thả ở lại ngắm mặt trời mọc rồi đi ăn sáng, nếu còn ở lại thì sáng hôm sau thử tiếp. Đi Cầu Đất thì bạn vẫn còn đồi chè để dạo chơi, cũng vì vậy mà lịch 3 ngày 2 đêm sẽ hợp hơn khi mục đích chính của chuyến đi là săn mây.',
+          'Bạn có thể [gửi lịch trình cho HTH](/dat-xe) gồm ngày đi, số người, số vali và điểm muốn săn mây để nhận báo giá.',
+        ],
+      },
+    ],
+    related: [
+      'mai-anh-dao-da-lat-no-khi-nao',
+      'di-da-lat-duong-nao-nhanh-va-an-toan',
+      'di-da-lat-cung-ong-ba-va-tre-nho',
+    ],
+    routes: [
+      'sai-gon-di-da-lat',
+    ],
+    vehicles: [
+      'kia-carnival',
+      'ford-transit-dcar-limousine',
+      'hyundai-solati-dcar-limousine',
+    ],
+  },
+  {
     slug: 'di-da-lat-duong-nao-nhanh-va-an-toan',
     title: 'Đi Đà Lạt đường nào từ TP.HCM cho nhanh và yên tâm?',
     metaTitle: 'Đi Đà Lạt đường nào? Đèo Bảo Lộc hay đèo Đại Ninh',
