@@ -350,6 +350,255 @@ export const readerExtras: Record<string, ReaderExtra> = {
       }
     ]
   },
+  "hoa-anh-dao-mang-den-no-thang-may": {
+    "facts": [
+      {
+        "value": "1 đến 9/1/2027",
+        "label": "lễ hội hoa anh đào Măng Đen, khai mạc 19:30 tối 1/1"
+      },
+      {
+        "value": "600 đến 640 km",
+        "label": "từ Sài Gòn lên Măng Đen, khoảng 13 đến 14 tiếng xe"
+      },
+      {
+        "value": "Ít nhất 4 ngày",
+        "label": "đường bộ từ TP.HCM đi Măng Đen, bay Pleiku 3 ngày cũng đủ"
+      }
+    ],
+    "guess": {
+      "question": "Tháng 1, ban ngày ở Măng Đen so với Đà Lạt thế nào?",
+      "options": [
+        "Ấm hơn khoảng 2°C",
+        "Nhiệt độ gần như bằng nhau",
+        "Mát hơn khoảng 2°C"
+      ],
+      "answer": 2,
+      "explain": "Số liệu Open-Meteo từ 2017 đến 2026 cho thấy tháng 1 ở Măng Đen có ban ngày mát hơn Đà Lạt khoảng 2°C, cao nhất trung bình khoảng 20°C. Bạn nên mang theo áo dày ngay cả khi ra ngoài đi dạo buổi trưa."
+    },
+    "teaser": {
+      "after": 4,
+      "text": "Quốc lộ 14 đang có một đoạn sạt đang sửa dễ làm chậm xe, phần sau ghi rõ vị trí để bạn hỏi lại đường trước khi đi."
+    },
+    "photos": [
+      {
+        "after": 3,
+        "src": "/img/photos/v1/pages/mai-anh-dao-can-canh.webp",
+        "alt": "Chùm hoa mai anh đào hồng nhạt chụp gần",
+        "caption": "Hoa mai anh đào chụp gần. Ảnh chụp ở Thái Lan, không phải Măng Đen.",
+        "credit": {
+          "by": "Patcharapapats, 2016",
+          "source": "https://commons.wikimedia.org/wiki/File:Wild_Himalaya_Cherry%27s_blooming_at_Doi_suthep-pui_national_park.jpg",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      },
+      {
+        "after": 6,
+        "src": "/img/photos/v1/pages/ray-ca-phe-no-hoa-trang.webp",
+        "alt": "Rẫy cà phê nở hoa trắng dưới tán cây che bóng",
+        "caption": "Ảnh minh họa. Rẫy cà phê ra hoa trắng, cảnh hay gặp ở Tây Nguyên vào mùa khô."
+      }
+    ]
+  },
+  "thoi-tiet-da-lat-thang-1-va-tet-2027": {
+    "facts": [
+      {
+        "value": "13 đến 22°C",
+        "label": "Đà Lạt tháng 1, đêm lạnh nhất xuống khoảng 8°C"
+      },
+      {
+        "value": "Tết 2027: 6/2",
+        "label": "tuần 4/2 đến 10/2, 10 năm chưa năm nào mưa quá 3 ngày"
+      },
+      {
+        "value": "9.000.000đ",
+        "label": "Kia Carnival, gói 2 ngày 1 đêm từ TP.HCM, chưa gồm VAT"
+      }
+    ],
+    "guess": {
+      "question": "Gói 3 ngày 2 đêm đi Đà Lạt của HTH, xe nào có giá thấp nhất?",
+      "options": [
+        "Kia Carnival",
+        "Solati D’Car",
+        "Transit D’Car"
+      ],
+      "answer": 2,
+      "explain": "Transit D’Car gói 3 ngày 2 đêm có giá 11.000.000đ, còn Kia Carnival và Solati D’Car đều 12.000.000đ, chưa gồm VAT. Riêng gói 2 ngày 1 đêm thì Kia Carnival mới thấp nhất ở mức 9.000.000đ."
+    },
+    "teaser": {
+      "after": 1,
+      "text": "Nhiệt độ từ sáng sớm đến trưa chênh gần 10°C, bạn nên chia quần áo thế nào theo từng khung giờ trong ngày?"
+    },
+    "photos": [
+      {
+        "after": 4,
+        "src": "/img/photos/v1/pages/ho-xuan-huong-buoi-sang-lang-gio.webp",
+        "alt": "Hồ Xuân Hương lặng gió, phía sau là dãy nhà trung tâm Đà Lạt",
+        "caption": "Hồ Xuân Hương lúc trời trong.",
+        "credit": {
+          "by": "Diane Selwyn, 2011",
+          "source": "https://commons.wikimedia.org/wiki/File:Xuan_Huong_Lake_09.jpg",
+          "licence": "phạm vi công cộng"
+        }
+      },
+      {
+        "after": 5,
+        "src": "/img/photos/v1/pages/bai-da-lat-gia-dinh.webp",
+        "alt": "Kia Carnival trên đường đèo rừng thông Đà Lạt trong sương sớm",
+        "caption": "Ảnh minh họa. TP.HCM cách Đà Lạt khoảng 305 km, đi khoảng 7 giờ gồm hai lần dừng, nên qua đèo Bảo Lộc trước lúc tối."
+      }
+    ]
+  },
+  "mua-hoa-ca-phe-tay-nguyen-thang-may": {
+    "facts": [
+      {
+        "value": "7 đến 10 ngày",
+        "label": "mỗi đợt hoa nở, Đắk Lắk thường rộ tháng 2 và tháng 3"
+      },
+      {
+        "value": "Khoảng 360 km",
+        "label": "TP.HCM đi Buôn Ma Thuột, chạy khoảng 7 đến 8 giờ"
+      },
+      {
+        "value": "6/3 đến 4/4/2027",
+        "label": "Lễ hội Cà phê Buôn Ma Thuột dự kiến, cuối mùa hoa"
+      }
+    ],
+    "guess": {
+      "question": "Nếu lỡ đợt hoa cà phê đầu tiên, đợt hai thường tới sau bao lâu?",
+      "options": [
+        "Khoảng 1 tuần",
+        "Khoảng 1 tháng",
+        "Khoảng 15 ngày"
+      ],
+      "answer": 2,
+      "explain": "Theo VnExpress, đợt hai thường tới sau đợt đầu khoảng 15 ngày và thưa hoa hơn. Vì vậy bạn nên chọn sẵn hai cuối tuần cách nhau khoảng hai tuần để dễ dời lịch."
+    },
+    "teaser": {
+      "after": 0,
+      "text": "Đầu năm 2027 có cả kỳ nghỉ Tết lẫn hai lễ hội cà phê, bảng ngay sau ghi khả năng gặp hoa của từng mốc."
+    },
+    "photos": [
+      {
+        "after": 0,
+        "src": "/img/photos/v1/pages/canh-ca-phe-robusta-ra-hoa.webp",
+        "alt": "Cành cà phê robusta có từng chùm hoa trắng",
+        "caption": "Hoa cà phê mọc thành chùm ở mỗi nách lá.",
+        "credit": {
+          "by": "L. Shyamal, 2007",
+          "source": "https://commons.wikimedia.org/wiki/File:CoffeaRobustaFlowers.jpg",
+          "licence": "CC BY-SA 3.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+        }
+      }
+    ]
+  },
+  "da-lat-mua-nao-co-hoa-gi": {
+    "facts": [
+      {
+        "value": "Tháng 1 đến tháng 3",
+        "label": "mùa vừa có hoa vừa ít mưa, khoảng 5 đến 9 ngày mưa/tháng"
+      },
+      {
+        "value": "305 km, khoảng 7 giờ",
+        "label": "từ TP.HCM lên Đà Lạt, tính cả hai lần dừng nghỉ"
+      },
+      {
+        "value": "9.000.000đ",
+        "label": "Kia Carnival từ TP.HCM, 2 ngày 1 đêm, chưa gồm VAT"
+      }
+    ],
+    "guess": {
+      "question": "Tháng nào ở Đà Lạt có số ngày mưa trung bình cao nhất?",
+      "options": [
+        "Tháng 6",
+        "Tháng 7",
+        "Tháng 9"
+      ],
+      "answer": 1,
+      "explain": "Theo dữ liệu Open-Meteo từ năm 2017 đến 2026, tháng 7 có 29 ngày mưa trung bình từ 1 mm trở lên. Tháng 9 có lượng mưa cao nhất năm nhưng chỉ có 28 ngày mưa, còn tháng 6 là 27 ngày."
+    },
+    "teaser": {
+      "after": 3,
+      "text": "Khác với dã quỳ ngắm dọc đường, cỏ hồng ở phần sau đổi màu rất nhanh trong ngày, đi sai buổi là khó thấy rõ sắc hoa."
+    },
+    "photos": [
+      {
+        "after": 1,
+        "src": "/img/photos/v1/pages/mai-anh-dao.webp",
+        "alt": "Con dốc ở Đà Lạt có mai anh đào nở hồng hai bên đường",
+        "caption": "Ảnh minh họa. Vùng cao và lạnh như Cầu Đất thường nở trước rồi mới tới trong phố; năm nào lạnh sớm thì hoa nở sớm."
+      },
+      {
+        "after": 3,
+        "src": "/img/photos/v1/pages/duong-da-quy-no-vang.webp",
+        "alt": "Con đường nhựa có hoa dã quỳ vàng mọc hai bên, xa là ngọn đồi",
+        "caption": "Dã quỳ mọc dọc hai bên đường.",
+        "credit": {
+          "by": "Đỗ Tuấn Hưng",
+          "source": "https://commons.wikimedia.org/wiki/File:Daquy.JPG",
+          "licence": "CC BY-SA 3.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+        }
+      },
+      {
+        "after": 7,
+        "src": "/img/photos/v1/pages/bai-da-lat-gia-dinh.webp",
+        "alt": "Kia Carnival trên đường đèo rừng thông Đà Lạt trong sương sớm",
+        "caption": "Ảnh minh họa. Với chuyến từ 2 ngày, khoản ăn nghỉ của tài xế tách dòng riêng; ngày lễ, Tết xác nhận trong báo giá."
+      }
+    ]
+  },
+  "bien-gan-tphcm-thang-1-va-tet-2027": {
+    "facts": [
+      {
+        "value": "1,0 m",
+        "label": "sóng cao nhất trong ngày ở Vũng Tàu, trung bình tháng 1"
+      },
+      {
+        "value": "6/2/2027",
+        "label": "Mùng 1 Tết, tháng 2 Mũi Né khoảng 46% ngày sóng từ 1,5 m"
+      },
+      {
+        "value": "3.000.000đ",
+        "label": "Transit D’Car đi Vũng Tàu 1 ngày, chưa gồm VAT"
+      }
+    ],
+    "guess": {
+      "question": "Tuần Tết từ 4/2 đến 10/2 của 10 năm trước, Phú Quốc có mấy năm không mưa ngày nào?",
+      "options": [
+        "8 trên 10 năm",
+        "4 trên 10 năm",
+        "1 trên 10 năm"
+      ],
+      "answer": 2,
+      "explain": "Chỉ 1 trên 10 năm tuần 4/2 đến 10/2 ở Phú Quốc không mưa ngày nào, và năm mưa nhiều nhất tới 6 ngày. Tuy vậy, ngày mưa chỉ tính từ 1 mm trở lên nên trời vẫn có thể nắng gần như cả ngày."
+    },
+    "teaser": {
+      "after": 1,
+      "text": "Sang đúng tuần Tết 2027 từ 4/2 đến 10/2, từng bãi có hay mưa không và sóng ở Mũi Né, Hồ Tràm có dịu bớt?"
+    },
+    "photos": [
+      {
+        "after": 3,
+        "src": "/img/photos/v1/pages/phan-thiet.webp",
+        "alt": "Hyundai Solati của HTH chạy qua đồi cát đỏ Mũi Né",
+        "caption": "Ảnh minh họa. Tới Phan Thiết khoảng 4 giờ rồi thêm 20 phút ra Mũi Né; đường ven biển đang sửa nên dễ đi lâu hơn."
+      },
+      {
+        "after": 4,
+        "src": "/img/photos/v1/pages/tuong-chua-kito-vua.webp",
+        "alt": "Tượng Chúa Kitô Vua dang tay trên đỉnh Núi Nhỏ, Vũng Tàu",
+        "caption": "Ghé tượng Chúa dịp Tết, bạn nhớ mặc đồ kín đáo và hỏi trước giờ mở cửa cho chắc.",
+        "credit": {
+          "by": "BrightRaven, 2012",
+          "source": "https://commons.wikimedia.org/wiki/File:Vung_Tau_Thanh_Gioc_1.JPG",
+          "licence": "CC BY 3.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by/3.0"
+        }
+      }
+    ]
+  },
   "di-da-lat-duong-nao-nhanh-va-an-toan": {
     "facts": [
       {

@@ -1232,6 +1232,1236 @@ export const journal2027: Article[] = [
     ],
   },
   {
+    slug: 'hoa-anh-dao-mang-den-no-thang-may',
+    title: 'Hoa anh đào Măng Đen nở tháng mấy, đi từ Sài Gòn thế nào?',
+    metaTitle: 'Hoa anh đào Măng Đen nở tháng mấy? Đi từ Sài Gòn',
+    description: 'Hoa anh đào Măng Đen thường nở từ cuối tháng 12 đến tháng 2. Lễ hội 2027 từ 1 đến 9/1. Xem sáu chỗ ngắm hoa và cách đi từ Sài Gòn.',
+    category: 'Đi đâu',
+    minutes: 7,
+    published: '2026-12-29',
+    lead: 'Hoa anh đào ở Măng Đen (mai anh đào) thường nở từ cuối tháng 12 đến tháng 2, nhưng thời điểm nở rộ không năm nào cố định: có năm hoa bung ngay dịp Tết Dương lịch, còn có năm phải chờ tới giữa hoặc cuối tháng 1 mới rộ. Riêng lễ hội hoa anh đào năm 2027 diễn ra từ ngày 1 đến 9/1. Nếu đi đường bộ từ Sài Gòn, quãng đường lên Măng Đen khoảng 600 đến 640 km và mất khoảng 13 đến 14 tiếng ngồi xe, vì vậy bạn cần ít nhất 4 ngày cho cả chuyến đi từ TP.HCM. Trường hợp ít ngày nghỉ hơn, bạn có thể bay ra Pleiku rồi đi xe tiếp khoảng 2 tiếng là tới, khi đó 3 ngày cũng đủ.',
+    image: '/img/photos/v1/pages/mai-anh-dao-hong-ro.webp',
+    imageAlt: 'Hoa mai anh đào hồng nở kín cành trên nền trời xanh',
+    sections: [
+      {
+        heading: 'Lễ hội hoa anh đào Măng Đen 2027 ngày nào?',
+        paragraphs: [
+          'Xã Măng Đen tổ chức Tuần Văn hóa - Du lịch gắn với Lễ hội hoa anh đào [từ 1 đến 9/1/2027](https://congly.vn/mang-den-to-chuc-tuan-van-hoa-du-lich-gan-voi-le-hoi-hoa-anh-dao-nam-2027-552337.html). Dưới đây là các mốc thời gian dự kiến để bạn tiện canh ngày đi:',
+        ],
+        table: {
+          head: [
+            'Ngày',
+            'Hoạt động',
+          ],
+          rows: [
+            [
+              'Tối 1/1',
+              'Khai mạc tại hồ Đăk Ke, [lúc 19:30](https://nongnghiephuuco.vn/mang-den-don-nam-moi-2027-voi-le-hoi-hoa-anh-dao-va-sac-mau-di-san-19288.html)',
+            ],
+            [
+              '2/1 (có báo ghi thêm 3 và 9/1)',
+              'Lễ hội đường phố, cồng chiêng ở trung tâm',
+            ],
+            [
+              '1 đến 3/1',
+              'Phiên chợ nông sản, dược liệu',
+            ],
+            [
+              '15 và 16/1',
+              'Giải chạy UltraTrail, cự ly 25 đến 100 km',
+            ],
+          ],
+        },
+      },
+      {
+        heading: 'Mùa 2027: hoa đã nở chưa?',
+        paragraphs: [
+          'Tính đến ngày 29/12/2026, bài viết này vẫn chưa tìm được bản tin nào ghi nhận hoa ở Măng Đen đang nở rộ. Vì vậy bạn đừng vội đặt phòng chỉ theo ảnh cũ; trước ngày khởi hành khoảng 3 đến 5 ngày, hãy gọi thẳng cho chỗ ở bạn dự định đặt và nhờ họ gửi một tấm ảnh chụp trong ngày để nắm tình hình thực tế.',
+          'Mùa năm ngoái là một ví dụ rất dễ thấy. Vào ngày [24/12/2025](https://nongthonmoi.danviet.vn/can-canh-hoa-anh-dao-o-trung-tam-mang-den-truoc-khai-le-chao-nam-moi-2026-cua-quang-ngai-d26948.html), nhiều cây ở khu trung tâm đã có hoa nhưng người dân lúc đó đoán hoa chưa kịp rộ vào Tết Dương lịch. Thế rồi đến ngày 30/12, khách đã đổ về ngắm hoa và các khách sạn thì [kín phòng từ trước](https://tuoitre.vn/tet-duong-lich-2026-mang-den-da-kin-phong-nhung-du-khach-van-con-lua-chon-20251230125910723.htm). Bởi thế, nếu nhắm đi đúng Tết Dương lịch thì bạn phải giữ phòng từ trước nhiều tuần, còn đi vào giữa tháng 1 thì vẫn nằm trong mùa hoa.',
+        ],
+      },
+      {
+        heading: 'Nên đi tuần nào?',
+        table: {
+          head: [
+            'Tuần đi',
+            'Khả năng gặp hoa',
+            'Điều cần tính',
+          ],
+          rows: [
+            [
+              '1 đến 9/1/2027',
+              'Tùy năm',
+              'Có lễ hội, đông, dễ hết phòng',
+            ],
+            [
+              'Giữa tháng 1',
+              'Khá, tùy năm',
+              'Cuối tuần 15 và 16/1 có giải chạy, hỏi phòng trước',
+            ],
+            [
+              'Cuối tháng 1',
+              'Khá, tùy năm',
+              'Bắt đầu mùa về quê, xe đông dần',
+            ],
+            [
+              'Tết, từ 4/2 đến 10/2/2027',
+              'Cuối mùa',
+              'Giữ xe và phòng sớm',
+            ],
+          ],
+        },
+      },
+      {
+        paragraphs: [
+          'Nếu chuyến đi lỡ không trùng dịp hoa anh đào thì Măng Đen vẫn còn nhiều mùa hoa khác: [theo VnExpress](https://vnexpress.net/cam-nang-du-lich-mang-den-4619200.html), tháng 2 trên này có hoa mimosa và hoa ban, còn sang tháng 3 hoặc tháng 4 sẽ có phượng tím.',
+        ],
+      },
+      {
+        heading: 'Ngắm hoa ở đâu trong Măng Đen?',
+        list: [
+          'Khu trung tâm và quảng trường: đây là nơi có nhiều cây, đường đi bộ được nên hợp với người lớn tuổi.',
+          'Hồ Đăk Ke: hồ rộng khoảng 3 ha nằm ngay trung tâm, quanh hồ có sẵn đường dạo để bạn thong thả ngắm hoa.',
+          'Dọc quốc lộ 24: bạn chỉ nên ngắm từ trên xe, không dừng xe lớn ngay ở những khúc cua để giữ an toàn.',
+          'Hồ Đam Bri.',
+          'Chùa Khánh Lâm: lối lên phải leo khoảng 200 bậc thang, đi vào buổi chiều sẽ tiện xem luôn hoàng hôn.',
+          'Thác Pa Sỹ: cách trung tâm gần 10 km, đoạn từ bãi xe đi xuống thác mất khoảng 300 bậc thang.',
+        ],
+      },
+      {
+        paragraphs: [
+          'Chuyến đi mà có ông bà theo cùng thì bạn cứ chọn ba điểm đầu cho nhẹ nhàng. Riêng hai điểm cuối nhiều bậc thang nên ai đau gối cứ ngồi quán chờ bên ngoài cho đỡ mệt.',
+        ],
+      },
+      {
+        heading: 'Trời Măng Đen lạnh cỡ nào?',
+        paragraphs: [
+          'Theo số liệu khí tượng từ Open-Meteo trong 10 năm từ 2017 đến 2026, tháng 1 ở Măng Đen có nhiệt độ thấp nhất trung bình mỗi ngày khoảng 13°C, cao nhất trung bình khoảng 20°C, còn những đêm lạnh nhất có thể xuống khoảng 7°C. Bạn lưu ý đây là số tính chung cho cả khu vực chứ không phải từ một chiếc nhiệt kế đặt ở quảng trường. Khi so với Đà Lạt cùng tháng thì ban ngày ở Măng Đen mát hơn khoảng 2°C, nên bạn nhớ mang theo áo dày kể cả khi chỉ ra ngoài đi dạo vào buổi trưa.',
+        ],
+      },
+      {
+        heading: 'Sài Gòn đi Măng Đen mấy tiếng, đi đường nào?',
+        paragraphs: [
+          'Cung đường quen thuộc nhất là đi theo quốc lộ 14 qua Đồng Xoài, Gia Nghĩa, Buôn Ma Thuột, Pleiku rồi Kon Tum, sau đó rẽ sang quốc lộ 24 để lên Măng Đen, tổng quãng đường khoảng 600 đến 640 km. Tùy từng nguồn thông tin và số lần dừng nghỉ mà thời gian đi được ghi nhận từ 10 đến 12 tiếng nếu đi xe khách, tới [13 đến 14 tiếng](https://vnexpress.net/48-gio-o-mang-den-4781628.html).',
+        ],
+        table: {
+          head: [
+            'Cách đi',
+            'Thời gian ngồi xe',
+            'Hợp với ai',
+          ],
+          rows: [
+            [
+              'Xe riêng, ngủ một đêm ở Buôn Ma Thuột',
+              'Khoảng 7 đến 8 giờ ngày đầu, 6 đến 7 giờ ngày sau',
+              'Gia đình, nhóm từ 6 người',
+            ],
+            [
+              'Xe riêng chạy một mạch',
+              '13 đến 14 giờ',
+              'Không nên đi với một tài xế',
+            ],
+            [
+              'Bay tới Pleiku rồi đi xe 105 km',
+              'Khoảng 2 giờ xe',
+              'Nhóm ít ngày nghỉ',
+            ],
+            [
+              'Xe khách giường nằm',
+              '10 đến 12 giờ',
+              'Người đi một mình, hai người',
+            ],
+          ],
+        },
+      },
+      {
+        paragraphs: [
+          'Tài xế không được lái xe liên tục quá 4 giờ. Kể cả khi dừng nghỉ đủ sau mỗi 4 giờ thì việc chạy 13 đến 14 giờ trong cùng một ngày vẫn quá sức đối với một người, vì thế chặng đường này nên chia làm hai ngày.',
+          'Ngoài ra, ngay tại phường Bắc Gia Nghĩa đang có dự án sửa đoạn sạt trên quốc lộ 14, [dự kiến kéo dài tới tháng 5/2027](https://baolamdong.vn/thang-10-2026-trien-khai-khac-phuc-su-co-sat-truot-tren-quoc-lo-14-466479.html) (báo khác ghi [tháng 4/2027](https://tuoitre.vn/hon-100-ti-dong-khac-phuc-sat-lo-duong-ho-chi-minh-qua-gia-nghia-100261105095248457.htm)). Xe đi qua khu vực này có thể bị chậm lại, nên trước ngày xuất phát bạn nhớ hỏi lại tình hình đường sá.',
+        ],
+      },
+      {
+        heading: 'Lịch 5 ngày 4 đêm bằng xe riêng từ TP.HCM',
+        table: {
+          head: [
+            'Ngày',
+            'Chặng',
+            'Việc chính',
+          ],
+          rows: [
+            [
+              'Ngày 1',
+              'TP.HCM đến Buôn Ma Thuột, khoảng 360 km',
+              'Đi 6:00, tới giữa chiều, ngủ lại',
+            ],
+            [
+              'Ngày 2',
+              'Buôn Ma Thuột đến Măng Đen',
+              'Ghé nhà thờ gỗ Kon Tum, tới cuối chiều',
+            ],
+            [
+              'Ngày 3',
+              'Trọn ngày ở Măng Đen',
+              'Trung tâm, hồ Đăk Ke, chùa Khánh Lâm',
+            ],
+            [
+              'Ngày 4',
+              'Măng Đen về Buôn Ma Thuột',
+              'Ngắm hoa sớm, rời Măng Đen khoảng 9:00',
+            ],
+            [
+              'Ngày 5',
+              'Buôn Ma Thuột về TP.HCM',
+              'Tới nơi buổi chiều',
+            ],
+          ],
+        },
+      },
+      {
+        paragraphs: [
+          'Nếu chỉ sắp xếp được 4 ngày thì bạn bỏ ngày thứ ba ra, nhưng bù lại sẽ chỉ còn một buổi chiều và một buổi sáng ở Măng Đen. Trong trường hợp đi vào tháng 1 hoặc tháng 2, bạn đừng quên hỏi thêm về mùa hoa cà phê Tây Nguyên vì dọc đường đi ngang qua vùng trồng cà phê.',
+        ],
+      },
+      {
+        heading: 'Thuê xe đi Măng Đen cần hỏi gì?',
+        paragraphs: [
+          'Vì Măng Đen chưa nằm trong bảng giá sẵn, HTH sẽ báo giá riêng dựa theo lịch trình của bạn. Khi nhắn hỏi, bạn cứ gửi đủ thông tin gồm ngày đi, số đêm, số người, số vali mang theo và có dự định ngủ lại Buôn Ma Thuột hay không. Đồng thời, bạn nhớ hỏi rõ ba khoản là tiền ăn nghỉ của tài xế, số km chạy trong Măng Đen và phần VAT. Trước khi chốt, bạn có thể xem trước [bảng giá các tuyến](/bang-gia) để có mức so sánh.',
+          'Nhà 6 người trở xuống thì có thể xem qua xe [Kia Carnival](/doi-xe/kia-carnival), còn nhóm đông hơn và ngồi đường dài suốt hai ngày thì xem [Hyundai Solati D’Car](/doi-xe/hyundai-solati-dcar-limousine). Nếu muốn đi gần hơn mà vẫn có hoa để ngắm, [mai anh đào Đà Lạt](/cam-nang/mai-anh-dao-da-lat-no-khi-nao) chỉ cách TP.HCM khoảng 305 km. Bạn cũng có thể tham khảo thêm các quãng đường khác trong bài [khoảng cách từ TP.HCM đến các nơi](/cam-nang/khoang-cach-tu-tphcm-den-cac-noi).',
+        ],
+      },
+      {
+        heading: 'Câu hỏi thường gặp',
+      },
+      {
+        heading: 'Hoa anh đào Măng Đen đã nở chưa?',
+        level: 3,
+        paragraphs: [
+          'Tính đến ngày 29/12/2026 vẫn chưa tìm được tin tức nào ghi hoa nở rộ. Năm trước, cây ở trung tâm có hoa từ khoảng 24/12, còn lễ hội hoa anh đào năm nay diễn ra từ 1 đến 9/1/2027. Trước khi đi, bạn nhớ gọi chỗ ở xin ảnh chụp trong ngày để nắm tình hình.',
+        ],
+      },
+      {
+        heading: 'Sài Gòn đi Măng Đen bao nhiêu km?',
+        level: 3,
+        paragraphs: [
+          'Quãng đường khoảng 600 đến 640 km khi đi theo quốc lộ 14 nối sang quốc lộ 24. Thời gian ngồi ô tô mất khoảng 13 đến 14 tiếng đã tính cả nghỉ, vì vậy bạn nên chia hai ngày và ngủ lại Buôn Ma Thuột.',
+        ],
+      },
+      {
+        heading: 'Nên đi Măng Đen hay Đà Lạt để ngắm hoa anh đào?',
+        level: 3,
+        paragraphs: [
+          'Hai nơi có mùa hoa gần trùng nhau nên tùy quỹ thời gian mà bạn chọn. Nếu ít ngày nghỉ thì chọn Đà Lạt vì chỉ mất khoảng 7 giờ xe, còn khi có từ 4 ngày trở lên và thích một nơi nhỏ, yên hơn thì chọn Măng Đen.',
+        ],
+      },
+      {
+        heading: 'Đi Măng Đen bằng máy bay thì xuống sân bay nào?',
+        level: 3,
+        paragraphs: [
+          'Sân bay Pleiku là gần nhất, cách Măng Đen khoảng 105 km và đi xe thêm khoảng 2 tiếng nữa. Trên đường lên bạn sẽ đi qua Kon Tum nên có thể tiện dừng lại ở nhà thờ gỗ.',
+          '[Gửi lịch trình cho HTH](/dat-xe) để nhận báo giá cho chuyến đi Măng Đen.',
+        ],
+      },
+    ],
+    related: [
+      'mai-anh-dao-da-lat-no-khi-nao',
+      'khoang-cach-tu-tphcm-den-cac-noi',
+      'mua-hoa-ca-phe-tay-nguyen-thang-may',
+    ],
+    routes: [
+      'sai-gon-di-da-lat',
+    ],
+    vehicles: [
+      'kia-carnival',
+      'ford-transit-dcar-limousine',
+      'hyundai-solati-dcar-limousine',
+    ],
+  },
+  {
+    slug: 'thoi-tiet-da-lat-thang-1-va-tet-2027',
+    title: 'Thời tiết Đà Lạt tháng 1 và Tết 2027: lạnh bao nhiêu độ, mặc gì?',
+    metaTitle: 'Thời tiết Đà Lạt tháng 1 và Tết 2027: lạnh bao nhiêu độ?',
+    description: 'Thời tiết Đà Lạt tháng 1 và Tết 2027: sáng khoảng 13 độ, trưa 22 độ, ít mưa. Số liệu 10 năm, bảng mặc gì theo giờ và đồ cho trẻ nhỏ, ông bà.',
+    category: 'Đi đâu',
+    minutes: 4,
+    published: '2026-12-29',
+    lead: 'Vào tháng 1, thời tiết Đà Lạt thường lạnh về đêm và sáng sớm, ban ngày có nắng, ít mưa. Số liệu 10 năm cho thấy nhiệt độ thấp nhất trung bình mỗi ngày khoảng 13°C, cao nhất khoảng 22°C, đêm lạnh nhất xuống khoảng 8°C. Tết 2027 rơi vào 6/2, mấy ngày đầu tháng 2 cũng gần như vậy, trưa ấm hơn tháng 1 khoảng 1°C.',
+    image: '/img/photos/v1/pages/ho-xuan-huong-thong-va-cau-go.webp',
+    imageAlt: 'Cây thông và cầu gỗ bên hồ Xuân Hương, Đà Lạt, trời xanh',
+    sections: [
+      {
+        heading: 'Đà Lạt tháng 1 có lạnh không?',
+        paragraphs: [
+          'Có lạnh, nhưng tùy theo giờ. Trưa bạn mặc áo mỏng vẫn ổn, còn 5 giờ sáng ngồi trên đồi thì phải có áo dày. Bảng dưới đây tổng hợp từ dữ liệu khí tượng [Open-Meteo](https://open-meteo.com/) của khu vực Đà Lạt, từ tháng 1/2017 đến tháng 11/2026.',
+        ],
+        table: {
+          head: [
+            'Tháng',
+            'Thấp nhất trung bình',
+            'Cao nhất trung bình',
+            'Đêm lạnh nhất trong 10 năm',
+            'Số ngày có mưa',
+          ],
+          rows: [
+            [
+              'Tháng 12',
+              '14°C',
+              '21°C',
+              '9°C',
+              '7 ngày',
+            ],
+            [
+              'Tháng 1',
+              '13°C',
+              '22°C',
+              '8°C',
+              '5 ngày',
+            ],
+            [
+              'Tháng 2',
+              '13°C',
+              '23°C',
+              '8°C',
+              '6 ngày',
+            ],
+            [
+              'Tháng 3',
+              '14°C',
+              '25°C',
+              '10°C',
+              '9 ngày',
+            ],
+            [
+              'Tháng 4',
+              '15°C',
+              '26°C',
+              '11°C',
+              '15 ngày',
+            ],
+          ],
+        },
+      },
+      {
+        paragraphs: [
+          'Các số trên tính cho cả vùng và đã làm tròn, riêng tháng 12 mới đủ 9 năm vì dữ liệu dừng ở tháng 11/2026. Chỗ trũng, ven hồ hay đồi trống có thể lạnh hơn mức này. Ngày có mưa tính từ 1 mm trở lên, nhiều hôm chỉ mưa nhỏ thôi.',
+        ],
+      },
+      {
+        heading: 'Tết 2027 ở Đà Lạt thời tiết thế nào?',
+        paragraphs: [
+          'Còn hơn một tháng nên chưa ai dự báo chính xác từng ngày Tết được. Cách chắc hơn là nhìn lại đúng tuần 4/2 đến 10/2 của mấy năm trước:',
+        ],
+        table: {
+          head: [
+            'Năm',
+            'Thấp nhất trung bình',
+            'Đêm lạnh nhất',
+            'Trưa trung bình',
+            'Số ngày mưa trong 7 ngày',
+          ],
+          rows: [
+            [
+              '2022',
+              '15°C',
+              '14°C',
+              '23°C',
+              '2',
+            ],
+            [
+              '2023',
+              '14°C',
+              '12°C',
+              '23°C',
+              '1',
+            ],
+            [
+              '2024',
+              '14°C',
+              '13°C',
+              '26°C',
+              '2',
+            ],
+            [
+              '2025',
+              '12°C',
+              '10°C',
+              '23°C',
+              '0',
+            ],
+            [
+              '2026',
+              '13°C',
+              '11°C',
+              '24°C',
+              '3',
+            ],
+          ],
+        },
+      },
+      {
+        paragraphs: [
+          'Trong 10 năm từ 2017 đến 2026, tuần này chưa năm nào mưa quá 3 ngày, còn năm lạnh nhất là 2018 với đêm xuống khoảng 8°C. Bạn cứ xếp đồ cho 10°C lúc sáng sớm và 23 đến 26°C lúc trưa. Khoảng 10 ngày trước khi đi, xem lại dự báo của [Trung tâm Dự báo Khí tượng Thủy văn quốc gia](https://nchmf.gov.vn/).',
+        ],
+      },
+      {
+        heading: 'Mặc gì đi Đà Lạt tháng 1, theo từng giờ?',
+        table: {
+          head: [
+            'Giờ',
+            'Trời thường thế nào',
+            'Mặc gì',
+          ],
+          rows: [
+            [
+              '4:30 đến 7:00',
+              '10 đến 14°C, sương, có gió trên đồi',
+              'Áo khoác dày, khăn, quần dài, giày kín',
+            ],
+            [
+              '7:00 đến 10:00',
+              'Ấm dần',
+              'Áo dài tay, khoác mỏng',
+            ],
+            [
+              '10:00 đến 15:00',
+              '21 đến 24°C, nắng gắt',
+              'Áo mỏng, nón, kem chống nắng',
+            ],
+            [
+              '15:00 đến 18:00',
+              'Mát nhanh',
+              'Áo dài tay, mang theo áo khoác',
+            ],
+            [
+              'Sau 18:00',
+              '14 đến 17°C',
+              'Áo khoác, tất',
+            ],
+          ],
+        },
+      },
+      {
+        paragraphs: [
+          'Mặc nhiều lớp mỏng tiện hơn một áo thật dày, vì từ sáng tới trưa nhiệt độ chênh gần 10°C, dễ cởi hoặc khoác thêm.',
+        ],
+      },
+      {
+        heading: 'Đi cùng ông bà và trẻ nhỏ thì thêm gì?',
+        list: [
+          'Tất và nón len cho trẻ, do trẻ hay lạnh chân và đầu trước tiên.',
+          'Bình giữ nhiệt để lúc nào trên xe cũng có nước ấm.',
+          'Để sẵn một áo khoác trên ghế, đừng cất trong cốp. Xuất phát từ Sài Gòn trời khoảng 32°C nhưng chiều muộn ở Đà Lạt đã dưới 20°C rồi.',
+          'Ai hay say xe thì hỏi bác sĩ hoặc dược sĩ loại thuốc và giờ uống từ trước ngày đi, không tự cho trẻ nhỏ uống thuốc say xe.',
+          'Hỏi khách sạn có máy sưởi và nước nóng ổn định hay không, vì nhiều phòng ở Đà Lạt không có máy lạnh lẫn máy sưởi.',
+        ],
+      },
+      {
+        paragraphs: [
+          'Lên lịch cho cả nhà thì bạn đọc thêm [đi Đà Lạt cùng ông bà và trẻ nhỏ](/cam-nang/di-da-lat-cung-ong-ba-va-tre-nho).',
+        ],
+      },
+      {
+        heading: 'Tháng 1 có hoa gì, đi đâu?',
+        paragraphs: [
+          'Tháng 1 vào đúng mùa [mai anh đào Đà Lạt](/cam-nang/mai-anh-dao-da-lat-no-khi-nao), quanh Cầu Đất thường nở trước trong phố. Hôm nào trời lặng gió và đêm ẩm thì sáng có thể [săn mây](/cam-nang/san-may-da-lat-thang-may-may-gio), nhớ tới trước 5:40. Trưa nắng thì ghé nhà vườn, quán cà phê hay bảo tàng, để dành hồ Xuân Hương tầm 16:00 trở đi.',
+        ],
+      },
+      {
+        heading: 'Đường lên Đà Lạt mùa này',
+        paragraphs: [
+          'Tháng 1 ít mưa nên đường đèo thường khô ráo, dù sáng sớm và đêm vẫn có sương. TP.HCM cách Đà Lạt khoảng 305 km, chạy khoảng 7 giờ tính cả hai lần dừng, và nên qua đèo Bảo Lộc trước lúc tối. Dịp Tết bạn cộng thêm ít nhất một giờ, tránh lên đúng mùng 2, mùng 3 nếu được. Xem so sánh các hướng đi tại [đi Đà Lạt đường nào](/cam-nang/di-da-lat-duong-nao-nhanh-va-an-toan).',
+        ],
+      },
+      {
+        heading: 'Giá xe riêng đi Đà Lạt năm 2027',
+        table: {
+          head: [
+            'Loại xe',
+            '2 ngày 1 đêm',
+            '3 ngày 2 đêm',
+          ],
+          rows: [
+            [
+              'Kia Carnival',
+              '9.000.000đ',
+              '12.000.000đ',
+            ],
+            [
+              'Transit D’Car',
+              '9.200.000đ',
+              '11.000.000đ',
+            ],
+            [
+              'Solati D’Car',
+              '10.500.000đ',
+              '12.000.000đ',
+            ],
+          ],
+        },
+      },
+      {
+        paragraphs: [
+          'Giá đi từ TP.HCM, đã gồm xe, tài xế, nhiên liệu, phí cầu đường, bảo hiểm hành khách, nhưng chưa gồm VAT. Chuyến từ 2 ngày thì ăn nghỉ tài xế tính thành dòng riêng. Ngày Tết giá xác nhận trong báo giá. Xem thêm tại [tuyến Sài Gòn đi Đà Lạt](/tuyen-duong/sai-gon-di-da-lat).',
+        ],
+      },
+      {
+        heading: 'Câu hỏi thường gặp',
+      },
+      {
+        heading: 'Đà Lạt tháng 1 bao nhiêu độ?',
+        level: 3,
+        paragraphs: [
+          'Theo số liệu 10 năm, sáng sớm khoảng 13°C, trưa khoảng 22°C, đêm lạnh nhất từng xuống khoảng 8°C. Khu đồi trống và ven hồ có thể lạnh hơn trong phố.',
+        ],
+      },
+      {
+        heading: 'Tết 2027 Đà Lạt có mưa không?',
+        level: 3,
+        paragraphs: [
+          'Thường ít mưa, vì trong 10 năm gần nhất tuần 4/2 đến 10/2 không năm nào mưa quá 3 ngày. Bạn vẫn nên mang áo mưa mỏng và xem dự báo trước khi đi 10 ngày.',
+        ],
+      },
+      {
+        heading: 'Đi Đà Lạt tháng 1 mặc gì?',
+        level: 3,
+        paragraphs: [
+          'Bạn nên mặc nhiều lớp gồm áo mỏng, áo dài tay và áo khoác dày cho sáng sớm lẫn tối. Mang thêm khăn, tất, nón len cho trẻ nhỏ và người lớn tuổi; buổi trưa cần nón, kem chống nắng.',
+        ],
+      },
+      {
+        heading: 'Đi Đà Lạt trước Tết hay sau Tết thì hơn?',
+        level: 3,
+        paragraphs: [
+          'Trước Tết vắng khách hơn và thường đúng mùa mai anh đào, còn sau Tết trời ấm dần, tháng 3 có phượng tím. Từ mùng 2 đến mùng 5 là đông nhất nên phòng và xe phải giữ từ sớm.',
+          '[Gửi lịch trình cho HTH](/dat-xe) gồm ngày đi, số người và số vali để nhận báo giá nhé.',
+        ],
+      },
+    ],
+    related: [
+      'mai-anh-dao-da-lat-no-khi-nao',
+      'san-may-da-lat-thang-may-may-gio',
+      'di-da-lat-cung-ong-ba-va-tre-nho',
+    ],
+    routes: [
+      'sai-gon-di-da-lat',
+    ],
+    vehicles: [
+      'kia-carnival',
+      'ford-transit-dcar-limousine',
+      'hyundai-solati-dcar-limousine',
+    ],
+  },
+  {
+    slug: 'mua-hoa-ca-phe-tay-nguyen-thang-may',
+    title: 'Mùa hoa cà phê Tây Nguyên tháng mấy, đi thế nào để trúng đợt nở?',
+    metaTitle: 'Mùa hoa cà phê Tây Nguyên tháng mấy? Lịch năm 2027',
+    description: 'Mùa hoa cà phê Tây Nguyên kéo dài từ tháng 1 đến đầu tháng 4, mỗi đợt chỉ 7 đến 10 ngày. Lịch lễ hội 2027, chỗ ngắm hoa và lịch 3 ngày từ TP.HCM.',
+    category: 'Đi đâu',
+    minutes: 5,
+    published: '2026-12-29',
+    lead: 'Mùa hoa cà phê Tây Nguyên kéo dài từ tháng 1 đến đầu tháng 4, chia hai đến ba đợt, mỗi đợt chỉ khoảng 7 đến 10 ngày. Ở Đắk Lắk, hoa thường rộ vào tháng 2 và tháng 3. Do hoa nở theo nước tưới nên từng rẫy lệch ngày nhau, vì vậy bạn cần hỏi trước khi đi chứ đừng chỉ chọn ngày theo lịch.',
+    image: '/img/photos/v1/pages/ray-ca-phe-no-hoa-trang.webp',
+    imageAlt: 'Rẫy cà phê nở hoa trắng dưới tán cây che bóng',
+    sections: [
+      {
+        heading: 'Vì sao cả đồi cà phê nở trắng cùng lúc?',
+        paragraphs: [
+          'Sau thu hoạch, nhà vườn để cây khô nước vài tháng cho cây ra nụ. Khi gặp nước trở lại, nhờ một đợt tưới hoặc trận mưa trái mùa, các nụ [đồng loạt bung nở](https://baolamdong.vn/ve-noi-ca-phe-hoa-trang-troi-xanh-432298.html); hễ cả vườn được tưới cùng lúc thì nở cùng lúc.',
+          'Nhờ vậy bạn có cách canh ngày dễ hơn: cứ gọi homestay hoặc nhà vườn hỏi xem vườn tưới ngày nào, mấy hôm nữa thì nở, câu trả lời đó hữu ích hơn mọi bảng dự báo trên mạng.',
+        ],
+      },
+      {
+        heading: 'Lịch hoa cà phê năm 2027',
+        table: {
+          head: [
+            'Thời gian',
+            'Có gì',
+            'Khả năng gặp hoa',
+          ],
+          rows: [
+            [
+              'Tháng 1/2027',
+              'Lễ hội Hoa cà phê ở xã Ea Knuếc, Đắk Lắk, ngày cụ thể theo hoa nở',
+              'Rải rác, tùy vườn',
+            ],
+            [
+              'Tết, 4/2 đến 10/2',
+              'Kỳ nghỉ dài, dễ xếp lịch',
+              'Tùy vườn, chưa chắc',
+            ],
+            [
+              'Nửa cuối tháng 2 đến đầu tháng 3',
+              'Năm 2024 và 2026 Đắk Lắk đều nở rộ quãng này',
+              'Cao',
+            ],
+            [
+              '6/3 đến 4/4/2027',
+              'Chuỗi chính Lễ hội Cà phê Buôn Ma Thuột lần thứ 10',
+              'Cuối mùa hoa, nhiều hoạt động',
+            ],
+          ],
+        },
+      },
+      {
+        paragraphs: [
+          'Năm 2026, báo [Sài Gòn Giải Phóng ngày 27/2](https://www.sggp.org.vn/me-man-mua-hoa-ca-phe-tay-nguyen-post839996.html) ghi nhận hoa nở trắng các rẫy Đắk Lắk. Lịch lễ hội dự kiến theo [VOV](https://vov.vn/du-lich/le-hoi-ca-phe-buon-ma-thuot-se-keo-dai-hon-3-thang-ket-noi-dai-ngan-voi-bien-xanh-post1358706.vov) gồm lễ hội đường phố ngày 6/3, khai mạc tối 7/3. Nếu đi cuối tuần 6 và 7/3 thì theo lịch dự kiến sẽ có lễ hội nhưng chưa chắc còn hoa, và phòng ở Buôn Ma Thuột dịp đó cần giữ rất sớm.',
+        ],
+      },
+      {
+        heading: 'Ngắm hoa cà phê ở đâu?',
+        paragraphs: [
+          'Buôn Ma Thuột và Pleiku là hai nơi [có nhiều hoa nhất](https://vnexpress.net/nhung-diem-san-hoa-ca-phe-o-tay-nguyen-4719026.html), còn bảng dưới đây thêm các vùng gần TP.HCM hơn:',
+        ],
+        table: {
+          head: [
+            'Vùng',
+            'Chỗ ngắm',
+            'Cách TP.HCM',
+          ],
+          rows: [
+            [
+              'Buôn Ma Thuột, Đắk Lắk',
+              'Ea Kao, Làng cà phê, Bản Đôn, hồ Lắk',
+              'Khoảng 360 km',
+            ],
+            [
+              'Pleiku, Gia Lai',
+              'Ia Grai, Biển Hồ, đường tới núi lửa Chư Đăng Ya',
+              'Hơn 500 km',
+            ],
+            [
+              'Gia Nghĩa, Đắk Nông cũ',
+              'Đắk Nia, Thuận Hạnh',
+              'Trên đường đi Buôn Ma Thuột',
+            ],
+            [
+              'Bảo Lộc, Di Linh',
+              'Đồi cà phê dọc quốc lộ 20',
+              'Bảo Lộc khoảng 190 km',
+            ],
+          ],
+        },
+      },
+      {
+        paragraphs: [
+          'Nếu chỉ có hai ngày thì bạn chọn Bảo Lộc, ghép với [lịch Bảo Lộc và Tà Đùng](/cam-nang/di-bao-loc-ta-dung-tu-tphcm). Khi có ba ngày trở lên, cứ đi Buôn Ma Thuột vì vườn rộng và nhiều chỗ đón khách hơn.',
+        ],
+      },
+      {
+        heading: 'Cách chọn ngày để đỡ hụt',
+        list: [
+          'Chọn sẵn hai cuối tuần cách nhau khoảng hai tuần, vì theo [VnExpress](https://vnexpress.net/hoa-ca-phe-no-trang-khap-dak-lak-4716643.html), đợt hai thường tới sau đợt đầu khoảng 15 ngày và thưa hoa hơn.',
+          'Trước cuối tuần đầu mười ngày, gọi hỏi lịch tưới ở hai nơi thuộc hai xã khác nhau.',
+          'Trước ngày đi 3 đến 4 ngày, gọi lại xin ảnh chụp trong ngày; nếu hoa chưa nở hoặc đã tàn thì dời sang cuối tuần thứ hai.',
+          'Đặt loại phòng cho đổi ngày, và nhớ hỏi nhà xe hạn đổi ngày trước khi chuyển tiền.',
+          'Tới nơi mà vườn đó đã tàn, bạn hỏi chủ vườn chỗ mới nở vì cách nhau vài cây số có thể lệch cả tuần.',
+        ],
+        ordered: true,
+      },
+      {
+        heading: 'Lịch 3 ngày 2 đêm từ TP.HCM đi Buôn Ma Thuột',
+        table: {
+          head: [
+            'Ngày',
+            'Giờ',
+            'Việc cần làm',
+          ],
+          rows: [
+            [
+              'Ngày 1',
+              '6:00',
+              'Rời TP.HCM theo quốc lộ 13, quốc lộ 14, nghỉ hai lần trên đường',
+            ],
+            [
+              'Ngày 1',
+              '14:00',
+              'Tới Buôn Ma Thuột, nghỉ',
+            ],
+            [
+              'Ngày 1',
+              '16:30',
+              'Vườn cà phê gần phố, nắng xiên chụp đẹp',
+            ],
+            [
+              'Ngày 2',
+              '6:30 đến 10:00',
+              'Vườn cà phê xã Ea Kao',
+            ],
+            [
+              'Ngày 2',
+              'Chiều',
+              'Bảo tàng cà phê hoặc hồ Lắk',
+            ],
+            [
+              'Ngày 3',
+              '7:00',
+              'Về TP.HCM, tới khoảng 15:00',
+            ],
+          ],
+        },
+      },
+      {
+        paragraphs: [
+          'Quãng đường khoảng 360 km, xe chạy mất khoảng 7 đến 8 giờ. Ngày về bạn nên đi buổi sáng để qua các đoạn đông xe trước giờ tan tầm. Ở phường Bắc Gia Nghĩa, dự án sửa đoạn sạt trên quốc lộ 14 [dự kiến kéo dài tới tháng 5/2027](https://baolamdong.vn/thang-10-2026-trien-khai-khac-phuc-su-co-sat-truot-tren-quoc-lo-14-466479.html) (báo khác ghi [tháng 4/2027](https://tuoitre.vn/hon-100-ti-dong-khac-phuc-sat-lo-duong-ho-chi-minh-qua-gia-nghia-100261105095248457.htm)), nên bạn nhớ hỏi lại tình hình đường trước ngày đi.',
+        ],
+      },
+      {
+        heading: 'Vào vườn cần nhớ gì?',
+        list: [
+          'Xin phép chủ vườn trước vì nhiều rẫy là chỗ làm việc chứ không phải điểm du lịch.',
+          'Không bẻ cành hay rung cây, bởi hoa rụng nhiều sẽ khiến vườn mất trái.',
+          'Lúc hoa nở có ong trong vườn. Ai từng phản ứng nặng khi bị ong đốt thì tránh vào hay đứng gần vườn đang nở, và luôn mang thuốc bác sĩ đã kê; bị đốt mà khó thở, sưng mặt thì gọi 115 ngay.',
+          'Nên mặc màu đỏ, vàng, xanh đậm, vì áo trắng sẽ bị chìm vào hoa.',
+          'Đất đỏ bám rất khó giặt nên bạn đi giày cũ và mang tấm lót giữ sạch sàn xe.',
+          'Nên chụp trước 10 giờ sáng hoặc lúc chiều muộn.',
+        ],
+      },
+      {
+        heading: 'Thuê xe đi ngắm hoa cà phê',
+        paragraphs: [
+          'Tuyến Buôn Ma Thuột và Pleiku chưa có trong bảng giá, HTH sẽ báo giá theo lịch trình. Bạn gửi ngày đi, số đêm, số người và nói rõ xe có vào đường rẫy không, vì đường đất nhỏ chỉ hợp xe 7 chỗ, còn xe từ 16 chỗ trở lên nên dừng ngoài đường nhựa. Tham khảo các tuyến khác ở [bảng giá](/bang-gia) và quãng đường tại bài [khoảng cách từ TP.HCM đến các nơi](/cam-nang/khoang-cach-tu-tphcm-den-cac-noi).',
+          'Nhóm đến 6 người có thể xem [Kia Carnival](/doi-xe/kia-carnival), còn nếu đi tháng 1 mà muốn ngắm thêm hoa khác thì xem [mai anh đào Đà Lạt](/cam-nang/mai-anh-dao-da-lat-no-khi-nao).',
+        ],
+      },
+      {
+        heading: 'Câu hỏi thường gặp',
+      },
+      {
+        heading: 'Mùa hoa cà phê Buôn Ma Thuột vào tháng mấy?',
+        level: 3,
+        paragraphs: [
+          'Hoa thường rộ vào tháng 2 và tháng 3, đợt sớm có từ tháng 1, và mỗi đợt chỉ kéo dài khoảng 7 đến 10 ngày; ngày nở cụ thể tùy lúc vườn được tưới.',
+        ],
+      },
+      {
+        heading: 'Hoa cà phê nở mấy ngày thì tàn?',
+        level: 3,
+        paragraphs: [
+          'Mỗi đợt nở khoảng 7 đến 10 ngày; đợt đầu thường dày hoa, đợt sau cách khoảng 15 ngày và thưa hơn, còn mưa đúng lúc hoa rộ có thể làm hoa thối, rụng.',
+        ],
+      },
+      {
+        heading: 'Lễ hội Cà phê Buôn Ma Thuột 2027 diễn ra ngày nào?',
+        level: 3,
+        paragraphs: [
+          'Theo VOV, chuỗi hoạt động chính dự kiến từ 6/3 đến 4/4/2027 và khai mạc tối 7/3; riêng Lễ hội Hoa cà phê ở xã Ea Knuếc dự kiến trong tháng 1, ngày cụ thể tùy hoa nở.',
+        ],
+      },
+      {
+        heading: 'Gần Sài Gòn có chỗ nào ngắm hoa cà phê không?',
+        level: 3,
+        paragraphs: [
+          'Bảo Lộc và Di Linh gần hơn Buôn Ma Thuột, trong đó Bảo Lộc cách TP.HCM khoảng 190 km. Cả hai đều trồng nhiều cà phê, ngày nở tùy vườn, bạn nên ngủ lại một đêm để kịp nắng sớm.',
+          '[Gửi lịch trình cho HTH](/dat-xe) gồm ngày đi dự kiến và cuối tuần dự phòng để nhận báo giá.',
+        ],
+      },
+    ],
+    related: [
+      'di-bao-loc-ta-dung-tu-tphcm',
+      'mai-anh-dao-da-lat-no-khi-nao',
+      'hoa-anh-dao-mang-den-no-thang-may',
+    ],
+    routes: [
+      'sai-gon-di-da-lat',
+    ],
+    vehicles: [
+      'kia-carnival',
+      'ford-transit-dcar-limousine',
+      'hyundai-solati-dcar-limousine',
+    ],
+  },
+  {
+    slug: 'da-lat-mua-nao-co-hoa-gi',
+    title: 'Đà Lạt mùa nào có hoa gì? Lịch mùa hoa đủ 12 tháng',
+    metaTitle: 'Đà Lạt mùa nào có hoa gì? Lịch mùa hoa 12 tháng',
+    description: 'Lịch hoa Đà Lạt 12 tháng: mai anh đào tháng 1, phượng tím tháng 3, dã quỳ tháng 11, cỏ hồng tháng 12. Kèm chỗ ngắm, thời tiết và tháng nên đi.',
+    category: 'Đi đâu',
+    minutes: 6,
+    published: '2026-12-29',
+    lead: 'Thật ra Đà Lạt mùa nào cũng có hoa để ngắm, nhưng bốn mùa hoa được nhiều người tìm kiếm nhất là mai anh đào (cuối tháng 12 đến tháng 2), phượng tím (tháng 3 đến đầu tháng 4), dã quỳ (cuối tháng 10 đến cuối tháng 11) và cỏ hồng (tháng 11 đến tháng 12). Nếu bạn muốn đi đúng lúc vừa có hoa vừa ít mưa thì chọn tháng 1 đến tháng 3 là dễ chịu hơn cả. Dù vậy, lịch hoa hàng năm vẫn có thể lệch vài tuần tùy vào việc trời trở lạnh sớm hay muộn.',
+    image: '/img/photos/v1/pages/da-quy-no-vang-bui.webp',
+    imageAlt: 'Bụi hoa dã quỳ nở vàng',
+    sections: [
+      {
+        heading: 'Lịch hoa Đà Lạt 12 tháng',
+        table: {
+          head: [
+            'Tháng',
+            'Hoa chính',
+            'Số ngày mưa trung bình',
+            'Nhận xét',
+          ],
+          rows: [
+            [
+              '1',
+              'Mai anh đào, ban trắng',
+              '5',
+              'Lạnh, khô, đẹp cho gia đình',
+            ],
+            [
+              '2',
+              'Mai anh đào cuối mùa, ban trắng',
+              '6',
+              'Trùng Tết, đông khách',
+            ],
+            [
+              '3',
+              'Phượng tím',
+              '9',
+              'Ấm hơn, ngày thường khá vắng',
+            ],
+            [
+              '4',
+              'Phượng tím đầu tháng',
+              '15',
+              'Bắt đầu mưa chiều, cuối tháng có lễ 30/4',
+            ],
+            [
+              '5',
+              'Hoa trong vườn, nhà kính',
+              '26',
+              'Mùa mưa, đầu tháng có lễ 1/5',
+            ],
+            [
+              '6',
+              'Hoa trong vườn, cẩm tú cầu',
+              '27',
+              'Mưa chiều, sáng thường nắng',
+            ],
+            [
+              '7',
+              'Cẩm tú cầu',
+              '29',
+              'Mưa nhiều, hợp đi vườn có mái',
+            ],
+            [
+              '8',
+              'Cẩm tú cầu',
+              '27',
+              'Mưa nhiều',
+            ],
+            [
+              '9',
+              'Hoa trong vườn',
+              '28',
+              'Lượng mưa cao nhất năm',
+            ],
+            [
+              '10',
+              'Dã quỳ cuối tháng, hoa cải trắng',
+              '25',
+              'Còn mưa',
+            ],
+            [
+              '11',
+              'Dã quỳ, cỏ hồng, hoa cải trắng',
+              '15',
+              'Se lạnh',
+            ],
+            [
+              '12',
+              'Cỏ hồng, mai anh đào sớm ở ngoại ô',
+              '7',
+              'Lạnh, trùng Noel và Tết Dương lịch',
+            ],
+          ],
+        },
+      },
+      {
+        paragraphs: [
+          'Số ngày mưa trong bảng được tính từ dữ liệu [Open-Meteo](https://open-meteo.com/) từ năm 2017 đến 2026, đếm những ngày có mưa từ 1 mm trở lên, riêng tháng 12 có 9 năm dữ liệu. Mưa ở Đà Lạt thường tới vào buổi chiều, nên tháng mưa bạn vẫn đi chơi được buổi sáng.',
+        ],
+      },
+      {
+        heading: 'Mai anh đào: cuối tháng 12 đến tháng 2',
+        paragraphs: [
+          'Với mai anh đào, những vùng cao và lạnh như Cầu Đất thường nở trước rồi hoa mới dần nở trong phố. Năm nào lạnh sớm thì hoa cũng nở sớm. Nếu bạn muốn cập nhật tình hình mùa hoa này và xem gợi ý lịch 3 ngày, cứ đọc thêm bài [mai anh đào Đà Lạt nở khi nào](/cam-nang/mai-anh-dao-da-lat-no-khi-nao).',
+        ],
+      },
+      {
+        heading: 'Phượng tím: tháng 3 đến đầu tháng 4',
+        paragraphs: [
+          'Phượng tím [thường nở rộ trong tháng 3](https://vnexpress.net/cac-diem-ngam-phuong-tim-o-da-lat-4439842.html) và kéo dài tới đầu tháng 4, dù giữa các năm vẫn có chênh lệch ít nhiều. Chẳng hạn như năm 2025 hoa nở từ giữa tháng 3, còn năm 2024 thì [có cây nở từ nửa đầu tháng 2](https://muctim.tuoitre.vn/mai-anh-dao-phuong-tim-ban-trang-dong-loat-no-ro-khap-da-lat-101240228084529561.htm). Chỗ dễ ngắm nhất là đường Nguyễn Thị Minh Khai cạnh chợ Đà Lạt, nơi có cây phượng đã hơn 60 năm tuổi; ngoài ra bạn có thể ghé thêm các đường Trần Phú, Hoàng Văn Thụ và quanh hồ Xuân Hương.',
+          'Mùa phượng tím rất hợp với người lớn tuổi vì cây nằm ngay trong phố, bước xuống xe là thấy hoa ngay. Tuy nhiên, bông phượng khá mảnh nên [gặp mưa là rụng sớm](https://vnexpress.net/phuong-tim-khoe-sac-khap-da-lat-4866878.html), vì vậy bạn nên ưu tiên đi xem vào ngày đầu của chuyến chứ đừng để dành tới cuối.',
+        ],
+      },
+      {
+        heading: 'Dã quỳ: cuối tháng 10 đến cuối tháng 11',
+        paragraphs: [
+          'Dã quỳ là loài hoa vàng mọc dại ven đường, thế nên đẹp nhất là ngắm ngay trong lúc xe chạy. [Theo VnExpress](https://vnexpress.net/da-quy-no-khap-da-lat-4810633.html), những đoạn có nhiều hoa gồm cao tốc Liên Khương, đèo Prenn, quốc lộ 20 đoạn Di Linh và vùng Đơn Dương. Bạn nhớ không dừng xe trên cao tốc để chụp ảnh, còn nếu muốn xuống chụp cho thoải mái thì rẽ vào các tuyến đường xã ở Đạ Ròn hoặc Đơn Dương.',
+        ],
+      },
+      {
+        heading: 'Cỏ hồng: tháng 11 đến tháng 12',
+        paragraphs: [
+          'Cỏ hồng mọc khi mùa mưa vừa dứt và thường còn đến dịp Noel. Những chỗ hay được mọi người nhắc tới là khu cây thông cô đơn hồ Đan Kia, thung lũng Vàng, còn xa hẳn thì có [đồi Masara cách phố khoảng 80 km](https://vnexpress.net/mua-co-hong-da-lat-4543830.html). Loài cỏ này đẹp nhất vào sáng sớm khi vẫn còn đọng sương, còn tới trưa là màu đã nhạt đi hẳn. Vì giẫm lên là cỏ nát ngay nên khi ngắm hay chụp ảnh, bạn chịu khó đứng gọn trên lối mòn thôi.',
+        ],
+      },
+      {
+        heading: 'Đi ngắm hoa gì với ai?',
+        table: {
+          head: [
+            'Bạn đi cùng',
+            'Nên chọn',
+            'Lý do',
+          ],
+          rows: [
+            [
+              'Ông bà, người đau gối',
+              'Phượng tím, tháng 3',
+              'Hoa trong phố, không phải leo dốc',
+            ],
+            [
+              'Trẻ nhỏ',
+              'Mai anh đào, tháng 1',
+              'Ít mưa, dễ xếp lịch',
+            ],
+            [
+              'Nhóm bạn thích chụp ảnh',
+              'Cỏ hồng, tháng 11 và 12',
+              'Dậy sớm, đi xa phố',
+            ],
+            [
+              'Người thích đường dài',
+              'Dã quỳ, tháng 11',
+              'Hoa dọc quốc lộ, ngắm từ trên xe',
+            ],
+            [
+              'Công ty đi đông',
+              'Tháng 3, ngày thường',
+              'Sau Tết, dễ giữ phòng cho cả đoàn',
+            ],
+          ],
+        },
+      },
+      {
+        heading: 'Mẹo canh hoa cho đỡ hụt',
+        paragraphs: [
+          'Trước chuyến đi, bạn nên tìm ảnh trên mạng xã hội theo tên điểm đến rồi lọc riêng những bài mới trong tuần. Gặp ảnh nào không ghi ngày thì cứ bỏ qua, vì ảnh hoa từ năm cũ hay được đăng lại rất nhiều. Cẩn thận hơn nữa thì bạn gọi thẳng cho khách sạn hỏi thêm một câu xem sáng nay cây nào gần đó đang có hoa. Với chuyến 3 ngày, bạn nên sắp xếp hai điểm ngắm ở hai độ cao khác nhau, gồm một điểm trong phố và một điểm ở ngoại ô.',
+          'Gặp hôm trời lặng gió, đêm ẩm thì bạn cứ ghép thêm lịch [săn mây Đà Lạt](/cam-nang/san-may-da-lat-thang-may-may-gio) vào buổi sáng, bởi cả hai việc này đều phải dậy sớm như nhau.',
+        ],
+      },
+      {
+        heading: 'Đi từ TP.HCM và giá xe',
+        paragraphs: [
+          'Quãng đường từ TP.HCM lên Đà Lạt khoảng 305 km, chạy mất khoảng 7 giờ tính cả hai lần dừng nghỉ dọc đường, vì vậy bạn cần dành ít nhất 2 ngày 1 đêm.',
+        ],
+        table: {
+          head: [
+            'Loại xe',
+            '2 ngày 1 đêm',
+            '3 ngày 2 đêm',
+          ],
+          rows: [
+            [
+              'Kia Carnival',
+              '9.000.000đ',
+              '12.000.000đ',
+            ],
+            [
+              'Transit D’Car',
+              '9.200.000đ',
+              '11.000.000đ',
+            ],
+            [
+              'Solati D’Car',
+              '10.500.000đ',
+              '12.000.000đ',
+            ],
+          ],
+        },
+      },
+      {
+        paragraphs: [
+          'Bảng giá năm 2027 trên áp dụng cho chuyến xuất phát từ TP.HCM, đã gồm xe, tài xế, nhiên liệu, phí cầu đường và bảo hiểm hành khách, chưa gồm VAT. Với các chuyến từ 2 ngày, khoản ăn nghỉ của tài xế được tách thành một dòng riêng, còn ngày lễ, Tết thì giá sẽ được xác nhận trong báo giá. Bạn xem thêm thông tin tại [tuyến Sài Gòn đi Đà Lạt](/tuyen-duong/sai-gon-di-da-lat) và [cẩm nang du lịch Đà Lạt](/cam-nang/du-lich-da-lat).',
+        ],
+      },
+      {
+        heading: 'Câu hỏi thường gặp',
+      },
+      {
+        heading: 'Hoa phượng tím Đà Lạt nở vào tháng mấy?',
+        level: 3,
+        paragraphs: [
+          'Phượng tím thường nở rộ trong tháng 3 rồi kéo dài tới đầu tháng 4, dù cũng có năm cây nở sớm từ tháng 2. Điểm dễ xem nhất nằm ngay trên đường Nguyễn Thị Minh Khai cạnh chợ Đà Lạt.',
+        ],
+      },
+      {
+        heading: 'Đồi cỏ hồng Đà Lạt tháng mấy đẹp?',
+        level: 3,
+        paragraphs: [
+          'Thời gian đẹp rơi vào tháng 11 và tháng 12, thường còn tới dịp Noel. Bạn nên tranh thủ đến vào lúc sáng sớm khi cỏ còn đọng sương.',
+        ],
+      },
+      {
+        heading: 'Đà Lạt tháng 1 có hoa gì?',
+        level: 3,
+        paragraphs: [
+          'Tháng 1 ở Đà Lạt có mai anh đào và ban trắng, trong đó Cầu Đất và vùng ngoại ô thường có mai anh đào trước rồi trong phố mới nở muộn hơn. Trời lúc này lạnh và ít mưa.',
+        ],
+      },
+      {
+        heading: 'Đi Đà Lạt tháng mấy vừa có hoa vừa ít mưa?',
+        level: 3,
+        paragraphs: [
+          'Tháng 1 đến tháng 3 là khoảng thời gian vừa có hoa vừa ít mưa. Trung bình mỗi tháng chỉ có khoảng 5 đến 9 ngày mưa, trong khi từ tháng 5 đến tháng 10 có từ 25 ngày trở lên.',
+          '[Gửi lịch trình cho HTH](/dat-xe) gồm ngày đi, số người và loài hoa muốn xem để nhận báo giá từ HTH.',
+        ],
+      },
+    ],
+    related: [
+      'mai-anh-dao-da-lat-no-khi-nao',
+      'san-may-da-lat-thang-may-may-gio',
+      'du-lich-da-lat',
+    ],
+    routes: [
+      'sai-gon-di-da-lat',
+    ],
+    vehicles: [
+      'kia-carnival',
+      'ford-transit-dcar-limousine',
+      'hyundai-solati-dcar-limousine',
+    ],
+  },
+  {
+    slug: 'bien-gan-tphcm-thang-1-va-tet-2027',
+    title: 'Tháng 1 và Tết 2027 đi biển nào gần TP.HCM để tắm được?',
+    metaTitle: 'Tháng 1 và Tết 2027 đi biển nào gần TP.HCM ít sóng?',
+    description: 'Đi biển tháng 1 và Tết 2027 từ TP.HCM: so sóng, mưa, nhiệt độ nước ở Vũng Tàu, Hồ Tràm, Mũi Né, Nha Trang, Phú Quốc bằng số liệu nhiều năm.',
+    category: 'Đi đâu',
+    minutes: 7,
+    published: '2026-12-29',
+    lead: 'Nếu bạn tính đi biển từ TP.HCM vào tháng 1 thì cả Vũng Tàu, Hồ Tràm lẫn Mũi Né đều ít mưa, nhưng ít mưa không có nghĩa là biển sẽ êm. Tháng 1 và tháng 2 vốn là lúc vùng biển Mũi Né với Hồ Tràm thường xuyên có nhiều sóng gió. Tính trong những bãi có thể đi ô tô chừng nửa ngày là tới nơi, Vũng Tàu có sóng thấp hơn. Còn nếu bạn ưu tiên mặt nước êm hơn cả thì chọn bờ tây Phú Quốc, đổi lại quãng đường di chuyển sẽ xa hơn nhiều.',
+    image: '/img/photos/v1/pages/bien-lagi.webp',
+    imageAlt: 'Bãi biển vắng với thúng chai trên cát và hàng phi lao',
+    sections: [
+      {
+        heading: 'Bãi nào sóng to, bãi nào êm vào tháng 1?',
+        paragraphs: [
+          'Bảng bên dưới được tính từ dữ liệu của [Open-Meteo](https://open-meteo.com/). Phần nhiệt độ và số ngày mưa lấy từ các tháng 1 giai đoạn 2017 đến 2026, còn độ cao sóng và nhiệt độ nước biển lấy từ các tháng 1 giai đoạn 2022 đến 2026.',
+        ],
+        table: {
+          head: [
+            'Nơi',
+            'Trưa',
+            'Nước biển',
+            'Số ngày có mưa',
+            'Sóng cao nhất trong ngày, trung bình',
+            'Tỷ lệ ngày sóng từ 1,5 m',
+          ],
+          rows: [
+            [
+              'Vũng Tàu',
+              '29°C',
+              '28°C',
+              '4 ngày',
+              '1,0 m',
+              '2%',
+            ],
+            [
+              'Hồ Tràm',
+              '29°C',
+              '27°C',
+              '4 ngày',
+              '1,4 m',
+              '34%',
+            ],
+            [
+              'Mũi Né',
+              '30°C',
+              '25°C',
+              '3 ngày',
+              '1,5 m',
+              '45%',
+            ],
+            [
+              'Nha Trang',
+              '26°C',
+              '25°C',
+              '12 ngày',
+              '1,0 m',
+              '5%',
+            ],
+            [
+              'Phú Quốc, phía tây',
+              '30°C',
+              '29°C',
+              '10 ngày',
+              '0,4 m',
+              '0%',
+            ],
+          ],
+        },
+      },
+      {
+        paragraphs: [
+          'Những con số này do mô hình tính cho vùng nước ngoài khơi gần bờ và đã được làm tròn lại. Khi vào sát bãi, sóng thực tế có thể khác đi tùy vào việc chỗ đó có mũi đất che chắn hay không, nên bảng trên chủ yếu để so sánh giữa các nơi chứ không thay được cờ báo ở bãi tắm đúng ngày bạn đến. Ngoài ra, một ngày được tính là có mưa khi lượng mưa từ 1 mm trở lên, vì vậy dù bảng ghi Phú Quốc có 10 ngày mưa thì trời vẫn có thể nắng gần như cả ngày.',
+        ],
+      },
+      {
+        heading: 'Vì sao trời nắng đẹp mà biển lại động?',
+        paragraphs: [
+          'Từ khoảng tháng 11 đến tháng 3, gió mùa đông bắc thổi dọc theo bờ biển phía đông. Mùa này miền Nam ít mưa nên bầu trời thường quang đãng, nhưng gió vẫn đẩy mặt biển nổi sóng. Mũi Né lại hứng gió nhiều nên đây cũng là mùa lướt ván diều quen thuộc ở vùng đó. Ngược lại, bờ tây Phú Quốc nằm ở phía khuất gió thành ra mặt nước thường êm hơn.',
+          'Phải qua đến tháng 4, tỷ lệ ngày sóng từ 1,5 m ở Mũi Né mới giảm từ 45% xuống còn khoảng 3%. Nếu cả nhà đi chơi chủ yếu để tắm biển và lịch trình sắp xếp linh hoạt được, chọn tháng 4 sẽ dễ chịu hơn tháng 1.',
+        ],
+      },
+      {
+        heading: 'Tết 2027 thời tiết biển thế nào?',
+        paragraphs: [
+          'Mùng 1 Tết rơi vào ngày 6/2/2027. Khi vẫn còn hơn một tháng nữa mới tới thì chưa thể có dự báo từng ngày, nên cách chắc ăn hơn là nhìn vào tuần từ 4/2 đến 10/2 của 10 năm trước:',
+        ],
+        table: {
+          head: [
+            'Nơi',
+            'Số năm không mưa ngày nào trong tuần',
+            'Năm mưa nhiều nhất',
+          ],
+          rows: [
+            [
+              'Vũng Tàu',
+              '8 trên 10 năm',
+              '1 ngày',
+            ],
+            [
+              'Hồ Tràm',
+              '7 trên 10 năm',
+              '1 ngày',
+            ],
+            [
+              'Mũi Né',
+              '9 trên 10 năm',
+              '1 ngày',
+            ],
+            [
+              'Nha Trang',
+              '4 trên 10 năm',
+              '5 ngày',
+            ],
+            [
+              'Phú Quốc',
+              '1 trên 10 năm',
+              '6 ngày',
+            ],
+          ],
+        },
+      },
+      {
+        paragraphs: [
+          'Coi bảng này xong thì đi Vũng Tàu, Hồ Tràm hay Mũi Né dịp Tết gần như bạn chẳng phải bận tâm chuyện mưa. Cái cần để ý thật ra là gió và sóng: bước sang tháng 2, Mũi Né vẫn có khoảng 46% số ngày sóng từ 1,5 m, còn Hồ Tràm cũng ở mức khoảng 40%.',
+        ],
+      },
+      {
+        heading: 'Chọn bãi theo người đi cùng',
+        list: [
+          'Có trẻ nhỏ, đi trong ngày: Vũng Tàu là nơi vừa sức, quãng đường khoảng 125 km, chạy xe tầm 2 giờ 15 phút. Bạn nên cho bé xuống tắm vào buổi sáng vì gió thường mạnh dần lên khi về trưa và chiều. Mùa này Bãi Sau hay có ao xoáy nên cả nhà chỉ tắm trong đoạn có cứu hộ trực.',
+          'Muốn yên, nghỉ một đêm: Hồ Tràm cách TP.HCM khoảng 130 km, đi mất chừng 2 giờ 30 phút. Tốt hơn hết là đặt chỗ nghỉ có hồ bơi, để lỡ hôm đó biển động thì cả nhà vẫn còn chỗ bơi cho đỡ tiếc chuyến đi.',
+          'Thích đồi cát, hải sản, xem lướt ván diều: Bạn có thể chọn Mũi Né. Đường chạy tới Phan Thiết khoảng 205 km, tốn chừng 4 giờ kể cả lúc dừng nghỉ, sau đó đi thêm khoảng 20 phút nữa là ra tới Mũi Né. Do đường ven biển Mũi Né đang sửa nên có thể đi lâu hơn dự kiến, bạn cứ hỏi trước chỗ nghỉ xem đường sá ra sao và đừng dồn cả kỳ vọng của chuyến đi vào việc tắm biển.',
+          'Muốn nước êm: Cứ nhắm bờ tây Phú Quốc. Bạn chọn bay thẳng ra đảo, hoặc [đi ô tô qua Hà Tiên rồi lên phà](/cam-nang/di-phu-quoc-bang-o-to-qua-ha-tien) nếu thu xếp được lịch đi từ 3 ngày trở lên.',
+          'Muốn mát hơn và có đảo: Nha Trang có buổi trưa khoảng 26°C khá dễ chịu, nhưng bạn nhớ mang theo áo mưa mỏng. Vì tuyến này xa tới 435 km nên đi ít nhất 3 ngày mới đỡ gấp gáp, còn giá xe bạn xem thêm ở bài [Sài Gòn đi Nha Trang](/tuyen-duong/sai-gon-di-nha-trang).',
+        ],
+      },
+      {
+        heading: 'Đến nơi thấy biển động thì làm gì?',
+        paragraphs: [
+          'Trước khi xuống nước, bạn chịu khó hỏi qua nhân viên cứu hộ hoặc lễ tân và chỉ tắm ở đoạn có cứu hộ đứng trực. Hễ thấy cờ đỏ, cờ đen hay biển cấm tắm thì dứt khoát không xuống, dù lúc đó có thấy người khác đang bơi ngoài kia. Cũng đừng chọn chỗ nước ít sóng nằm giữa hai vùng sóng để tắm, bởi đó có thể là [ao xoáy](https://phunuvietnam.vn/du-khach-can-than-voi-ao-xoay-khi-di-choi-bien-20250207155208412.htm), nhìn bề ngoài có vẻ êm nhưng lại kéo người trôi ra xa. Nếu đi cùng trẻ nhỏ, người lớn luôn cần đứng ngay trong tầm tay với tới, kể cả khi nước mới chỉ ngập đến đầu gối.',
+          'Chẳng may bị dòng nước kéo ra xa, bạn đừng bơi ngược dòng vào bờ. Cứ cố giữ bình tĩnh, thả nổi người, bơi ngang theo bờ để thoát ra khỏi dòng rồi mới quay vào, đồng thời giơ tay lên gọi cứu hộ.',
+          'Vào những hôm không xuống tắm được, ở Vũng Tàu bạn có thể đổi lịch đi lên hải đăng hoặc ghé tượng Chúa. [Ô tô không được chạy lên đường Hải Đăng](https://voh.com.vn/giao-thong/vung-tau-cam-o-to-2424-tren-hai-tuyen-duong-len-nui-646161.html), nên xe sẽ thả bạn ngay ở chân núi. Lên tượng Chúa thì nhớ mặc đồ kín đáo và hỏi trước giờ mở cửa dịp Tết cho chắc. Còn ở Mũi Né, bạn tranh thủ ra đồi cát từ sáng sớm trước lúc nắng lên làm cát nóng.',
+        ],
+      },
+      {
+        heading: 'Mang gì đi biển mùa này?',
+        list: [
+          'Một chiếc áo khoác mỏng chống gió, vì sáng sớm ở Mũi Né chỉ khoảng 22°C và có gió.',
+          'Nón có dây buộc kèm kính râm, do gió biển rất hay mang cát bay thẳng vào mắt, nhất là khi bạn lên đồi cát.',
+          'Kem chống nắng và nhớ bôi lại sau khi tắm, bởi trời có gió mát dễ làm mình chủ quan để da cháy nắng lúc nào không hay mà không hề thấy nóng.',
+          'Khăn khô với một bộ đồ thay bỏ riêng trong một túi mang thẳng lên xe, đừng cất sâu dưới đáy vali sẽ rất bất tiện khi cần dùng ngay.',
+        ],
+      },
+      {
+        heading: 'Giá xe riêng đi biển từ TP.HCM năm 2027',
+        table: {
+          head: [
+            'Loại xe',
+            'Vũng Tàu (1 ngày)',
+            'Hồ Tràm (1 ngày)',
+            'Phan Thiết (2 ngày 1 đêm)',
+          ],
+          rows: [
+            [
+              'Kia Carnival',
+              '3.200.000đ',
+              '4.000.000đ',
+              '7.000.000đ',
+            ],
+            [
+              'Transit D’Car',
+              '3.000.000đ',
+              '3.000.000đ',
+              '6.800.000đ',
+            ],
+            [
+              'Solati D’Car',
+              '3.500.000đ',
+              '4.000.000đ',
+              '7.500.000đ',
+            ],
+          ],
+        },
+      },
+      {
+        paragraphs: [
+          'Mức giá trên đã gồm xe, tài xế, nhiên liệu, phí cầu đường và bảo hiểm hành khách, chưa gồm VAT. Với các chuyến đi từ 2 ngày, khoản ăn nghỉ của tài xế sẽ tách thành một dòng riêng. Giá ngày Tết sẽ được xác nhận lại trong báo giá. Bạn có thể xem chi tiết từng tuyến ở các bài [Sài Gòn đi Vũng Tàu](/tuyen-duong/sai-gon-di-vung-tau), [Sài Gòn đi Hồ Tràm](/tuyen-duong/sai-gon-di-ho-tram) và [Sài Gòn đi Phan Thiết](/tuyen-duong/sai-gon-di-phan-thiet).',
+        ],
+      },
+      {
+        heading: 'Câu hỏi thường gặp',
+      },
+      {
+        heading: 'Tháng 1 tắm biển Vũng Tàu được không?',
+        level: 3,
+        paragraphs: [
+          'Thường là tắm được. Nước biển lúc này khoảng 28°C, trời trưa chừng 29°C và cả tháng cũng chỉ có khoảng 4 ngày mưa. Sóng cao nhất trong ngày trung bình khoảng 1 m. Tuy vậy, mùa này Bãi Sau hay có ao xoáy, bạn nhớ nhìn cờ báo và chỉ tắm ở đoạn có cứu hộ trực.',
+        ],
+      },
+      {
+        heading: 'Tết đi Mũi Né biển có sóng to không?',
+        level: 3,
+        paragraphs: [
+          'Hay có. Theo số liệu giai đoạn 2022 đến 2026, tháng 2 ở đây có khoảng 46% số ngày sóng từ 1,5 m. Được cái trời gần như không mưa, nên đi Mũi Né dịp này sẽ hợp dạo đồi cát và nghỉ ngơi hơn là xuống tắm biển suốt cả ngày.',
+        ],
+      },
+      {
+        heading: 'Tháng 1 biển nào ở miền Nam êm nhất?',
+        level: 3,
+        paragraphs: [
+          'Nếu xét trong 5 nơi so sánh ở bài này thì bờ tây Phú Quốc êm nhất, sóng cao nhất trong ngày trung bình chỉ khoảng 0,4 m. Còn trường hợp bạn chỉ muốn đi về trong ngày bằng ô tô từ TP.HCM, Vũng Tàu vẫn là bãi có sóng thấp hơn hẳn so với Hồ Tràm và Mũi Né.',
+        ],
+      },
+      {
+        heading: 'Đi biển từ TP.HCM dịp Tết nên xuất phát lúc nào?',
+        level: 3,
+        paragraphs: [
+          'Bạn nên đi từ trước 6 giờ sáng, đồng thời tránh quay về vào đúng buổi chiều ngày cuối kỳ nghỉ. Từ mùng 2 đến mùng 5 thường rất đông khách, nên bạn cứ chủ động giữ phòng nghỉ và đặt xe sớm.',
+          '[Gửi lịch trình cho HTH](/dat-xe) kèm ngày đi, số người và số vali để nhận báo giá.',
+        ],
+      },
+    ],
+    related: [
+      'di-phu-quoc-bang-o-to-qua-ha-tien',
+      'tet-2027-ve-que-ngay-nao-do-ket-xe',
+      'thoi-tiet-da-lat-thang-1-va-tet-2027',
+    ],
+    routes: [
+      'sai-gon-di-vung-tau',
+      'sai-gon-di-ho-tram',
+      'sai-gon-di-phan-thiet',
+    ],
+    vehicles: [
+      'kia-carnival',
+      'ford-transit-dcar-limousine',
+      'hyundai-solati-dcar-limousine',
+    ],
+  },
+  {
     slug: 'di-da-lat-duong-nao-nhanh-va-an-toan',
     title: 'Đi Đà Lạt đường nào từ TP.HCM cho nhanh và yên tâm?',
     metaTitle: 'Đi Đà Lạt đường nào? Đèo Bảo Lộc hay đèo Đại Ninh',
