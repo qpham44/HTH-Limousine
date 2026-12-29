@@ -241,6 +241,11 @@ export default function Timeline({ locale = 'vi' }: { locale?: Locale }) {
       aria-labelledby="tl-title"
     >
       <div className={styles.stage}>
+        {/* Phones open the About page here: the map's first frame as a picture, until the live one is drawn. */}
+        <picture aria-hidden="true">
+          <source media="(max-width: 767px)" srcSet="/timeline/v1/opening-phone-v1.webp" />
+          <img className={styles.still} src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" fetchPriority="high" />
+        </picture>
         <canvas className={styles.gl} aria-hidden="true" />
         <div className={styles.scrim} aria-hidden="true" />
 

@@ -46,7 +46,24 @@
   scroll-snap-align: start;
   scroll-snap-stop: always;
 }
-/* The map fades in once it is drawn; until then the stage is plain night. */
+/* The map fades in once it is drawn; until then the stage is plain night,
+   or on phones a picture of the first frame. */
+.still { display: none; }
+@media (max-width: 767px) {
+  .still {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    pointer-events: none;
+    transition: opacity 0.1s ease 0.8s;
+  }
+  .tl[data-ready] .still { opacity: 0; }
+  .tl[data-mode='still'] .still { height: 62vh; bottom: auto; }
+  .tl[data-mode='list'] .still { display: none; }
+}
 .gl {
   position: absolute;
   inset: 0;
@@ -255,7 +272,7 @@
   .rail button[aria-current='step'] { font-size: 13px; }
   .railTrack::before,
   .fill { left: 16px; right: 16px; }
-  .loading { right: 20px; bottom: calc(140px + env(safe-area-inset-bottom)); }
+  .loading { display: none; }
 }
 @media (max-width: 767px) and (max-height: 700px) {
   .photo { display: none; }

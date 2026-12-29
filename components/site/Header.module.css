@@ -25,6 +25,7 @@
   border-bottom-color: transparent;
 }
 .overHero .navLink,
+.overHero .navLink[aria-current='page'],
 .overHero .lang,
 .overHero .menuBtn { color: #fff; text-shadow: 0 1px 8px rgba(0, 0, 0, 0.45); }
 .overHero .lang { border-bottom-color: rgba(255, 255, 255, 0.4); }
