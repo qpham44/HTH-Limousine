@@ -458,6 +458,44 @@ export const readerExtras: Record<string, ReaderExtra> = {
       }
     ]
   },
+  "khu-du-lich-sinh-thai-gan-tphcm-di-trong-ngay": {
+    "facts": [
+      {
+        "value": "2.500.000 đ",
+        "label": "Ford Transit D’Car đi Biên Hòa trong ngày, chưa gồm VAT"
+      },
+      {
+        "value": "3.000.000 đ",
+        "label": "Ford Transit D’Car đi Cần Giờ trong ngày, chưa gồm VAT"
+      },
+      {
+        "value": "6 đến 7 giờ",
+        "label": "nên xuất phát, rời khu khoảng 15 giờ để tránh kẹt cửa ngõ"
+      }
+    ],
+    "guess": {
+      "question": "Theo bảng giá năm 2027 của HTH, xe nào đi Biên Hòa trong ngày có giá thấp nhất?",
+      "options": [
+        "Kia Carnival",
+        "Hyundai Solati D’Car",
+        "Ford Transit D’Car"
+      ],
+      "answer": 2,
+      "explain": "Ford Transit D’Car chở 9 đến 11 khách có giá 2.500.000 đ, thấp hơn Kia Carnival 6 khách ở mức 2.600.000 đ. Ở tuyến Cần Giờ, xe này cũng thấp nhất ở mức 3.000.000 đ."
+    },
+    "teaser": {
+      "after": 1,
+      "text": "Đi ngày thường vắng hơn cuối tuần, nhưng vẫn có điều cần kiểm tra trước và lịch các ngày Tết 2027 dễ đông ở ngay sau."
+    },
+    "photos": [
+      {
+        "after": 5,
+        "src": "/img/photos/v1/pages/cao-toc.webp",
+        "alt": "Hyundai Solati màu đen chạy trên đường cao tốc giữa rừng cao su",
+        "caption": "Ảnh minh họa. Gói một ngày của HTH gồm xe, tài xế, nhiên liệu, phí cầu đường và bảo hiểm hành khách, chưa gồm VAT."
+      }
+    ]
+  },
   "di-phu-quoc-bang-o-to-qua-ha-tien": {
     "facts": [
       {

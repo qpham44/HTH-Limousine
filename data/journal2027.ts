@@ -1921,6 +1921,164 @@ export const journal2027: Article[] = [
     ],
   },
   {
+    slug: 'khu-du-lich-sinh-thai-gan-tphcm-di-trong-ngay',
+    title: 'Khu du lịch sinh thái gần TP.HCM đi trong ngày nên chọn đâu?',
+    metaTitle: 'Khu du lịch sinh thái gần TP.HCM đi trong ngày',
+    description: 'Bửu Long, Bọ Cạp Vàng, Vàm Sát: chọn khu sinh thái đi về trong ngày theo nhóm đi, cần chuẩn bị gì và giá thuê xe có tài xế.',
+    category: 'Đi đâu',
+    minutes: 3,
+    published: '2026-12-30',
+    lead: 'Muốn đổi gió một ngày rồi tối về ngủ nhà, bạn có ba gợi ý quen thuộc là Bửu Long và Bọ Cạp Vàng ở Đồng Nai, cùng Vàm Sát ở Cần Giờ. Mỗi nơi hợp một kiểu đi, nên bạn cứ chọn theo nhóm trước rồi mới tính đường.',
+    image: '/img/photos/v1/pages/rach-rung-ngap-man.webp',
+    imageAlt: 'Xuồng gỗ buộc bên con rạch bùn, hai bờ là rễ cây đước',
+    sections: [
+      {
+        heading: 'Mỗi nơi hợp với ai?',
+        table: {
+          head: [
+            'Nơi',
+            'Ở đâu',
+            'Hợp với',
+          ],
+          rows: [
+            [
+              'Bửu Long',
+              'Phường Trấn Biên, Đồng Nai (Biên Hòa cũ)',
+              'Gia đình có ông bà, đi dạo quanh hồ',
+            ],
+            [
+              'Bọ Cạp Vàng',
+              'Xã Đại Phước, Đồng Nai (Nhơn Trạch cũ)',
+              'Nhóm thích chơi dưới nước',
+            ],
+            [
+              'Vàm Sát',
+              'Xã An Thới Đông, TP.HCM (Cần Giờ cũ)',
+              'Người thích rừng đước, đi thuyền',
+            ],
+          ],
+        },
+      },
+      {
+        paragraphs: [
+          'Giá vé, giờ mở cửa và trò chơi từng nơi có thể thay đổi, nhất là dịp Tết. Trước khi đặt xe, bạn nên gọi thẳng khu để hỏi ngày đó có đón khách không, đặc biệt nếu đi đúng mấy ngày Tết.',
+        ],
+      },
+      {
+        heading: 'Chọn theo nhóm đi ra sao?',
+        paragraphs: [
+          'Gia đình có ông bà và em bé nên ưu tiên lối đi ít dốc, có bóng cây và ghế nghỉ. Nhóm bạn trẻ thích vận động thì hợp khu có trò dưới nước. Đoàn công ty cần bãi rộng để ăn trưa và chơi chung, bạn nhớ hỏi trước xem khu có chòi hay khu tập thể không. Ai dễ say xe thì cứ chọn nơi gần hơn và nghỉ giữa chặng.',
+          'Nếu chỉ rảnh một ngày, bạn đừng ghép hai khu làm gì cho mệt, cứ chơi trọn một nơi rồi về sớm sẽ khỏe hơn. Muốn đi đường rừng ngập mặn, bạn xem bài [đi Cần Giờ một ngày](/cam-nang/di-can-gio-1-ngay-tu-tphcm). Thích ở trong thành phố thì xem [Tết 2027 ở Sài Gòn đi đâu](/cam-nang/tet-2027-o-sai-gon-di-dau-choi).',
+        ],
+      },
+      {
+        heading: 'Đi ngày nào đỡ đông?',
+        paragraphs: [
+          'Ngày thường vắng hơn cuối tuần, nhưng có khu nghỉ một ngày trong tuần. Dịp Tết 2027, mùng 1 rơi vào thứ Bảy 6/2. Mùng 2 và mùng 3 có thể đông, nên bạn tranh thủ đi sớm.',
+        ],
+      },
+      {
+        heading: 'Cần mang gì?',
+        list: [
+          'Giày dép chống trượt, kèm quần áo thay nếu có chơi nước.',
+          'Thuốc chống muỗi, mũ và kem chống nắng.',
+          'Áo phao cho trẻ em khi đi thuyền, bạn hỏi trước xem khu có sẵn không.',
+          'Tiền mặt mệnh giá nhỏ để tiện mua đồ trong khu.',
+        ],
+      },
+      {
+        heading: 'Một ngày đi chơi nên sắp ra sao?',
+        paragraphs: [
+          'Bạn nên xuất phát từ 6 đến 7 giờ để tới khu lúc trời còn mát. Trưa thì ăn tại khu hoặc trên đường, rồi rời khu khoảng 15 giờ để tránh đoạn kẹt ở cửa ngõ. Đi cùng người lớn tuổi thì bớt trò chơi, thêm giờ nghỉ.',
+        ],
+      },
+      {
+        heading: 'Thuê xe có tài xế đi trong ngày giá bao nhiêu?',
+        paragraphs: [
+          'Mức giá tham khảo năm 2027, đi và về trong một ngày, chưa gồm VAT:',
+        ],
+        table: {
+          head: [
+            'Xe',
+            'Biên Hòa',
+            'Cần Giờ',
+          ],
+          rows: [
+            [
+              'Kia Carnival, 6 khách',
+              '2.600.000 đ',
+              '3.200.000 đ',
+            ],
+            [
+              'Ford Transit D’Car, 9 đến 11 khách',
+              '2.500.000 đ',
+              '3.000.000 đ',
+            ],
+            [
+              'Hyundai Solati D’Car, 9 đến 12 khách',
+              '2.800.000 đ',
+              '3.200.000 đ',
+            ],
+            [
+              'Xe 29 chỗ',
+              '3.000.000 đ',
+              '3.500.000 đ',
+            ],
+          ],
+        },
+      },
+      {
+        paragraphs: [
+          'Tuyến Nhơn Trạch không có dòng riêng trong bảng giá nên HTH sẽ báo giá theo điểm đến, còn giá ngày lễ được xác nhận trong báo giá. Bạn xem thêm [bảng giá](/bang-gia), bài [đi Cần Giờ một ngày](/cam-nang/di-can-gio-1-ngay-tu-tphcm) và dòng [Kia Carnival](/doi-xe/kia-carnival).',
+          'Cần đặt xe, bạn nhắn Zalo hoặc gọi 0903 760 187, gửi ngày đi, số người và tên khu muốn tới.',
+        ],
+      },
+      {
+        heading: 'Câu hỏi thường gặp',
+      },
+      {
+        heading: 'Đi khu sinh thái một ngày nên thuê xe mấy chỗ?',
+        level: 3,
+        paragraphs: [
+          'Tối đa 6 khách thì chọn Kia Carnival. Từ 7 đến 11 khách chọn Ford Transit D’Car hoặc Hyundai Solati D’Car, đủ 12 khách thì chọn Solati D’Car. Đoàn đông hơn chọn xe 29 chỗ.',
+        ],
+      },
+      {
+        heading: 'Trẻ nhỏ đi khu sinh thái có hợp không?',
+        level: 3,
+        paragraphs: [
+          'Hợp nếu bạn chọn khu ít dốc và mang áo phao khi đi thuyền. Nên đi từ buổi sáng rồi về trước giờ bé ngủ chiều.',
+        ],
+      },
+      {
+        heading: 'Đi Biên Hòa một ngày có bị tính thêm giờ không?',
+        level: 3,
+        paragraphs: [
+          'Gói một ngày đã gồm xe, tài xế, nhiên liệu, phí cầu đường và bảo hiểm hành khách. Nếu lịch kéo dài hơn dự tính, bạn hỏi HTH trước khi đi để báo giá rõ.',
+        ],
+      },
+      {
+        heading: 'Có cần đặt xe sớm không?',
+        level: 3,
+        paragraphs: [
+          'Cuối tuần và dịp Tết bạn nên đặt sớm. HTH xác nhận còn xe khi báo giá.',
+        ],
+      },
+    ],
+    related: [
+      'di-can-gio-1-ngay-tu-tphcm',
+      'tet-2027-o-sai-gon-di-dau-choi',
+    ],
+    routes: [
+      'sai-gon-di-binh-duong',
+    ],
+    vehicles: [
+      'kia-carnival',
+      'hyundai-solati-dcar-limousine',
+      'ford-transit-dcar-limousine',
+    ],
+  },
+  {
     slug: 'di-phu-quoc-bang-o-to-qua-ha-tien',
     title: 'Đi Phú Quốc bằng ô tô qua Hà Tiên: mất bao lâu, tốn gì?',
     metaTitle: 'Đi Phú Quốc bằng ô tô qua phà Hà Tiên: giá và giờ',
