@@ -1,6 +1,6 @@
 'use client';
 import { isTranslated } from '@/lib/translate';
-import type { Locale } from '@/lib/i18n';
+import { calendarLocale, type Locale } from '@/lib/i18n';
 
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
 import styles from './BookingModule.module.css';
@@ -53,9 +53,9 @@ const WEEKDAYS = {
 const monthTitle = (d: Date, locale: Locale) =>
   locale === 'vi'
     ? `Tháng ${d.getMonth() + 1}, ${d.getFullYear()}`
-    : d.toLocaleDateString(locale === 'en' ? 'en-GB' : locale, { month: 'long', year: 'numeric' });
+    : d.toLocaleDateString(locale === 'en' ? 'en-GB' : calendarLocale(locale), { month: 'long', year: 'numeric' });
 const dayLabel = (d: Date, locale: Locale) =>
-  d.toLocaleDateString(locale === 'en' ? 'en-GB' : locale, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+  d.toLocaleDateString(locale === 'en' ? 'en-GB' : calendarLocale(locale), { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
 
 export default function DatePicker({ name, value, onChange, min, disabled, placeholder, labelId, locale, labels }: Props) {
   const id = useId();
@@ -141,7 +141,7 @@ export default function DatePicker({ name, value, onChange, min, disabled, place
         disabled={disabled}
         onClick={() => setOpen(!open)}
       >
-        <span className={value ? undefined : styles.pickerEmpty}>{value ? isTranslated(locale) ? parse(value).toLocaleDateString(locale) : formatDmy(value) : placeholder}</span>
+        <span className={value ? undefined : styles.pickerEmpty}>{value ? isTranslated(locale) ? parse(value).toLocaleDateString(calendarLocale(locale)) : formatDmy(value) : placeholder}</span>
         <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" className={styles.pickerIcon}>
           <rect x="2" y="3.5" width="12" height="10.5" rx="1" stroke="currentColor" strokeWidth="1.2" />
           <path d="M2 6.5h12M5.5 2v3M10.5 2v3" stroke="currentColor" strokeWidth="1.2" />
@@ -172,7 +172,7 @@ export default function DatePicker({ name, value, onChange, min, disabled, place
           </div>
 
           <div className={styles.calWeek} aria-hidden="true">
-            {(locale === 'en' || locale === 'vi' ? WEEKDAYS[locale] : Array.from({ length: 7 }, (_, i) => new Date(2024, 0, i + 1).toLocaleDateString(locale, { weekday: 'short' }))).map((w, i) => <span key={i}>{w}</span>)}
+            {(locale === 'en' || locale === 'vi' ? WEEKDAYS[locale] : Array.from({ length: 7 }, (_, i) => new Date(2024, 0, i + 1).toLocaleDateString(calendarLocale(locale), { weekday: 'short' }))).map((w, i) => <span key={i}>{w}</span>)}
           </div>
 
           <div ref={gridRef} className={styles.calGrid} role="grid" onKeyDown={onKey}>

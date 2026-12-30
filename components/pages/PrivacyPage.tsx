@@ -1,7 +1,7 @@
 import { server, seoOverride } from '@/lib/translations.server';
 import type { Metadata } from 'next';
 import { site } from '@/lib/site';
-import { paths, type Locale } from '@/lib/i18n';
+import { calendarLocale, paths, type Locale } from '@/lib/i18n';
 import { alternates } from '@/lib/routeMap';
 import { pageOpenGraph } from '@/lib/seo';
 import JsonLd, { breadcrumbLd } from '@/components/site/JsonLd';
@@ -100,7 +100,7 @@ const C = (locale: Locale): Record<'vi' | 'en', { title: string; description: st
       'What HTH Limousine collects when you book, what it is used for, how long it is kept, and how to withdraw consent or ask for deletion.',
     h1: 'Privacy policy',
     lead: 'HTH uses what you send through this website only to quote, confirm and run your trip. This page sets out what is collected, who receives it, how long it is kept, and how to withdraw your consent.',
-    effective: server(locale).text('Effective from {date}', { date: locale === 'en' ? EFFECTIVE : new Date('2026-12-01T00:00Z').toLocaleDateString(locale, { timeZone: 'UTC' }) }),
+    effective: server(locale).text('Effective from {date}', { date: locale === 'en' ? EFFECTIVE : new Date('2026-12-01T00:00Z').toLocaleDateString(calendarLocale(locale), { timeZone: 'UTC' }) }),
     sections: [
       {
         h: '1. Who processes your data',

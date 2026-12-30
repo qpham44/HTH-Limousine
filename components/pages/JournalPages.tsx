@@ -10,7 +10,7 @@ import { articles, articleBySlug } from '@/data/journal';
 import { fleetBySlug } from '@/data/fleet';
 import { routeBySlug } from '@/data/routes';
 import { site } from '@/lib/site';
-import { hasGuide, localised, paths, type Locale } from '@/lib/i18n';
+import { calendarLocale, hasGuide, localised, paths, type Locale } from '@/lib/i18n';
 import { alternates } from '@/lib/routeMap';
 import { pageOpenGraph } from '@/lib/seo';
 import { guideTopics } from '@/data/guideTopics';
@@ -63,7 +63,7 @@ const copyFor = (locale: Locale) => ({
     ctaBody: 'Give us the passengers, the cases and the plan. The coordinator suggests a class and quotes one price.',
     readTime: (m: number) => server(locale).text('{m} min read', { m }),
     updated: (d: string) =>
-      server(locale).text('HTH Limousine, updated {date}', { date: new Date(d + 'T00:00:00Z').toLocaleDateString(locale === 'en' ? 'en-GB' : locale, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }) }),
+      server(locale).text('HTH Limousine, updated {date}', { date: new Date(d + 'T00:00:00Z').toLocaleDateString(locale === 'en' ? 'en-GB' : calendarLocale(locale), { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }) }),
     next: 'Read next',
     seeAlso: 'See also',
     footNote: 'If your question is not here, call',

@@ -329,7 +329,10 @@ button.tlink { background: none; border: 0; padding-inline: 0; cursor: pointer; 
 html:lang(ko) { --font-sans: var(--font-montserrat), "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif; word-break: keep-all; overflow-wrap: anywhere; }
 html:lang(zh) { --font-sans: var(--font-montserrat), "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif; }
 html:lang(ja) { --font-sans: var(--font-montserrat), "Hiragino Sans", "Yu Gothic", Meiryo, "Noto Sans JP", sans-serif; }
-html:lang(th) { --font-sans: var(--font-montserrat), Thonburi, "Leelawadee UI", "Noto Sans Thai", sans-serif; }
+/* System Thai fonts draw small letters next to Montserrat: the same fonts, 14% larger, Thai characters only. */
+@font-face { font-family: "HTH Thai"; src: local("Thonburi"), local("Leelawadee UI"), local("Noto Sans Thai"); font-weight: 100 500; size-adjust: 114%; unicode-range: U+0E00-0E7F; }
+@font-face { font-family: "HTH Thai"; src: local("Thonburi-Bold"), local("Thonburi Bold"), local("Leelawadee UI Bold"), local("Noto Sans Thai Bold"); font-weight: 600 900; size-adjust: 114%; unicode-range: U+0E00-0E7F; }
+html:lang(th) { --font-sans: var(--font-montserrat), "HTH Thai", Thonburi, "Leelawadee UI", "Noto Sans Thai", sans-serif; }
 :is(:lang(ko), :lang(zh), :lang(ja), :lang(th)) {
   text-transform: none !important;
   letter-spacing: normal !important;

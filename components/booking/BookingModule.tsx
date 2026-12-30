@@ -23,7 +23,7 @@ import { fleet } from '@/data/fleet';
 import { site } from '@/lib/site';
 import Link from 'next/link';
 import { isTranslated, type Translate } from '@/lib/translate';
-import { paths, t, type Locale } from '@/lib/i18n';
+import { calendarLocale, paths, t, type Locale } from '@/lib/i18n';
 import { track } from '@/lib/analytics';
 import InView from '@/components/site/InView';
 import styles from './BookingModule.module.css';
@@ -440,9 +440,9 @@ export default function BookingModule({
         const located = (typed: string, place: typeof from) =>
           place?.approx && place.full ? `${typed} (${L.located}: ${place.full})` : typed;
         const leg = `${pickupText}${dropoffText ? ` → ${dropoffText}` : ''}`;
-        const when = isTranslated(lang) ? new Date(y, m - 1, d, hh, mm).toLocaleString(lang, { dateStyle: 'short', timeStyle: 'short' }) : `${String(d).padStart(2, '0')}/${String(m).padStart(2, '0')}/${y} ${time}`;
+        const when = isTranslated(lang) ? new Date(y, m - 1, d, hh, mm).toLocaleString(calendarLocale(lang), { dateStyle: 'short', timeStyle: 'short' }) : `${String(d).padStart(2, '0')}/${String(m).padStart(2, '0')}/${y} ${time}`;
         const trip = roundTrip ? L.roundTrip : L.oneWay;
-        const back = roundTrip && returnDate ? isTranslated(lang) ? new Date(returnDate + 'T00:00').toLocaleDateString(lang) : formatDmy(returnDate) : '';
+        const back = roundTrip && returnDate ? isTranslated(lang) ? new Date(returnDate + 'T00:00').toLocaleDateString(calendarLocale(lang)) : formatDmy(returnDate) : '';
 
         const estimateText = estimate
           ? [

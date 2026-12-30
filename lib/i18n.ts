@@ -523,3 +523,6 @@ export const paths = {
 };
 
 export const otherLocale = (l: Locale): Locale => (l === 'vi' ? 'en' : 'vi');
+
+/** Thai dates default to the Buddhist year (2569). The Thai text on the site uses 2026, so dates do too. */
+export const calendarLocale = (locale: Locale): string => (locale === 'th' ? 'th-u-ca-gregory' : locale);
