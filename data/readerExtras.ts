@@ -15,6 +15,393 @@ export interface ReaderExtra {
 }
 
 export const readerExtras: Record<string, ReaderExtra> = {
+  "thue-xe-di-da-lat-1-chieu-gia-bao-nhieu": {
+    "facts": [
+      {
+        "value": "5.500.000đ",
+        "label": "BMW 5 Series, Kia Carnival gói 1 chiều, chưa gồm VAT"
+      },
+      {
+        "value": "≈ 667.000đ",
+        "label": "mỗi người, nhóm 9, Transit D’Car 1 chiều, chưa gồm VAT"
+      },
+      {
+        "value": "Khoảng 305 km, 7 giờ",
+        "label": "TP.HCM đi Đà Lạt, đã gồm hai lần dừng nghỉ"
+      }
+    ],
+    "guess": {
+      "question": "Kia Carnival 7 chỗ đi Đà Lạt nhận tối đa bao nhiêu khách?",
+      "options": [
+        "7 người lớn và 4 vali lớn",
+        "5 khách và khoảng 4 vali lớn",
+        "6 khách và khoảng 4 vali lớn"
+      ],
+      "answer": 2,
+      "explain": "HTH nhận tối đa 6 khách cùng khoảng 4 vali lớn trên Kia Carnival, không nên xếp 7 người lớn. Nhóm từ 7 người trở lên nên chuyển sang chọn Transit D’Car."
+    },
+    "teaser": {
+      "after": 1,
+      "text": "Đặt hai lượt một chiều cho chuyến 2 ngày 1 đêm có thể đắt hơn giữ xe suốt chuyến, phần sau tính cụ thể cho bạn."
+    },
+    "photos": [
+      {
+        "after": 3,
+        "src": "/img/photos/v1/pages/da-lat.webp",
+        "alt": "Ford Transit D’Car của HTH dừng ở điểm ngắm cảnh trên đèo",
+        "caption": "Ảnh minh họa. Ai dễ say xe nên ngồi hàng ghế đầu khoang khách và báo trước để tài xế qua đèo chậm hơn."
+      },
+      {
+        "after": 4,
+        "src": "/img/photos/v1/pages/doi-che-bao-loc.webp",
+        "alt": "Kia Carnival màu đen dừng bên đường qua đồi chè buổi sáng nhiều mây",
+        "caption": "Ảnh minh họa. Nếu muốn ghé Bảo Lộc chơi vài giờ, bạn nên báo trước khi hỏi giá để con số nhận được sát thực tế."
+      }
+    ]
+  },
+  "tan-son-nhat-di-vung-tau-ho-tram": {
+    "facts": [
+      {
+        "value": "2.600.000đ",
+        "label": "Transit D’Car 1 chiều Vũng Tàu từ TP.HCM, chưa gồm VAT"
+      },
+      {
+        "value": "1 đến 2 giờ sáng",
+        "label": "khoảng giờ tới Vũng Tàu nếu chuyến bay đáp 22 giờ"
+      },
+      {
+        "value": "Tháng 10/2027",
+        "label": "mốc đề xuất sân bay Long Thành bắt đầu đón khách"
+      }
+    ],
+    "guess": {
+      "question": "Chuyến bay quốc tế đáp lúc 14:00, thường đến mấy giờ bạn mới ra được cửa ga?",
+      "options": [
+        "Ra cửa ga lúc 14:35",
+        "Ra cửa ga lúc 14:50",
+        "Ra cửa ga lúc 15:15"
+      ],
+      "answer": 2,
+      "explain": "Chuyến quốc tế đáp lúc 14:00 thường 15:15 mới ra đến cửa ga và 15:30 lên xe. Hai mốc 14:35 và 14:50 là giờ ra cửa ga và lên xe của chuyến nội địa."
+    },
+    "teaser": {
+      "after": 0,
+      "text": "Chưa cần vội tính giá cả xe, phần sau quy đổi sẵn chi phí mỗi người khi nhóm 6 hoặc 9 khách đi một chiều ra Vũng Tàu."
+    },
+    "photos": [
+      {
+        "after": 3,
+        "src": "/img/photos/v1/pages/san-bay-long-thanh-tren-cao.webp",
+        "alt": "Nhà ga sân bay Long Thành nhìn từ trên cao khi còn đang xây",
+        "caption": "Tháng 10/2027 mới là mốc đề xuất, nếu đi sau đó bạn nhớ kiểm tra lại để chủ động lịch trình.",
+        "credit": {
+          "by": "Hehebisbis, 2025",
+          "source": "https://commons.wikimedia.org/wiki/File:Dji-0031-2479-7509-26233946999421542541397.jpg",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      },
+      {
+        "after": 5,
+        "src": "/img/photos/v1/pages/ho-tram.webp",
+        "alt": "Ba túi gậy golf đứng trong cốp sau Ford Transit D’Car của HTH",
+        "caption": "Ảnh minh họa. Transit D’Car có sẵn chỗ xếp 4 bộ gậy. Chưa chắc vừa đồ, bạn chụp hình hành lý gửi HTH kiểm tra trước."
+      }
+    ]
+  },
+  "thue-xe-di-nha-trang-3-ngay-2-dem": {
+    "facts": [
+      {
+        "value": "12.000.000đ",
+        "label": "Transit D’Car gói 3 ngày 2 đêm từ TP.HCM, chưa gồm VAT"
+      },
+      {
+        "value": "640.000đ",
+        "label": "mỗi người, nhóm 25, xe 29 chỗ 3 ngày 2 đêm, chưa VAT"
+      },
+      {
+        "value": "5 đến 6 giờ",
+        "label": "chạy thực tế TP.HCM đi Nha Trang, cả nghỉ khoảng 8 giờ 30"
+      }
+    ],
+    "guess": {
+      "question": "Tính cả dừng ăn và nghỉ giữa chặng, đi xe từ TP.HCM ra Nha Trang mất khoảng bao lâu?",
+      "options": [
+        "Khoảng 5 đến 6 giờ",
+        "Khoảng 8 giờ 30",
+        "Khoảng 10 đến 11 giờ"
+      ],
+      "answer": 1,
+      "explain": "Cao tốc nối liền giúp thời gian xe chạy thực tế còn khoảng 5 đến 6 giờ. Nhưng cộng thêm lúc dừng ăn sáng, ăn trưa và nghỉ giữa chặng, bạn nên tính khoảng 8 giờ 30 để chủ động giờ nhận phòng."
+    },
+    "teaser": {
+      "after": 3,
+      "text": "Trọn chuyến đã gồm xăng và cầu đường, nhưng còn bốn khoản chưa tính sẵn mà nhiều nhóm dễ bỏ sót khi hỏi giá."
+    },
+    "photos": [
+      {
+        "after": 2,
+        "src": "/img/photos/v1/pages/cao-toc.webp",
+        "alt": "Hyundai Solati màu đen chạy trên đường cao tốc giữa rừng cao su",
+        "caption": "Ảnh minh họa. Cao tốc nối liền từ cuối tháng 4/2024 giúp xe chạy thực tế chỉ còn khoảng 5 đến 6 giờ."
+      },
+      {
+        "after": 6,
+        "src": "/img/photos/v1/pages/vinh-vinh-hy.webp",
+        "alt": "Vịnh nhỏ nước xanh có thuyền cá, nhìn từ con đường ven núi",
+        "caption": "Ảnh minh họa. Nếu muốn ghé thêm Vĩnh Hy, bạn báo trước để rời cao tốc và cộng thêm 1 đến 2 giờ di chuyển."
+      }
+    ]
+  },
+  "tan-son-nhat-di-phan-thiet-mui-ne": {
+    "facts": [
+      {
+        "value": "4,5 đến 5 giờ",
+        "label": "đi xe riêng có tài xế từ lúc rời sân bay đến khách sạn"
+      },
+      {
+        "value": "205 km",
+        "label": "TP.HCM đến Phan Thiết, tới Mũi Né thêm khoảng 20 phút"
+      },
+      {
+        "value": "4.500.000đ",
+        "label": "Kia Carnival 1 ngày từ TP.HCM (giá 2027), chưa gồm VAT"
+      }
+    ],
+    "guess": {
+      "question": "Bay nội địa lúc 19 giờ từ Tân Sơn Nhất, bạn nên rời Mũi Né lúc mấy giờ?",
+      "options": [
+        "Khoảng 14 giờ",
+        "Khoảng 13 giờ",
+        "Khoảng 11 giờ 30"
+      ],
+      "answer": 2,
+      "explain": "Bạn lấy giờ bay trừ 2 giờ làm thủ tục, trừ tiếp 4 giờ 30 phút chạy xe và trừ thêm 1 giờ dự phòng. Nếu chỉ tính giờ ngồi trên xe thì dễ bị sát giờ bay."
+    },
+    "teaser": {
+      "after": 1,
+      "text": "Nếu máy bay đáp lúc 16:00 hoặc 22:00, bảng ngay sau cho biết giờ tới Mũi Né và có nên ngủ lại TP.HCM không."
+    },
+    "photos": [
+      {
+        "after": 2,
+        "src": "/img/photos/v1/pages/tan-son-nhat-san-do.webp",
+        "alt": "Máy bay đậu trước nhà ga quốc tế Tân Sơn Nhất, tháp không lưu phía sau",
+        "caption": "Chuyến bay quốc tế cần cộng thêm 30 đến 60 phút nhập cảnh trước khi ra đón xe.",
+        "credit": {
+          "by": "Hwi.padam, 2026",
+          "source": "https://commons.wikimedia.org/wiki/File:Tan_Son_Nhat_International_Terminal_(08.2026).jpg",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      },
+      {
+        "after": 3,
+        "src": "/img/photos/v1/pages/duong-binh-thuan.webp",
+        "alt": "Ford Transit màu đen của HTH đỗ trong bãi trạm dừng nghỉ, phía sau là đồi khô",
+        "caption": "Ảnh minh họa. Xe HTH có sẵn nước suối và khăn lạnh; đi cùng trẻ nhỏ thì bạn nên mua thêm đồ ăn nhẹ trước."
+      }
+    ]
+  },
+  "lich-trinh-da-lat-nha-trang-4-ngay-3-dem": {
+    "facts": [
+      {
+        "value": "4 ngày 3 đêm",
+        "label": "thời gian ít nhất đi gọn Đà Lạt và Nha Trang từ TP.HCM"
+      },
+      {
+        "value": "3,5 đến 4 giờ",
+        "label": "chặng 135 đến 140 km từ Đà Lạt qua đèo xuống Nha Trang"
+      },
+      {
+        "value": "11.000.000đ",
+        "label": "mốc Transit D’Car Đà Lạt 3 ngày 2 đêm 2027, chưa gồm VAT"
+      }
+    ],
+    "guess": {
+      "question": "Đã có lúc đèo Khánh Lê chỉ cho nhóm xe nào lưu thông?",
+      "options": [
+        "Xe từ 7 chỗ trở xuống",
+        "Xe từ 29 chỗ trở xuống",
+        "Xe từ 16 chỗ trở xuống"
+      ],
+      "answer": 2,
+      "explain": "Đèo Khánh Lê từng có lúc chỉ cho xe từ 16 chỗ trở xuống lưu thông, còn sau đợt sạt lở cuối năm 2025 tuyến mới mở lại theo khung giờ. Nếu đoàn đi xe 29 hoặc 45 chỗ, bạn nên hỏi trước để chắc xe qua được đèo đúng ngày đi."
+    },
+    "teaser": {
+      "after": 2,
+      "text": "Chưa có giá niêm yết cho chuyến ghép hai nơi, nhưng bạn vẫn ước lượng được tiền xe nhờ hai mốc giá ngay bên dưới."
+    },
+    "photos": [
+      {
+        "after": 0,
+        "src": "/img/photos/v1/pages/ho-xuan-huong-buoi-sang-lang-gio.webp",
+        "alt": "Hồ Xuân Hương lặng gió, phía sau là dãy nhà trung tâm Đà Lạt",
+        "caption": "Ngày đầu đi khoảng 7 giờ có hai lần nghỉ, đến nơi nhận phòng rồi dạo quanh hồ và chợ đêm.",
+        "credit": {
+          "by": "Diane Selwyn, 2011",
+          "source": "https://commons.wikimedia.org/wiki/File:Xuan_Huong_Lake_09.jpg",
+          "licence": "phạm vi công cộng"
+        }
+      },
+      {
+        "after": 4,
+        "src": "/img/photos/v1/pages/bai-da-lat-gia-dinh.webp",
+        "alt": "Kia Carnival trên đường đèo rừng thông Đà Lạt trong sương sớm",
+        "caption": "Ảnh minh họa. Ngồi hàng ghế sau cùng dễ lắc hơn khi qua nhiều khúc cua, đoàn 6 người chọn Kia Carnival là đủ chỗ ngồi."
+      }
+    ]
+  },
+  "ban-phao-hoa-tphcm-tet-duong-lich-2027": {
+    "facts": [
+      {
+        "value": "0h đến 0h15, 1/1/2027",
+        "label": "giờ bắn đồng loạt tại 8 điểm ở TP.HCM"
+      },
+      {
+        "value": "1.000 quả tầm cao",
+        "label": "điểm lớn nhất ở đầu hầm sông Sài Gòn, phía Thủ Thiêm"
+      },
+      {
+        "value": "0h30 đến 2h ngày 1/1",
+        "label": "metro chạy lại 21 chuyến, miễn vé cả ngày 1/1"
+      }
+    ],
+    "guess": {
+      "question": "Nơi nào dưới đây không nằm trong 8 điểm bắn pháo hoa của TP.HCM?",
+      "options": [
+        "Công viên Văn hóa Đầm Sen",
+        "Địa đạo Củ Chi",
+        "Đường Nguyễn Huệ"
+      ],
+      "answer": 2,
+      "explain": "Đường Nguyễn Huệ chỉ có chương trình đếm ngược chứ không bắn pháo hoa. Hai điểm bắn gần khu vực này là đầu hầm sông Sài Gòn phía Thủ Thiêm và tòa tháp Saigon Marina IFC."
+    },
+    "teaser": {
+      "after": 2,
+      "text": "Metro chạy lại và miễn vé sau màn pháo hoa nhưng có quãng tạm nghỉ trước đó, xem kỹ lịch tàu để khỏi nhỡ chuyến nhé."
+    },
+    "photos": [
+      {
+        "after": 3,
+        "src": "/img/photos/v1/pages/song-sai-gon-dem.webp",
+        "alt": "Sông Sài Gòn buổi tối, các tòa nhà sáng đèn bên bờ",
+        "caption": "Một đoạn sông Sài Gòn buổi tối.",
+        "credit": {
+          "by": "lumoplank, 2024",
+          "source": "https://commons.wikimedia.org/wiki/File:Ho_Chi_Minh_City_-_Saigon1324.jpg",
+          "licence": "CC0",
+          "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+        }
+      }
+    ]
+  },
+  "vuon-quyt-hong-lai-vung-tu-tphcm": {
+    "facts": [
+      {
+        "value": "12/1 đến 24/1/2027",
+        "label": "thời điểm nên đi để gặp trái chín ở Lai Vung"
+      },
+      {
+        "value": "150 đến 160 km",
+        "label": "từ TP.HCM tới Lai Vung, đi mất chừng 3 giờ rưỡi"
+      },
+      {
+        "value": "50.000đ người lớn",
+        "label": "vé vườn Lai Vung đầu vụ, trẻ từ 1,2 m là 30.000đ"
+      }
+    ],
+    "guess": {
+      "question": "Theo lịch một vườn ở xã Hòa Long, quýt dự kiến thu hoạch vào khi nào?",
+      "options": [
+        "Ngay sau mùng 10 tháng Chạp",
+        "Ngày 20 tháng Chạp, tức 27/1",
+        "Cuối tháng Chạp, sát ngày Tết"
+      ],
+      "answer": 1,
+      "explain": "Theo Tuổi Trẻ ngày 26/12/2026, vườn này dự kiến chín rộ từ mùng 5 đến mùng 10 tháng Chạp rồi thu hoạch ngày 20 tháng Chạp. Những vườn khác có thể lệch vài ngày, nên bạn đừng chờ tới sát Tết mới đi."
+    },
+    "teaser": {
+      "after": 2,
+      "text": "Gọi hỏi vườn không chỉ để xem còn trái, phần sau gợi ý những câu dễ bị bỏ sót, nhất là chuyện tự hái quýt."
+    },
+    "photos": [
+      {
+        "after": 3,
+        "src": "/img/photos/v1/pages/quyt-hong-lai-vung-can-canh.webp",
+        "alt": "Trái quýt hồng Lai Vung chín trên cành, chụp gần",
+        "caption": "Trái lên màu vàng cam, vỏ còn căng.",
+        "credit": {
+          "by": "Tran Anh Khoa (zorrotran), 2018",
+          "source": "https://commons.wikimedia.org/wiki/File:Qu%C3%BDt_h%E1%BB%93ng_Lai_Vung_(40232694941).jpg",
+          "licence": "CC BY-SA 2.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+        }
+      },
+      {
+        "after": 4,
+        "src": "/img/photos/v1/pages/lang-hoa-sa-dec.webp",
+        "alt": "Giàn cúc trồng trên mặt nước, xuồng gỗ đậu giữa các luống hoa",
+        "caption": "Ảnh minh họa. Sa Đéc cách Lai Vung hơn 10 km, muốn chụp ảnh lúc nắng dịu thì bạn ghé vườn quýt buổi sáng."
+      }
+    ]
+  },
+  "ram-thang-gieng-2027-di-dau-tphcm": {
+    "facts": [
+      {
+        "value": "Thứ Bảy 20/2/2027",
+        "label": "rằm tháng Giêng 2027, dự đoán đông nhất"
+      },
+      {
+        "value": "Khoảng 30 km",
+        "label": "từ Chợ Lớn đến Miếu Bà Thiên Hậu Thủ Dầu Một"
+      },
+      {
+        "value": "2.600.000đ",
+        "label": "Transit D’Car 1 ngày đi Thủ Dầu Một, chưa gồm VAT"
+      }
+    ],
+    "guess": {
+      "question": "Mốc giờ 16:30 và 19:00 ở Chợ Lớn trong bài là của năm nào?",
+      "options": [
+        "Cả hai năm 2026 và 2027",
+        "Ngày rằm năm 2026",
+        "Dự kiến chính thức năm 2027"
+      ],
+      "answer": 1,
+      "explain": "Đến 30/12/2026, lịch lễ hội năm 2027 vẫn chưa được công bố. Hai mốc giờ này là chương trình ngày rằm năm 2026 theo Tuổi Trẻ."
+    },
+    "teaser": {
+      "after": 4,
+      "text": "Đi hội buổi tối cùng trẻ nhỏ, phần sau chỉ một việc đơn giản nên làm ngay trước khi rời nhà để phòng khi lạc."
+    },
+    "photos": [
+      {
+        "after": 1,
+        "src": "/img/photos/v1/pages/hoi-quan-nghia-an-cho-lon.webp",
+        "alt": "Sân trong Hội quán Nghĩa An ở Chợ Lớn",
+        "caption": "Hội quán Nghĩa An trên đường Nguyễn Trãi, Chợ Lớn.",
+        "credit": {
+          "by": "Gary Todd from Xinzheng, China, 2013",
+          "source": "https://commons.wikimedia.org/wiki/File:Nghia_An_Hoi_Quan_Pagoda_(10018256906).jpg",
+          "licence": "CC0",
+          "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+        }
+      },
+      {
+        "after": 3,
+        "src": "/img/photos/v1/pages/mieu-ba-thu-dau-mot.webp",
+        "alt": "Sân trước Miếu Bà Thiên Hậu ở Thủ Dầu Một, lư hương lớn giữa sân",
+        "caption": "Miếu Bà Thiên Hậu ở số 4 Nguyễn Du, cách trung tâm khoảng 30 km, đông nhất vào ngày 14 và 15 tháng Giêng.",
+        "credit": {
+          "by": "Bùi Thụy Đào Nguyên, 2014",
+          "source": "https://commons.wikimedia.org/wiki/File:Mi%E1%BA%BFu_B%C3%A0_Thi%C3%AAn_H%E1%BA%ADu_%E1%BB%9F_Th%E1%BB%A7_D%E1%BA%A7u_M%E1%BB%99t.jpg",
+          "licence": "CC BY-SA 3.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+        }
+      }
+    ]
+  },
   "di-phu-quoc-bang-o-to-qua-ha-tien": {
     "facts": [
       {
