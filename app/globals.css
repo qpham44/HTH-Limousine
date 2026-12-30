@@ -335,6 +335,8 @@ html:lang(th) { --font-sans: var(--font-montserrat), Thonburi, "Leelawadee UI", 
   letter-spacing: normal !important;
 }
 :is(:lang(zh), :lang(ja)) { line-break: strict; text-wrap: pretty; }
+/* Japanese headings and buttons break between phrases, not inside a word, where the browser can. */
+:is(h1, h2, h3, .btn):lang(ja) { word-break: auto-phrase; text-wrap: balance; }
 body:lang(th), body :lang(th) { line-height: 1.7 !important; }
 html:lang(ru) { overflow-wrap: anywhere; hyphens: auto; }
 html:lang(ru) :is(button, .btn, [role="tab"], nav a, td, th) {

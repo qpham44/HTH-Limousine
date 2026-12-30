@@ -424,6 +424,9 @@ export default function BookingModule({
       const consentAt = new Date().toISOString();
 
       const pax = get('pax');
+      // A place written in the customer's language reaches dispatch with its Vietnamese name.
+      const forStaff = (typed: string, place: typeof from) =>
+        isTranslated(locale) && place && !place.approx && !place.vi.includes(typed) ? `${typed} (${place.vi})` : typed;
       // Customer fallback channels use their language. Dispatch always receives Vietnamese.
       const compose = (lang: Locale) => {
         const en = lang !== 'vi';
@@ -432,9 +435,11 @@ export default function BookingModule({
         const car = en ? vehicleName(vehicle) : vehicle === 'auto' ? model + ' (HTH đề xuất)' : model;
         const L = copy.messageLabels;
         const serviceLabel = copy.services.find((s) => s.id === service)?.label ?? '';
+        const pickupText = en ? get('pickup') : forStaff(get('pickup'), from);
+        const dropoffText = en ? get('dropoff') : forStaff(get('dropoff'), to);
         const located = (typed: string, place: typeof from) =>
           place?.approx && place.full ? `${typed} (${L.located}: ${place.full})` : typed;
-        const leg = `${get('pickup')}${get('dropoff') ? ` → ${get('dropoff')}` : ''}`;
+        const leg = `${pickupText}${dropoffText ? ` → ${dropoffText}` : ''}`;
         const when = isTranslated(lang) ? new Date(y, m - 1, d, hh, mm).toLocaleString(lang, { dateStyle: 'short', timeStyle: 'short' }) : `${String(d).padStart(2, '0')}/${String(m).padStart(2, '0')}/${y} ${time}`;
         const trip = roundTrip ? L.roundTrip : L.oneWay;
         const back = roundTrip && returnDate ? isTranslated(lang) ? new Date(returnDate + 'T00:00').toLocaleDateString(lang) : formatDmy(returnDate) : '';
@@ -456,8 +461,8 @@ export default function BookingModule({
         const lines = [
           copy.messageHeading,
           `${L.service}: ${serviceLabel}`,
-          `${L.pickup}: ${located(get('pickup'), from)}`,
-          get('dropoff') ? `${L.dropoff}: ${located(get('dropoff'), to)}` : '',
+          `${L.pickup}: ${located(pickupText, from)}`,
+          dropoffText ? `${L.dropoff}: ${located(dropoffText, to)}` : '',
           `${L.when}: ${when}`,
           back ? `${L.returnDate}: ${back}` : '',
           `${L.passengers}: ${pax} · ${trip}`,
@@ -488,8 +493,8 @@ export default function BookingModule({
             fields: {
               locale,
               service: staff.serviceLabel,
-              pickup: get('pickup'),
-              dropoff: get('dropoff'),
+              pickup: forStaff(get('pickup'), from),
+              dropoff: forStaff(get('dropoff'), to),
               date,
               time,
               returnDate: roundTrip ? returnDate : '',

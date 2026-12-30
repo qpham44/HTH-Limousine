@@ -27,6 +27,7 @@ export function translator(locale: Locale, messages: Messages = {}) {
     const linked = active ? translated.replace(/(\]\(|href=["'])\/en(?=[\/?#)"'])(\/guides\/([\w-]+))?/g, (whole, open, guide, slug) =>
       // A guide not translated yet stays a link to the English one.
       guide && !(ready as Partial<Record<Locale, string[]>>)[locale]?.includes(slug) ? whole : `${open}/${locale}${guide ?? ''}`) : translated;
+    if (translated !== source) recorder.__i18nMade?.(linked);
     if (!values) return linked;
     const filled = linked.replace(/\{(\w+)\}/g, (token, key) => String(values[key] ?? token));
     recorder.__i18nMade?.(filled);

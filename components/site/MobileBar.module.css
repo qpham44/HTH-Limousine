@@ -31,3 +31,9 @@
 @media (max-width: 767px) {
   .bar { display: grid; }
 }
+
+/* Longer labels in the added languages: both actions stay on one line down to 320px. */
+@media (max-width: 767px) {
+  .bar:is(:lang(ko), :lang(zh), :lang(ja), :lang(ru), :lang(th)) { grid-template-columns: minmax(max-content, 1.2fr) minmax(max-content, 1fr); }
+  .bar:is(:lang(ko), :lang(zh), :lang(ja), :lang(ru), :lang(th)) .action { gap: 6px; padding: 0 6px; font-size: clamp(11px, 3.5vw, 14.5px); letter-spacing: 0; white-space: nowrap; }
+}
