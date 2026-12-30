@@ -380,7 +380,7 @@ export const readerExtras: Record<string, ReaderExtra> = {
         "after": 1,
         "src": "/img/photos/v1/pages/hoi-quan-nghia-an-cho-lon.webp",
         "alt": "Sân trong Hội quán Nghĩa An ở Chợ Lớn",
-        "caption": "Hội quán Nghĩa An trên đường Nguyễn Trãi, Chợ Lớn.",
+        "caption": "Hội quán Nghĩa An.",
         "credit": {
           "by": "Gary Todd from Xinzheng, China, 2013",
           "source": "https://commons.wikimedia.org/wiki/File:Nghia_An_Hoi_Quan_Pagoda_(10018256906).jpg",
@@ -398,6 +398,62 @@ export const readerExtras: Record<string, ReaderExtra> = {
           "source": "https://commons.wikimedia.org/wiki/File:Mi%E1%BA%BFu_B%C3%A0_Thi%C3%AAn_H%E1%BA%ADu_%E1%BB%9F_Th%E1%BB%A7_D%E1%BA%A7u_M%E1%BB%99t.jpg",
           "licence": "CC BY-SA 3.0",
           "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+        }
+      }
+    ]
+  },
+  "tet-2027-o-sai-gon-di-dau-choi": {
+    "facts": [
+      {
+        "value": "6/2/2027",
+        "label": "Mùng 1 Tết Đinh Mùi, rơi vào thứ Bảy"
+      },
+      {
+        "value": "2/2 đến 10/2",
+        "label": "Đường hoa Nguyễn Huệ mở từ 19 giờ 2/2 đến 21 giờ 10/2"
+      },
+      {
+        "value": "1.900.000 đ",
+        "label": "Kia Carnival, gói nửa ngày nội thành, chưa gồm VAT"
+      }
+    ],
+    "guess": {
+      "question": "Theo bảng giá tham khảo năm 2027 đi nội thành, Kia Carnival và Ford Transit D’Car chênh giá ra sao?",
+      "options": [
+        "Ford Transit D’Car đắt hơn",
+        "Hai xe bằng giá nhau",
+        "Kia Carnival đắt hơn"
+      ],
+      "answer": 1,
+      "explain": "Theo bảng giá tham khảo năm 2027 đi nội thành chưa gồm VAT, cả hai xe đều là 1.900.000 đ nửa ngày và 2.500.000 đ trọn ngày. Giá ngày lễ sẽ được HTH xác nhận trong báo giá."
+    },
+    "teaser": {
+      "after": 0,
+      "text": "Nhà có người lớn tuổi muốn đi lễ đầu năm thì phần sau nêu ba nơi quen và buổi đông nhất bạn nên tránh."
+    },
+    "photos": [
+      {
+        "after": 1,
+        "src": "/img/photos/v1/pages/chua-vinh-nghiem.webp",
+        "alt": "Tháp nhiều tầng của chùa Vĩnh Nghiêm bên đường Nam Kỳ Khởi Nghĩa",
+        "caption": "Sáng mùng 1 ở đây đông nhất, bạn nên đi sớm hoặc để qua mùng 3 và hẹn trước chỗ đón xe.",
+        "credit": {
+          "by": "trungydang",
+          "source": "https://commons.wikimedia.org/wiki/File:Chua_Vinh_nghiem,_duong_nam_ky_khoi_nghia_quan_3,_TPHCM,_Vi%E1%BB%87t_Nam_-_panoramio.jpg",
+          "licence": "CC BY 3.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by/3.0"
+        }
+      },
+      {
+        "after": 3,
+        "src": "/img/photos/v1/pages/tau-ca-can-gio.webp",
+        "alt": "Tàu cá sơn xanh đỏ đậu ở Cần Giờ",
+        "caption": "Ngày Tết bạn chỉ nên chọn một hướng mỗi ngày và tính dư giờ về vì đường ra bến phà có thể đông.",
+        "credit": {
+          "by": "Bao Nguyen, 2018",
+          "source": "https://commons.wikimedia.org/wiki/File:C%E1%BA%A7n_Gi%E1%BB%9D_-_48731286141.jpg",
+          "licence": "CC BY 2.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by/2.0"
         }
       }
     ]

@@ -1756,6 +1756,171 @@ export const journal2027: Article[] = [
     ],
   },
   {
+    slug: 'tet-2027-o-sai-gon-di-dau-choi',
+    title: 'Tết 2027 ở Sài Gòn đi đâu chơi?',
+    metaTitle: 'Tết 2027 ở Sài Gòn đi đâu chơi?',
+    description: 'Ở lại TP.HCM ăn Tết 2027 thì đi đâu: đường hoa, chùa đầu năm, Thảo Cầm Viên, công viên, cách chia lịch từng ngày và giá thuê xe trong thành phố.',
+    category: 'Đi đâu',
+    minutes: 4,
+    published: '2026-12-30',
+    lead: 'Nếu ở lại thành phố dịp Tết, bạn có bốn nhóm chỗ để đi: đường hoa và khu trung tâm, chùa và lăng để đi lễ đầu năm, công viên cho trẻ em, cùng các điểm ngoại thành đi về trong ngày. Về lịch ngày Tết, mùng 1 Tết Đinh Mùi rơi vào thứ Bảy, ngày 6/2/2027, còn Giao thừa là tối thứ Sáu 5/2.',
+    image: '/img/photos/v1/pages/duong-hoa-nguyen-hue-dem.webp',
+    imageAlt: 'Hoa đỏ và vàng cỡ lớn thắp đèn trên đường hoa Nguyễn Huệ ban đêm',
+    sections: [
+      {
+        heading: 'Đường hoa Nguyễn Huệ mở ngày nào?',
+        paragraphs: [
+          'Đường hoa Nguyễn Huệ Tết 2027 mở cửa từ 19 giờ ngày 2/2 (tức 26 tháng Chạp) đến 21 giờ ngày 10/2 (mùng 5 Tết). Riêng năm 2026, đường hoa đã đón hơn 1,8 triệu lượt khách, vậy nên buổi tối thường rất đông. Nếu bạn cần tìm vị trí các chợ hoa thì xem thêm ở bài [đường hoa, chợ hoa Tết 2027](/cam-nang/duong-hoa-cho-hoa-tet-2027-tphcm).',
+          'Đi vào buổi sáng sớm thường dễ chụp ảnh hơn so với buổi tối. Vì đường Nguyễn Huệ cấm xe trong những ngày diễn ra sự kiện, nên nếu đi ô tô, xe sẽ thả bạn ở một tuyến đường gần đó rồi quay lại đón đúng theo giờ đã hẹn.',
+        ],
+      },
+      {
+        heading: 'Đi chùa đầu năm ở đâu trong thành phố?',
+        paragraphs: [
+          'Trong nội thành, có ba nơi mà nhiều gia đình hay ghé vào đầu năm:',
+        ],
+        list: [
+          'Chùa Vĩnh Nghiêm nằm trên đường Nam Kỳ Khởi Nghĩa.',
+          'Chùa Ngọc Hoàng nằm trên đường Mai Thị Lựu.',
+          'Lăng Ông Bà Chiểu ở khu vực Bình Thạnh.',
+        ],
+      },
+      {
+        paragraphs: [
+          'Sáng mùng 1 là lúc các điểm này đông nhất, nên nhà nào có người lớn tuổi đi cùng thì bạn nên tranh thủ đi thật sớm hoặc để qua mùng 3 rồi hẵng ghé. Khi đi lễ, mọi người nhớ ăn mặc kín đáo và hẹn trước chỗ đón với tài xế, bởi ngày Tết xe khó đậu ngay trước cổng.',
+        ],
+      },
+      {
+        heading: 'Trẻ em thích đi đâu?',
+        paragraphs: [
+          'Với trẻ em, Thảo Cầm Viên trên đường Nguyễn Bỉnh Khiêm nằm ngay trung tâm, hợp để đưa các bé đi vào buổi sáng khi trời còn mát. Còn nếu muốn có nhiều trò chơi hơn, bạn có thể chọn Đầm Sen hoặc Suối Tiên và nên dành ít nhất nửa ngày. Vì giờ mở cửa và giá vé dịp Tết có thể khác ngày thường, nên bạn hãy xem thông báo của từng nơi trước khi đi.',
+        ],
+      },
+      {
+        image: {
+          src: '/img/photos/v1/pages/cho-hoa-tet.webp',
+          alt: 'Chậu mai vàng và cúc vàng bày bán ven kênh dịp Tết',
+        },
+      },
+      {
+        heading: 'Muốn ra ngoại thành rồi về trong ngày?',
+        paragraphs: [
+          'Nếu muốn đổi gió ra khỏi nội thành rồi quay về trong ngày, Củ Chi và Cần Giờ là hai hướng quen thuộc. Ngoài ra còn có Bình Dương, hoặc nếu muốn đi xa hơn thì bạn có thể ghé Tây Ninh, Mỹ Tho, Bến Tre. Mỗi ngày bạn chỉ nên chọn một hướng, chẳng hạn như [đi Bình Dương](/tuyen-duong/sai-gon-di-binh-duong). Ngày Tết đường ra bến phà và cửa ngõ có thể đông, nên bạn nhớ tính dư giờ về một chút.',
+        ],
+      },
+      {
+        heading: 'Chia lịch ba ngày Tết ra sao?',
+        table: {
+          head: [
+            'Ngày',
+            'Buổi sáng',
+            'Buổi chiều',
+          ],
+          rows: [
+            [
+              'Mùng 1 (6/2)',
+              'Đi chùa, chúc Tết họ hàng gần',
+              'Nghỉ, tối dạo đường hoa',
+            ],
+            [
+              'Mùng 2 (7/2)',
+              'Thảo Cầm Viên hoặc công viên',
+              'Chúc Tết nhà xa',
+            ],
+            [
+              'Mùng 3 (8/2)',
+              'Đi Củ Chi hoặc Cần Giờ',
+              'Về sớm ăn tối ở nhà',
+            ],
+          ],
+        },
+      },
+      {
+        paragraphs: [
+          'Lịch trình ở trên chỉ là gợi ý để bạn dễ sắp xếp. Nếu nhà có em bé hoặc ông bà đi cùng thì mỗi ngày ghé hai điểm là vừa.',
+        ],
+      },
+      {
+        heading: 'Thuê xe trong thành phố ngày Tết giá bao nhiêu?',
+        paragraphs: [
+          'Dưới đây là mức giá tham khảo năm 2027 cho xe có tài xế đi trong nội thành, chưa gồm VAT:',
+        ],
+        table: {
+          head: [
+            'Xe',
+            'Nửa ngày (4–5 giờ)',
+            'Trọn ngày (8–10 giờ)',
+          ],
+          rows: [
+            [
+              'Kia Carnival, 6 khách',
+              '1.900.000 đ',
+              '2.500.000 đ',
+            ],
+            [
+              'Ford Transit D’Car, 9 đến 11 khách',
+              '1.900.000 đ',
+              '2.500.000 đ',
+            ],
+            [
+              'Hyundai Solati D’Car, 9 đến 12 khách',
+              '2.000.000 đ',
+              '2.800.000 đ',
+            ],
+            [
+              'Xe 29 chỗ',
+              '2.000.000 đ',
+              '2.800.000 đ',
+            ],
+          ],
+        },
+      },
+      {
+        paragraphs: [
+          'Giá ngày lễ sẽ được HTH xác nhận trong báo giá. Thời gian thuê tối thiểu là 4 giờ. Bạn có thể xem thêm tại [bảng giá](/bang-gia) và tham khảo các dòng xe như [Kia Carnival](/doi-xe/kia-carnival) hay [Solati D’Car](/doi-xe/hyundai-solati-dcar-limousine).',
+          'Khi muốn đặt xe, bạn nhắn Zalo hoặc gọi số 0903 760 187, gửi kèm ngày đi, số lượng người và các điểm muốn ghé.',
+        ],
+      },
+      {
+        heading: 'Câu hỏi thường gặp',
+      },
+      {
+        heading: 'Ngày Tết nên thuê xe theo giờ hay cả ngày?',
+        level: 3,
+        paragraphs: [
+          'Nếu chỉ ghé một hai điểm gần nhau thì bạn thuê gói nửa ngày là hợp lý. Còn khi cần đi chúc Tết nhiều nhà hoặc chạy ra ngoại thành, thuê trọn ngày sẽ tiện hơn để khỏi phải canh giờ liên tục.',
+        ],
+      },
+      {
+        heading: 'Mùng 1 Tết có xe không?',
+        level: 3,
+        paragraphs: [
+          'Bạn nên đặt trước vài tuần và hỏi rõ về giá ngày lễ ngay từ đầu. HTH sẽ xác nhận tình trạng xe còn trống khi gửi báo giá.',
+        ],
+      },
+      {
+        heading: 'Đi 8 người thì chọn xe nào?',
+        level: 3,
+        paragraphs: [
+          'Kia Carnival chở được 6 khách nên không đủ chỗ cho nhóm đông hơn. Tám người thì bạn nên chọn Ford Transit D’Car hoặc Hyundai Solati D’Car.',
+        ],
+      },
+    ],
+    related: [
+      'duong-hoa-cho-hoa-tet-2027-tphcm',
+      'ban-phao-hoa-tphcm-tet-duong-lich-2027',
+      'ram-thang-gieng-2027-di-dau-tphcm',
+    ],
+    routes: [
+      'sai-gon-di-binh-duong',
+    ],
+    vehicles: [
+      'kia-carnival',
+      'hyundai-solati-dcar-limousine',
+      'ford-transit-dcar-limousine',
+    ],
+  },
+  {
     slug: 'di-phu-quoc-bang-o-to-qua-ha-tien',
     title: 'Đi Phú Quốc bằng ô tô qua Hà Tiên: mất bao lâu, tốn gì?',
     metaTitle: 'Đi Phú Quốc bằng ô tô qua phà Hà Tiên: giá và giờ',
