@@ -15,6 +15,425 @@ export interface ReaderExtra {
 }
 
 export const readerExtras: Record<string, ReaderExtra> = {
+  "quy-dinh-ghe-tre-em-tren-o-to": {
+    "facts": [
+      {
+        "value": "Từ 1/7/2026",
+        "label": "xe gia đình bắt buộc ghế trẻ em, xe dịch vụ miễn thiết bị"
+      },
+      {
+        "value": "10 tuổi và 1,35 m",
+        "label": "trẻ dưới cả hai mức phải ngồi sau ở xe nhiều hàng ghế"
+      },
+      {
+        "value": "800.000 đến 1.000.000",
+        "label": "đồng phạt người lái nếu trẻ ngồi cùng hàng người lái"
+      }
+    ],
+    "guess": {
+      "question": "Từ 15/8/2026, lái xe gia đình không dùng ghế trẻ em bị phạt gì?",
+      "options": [
+        "350.000 đến 400.000 đồng",
+        "800.000 đến 1.000.000 đồng",
+        "Cảnh cáo"
+      ],
+      "answer": 2,
+      "explain": "Theo Nghị định 238/2026/NĐ-CP, lỗi này bị cảnh cáo. Mức 800.000 đến 1.000.000 đồng phạt lái xe để trẻ ngồi cùng hàng lái hoặc chở người không thắt dây, người ngồi không thắt dây bị phạt 350.000 đến 400.000 đồng."
+    },
+    "teaser": {
+      "after": 1,
+      "text": "Chưa thắt dây ở hàng sau, không chỉ người ngồi mà tài xế cũng bị phạt riêng, cụ thể từng mức ở ngay phần sau."
+    },
+    "photos": [
+      {
+        "after": 4,
+        "src": "/img/photos/v1/pages/san-bay.webp",
+        "alt": "Hyundai Solati D’Car của HTH ở làn đón khách sân bay",
+        "caption": "Ảnh minh họa. Báo trước điểm đến khi đặt xe 9 đến 12 chỗ vì một số đường cao tốc đang giới hạn xe theo số chỗ."
+      }
+    ]
+  },
+  "di-long-hai-phuoc-hai-tu-tphcm": {
+    "facts": [
+      {
+        "value": "90 đến 110 km",
+        "label": "từ trung tâm TP.HCM, mỗi chiều hơn 2 giờ chạy xe"
+      },
+      {
+        "value": "Cộng 30 đến 60 phút",
+        "label": "dự phòng khi đi sáng thứ Bảy hoặc chiều Chủ nhật"
+      },
+      {
+        "value": "Hơn 378.000 lượt",
+        "label": "khách dự bốn ngày lễ hội Dinh Cô năm 2026"
+      }
+    ],
+    "guess": {
+      "question": "Tính đến cuối tháng 12/2026, xe trên 9 chỗ đi Long Hải có qua được cao tốc Biên Hòa - Vũng Tàu không?",
+      "options": [
+        "Được, nếu tránh giờ đông xe",
+        "Không, vẫn phải đi quốc lộ 51",
+        "Được, nếu xe chạy ban đêm"
+      ],
+      "answer": 1,
+      "explain": "Theo VOV, tính đến cuối tháng 12/2026 cao tốc Biên Hòa - Vũng Tàu đang khai thác tạm và mới chỉ cho xe con cỡ nhỏ chạy qua. Xe đăng ký trên 9 chỗ vẫn phải đi quốc lộ 51, nên đoàn đông cần hỏi lại lộ trình gần ngày đi."
+    },
+    "teaser": {
+      "after": 1,
+      "text": "Trước khi chốt về trong ngày hay ngủ lại, có một điều về vị trí bãi tắm mà tên nơi lưu trú chưa cho bạn biết."
+    },
+    "photos": [
+      {
+        "after": 3,
+        "src": "/img/photos/v1/pages/theo-ngay.webp",
+        "alt": "Tài xế HTH đứng cạnh Hyundai Solati D’Car trên đèo ven biển",
+        "caption": "Ảnh minh họa. Nhóm 9 đến 12 người đặt gói theo ngày sẽ có tài xế chờ sẵn khi chuyển từ Dinh Cô qua Phước Hải."
+      }
+    ]
+  },
+  "co-nen-tip-tai-xe-khi-thue-xe-rieng": {
+    "facts": [
+      {
+        "value": "50.000 đến 200.000đ",
+        "label": "tip gợi ý cả nhóm chuyến trọn ngày, không bắt buộc"
+      },
+      {
+        "value": "30.000 đến 50.000đ",
+        "label": "tip gợi ý đưa đón sân bay, không tip cũng được"
+      },
+      {
+        "value": "30.000đ/người",
+        "label": "đoàn 10 người đi 3 ngày nếu tip 100.000đ/ngày"
+      }
+    ],
+    "guess": {
+      "question": "Chuyến từ 2 ngày, tiền ăn nghỉ của tài xế được tính thế nào?",
+      "options": [
+        "Đã gồm trong giá niêm yết",
+        "Tách thành một dòng riêng",
+        "Gộp vào tiền tip cuối chuyến"
+      ],
+      "answer": 1,
+      "explain": "Giá niêm yết của HTH gồm xe, tài xế, nhiên liệu, phí cầu đường và bảo hiểm hành khách, chưa gồm VAT. Chuyến từ 2 ngày thì ăn nghỉ của tài xế là một dòng riêng, không gộp với tiền tip."
+    },
+    "teaser": {
+      "after": 1,
+      "text": "Nếu định gom tiền rồi gửi tip ngay đầu chuyến cho yên tâm, phần tiếp theo nêu hai bất tiện bạn dễ gặp."
+    },
+    "photos": [
+      {
+        "after": 0,
+        "src": "/img/photos/v1/pages/san-bay.webp",
+        "alt": "Hyundai Solati D’Car của HTH ở làn đón khách sân bay",
+        "caption": "Ảnh minh họa. Chuyến sân bay không cần tip, chỉ nên gửi vài chục nghìn khi tài xế phụ nhiều vali hoặc chờ lâu."
+      },
+      {
+        "after": 6,
+        "src": "/img/photos/v1/pages/theo-ngay.webp",
+        "alt": "Tài xế HTH đứng cạnh Hyundai Solati D’Car trên đèo ven biển",
+        "caption": "Ảnh minh họa. Ngoài tiền tip, gửi lịch trình đủ từ đầu và chừa giờ ăn trưa cho tài xế giúp cả ngày đi dễ hơn."
+      }
+    ]
+  },
+  "cach-chong-say-xe-khi-di-duong-dai": {
+    "facts": [
+      {
+        "value": "16 đến 45 chỗ",
+        "label": "xe lớn nên ngồi hàng trước hoặc giữa cho ít xóc"
+      },
+      {
+        "value": "Dưới 2 tuổi",
+        "label": "trẻ vẫn ngồi ghế quay mặt về sau, không xoay ghế"
+      },
+      {
+        "value": "khoảng 7 giờ",
+        "label": "chuyến TP.HCM đi Đà Lạt, chia ba hoặc bốn chặng"
+      }
+    ],
+    "guess": {
+      "question": "Trẻ đã đủ tuổi ngồi quay mặt về trước mà hay say xe thì nên ngồi chỗ nào?",
+      "options": [
+        "Ghế trước để nhìn thẳng ra đường",
+        "Ghế cuối xe, ngồi sát bên cửa sổ",
+        "Giữa hàng sau, trong ghế trẻ em"
+      ],
+      "answer": 2,
+      "explain": "Ngồi giữa hàng sau trong ghế trẻ em hoặc ghế nâng phù hợp giúp bé nhìn qua kính trước dễ hơn mà vẫn an toàn. Không nên đưa trẻ nhỏ lên ghế trước chỉ vì bé hay say xe."
+    },
+    "teaser": {
+      "after": 1,
+      "text": "Ngồi đúng chỗ rồi, nhưng nhịn đói trước giờ lên xe liệu có giúp bạn đỡ nôn hơn không?"
+    },
+    "photos": [
+      {
+        "after": 3,
+        "src": "/img/photos/v1/pages/da-lat.webp",
+        "alt": "Ford Transit D’Car của HTH dừng ở điểm ngắm cảnh trên đèo",
+        "caption": "Ảnh minh họa. Trước khi vào đoạn đèo đi Đà Lạt, bạn nên dừng một lần cho cả nhà xuống xe đi lại, uống nước và hít thở."
+      },
+      {
+        "after": 4,
+        "src": "/img/photos/v1/pages/cao-toc.webp",
+        "alt": "Hyundai Solati màu đen chạy trên đường cao tốc giữa rừng cao su",
+        "caption": "Ảnh minh họa. Hễ thấy hơi khó chịu trên cao tốc, bạn cứ báo sớm để tài xế canh trạm nghỉ hoặc lối ra gần nhất."
+      }
+    ]
+  },
+  "thue-xe-co-tai-xe-di-voi-tre-nho": {
+    "facts": [
+      {
+        "value": "1/7/2026",
+        "label": "bắt buộc ghế trẻ em ở xe nhà, xe thuê chưa áp dụng"
+      },
+      {
+        "value": "10 phút",
+        "label": "hẹn xe đến sớm trước giờ đi để kịp lắp ghế trẻ em"
+      },
+      {
+        "value": "20 phút",
+        "label": "nên tính thêm khi đi sân bay cùng bé so với người lớn"
+      }
+    ],
+    "guess": {
+      "question": "Khi nào nên chuyển từ ghế có dây đai 5 điểm sang ghế nâng?",
+      "options": [
+        "Ngay khi bé vừa tròn 4 tuổi",
+        "Đủ cân nặng, chiều cao trên nhãn",
+        "Khi bé cao đủ 1,35 m trở lên"
+      ],
+      "answer": 1,
+      "explain": "Mốc chuyển ghế phụ thuộc cân nặng và chiều cao ghi trên từng ghế, không chỉ tính theo tuổi. Mức 1,35 m là ngưỡng bắt buộc thiết bị an toàn trên ô tô gia đình cho trẻ dưới 10 tuổi."
+    },
+    "teaser": {
+      "after": 1,
+      "text": "Xe nào có trần cao để đứng thay đồ cho bé, xe nào cửa lùa dễ bế con trong bãi chật? Xem phần sau để chọn đúng mẫu xe."
+    },
+    "photos": [
+      {
+        "after": 3,
+        "src": "/img/photos/v1/pages/bai-da-lat-gia-dinh.webp",
+        "alt": "Kia Carnival trên đường đèo rừng thông Đà Lạt trong sương sớm",
+        "caption": "Ảnh minh họa. Đi Đà Lạt mất khoảng 7 giờ nên chia ba lần dừng và xuất phát sớm để bé ngủ tiếp chặng đầu."
+      },
+      {
+        "after": 6,
+        "src": "/img/photos/v1/pages/san-bay.webp",
+        "alt": "Hyundai Solati D’Car của HTH ở làn đón khách sân bay",
+        "caption": "Ảnh minh họa. Đi sân bay cùng bé, bạn nên tính thêm 20 phút và báo trước nếu mang xe đẩy cồng kềnh."
+      }
+    ]
+  },
+  "di-dai-nam-binh-duong-tu-tphcm": {
+    "facts": [
+      {
+        "value": "35 đến 40 km",
+        "label": "từ TP.HCM đi Đại Nam, mất hơn 1 giờ chạy xe"
+      },
+      {
+        "value": "100.000đ và 150.000đ",
+        "label": "vé người lớn vườn thú, biển, tham khảo 2026"
+      },
+      {
+        "value": "2.600.000đ",
+        "label": "thuê Transit D’Car 1 ngày năm 2027, chưa gồm VAT"
+      }
+    ],
+    "guess": {
+      "question": "Thuê xe 1 ngày đi Đại Nam tại HTH, mẫu xe nào có giá thấp nhất?",
+      "options": [
+        "Kia Carnival",
+        "Solati D’Car",
+        "Transit D’Car"
+      ],
+      "answer": 2,
+      "explain": "Transit D’Car hợp nhóm khoảng 10 người nhưng giá 2.600.000đ gói 1 ngày, thấp hơn Solati D’Car 2.800.000đ và Kia Carnival 3.000.000đ. Mức giá năm 2027 này chưa gồm VAT."
+    },
+    "teaser": {
+      "after": 2,
+      "text": "Để đỡ mất sức giữa khuôn viên rộng, bạn nên đi khu nào trước và giá thuê xe điện 4 đến 7 chỗ giờ đầu là bao nhiêu?"
+    }
+  },
+  "tram-dung-nghi-cao-toc-dau-giay-phan-thiet": {
+    "facts": [
+      {
+        "value": "Km47+500",
+        "label": "trạm Dầu Giây Phan Thiết, chưa xác nhận có cây xăng"
+      },
+      {
+        "value": "khoảng 4 giờ",
+        "label": "thời gian chạy 205 km từ TP.HCM ra Phan Thiết"
+      },
+      {
+        "value": "4.500.000đ",
+        "label": "Kia Carnival gói 1 ngày Phan Thiết, Mũi Né, chưa gồm VAT"
+      }
+    ],
+    "guess": {
+      "question": "Tình trạng bán xăng ở trạm Km41+100 hiện ra sao?",
+      "options": [
+        "Vẫn bán xăng dầu bình thường",
+        "Ngừng bán từ 24/1/2026",
+        "Chỉ bán xăng, không bán dầu"
+      ],
+      "answer": 1,
+      "explain": "Hai cửa hàng tại trạm Km41+100 trên đoạn TP.HCM, Long Thành, Dầu Giây đã ngừng bán từ 24/1/2026 do tranh chấp và chưa có tin mở bán lại. Bạn nên đổ đầy bình trong thành phố hoặc gần Long Thành, Dầu Giây trước khi vào cao tốc."
+    },
+    "teaser": {
+      "after": 0,
+      "text": "Tới đầu tháng 11/2026, trạm Km47+500 còn gặp chuyện gì khiến bạn không nên xem đây là điểm dừng chắc chắn?"
+    },
+    "photos": [
+      {
+        "after": 2,
+        "src": "/img/photos/v1/pages/do-xang.webp",
+        "alt": "Vòi bơm xăng đang cắm vào bình của một chiếc ô tô màu bạc",
+        "caption": "Ảnh minh họa. Thuê xe có tài xế của HTH thì bạn không cần lo chỗ đổ xăng vì giá đã gồm sẵn nhiên liệu."
+      },
+      {
+        "after": 5,
+        "src": "/img/photos/v1/pages/phan-thiet.webp",
+        "alt": "Hyundai Solati của HTH chạy qua đồi cát đỏ Mũi Né",
+        "caption": "Ảnh minh họa. Chuyến 2 ngày có thêm ăn nghỉ của tài xế, đoàn đến 12 người có thể xem qua dòng Solati D’Car."
+      }
+    ]
+  },
+  "8-10-12-nguoi-nen-thue-xe-may-cho": {
+    "facts": [
+      {
+        "value": "3.500.000đ",
+        "label": "Solati D’Car đi Vũng Tàu 1 ngày (2027), chưa gồm VAT"
+      },
+      {
+        "value": "6,4 triệu",
+        "label": "2 xe Carnival đi Vũng Tàu 1 ngày (2027), chưa gồm VAT"
+      },
+      {
+        "value": "khoảng 8 đến 10 vali",
+        "label": "cỡ vừa khi 12 người đi xe 16 chỗ, dùng thêm túi mềm"
+      }
+    ],
+    "guess": {
+      "question": "Đi Vũng Tàu trong ngày theo giá 2027 của HTH, xe nào rẻ nhất?",
+      "options": [
+        "Kia Carnival, nhận 6 khách",
+        "Transit D’Car, 9 đến 12 khách",
+        "Solati D’Car, 9 đến 12 khách"
+      ],
+      "answer": 1,
+      "explain": "Trong bảng giá năm 2027 của HTH, Transit D’Car là 3.000.000đ một ngày, thấp hơn Kia Carnival 3.200.000đ và Solati D’Car 3.500.000đ. Mức giá này chưa gồm VAT."
+    },
+    "teaser": {
+      "after": 1,
+      "text": "Nếu đoàn 10 người đi Vũng Tàu trong ngày, một xe lớn và hai xe nhỏ chênh nhau bao nhiêu tiền?"
+    },
+    "photos": [
+      {
+        "after": 2,
+        "src": "/img/photos/v1/pages/vung-tau.webp",
+        "alt": "Hyundai Solati D’Car của HTH chạy trên đường ven biển Vũng Tàu",
+        "caption": "Ảnh minh họa. Solati D’Car đi Vũng Tàu 1 ngày giá 3.500.000đ, chưa gồm VAT, chia 10 người là 350.000đ mỗi người."
+      },
+      {
+        "after": 3,
+        "src": "/img/photos/v1/pages/da-lat.webp",
+        "alt": "Ford Transit D’Car của HTH dừng ở điểm ngắm cảnh trên đèo",
+        "caption": "Ảnh minh họa. Đi Đà Lạt 7 giờ, limousine D’Car đáng tiền hơn nhờ ghế rộng và duỗi chân thoải mái, dù hành lý hạn chế."
+      }
+    ]
+  },
+  "tham-quan-tphcm-1-ngay-bang-xe-rieng": {
+    "facts": [
+      {
+        "value": "2.500.000đ",
+        "label": "Kia Carnival trọn ngày 8 đến 10 giờ, chưa gồm VAT"
+      },
+      {
+        "value": "7 giờ đến 18 giờ",
+        "label": "Dinh Độc Lập mở mỗi ngày từ 1/5/2026, trừ sự kiện đặc biệt"
+      },
+      {
+        "value": "60.000đ",
+        "label": "vé thường Bảo tàng Chứng tích Chiến tranh một lượt"
+      }
+    ],
+    "guess": {
+      "question": "Trong bảng giá nội thành 2027, xe nào có giá trọn ngày bằng Thaco 29 chỗ?",
+      "options": [
+        "Kia Carnival",
+        "BMW 5 Series",
+        "Limousine 12 chỗ"
+      ],
+      "answer": 1,
+      "explain": "BMW 5 Series, Solati D’Car và Thaco 29 chỗ cùng giá 2.800.000đ trọn ngày. Kia Carnival là 2.500.000đ, còn Limousine 12 chỗ là 3.000.000đ."
+    },
+    "teaser": {
+      "after": 2,
+      "text": "Đã có bảng giá rồi, nhưng đoạn nào ở trung tâm TP.HCM lại nên đi bộ hơn là ngồi xe liên tục?"
+    },
+    "photos": [
+      {
+        "after": 0,
+        "src": "/img/photos/v1/pages/mieu-ba-thien-hau-cho-lon.webp",
+        "alt": "Miếu Bà Thiên Hậu ở Chợ Lớn treo đèn lồng đỏ",
+        "caption": "Vào chùa Bà Thiên Hậu bạn nhớ mặc đồ che vai và đầu gối, lịch trình nên dành 1 giờ 30 phút cho Chợ Lớn.",
+        "credit": {
+          "by": "Christopher from Shanghai, China, 2008",
+          "source": "https://commons.wikimedia.org/wiki/File:H%E1%BB%99i_qu%C3%A1n_Tu%E1%BB%87_Th%C3%A0nh.jpg",
+          "licence": "CC BY 2.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by/2.0"
+        }
+      },
+      {
+        "after": 5,
+        "src": "/img/photos/v1/pages/duong-vao-dia-dao-cu-chi.webp",
+        "alt": "Đường nhựa chạy giữa hàng cây vào địa đạo Củ Chi",
+        "caption": "Nên đi địa đạo Củ Chi vào sáng ngày thứ hai, đừng ghép chung Mỹ Tho cùng ngày vì ngược hướng.",
+        "credit": {
+          "by": "Phương Huy",
+          "source": "https://commons.wikimedia.org/wiki/File:W_C%E1%BB%A7_Chi_%C4%90%E1%BB%8Ba_%C4%91%E1%BA%A1o_C%E1%BB%A7_Chi_%C4%90%C6%B0%E1%BB%9Dng_v%C3%A0o_%C4%91%E1%BB%8Ba_%C4%91%E1%BA%A1o_C%E1%BB%A7_Chi.JPG",
+          "licence": "phạm vi công cộng"
+        }
+      }
+    ]
+  },
+  "di-nam-cat-tien-ho-tri-an-tu-tphcm": {
+    "facts": [
+      {
+        "value": "170 km, gần 4 giờ",
+        "label": "một chiều từ TP.HCM đi Nam Cát Tiên"
+      },
+      {
+        "value": "60.000đ",
+        "label": "vé người lớn vào Nam Cát Tiên, đã gồm phà"
+      },
+      {
+        "value": "18:30, khoảng một giờ",
+        "label": "chuyến xem thú đêm tại Nam Cát Tiên"
+      }
+    ],
+    "guess": {
+      "question": "Thông tin nào đúng về đảo Ó - Đồng Trường ở hồ Trị An?",
+      "options": [
+        "Vẫn mở đón khách bình thường",
+        "Đã tạm đóng từ 1/3/2025",
+        "Chỉ nhận khách đặt tour trước"
+      ],
+      "answer": 1,
+      "explain": "Tên khu du lịch này vẫn hay hiện ra khi bạn tìm kiếm, nhưng thực tế đã tạm đóng từ 1/3/2025 để kiểm tra và chưa thấy tin mở lại. Trước khi đặt tour ra đảo, bạn nên gọi xác nhận kỹ."
+    },
+    "teaser": {
+      "after": 2,
+      "text": "Rời TP.HCM từ 5 giờ sáng để đi về trong ngày thì bạn có kịp ở lại xem chuyến thú đêm lúc 18:30 không?"
+    },
+    "photos": [
+      {
+        "after": 6,
+        "src": "/img/photos/v1/pages/cao-toc.webp",
+        "alt": "Hyundai Solati màu đen chạy trên đường cao tốc giữa rừng cao su",
+        "caption": "Ảnh minh họa. HTH báo giá theo lịch trình nên bạn nhớ hỏi rõ chỗ đậu ở bến phà, đêm ngủ lại và VAT từ đầu."
+      }
+    ]
+  },
   "thue-xe-di-da-lat-1-chieu-gia-bao-nhieu": {
     "facts": [
       {
