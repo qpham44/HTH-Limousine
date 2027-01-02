@@ -1982,4 +1982,201 @@ export const guidesEn: Record<string, ArticleCopy> = {
       },
     ],
   },
+  'di-cua-khau-moc-bai-tu-tphcm': {
+    slug: 'ho-chi-minh-city-to-moc-bai-border',
+    title: 'Ho Chi Minh City to Moc Bai border: distance, opening hours and visas',
+    metaTitle: 'Ho Chi Minh City to Moc Bai border: time, hours, visas',
+    description: 'Ho Chi Minh City to Moc Bai border is about 70 km, around 2 hours by car. When to leave, opening hours, visas for Cambodia and coming back to Vietnam.',
+    category: 'Routes',
+    lead: 'Ho Chi Minh City to Moc Bai border is about 70 km on Highway 22 and usually takes around 2 hours by car. An HTH car takes you to the gate in Vietnam, not into Cambodia. Published opening hours differ, so aim for the morning or early afternoon, and check both your Cambodian visa and your right to re-enter Vietnam.',
+    sections: [
+      {
+        heading: 'How do you get to Moc Bai?',
+        paragraphs: [
+          'The usual road leaves the city at An Suong and follows Highway 22 through Cu Chi, Trang Bang and Go Dau. The first stretch out of the city is the slow part, above all in the morning rush. The expressway to Moc Bai is not ready to use yet.',
+        ],
+        table: {
+          head: [
+            'To reach the border at',
+            'Leave central Saigon at',
+          ],
+          rows: [
+            [
+              '8:00',
+              '5:30 to 6:00',
+            ],
+            [
+              '10:00',
+              '7:30',
+            ],
+            [
+              '13:00',
+              '10:30',
+            ],
+            [
+              '15:00',
+              '12:30',
+            ],
+          ],
+        },
+      },
+      {
+        paragraphs: [
+          'Add at least an hour around Tet, public holidays and weekends.',
+        ],
+      },
+      {
+        heading: 'What time does the Moc Bai border open?',
+        paragraphs: [
+          'Published times differ. A [travel guide updated in November 2026](https://www.vietnamtourism.com/en/crossing-the-border-between-vietnam-and-cambodia-routes-and-checkpoints) gives 6:00 to 22:00 every day, while other pages list 7:00 to 18:00. No official timetable turned up in the checks for this guide.',
+          'So do not plan to arrive near closing time. Reach the gate between the morning and early afternoon, and ask your onward transport what hours they are working to that week.',
+        ],
+      },
+      {
+        heading: 'What visa do you need for Cambodia?',
+        paragraphs: [
+          'Most visitors need one, and your passport should be valid for at least six months. There are two usual ways to get a tourist visa, which allows 30 days:',
+        ],
+        list: [
+          'On arrival. The [UK government’s advice](https://www.gov.uk/foreign-travel-advice/cambodia/entry-requirements) says visas are issued at airports and land border crossings. Bring a passport photo and US dollars.',
+          'E-visa. The same page says to apply at least four days ahead. One [visa guide](https://www.issacompass.com/insights/cambodia-e-visa-and-e-arrival-card-step-by-step) reports that Cambodia’s e-visa portal listed Bavet as an accepted entry point on 16 October 2026.',
+        ],
+      },
+      {
+        paragraphs: [
+          'Sources quote different fees, so check the amount with the Cambodian embassy or on the official e-visa portal, evisa.gov.kh.',
+          'Cambodia also has a free online arrival form at [arrival.gov.kh](https://www.arrival.gov.kh). The UK page describes it for air arrivals only, but [Canada’s advice](https://travel.gc.ca/destinations/cambodia) lists it as an entry requirement without that limit. Ask before you travel, or fill it in within the seven days before you arrive.',
+        ],
+      },
+      {
+        heading: 'What about coming back to Vietnam?',
+        paragraphs: [
+          'This is where a border trip can go wrong. Check before you leave Vietnam that you are allowed back in.',
+        ],
+        list: [
+          'An e-visa ties you to the entry and exit points you chose when applying, according to the [UK government](https://www.gov.uk/foreign-travel-advice/vietnam/entry-requirements). Moc Bai is on the [government’s list of e-visa border gates](https://en.baochinhphu.vn/understanding-viet-nams-e-visa-111250218154519057.htm).',
+          'If your visa is single entry, you need another one, or a visa exemption, to return.',
+          'Do not expect to buy a Vietnamese visa at the gate. Arrange it first.',
+        ],
+      },
+      {
+        paragraphs: [
+          'Rules depend on your passport. Confirm them with the Vietnamese embassy or immigration office rather than with a driver.',
+        ],
+      },
+      {
+        heading: 'Going on to Phnom Penh: car or bus?',
+        paragraphs: [
+          'If Phnom Penh is your only goal, a direct coach is the simpler and cheaper choice. The same November guide puts the whole journey from Ho Chi Minh City at 6 to 7 hours with border formalities.',
+          'A private car to the gate suits you if you have a lot of luggage, want to leave at your own time, or are being met on the other side. You then walk through both immigration posts and continue in a Cambodian vehicle that you have booked yourself.',
+        ],
+        table: {
+          head: [
+            '',
+            'Direct coach',
+            'Car to Moc Bai, then local car',
+          ],
+          rows: [
+            [
+              'Crosses the border with you',
+              'Yes',
+              'No',
+            ],
+            [
+              'Start time',
+              'Fixed',
+              'You choose',
+            ],
+            [
+              'Second booking needed',
+              'No',
+              'Yes, on the Cambodian side',
+            ],
+            [
+              'Best for',
+              'One or two people',
+              'Families, groups, lots of bags',
+            ],
+          ],
+        },
+      },
+      {
+        paragraphs: [
+          'Planning to continue to Thailand? Canada’s advice says the land crossings between Cambodia and Thailand are closed.',
+        ],
+      },
+      {
+        heading: 'How much is a private car to Moc Bai?',
+        paragraphs: [
+          'HTH has no fixed price for Moc Bai, one way or return, so the price is given on request. As a guide, these are the 2027 prices for a one-day trip to Tay Ninh, the province where Moc Bai lies:',
+        ],
+        table: {
+          head: [
+            'Vehicle',
+            'Passengers',
+            'Tay Ninh, one day',
+          ],
+          rows: [
+            [
+              'Kia Carnival',
+              '6',
+              '3,500,000 VND',
+            ],
+            [
+              'Ford Transit D’Car',
+              '9 to 12',
+              '3,000,000 VND',
+            ],
+            [
+              'Hyundai Solati D’Car',
+              '9 to 12',
+              '3,500,000 VND',
+            ],
+          ],
+        },
+      },
+      {
+        paragraphs: [
+          'They are for the whole vehicle with driver, fuel, tolls and passenger insurance. VAT not included. Public holiday prices are confirmed in the quote. Ask whether the same figure applies to your trip. The full list is on the [rates page](/en/rates).',
+        ],
+      },
+      {
+        heading: 'Can the driver wait while you cross?',
+        paragraphs: [
+          'You can arrange a wait on the Vietnamese side, or a pick-up on another day. Agree the exact meeting point and ask what waiting costs if the queue is long. Carry a phone that works near the border, and tell the driver as soon as you are delayed.',
+        ],
+      },
+      {
+        heading: 'Questions people ask',
+      },
+      {
+        heading: 'Can an HTH car drive to Phnom Penh?',
+        level: 3,
+        paragraphs: [
+          'Do not plan on it. A Vietnamese vehicle needs a cross-border permit to enter Cambodia. With HTH, plan on the trip ending at the Moc Bai gate.',
+        ],
+      },
+      {
+        heading: 'Can you do a border trip and return the same day?',
+        level: 3,
+        paragraphs: [
+          'Yes, as far as the road goes: it is about 2 hours each way. Leave before 7:00, and make sure your papers let you re-enter Vietnam.',
+        ],
+      },
+      {
+        heading: 'Can you stop at Cu Chi on the way?',
+        level: 3,
+        paragraphs: [
+          'The road passes through Cu Chi, but a tunnel visit takes a good part of a morning. It fits better [as a separate half day](/en/guides/cu-chi-tunnels-from-ho-chi-minh-city).',
+        ],
+      },
+      {
+        heading: 'What should you send to get a price?',
+        level: 3,
+        paragraphs: [
+          'Send the date, pick-up address, number of people and bags, the time you want to be at the gate, and whether you need a return. [Ask for a Moc Bai price here](/en/book).',
+        ],
+      },
+    ],
+  },
 };

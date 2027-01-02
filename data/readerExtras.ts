@@ -15,6 +15,186 @@ export interface ReaderExtra {
 }
 
 export const readerExtras: Record<string, ReaderExtra> = {
+  "kia-carnival-cho-may-nguoi-may-vali": {
+    "facts": [
+      {
+        "value": "6 khách",
+        "label": "sức chứa Carnival của HTH, kèm khoảng 4 vali lớn"
+      },
+      {
+        "value": "1.775 mm",
+        "label": "chiều cao Carnival, hầm chuẩn 2 m vẫn dư khoảng 22 cm"
+      },
+      {
+        "value": "1.100.000đ",
+        "label": "Kia Carnival 1 chiều Tân Sơn Nhất, chưa gồm VAT"
+      }
+    ],
+    "guess": {
+      "question": "Khi chưa gập ghế, cốp bản Luxury 8 chỗ so với bản 7 chỗ ra sao?",
+      "options": [
+        "Nhỏ hơn do thêm một chỗ ngồi",
+        "Bằng nhau, cùng ở mức 1.139 lít",
+        "Rộng hơn hẳn, lên tới 4.110 lít"
+      ],
+      "answer": 1,
+      "explain": "Mức nhỏ 1.139 lít là khi giữ nguyên ghế cho đông người ngồi, nên cả bản 7 chỗ lẫn Luxury 8 chỗ đều bằng nhau ở mức này. Con số 4.110 lít chỉ có được khi đã gập bớt ghế để lấy chỗ chở đồ."
+    },
+    "teaser": {
+      "after": 1,
+      "text": "Đoàn có xe đẩy gấp, gậy golf hay 6 vali lớn thì bảng ngay sau cho biết lúc nào Carnival vừa đủ và lúc nào nên đổi xe."
+    },
+    "photos": [
+      {
+        "after": 4,
+        "src": "/img/photos/v1/pages/nha-giu-xe.webp",
+        "alt": "Hai vali cạnh ô tô và dãy xe máy trong nhà giữ xe",
+        "caption": "Ảnh minh họa. Carnival cao 1.775 mm nhưng dài hơn 5 m, đón chung cư nhớ hỏi bảo vệ xe được dừng sảnh bao lâu."
+      },
+      {
+        "after": 5,
+        "src": "/img/photos/v1/pages/san-bay.webp",
+        "alt": "Hyundai Solati D’Car của HTH ở làn đón khách sân bay",
+        "caption": "Ảnh minh họa. Solati D’Car 1 chiều Tân Sơn Nhất là 1.300.000đ, đã gồm nhiên liệu, cầu đường, chưa gồm VAT."
+      }
+    ]
+  },
+  "di-cua-khau-moc-bai-tu-tphcm": {
+    "facts": [
+      {
+        "value": "Khoảng 70 km, 2 giờ",
+        "label": "từ trung tâm TP.HCM đi Mộc Bài qua quốc lộ 22"
+      },
+      {
+        "value": "Ít nhất 6 tháng",
+        "label": "hạn hộ chiếu của người Việt khi qua cửa khẩu Mộc Bài"
+      },
+      {
+        "value": "3.000.000đ",
+        "label": "Transit D’Car HTH gói 1 ngày đi Tây Ninh, chưa gồm VAT"
+      }
+    ],
+    "guess": {
+      "question": "Xin giấy phép liên vận xe không kinh doanh mất bao lâu?",
+      "options": [
+        "Xin ngay khi tới cửa khẩu",
+        "Mất 1 đến 2 tuần chờ duyệt",
+        "2 ngày làm việc khi đủ hồ sơ"
+      ],
+      "answer": 2,
+      "explain": "Với xe không kinh doanh, Sở Xây dựng giải quyết giấy phép liên vận trong 2 ngày làm việc kể từ lúc đủ hồ sơ. Bạn cần làm xong từ trước chứ không nên tới cửa khẩu mới chờ."
+    },
+    "teaser": {
+      "after": 0,
+      "text": "Chọn xong đường đi, bạn nên rời TP.HCM lúc mấy giờ khi các trang công khai ghi giờ mở cửa khẩu khác nhau?"
+    }
+  },
+  "phu-hieu-xe-hop-dong-la-gi": {
+    "facts": [
+      {
+        "value": "6 x 20 cm",
+        "label": "kích thước tối thiểu chữ XE HỢP ĐỒNG phản quang trên kính"
+      },
+      {
+        "value": "ít nhất 3 năm",
+        "label": "thời gian nhà xe phải lưu hợp đồng và danh sách hành khách"
+      },
+      {
+        "value": "1 đến 2 triệu đồng",
+        "label": "phạt tài xế đón ngoài danh sách, sai điểm từ 15/8/2026"
+      }
+    ],
+    "guess": {
+      "question": "Danh sách phù hiệu trên trang Sở Xây dựng gồm những xe nào?",
+      "options": [
+        "Toàn bộ xe hợp đồng đang chạy",
+        "Xe mới cấp phù hiệu hàng tháng",
+        "Chỉ xe sắp hết hạn phù hiệu"
+      ],
+      "answer": 1,
+      "explain": "Hàng tháng, Sở Xây dựng chỉ đăng những xe mới được cấp phù hiệu chứ không phải công cụ để tra toàn bộ xe. Trước ngày đi, bạn xin thẳng nhà xe ảnh chụp phù hiệu và giấy phép kinh doanh vận tải sẽ nhanh hơn."
+    },
+    "teaser": {
+      "after": 3,
+      "text": "Nếu tài xế đón người ngoài danh sách hoặc đón trả sai điểm, mức phạt là bao nhiêu và cả đoàn có bị ảnh hưởng gì không?"
+    },
+    "photos": [
+      {
+        "after": 6,
+        "src": "/img/photos/v1/pages/doanh-nghiep.webp",
+        "alt": "Nhân viên lên xe Ford Transit 16 chỗ của HTH sau giờ làm",
+        "caption": "Ảnh minh họa. Xe đưa đón nhân viên vẫn phải ký hợp đồng văn bản và đón trả đúng điểm đã ghi."
+      }
+    ]
+  },
+  "di-suoi-nuoc-nong-binh-chau-tu-tphcm": {
+    "facts": [
+      {
+        "value": "120 đến 150 km",
+        "label": "từ TP.HCM, chạy khoảng 3 giờ mỗi chiều"
+      },
+      {
+        "value": "9 đến 18 giờ",
+        "label": "giờ mở cửa Minera Bình Châu hằng ngày"
+      },
+      {
+        "value": "480.000 đồng",
+        "label": "vé tắm khoáng người lớn ngày thường thấp điểm 2026"
+      }
+    ],
+    "guess": {
+      "question": "Năm 2026, vé tắm bùn người lớn đắt hay rẻ hơn vé tắm khoáng?",
+      "options": [
+        "Đắt hơn vé tắm khoáng",
+        "Bằng giá vé tắm khoáng",
+        "Rẻ hơn vé tắm khoáng"
+      ],
+      "answer": 2,
+      "explain": "Ở cả ba mức ngày thường thấp điểm, cuối tuần và ngày lễ năm 2026, vé tắm bùn đều thấp hơn vé tắm khoáng. Ví dụ ngày thường thấp điểm, vé tắm bùn người lớn 435.000 đồng so với 480.000 đồng của vé tắm khoáng."
+    },
+    "teaser": {
+      "after": 2,
+      "text": "Đoàn đi xe trên 9 chỗ có chạy được cao tốc Biên Hòa - Vũng Tàu đang khai thác tạm không?"
+    },
+    "photos": [
+      {
+        "after": 3,
+        "src": "/img/photos/v1/pages/cao-toc.webp",
+        "alt": "Hyundai Solati màu đen chạy trên đường cao tốc giữa rừng cao su",
+        "caption": "Ảnh minh họa. Nhóm 9 đến 12 người chọn Solati D’Car. HTH không cho thuê xe tự lái, giá 2027 chưa gồm VAT."
+      }
+    ]
+  },
+  "thue-xe-dua-nguoi-lon-tuoi-di-kham-benh": {
+    "facts": [
+      {
+        "value": "Từ 4 giờ",
+        "label": "mức thuê xe HTH tối thiểu, gồm đưa đi, chờ và về"
+      },
+      {
+        "value": "1.900.000đ",
+        "label": "Kia Carnival nửa ngày nội thành, chưa gồm VAT"
+      },
+      {
+        "value": "115",
+        "label": "gọi ngay nếu nghi đột quỵ, đau ngực, khó thở, ngất"
+      }
+    ],
+    "guess": {
+      "question": "Hẹn khám 8 giờ 30, nhà cách viện 45 phút giờ cao điểm, nên hẹn xe lúc mấy giờ?",
+      "options": [
+        "7 giờ 30",
+        "7 giờ 00",
+        "6 giờ 10"
+      ],
+      "answer": 2,
+      "explain": "Ngoài 45 phút đi đường, còn phải trừ 45 phút lấy số đóng tiền, 15 phút lấy xe lăn, 20 phút phòng kẹt xe và 15 phút lên xe."
+    },
+    "teaser": {
+      "after": 1,
+      "text": "Xe trần cao chưa hẳn dễ bước lên nhất, phần sau gợi ý chọn dòng xe hợp khi người bệnh chống gậy hay ngồi xe lăn."
+    }
+  },
   "quy-dinh-ghe-tre-em-tren-o-to": {
     "facts": [
       {
